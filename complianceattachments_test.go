@@ -99,6 +99,28 @@ func TestComplianceAttachmentsCreateMultipart(t *testing.T) {
 	}
 }
 
+// The largest file the server takes, a 25,000,000-byte recording, is sent
+// whole; the server applies each type's own limit.
+func TestComplianceAttachmentsCreateSendsTheLargestRecording(t *testing.T) {
+	t.Parallel()
+	recording := make([]byte, 25_000_000)
+	var seen uploadSeen
+	server := newServer(t, func(w http.ResponseWriter, r *http.Request) {
+		seen = readUpload(t, r)
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusCreated)
+		_, _ = io.WriteString(w, attachmentJSON)
+	})
+	if _, err := newClient(t, server).ComplianceAttachments.Create(context.Background(), bird.ComplianceAttachmentsCreateParams{
+		File: bytes.NewReader(recording), Filename: "demo.mp4",
+	}); err != nil {
+		t.Fatalf("Create: %v", err)
+	}
+	if len(seen.data) != len(recording) {
+		t.Fatalf("sent %d bytes, want %d", len(seen.data), len(recording))
+	}
+}
+
 // The reader is drained once, so a retry must resend the same body under the
 // same key; a second read of the caller's reader would send an empty file.
 func TestComplianceAttachmentsCreateRetriesWithTheSameBodyAndKey(t *testing.T) {
@@ -213,7 +235,7 @@ func TestComplianceAttachmentsCreateRejectsInvalidInputBeforeSending(t *testing.
 			var reader io.Reader
 			switch scenario {
 			case "oversized":
-				remaining := (10 << 20) + 1
+				remaining := 25_000_000 + 1
 				reader = uploadReaderFunc(func(p []byte) (int, error) {
 					if remaining == 0 {
 						t.Fatal("read beyond the upload limit plus one byte")
@@ -251,7 +273,7 @@ func TestComplianceAttachmentsCreateRejectsInvalidInputBeforeSending(t *testing.
 				File: reader, Filename: "proof.pdf",
 			})
 			if scenario == "oversized" {
-				if err == nil || !strings.Contains(err.Error(), "10 MiB") {
+				if err == nil || !strings.Contains(err.Error(), "25,000,000 bytes") {
 					t.Fatalf("error = %v, want upload size refusal", err)
 				}
 			} else if err != context.Canceled {

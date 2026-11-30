@@ -35,6 +35,8 @@ type SmsListParams struct {
 	To string
 	// Filter by sender (E.164, alphanumeric, or short code; exact match).
 	From string
+	// Filter by the messaging profile a message was sent or received under.
+	MessagingProfileID string
 	// Filter by destination country, as an ISO 3166-1 alpha-2 code. An outbound message's country is the recipient's; a received message's is the country of the Bird number it arrived on.
 	Country string
 	// Filter by tag. Accepts `name` to match any record carrying that tag name, or `name:value` to match a specific tag pair (for example `category:welcome`). Repeat the parameter to add more tags. A record must match every tag listed to be returned.
@@ -45,21 +47,22 @@ type SmsListParams struct {
 
 func (p SmsListParams) toWire(startingAfter string) *oapi.ListSMSMessagesParams {
 	return &oapi.ListSMSMessagesParams{
-		Limit:         optInt(p.Limit),
-		EndingBefore:  optStr(p.EndingBefore),
-		CreatedAfter:  optTime(p.CreatedAfter),
-		CreatedBefore: optTime(p.CreatedBefore),
-		ContentType:   optZero(p.ContentType),
-		Direction:     optZero(p.Direction),
-		Status:        optSlice(p.Status),
-		ErrorCode:     optSlice(p.ErrorCode),
-		Category:      optZero(p.Category),
-		To:            optStr(p.To),
-		From:          optStr(p.From),
-		Country:       optZero(p.Country),
-		Tag:           optSlice(p.Tag),
-		Reference:     optZero(p.Reference),
-		StartingAfter: optStr(startingAfter),
+		Limit:              optInt(p.Limit),
+		EndingBefore:       optStr(p.EndingBefore),
+		CreatedAfter:       optTime(p.CreatedAfter),
+		CreatedBefore:      optTime(p.CreatedBefore),
+		ContentType:        optZero(p.ContentType),
+		Direction:          optZero(p.Direction),
+		Status:             optSlice(p.Status),
+		ErrorCode:          optSlice(p.ErrorCode),
+		Category:           optZero(p.Category),
+		To:                 optStr(p.To),
+		From:               optStr(p.From),
+		MessagingProfileId: optZero(p.MessagingProfileID),
+		Country:            optZero(p.Country),
+		Tag:                optSlice(p.Tag),
+		Reference:          optZero(p.Reference),
+		StartingAfter:      optStr(startingAfter),
 	}
 }
 
@@ -106,7 +109,7 @@ func (s *SmsService) ListPage(ctx context.Context, params SmsListParams, startin
 	return &out, nil
 }
 
-// List List SMS messages, newest first, as a cursor page (`data`, `next_cursor`). Pass `next_cursor` back as `starting_after` to fetch the next page. Filter by message type (SMS or MMS), direction, status, category, recipient, sender, country, or tag.
+// List List SMS messages, newest first, as a cursor page (`data`, `next_cursor`). Pass `next_cursor` back as `starting_after` to fetch the next page. Filter by message type (SMS or MMS), direction, status, category, recipient, sender, country, messaging profile, or tag.
 // Range over it; the second value is non-nil only on the iteration where a
 // fetch failed.
 func (s *SmsService) List(ctx context.Context, params SmsListParams, opts ...option.RequestOption) iter.Seq2[*SMSMessage, error] {

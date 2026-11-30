@@ -20,7 +20,7 @@ type ComplianceAttachmentsService struct{ resource }
 
 // ComplianceAttachmentsCreateParams is one document to upload.
 type ComplianceAttachmentsCreateParams struct {
-	// File is buffered up to the 10 MiB limit so retries resend the same bytes.
+	// File is buffered up to the 25,000,000-byte limit so retries resend the same bytes.
 	// Cancellation is checked between reads; the reader must return for it to take effect.
 	File        io.Reader
 	Filename    string
@@ -38,7 +38,8 @@ type ComplianceFile struct {
 
 // Create uploads a supporting document for a registration and returns the
 // attachment to cite by id in a submission's answers. PNG, JPEG, and PDF files
-// up to 10 MB are accepted; the contents determine the type.
+// up to 10 MiB are accepted, and MP4 recordings up to 25,000,000 bytes for
+// Apple Messages for Business review evidence; the contents determine the type.
 //
 // Uploading bytes identical to an existing attachment returns that attachment
 // instead of a second one, so retrying an upload whose outcome is unknown is
@@ -50,7 +51,8 @@ func (s *ComplianceAttachmentsService) Create(ctx context.Context, params Compli
 	if params.File == nil {
 		return nil, errors.New("bird: ComplianceAttachmentsCreateParams.File is required")
 	}
-	const maxFileBytes = 10 << 20
+	// The largest file the server takes, an MP4; it checks each type's own limit.
+	const maxFileBytes = 25_000_000
 	data, err := io.ReadAll(io.LimitReader(complianceUploadReader{ctx: ctx, reader: params.File}, maxFileBytes+1))
 	if ctxErr := ctx.Err(); ctxErr != nil {
 		return nil, ctxErr
@@ -59,7 +61,7 @@ func (s *ComplianceAttachmentsService) Create(ctx context.Context, params Compli
 		return nil, err
 	}
 	if len(data) > maxFileBytes {
-		return nil, errors.New("bird: compliance attachment exceeds 10 MiB")
+		return nil, errors.New("bird: compliance attachment exceeds 25,000,000 bytes")
 	}
 	contentType, body, err := attachmentUploadBody(params.Filename, data, params.Description)
 	if err != nil {
