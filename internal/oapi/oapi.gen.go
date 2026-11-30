@@ -13508,7 +13508,7 @@ type AMBMessage struct {
 	Category       *string           `json:"category,omitempty"`
 	ConversationId AMBConversationID `json:"conversation_id"`
 
-	// Cost What was charged for a message, split into the components that make it up. `null` until at least one component has been priced.
+	// Cost Recorded charge breakdown for a message, split into its priced components. `null` when no recorded cost breakdown is available, such as before pricing completes, when nothing was billed, or when price detail is unavailable (including when a base charge currency is unavailable even if a third-party surcharge was charged separately). A `null` cost does not prove there was no wallet debit, and an amount may not appear later; organization billing users can check posted wallet debits in **Billing and payments** > **Spend** (though that view does not recover a missing per-message price).
 	Cost *MessageCost `json:"cost"`
 
 	// CreatedAt The moment this message was accepted (outbound), or recorded by Bird after Apple delivered it (inbound). This is the timestamp the outbound statistics families bucket and attribute on; there is no separate `accepted_at` field.
@@ -27722,7 +27722,7 @@ type EventSMSBase struct {
 	// ContentType Message content type. A nonempty subject or media list selects MMS.
 	ContentType *SMSContentType `json:"content_type,omitempty"`
 
-	// Cost What was charged for a message, split into the components that make it up. `null` until at least one component has been priced.
+	// Cost Recorded charge breakdown for a message, split into its priced components. `null` when no recorded cost breakdown is available, such as before pricing completes, when nothing was billed, or when price detail is unavailable (including when a base charge currency is unavailable even if a third-party surcharge was charged separately). A `null` cost does not prove there was no wallet debit, and an amount may not appear later; organization billing users can check posted wallet debits in **Billing and payments** > **Spend** (though that view does not recover a missing per-message price).
 	Cost *MessageCost `json:"cost,omitempty"`
 
 	// CostCenter The `cost_center` applied to the message, from the send request or else its messaging profile, echoed on every event for the message. Absent when neither set one.
@@ -27791,7 +27791,7 @@ type EventSMSDeliveredData struct {
 	// ContentType Message content type. A nonempty subject or media list selects MMS.
 	ContentType *SMSContentType `json:"content_type,omitempty"`
 
-	// Cost What was charged for a message, split into the components that make it up. `null` until at least one component has been priced.
+	// Cost Recorded charge breakdown for a message, split into its priced components. `null` when no recorded cost breakdown is available, such as before pricing completes, when nothing was billed, or when price detail is unavailable (including when a base charge currency is unavailable even if a third-party surcharge was charged separately). A `null` cost does not prove there was no wallet debit, and an amount may not appear later; organization billing users can check posted wallet debits in **Billing and payments** > **Spend** (though that view does not recover a missing per-message price).
 	Cost *MessageCost `json:"cost,omitempty"`
 
 	// CostCenter The `cost_center` applied to the message, from the send request or else its messaging profile, echoed on every event for the message. Absent when neither set one.
@@ -27863,7 +27863,7 @@ type EventSMSExpiredData struct {
 	// ContentType Message content type. A nonempty subject or media list selects MMS.
 	ContentType *SMSContentType `json:"content_type,omitempty"`
 
-	// Cost What was charged for a message, split into the components that make it up. `null` until at least one component has been priced.
+	// Cost Recorded charge breakdown for a message, split into its priced components. `null` when no recorded cost breakdown is available, such as before pricing completes, when nothing was billed, or when price detail is unavailable (including when a base charge currency is unavailable even if a third-party surcharge was charged separately). A `null` cost does not prove there was no wallet debit, and an amount may not appear later; organization billing users can check posted wallet debits in **Billing and payments** > **Spend** (though that view does not recover a missing per-message price).
 	Cost *MessageCost `json:"cost,omitempty"`
 
 	// CostCenter The `cost_center` applied to the message, from the send request or else its messaging profile, echoed on every event for the message. Absent when neither set one.
@@ -27938,7 +27938,7 @@ type EventSMSFailedData struct {
 	// ContentType Message content type. A nonempty subject or media list selects MMS.
 	ContentType *SMSContentType `json:"content_type,omitempty"`
 
-	// Cost What was charged for a message, split into the components that make it up. `null` until at least one component has been priced.
+	// Cost Recorded charge breakdown for a message, split into its priced components. `null` when no recorded cost breakdown is available, such as before pricing completes, when nothing was billed, or when price detail is unavailable (including when a base charge currency is unavailable even if a third-party surcharge was charged separately). A `null` cost does not prove there was no wallet debit, and an amount may not appear later; organization billing users can check posted wallet debits in **Billing and payments** > **Spend** (though that view does not recover a missing per-message price).
 	Cost *MessageCost `json:"cost,omitempty"`
 
 	// CostCenter The `cost_center` applied to the message, from the send request or else its messaging profile, echoed on every event for the message. Absent when neither set one.
@@ -28010,7 +28010,7 @@ type EventSMSReceivedData struct {
 	// ContentType Message content type. A nonempty subject or media list selects MMS.
 	ContentType *SMSContentType `json:"content_type,omitempty"`
 
-	// Cost What was charged for a message, split into the components that make it up. `null` until at least one component has been priced.
+	// Cost Recorded charge breakdown for a message, split into its priced components. `null` when no recorded cost breakdown is available, such as before pricing completes, when nothing was billed, or when price detail is unavailable (including when a base charge currency is unavailable even if a third-party surcharge was charged separately). A `null` cost does not prove there was no wallet debit, and an amount may not appear later; organization billing users can check posted wallet debits in **Billing and payments** > **Spend** (though that view does not recover a missing per-message price).
 	Cost *MessageCost `json:"cost,omitempty"`
 
 	// CountryCode Country of the sender's number. When the sender is not a phone number, such as a short code or an alphanumeric sender, the country of your number that received the message. Absent when neither is known.
@@ -28077,7 +28077,7 @@ type EventSMSRejectedData struct {
 	// ContentType Message content type. A nonempty subject or media list selects MMS.
 	ContentType *SMSContentType `json:"content_type,omitempty"`
 
-	// Cost What was charged for a message, split into the components that make it up. `null` until at least one component has been priced.
+	// Cost Recorded charge breakdown for a message, split into its priced components. `null` when no recorded cost breakdown is available, such as before pricing completes, when nothing was billed, or when price detail is unavailable (including when a base charge currency is unavailable even if a third-party surcharge was charged separately). A `null` cost does not prove there was no wallet debit, and an amount may not appear later; organization billing users can check posted wallet debits in **Billing and payments** > **Spend** (though that view does not recover a missing per-message price).
 	Cost *MessageCost `json:"cost,omitempty"`
 
 	// CostCenter The `cost_center` applied to the message, from the send request or else its messaging profile, echoed on every event for the message. Absent when neither set one.
@@ -28152,7 +28152,7 @@ type EventSMSSentData struct {
 	// ContentType Message content type. A nonempty subject or media list selects MMS.
 	ContentType *SMSContentType `json:"content_type,omitempty"`
 
-	// Cost What was charged for a message, split into the components that make it up. `null` until at least one component has been priced.
+	// Cost Recorded charge breakdown for a message, split into its priced components. `null` when no recorded cost breakdown is available, such as before pricing completes, when nothing was billed, or when price detail is unavailable (including when a base charge currency is unavailable even if a third-party surcharge was charged separately). A `null` cost does not prove there was no wallet debit, and an amount may not appear later; organization billing users can check posted wallet debits in **Billing and payments** > **Spend** (though that view does not recover a missing per-message price).
 	Cost *MessageCost `json:"cost,omitempty"`
 
 	// CostCenter The `cost_center` applied to the message, from the send request or else its messaging profile, echoed on every event for the message. Absent when neither set one.
@@ -28248,7 +28248,7 @@ type EventSMSUndeliveredData struct {
 	// ContentType Message content type. A nonempty subject or media list selects MMS.
 	ContentType *SMSContentType `json:"content_type,omitempty"`
 
-	// Cost What was charged for a message, split into the components that make it up. `null` until at least one component has been priced.
+	// Cost Recorded charge breakdown for a message, split into its priced components. `null` when no recorded cost breakdown is available, such as before pricing completes, when nothing was billed, or when price detail is unavailable (including when a base charge currency is unavailable even if a third-party surcharge was charged separately). A `null` cost does not prove there was no wallet debit, and an amount may not appear later; organization billing users can check posted wallet debits in **Billing and payments** > **Spend** (though that view does not recover a missing per-message price).
 	Cost *MessageCost `json:"cost,omitempty"`
 
 	// CostCenter The `cost_center` applied to the message, from the send request or else its messaging profile, echoed on every event for the message. Absent when neither set one.
@@ -29935,18 +29935,18 @@ type MailboxUpdateReceivePolicy string
 // MailboxUpdateRetentionTier How long message metadata, extracted text, and attachments are kept. Original bodies and inbound raw MIME are limited to 30 days on every tier. Longer tiers require a plan that includes them. Lowering the tier requires `confirm=true` when messages would be affected; accepted changes hide those messages immediately. Deletion waits at least ten minutes and until the retention update finishes.
 type MailboxUpdateRetentionTier string
 
-// MessageCost What was charged for a message, split into the components that make it up. `null` until at least one component has been priced.
+// MessageCost Recorded charge breakdown for a message, split into its priced components. `null` when no recorded cost breakdown is available, such as before pricing completes, when nothing was billed, or when price detail is unavailable (including when a base charge currency is unavailable even if a third-party surcharge was charged separately). A `null` cost does not prove there was no wallet debit, and an amount may not appear later; organization billing users can check posted wallet debits in **Billing and payments** > **Spend** (though that view does not recover a missing per-message price).
 type MessageCost struct {
-	// Amount Total charged, as a decimal string: the sum of the components below. Net of tax, which applies to your wallet balance rather than to an individual charge.
+	// Amount Sum of the recorded components below, as a decimal string. Net of tax, which applies to your wallet balance rather than to an individual charge.
 	Amount *string `json:"amount,omitempty"`
 
 	// CurrencyCode ISO 4217 three-letter currency code.
 	CurrencyCode CurrencyCode `json:"currency_code"`
 
-	// PassthroughAmount Third-party fees we pass on, as a decimal string, such as US 10DLC carrier surcharges. `null` when this component was not priced; `"0.00000"` when it priced at zero.
+	// PassthroughAmount Third-party fees we pass on, as a decimal string, such as US 10DLC carrier surcharges. `null` when no amount is recorded for this component; a numeric zero (such as `"0"` or `"0.00000"`) when it priced at zero, so parse numerically rather than comparing decimal scale. A `null` value does not prove there was no debit, and an amount may not appear later.
 	PassthroughAmount *string `json:"passthrough_amount,omitempty"`
 
-	// TransactionAmount What we charged to carry the message, as a decimal string. `null` when this component was not priced; `"0.00000"` when it priced at zero.
+	// TransactionAmount What we charged to carry the message, as a decimal string. `null` when no amount is recorded for this component; a numeric zero (such as `"0"` or `"0.00000"`) when it priced at zero, so parse numerically rather than comparing decimal scale. A `null` value does not prove there was no debit, and an amount may not appear later.
 	TransactionAmount *string `json:"transaction_amount,omitempty"`
 }
 
@@ -31562,7 +31562,7 @@ type SMSMessage struct {
 	// ContentType Message content type. A nonempty subject or media list selects MMS.
 	ContentType *SMSContentType `json:"content_type,omitempty"`
 
-	// Cost What was charged for a message, split into the components that make it up. `null` until at least one component has been priced.
+	// Cost Recorded charge breakdown for a message, split into its priced components. `null` when no recorded cost breakdown is available, such as before pricing completes, when nothing was billed, or when price detail is unavailable (including when a base charge currency is unavailable even if a third-party surcharge was charged separately). A `null` cost does not prove there was no wallet debit, and an amount may not appear later; organization billing users can check posted wallet debits in **Billing and payments** > **Spend** (though that view does not recover a missing per-message price).
 	Cost *MessageCost `json:"cost,omitempty"`
 
 	// CostCenter The `cost_center` applied to the message: the send's own, or else its messaging profile's. Absent when neither set one, and on inbound messages.
@@ -37522,7 +37522,7 @@ type WhatsAppMessage struct {
 	// ContactCards Contact cards on this message: cards the contact shared, either by tapping a button that asked for their number or by sending one from their address book, or the cards this workspace sent.
 	ContactCards *[]WhatsAppContactCard `json:"contact_cards,omitempty"`
 
-	// Cost What was charged for a message, split into the components that make it up. `null` until at least one component has been priced.
+	// Cost Recorded charge breakdown for a message, split into its priced components. `null` when no recorded cost breakdown is available, such as before pricing completes, when nothing was billed, or when price detail is unavailable (including when a base charge currency is unavailable even if a third-party surcharge was charged separately). A `null` cost does not prove there was no wallet debit, and an amount may not appear later; organization billing users can check posted wallet debits in **Billing and payments** > **Spend** (though that view does not recover a missing per-message price).
 	Cost *MessageCost `json:"cost,omitempty"`
 
 	// CreatedAt When the message was accepted for delivery.
@@ -133307,6 +133307,7 @@ type CreateWorkspaceSMSSenderResponse struct {
 	JSON403      *Forbidden
 	JSON404      *NotFound
 	JSON409      *Conflict
+	JSON412      *PreconditionFailed
 	JSON422      *Unprocessable
 	JSON429      *RateLimited
 	JSON500      *InternalError
@@ -134555,6 +134556,7 @@ type CreateVerificationResponse struct {
 	JSON402      *PaymentRequired
 	JSON403      *Forbidden
 	JSON404      *NotFound
+	JSON409      *Conflict
 	JSON422      *Unprocessable
 	JSON429      *RateLimited
 	JSON500      *InternalError
@@ -173066,6 +173068,13 @@ func ParseCreateWorkspaceSMSSenderResponse(rsp *http.Response) (*CreateWorkspace
 		}
 		response.JSON409 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Unprocessable
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -175729,6 +175738,13 @@ func ParseCreateVerificationResponse(rsp *http.Response) (*CreateVerificationRes
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Unprocessable

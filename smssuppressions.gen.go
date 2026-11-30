@@ -117,7 +117,7 @@ func (s *SmsSuppressionsService) Add(ctx context.Context, params SmsSuppressions
 	return &out, nil
 }
 
-// Remove End a manual SMS suppression, letting that sender message that subscriber again. Only reason `manual` can be ended this way: a subscriber's own stop keyword and a carrier's opt-out are refused.
+// Remove End a manual SMS suppression. Only reason `manual` can be ended this way: a subscriber's own stop keyword and a carrier's opt-out are refused. The sender reaches the subscriber again only if no other suppression for the pair, such as their own stop keyword or a carrier opt-out, is still open.
 func (s *SmsSuppressionsService) Remove(ctx context.Context, suppressionId string, opts ...option.RequestOption) error {
 	_, err := s.post(ctx, opts, func(ctx context.Context, idempotencyKey string, cfg requestConfig) (*http.Response, error) {
 		op := &oapi.DeleteSMSSuppressionParams{}

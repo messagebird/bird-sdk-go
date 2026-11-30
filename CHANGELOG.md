@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.155.1
+
+- Resolving an externally collected product plan price now returns HTTP 404 (E03007) when no price is published in the requested currency instead of converting from USD.
+- The descriptions of claiming an SMS sender, registering a sender in a country and submitting a toll-free verification now say these need the organization's business verification as well as its identity verification. The compliance submission create and resupply descriptions say reopening a closed SMS sender registration needs them too.
+
 ## 0.155.0
 
 - Add `ownership_requirements` to available numbers: the operation and parameters that return the ownership form for the number's country and number type, so you can read it before you buy. Numbers with no form to read omit it.
