@@ -2557,6 +2557,7 @@ const (
 	EmailBroadcastFailureReasonEmptyAudience       EmailBroadcastFailureReason = "empty_audience"
 	EmailBroadcastFailureReasonInsufficientFunds   EmailBroadcastFailureReason = "insufficient_funds"
 	EmailBroadcastFailureReasonInternalError       EmailBroadcastFailureReason = "internal_error"
+	EmailBroadcastFailureReasonPauseExpired        EmailBroadcastFailureReason = "pause_expired"
 	EmailBroadcastFailureReasonQuotaExceeded       EmailBroadcastFailureReason = "quota_exceeded"
 	EmailBroadcastFailureReasonWorkspaceSuspended  EmailBroadcastFailureReason = "workspace_suspended"
 )
@@ -2573,6 +2574,8 @@ func (e EmailBroadcastFailureReason) Valid() bool {
 	case EmailBroadcastFailureReasonInsufficientFunds:
 		return true
 	case EmailBroadcastFailureReasonInternalError:
+		return true
+	case EmailBroadcastFailureReasonPauseExpired:
 		return true
 	case EmailBroadcastFailureReasonQuotaExceeded:
 		return true
@@ -2601,6 +2604,39 @@ func (e EmailBroadcastCreateRequestCategory) Valid() bool {
 	}
 }
 
+// Defines values for EmailBroadcastFundingHoldLimitKey.
+const (
+	EmailBroadcastFundingHoldLimitKeyCustomLimit    EmailBroadcastFundingHoldLimitKey = "custom_limit"
+	EmailBroadcastFundingHoldLimitKeyDailyLimit     EmailBroadcastFundingHoldLimitKey = "daily_limit"
+	EmailBroadcastFundingHoldLimitKeyOverageCeiling EmailBroadcastFundingHoldLimitKey = "overage_ceiling"
+	EmailBroadcastFundingHoldLimitKeyOverageOff     EmailBroadcastFundingHoldLimitKey = "overage_off"
+	EmailBroadcastFundingHoldLimitKeyOverduePayment EmailBroadcastFundingHoldLimitKey = "overdue_payment"
+	EmailBroadcastFundingHoldLimitKeyPlan           EmailBroadcastFundingHoldLimitKey = "plan"
+	EmailBroadcastFundingHoldLimitKeyUnfunded       EmailBroadcastFundingHoldLimitKey = "unfunded"
+)
+
+// Valid indicates whether the value is a known member of the EmailBroadcastFundingHoldLimitKey enum.
+func (e EmailBroadcastFundingHoldLimitKey) Valid() bool {
+	switch e {
+	case EmailBroadcastFundingHoldLimitKeyCustomLimit:
+		return true
+	case EmailBroadcastFundingHoldLimitKeyDailyLimit:
+		return true
+	case EmailBroadcastFundingHoldLimitKeyOverageCeiling:
+		return true
+	case EmailBroadcastFundingHoldLimitKeyOverageOff:
+		return true
+	case EmailBroadcastFundingHoldLimitKeyOverduePayment:
+		return true
+	case EmailBroadcastFundingHoldLimitKeyPlan:
+		return true
+	case EmailBroadcastFundingHoldLimitKeyUnfunded:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EmailBroadcastFundingHoldReason.
 const (
 	AutomaticTopUp   EmailBroadcastFundingHoldReason = "automatic_top_up"
@@ -2619,6 +2655,36 @@ func (e EmailBroadcastFundingHoldReason) Valid() bool {
 	case SendLimitReached:
 		return true
 	case WaitExpired:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EmailBroadcastFundingHoldResolutionAction.
+const (
+	AddFunds      EmailBroadcastFundingHoldResolutionAction = "add_funds"
+	ContactSales  EmailBroadcastFundingHoldResolutionAction = "contact_sales"
+	EnableOverage EmailBroadcastFundingHoldResolutionAction = "enable_overage"
+	PayInvoice    EmailBroadcastFundingHoldResolutionAction = "pay_invoice"
+	UpgradePlan   EmailBroadcastFundingHoldResolutionAction = "upgrade_plan"
+	WaitForReset  EmailBroadcastFundingHoldResolutionAction = "wait_for_reset"
+)
+
+// Valid indicates whether the value is a known member of the EmailBroadcastFundingHoldResolutionAction enum.
+func (e EmailBroadcastFundingHoldResolutionAction) Valid() bool {
+	switch e {
+	case AddFunds:
+		return true
+	case ContactSales:
+		return true
+	case EnableOverage:
+		return true
+	case PayInvoice:
+		return true
+	case UpgradePlan:
+		return true
+	case WaitForReset:
 		return true
 	default:
 		return false
@@ -4118,28 +4184,28 @@ func (e EmailRejectionReason) Valid() bool {
 
 // Defines values for EmailSendAllowanceLimitReason.
 const (
-	EmailSendAllowanceLimitReasonCustomLimit    EmailSendAllowanceLimitReason = "custom_limit"
-	EmailSendAllowanceLimitReasonOverageCeiling EmailSendAllowanceLimitReason = "overage_ceiling"
-	EmailSendAllowanceLimitReasonOverageOff     EmailSendAllowanceLimitReason = "overage_off"
-	EmailSendAllowanceLimitReasonOverduePayment EmailSendAllowanceLimitReason = "overdue_payment"
-	EmailSendAllowanceLimitReasonPlan           EmailSendAllowanceLimitReason = "plan"
-	EmailSendAllowanceLimitReasonUnfunded       EmailSendAllowanceLimitReason = "unfunded"
+	CustomLimit    EmailSendAllowanceLimitReason = "custom_limit"
+	OverageCeiling EmailSendAllowanceLimitReason = "overage_ceiling"
+	OverageOff     EmailSendAllowanceLimitReason = "overage_off"
+	OverduePayment EmailSendAllowanceLimitReason = "overdue_payment"
+	Plan           EmailSendAllowanceLimitReason = "plan"
+	Unfunded       EmailSendAllowanceLimitReason = "unfunded"
 )
 
 // Valid indicates whether the value is a known member of the EmailSendAllowanceLimitReason enum.
 func (e EmailSendAllowanceLimitReason) Valid() bool {
 	switch e {
-	case EmailSendAllowanceLimitReasonCustomLimit:
+	case CustomLimit:
 		return true
-	case EmailSendAllowanceLimitReasonOverageCeiling:
+	case OverageCeiling:
 		return true
-	case EmailSendAllowanceLimitReasonOverageOff:
+	case OverageOff:
 		return true
-	case EmailSendAllowanceLimitReasonOverduePayment:
+	case OverduePayment:
 		return true
-	case EmailSendAllowanceLimitReasonPlan:
+	case Plan:
 		return true
-	case EmailSendAllowanceLimitReasonUnfunded:
+	case Unfunded:
 		return true
 	default:
 		return false
@@ -16952,8 +17018,20 @@ type ComplianceRequirementFieldOption struct {
 	// Label What to show.
 	Label string `json:"label"`
 
+	// OfferedWhen Offer this value only when the requirement named in `field` is answered with one of `values`, and offer it while that requirement has no answer yet. A new submission that pairs the value with another answer is refused with a validation error. An update to a submission you already filed is not refused for the pairing; read the submission's status for what happens next. Absent when the value does not depend on another answer. Set today on the options of `business_registration_type` on a form that verifies a business and takes one registration type and one `business_registration_country`, by the country answered there.
+	OfferedWhen *ComplianceRequirementFieldOptionCondition `json:"offered_when,omitempty"`
+
 	// Value What to send.
 	Value string `json:"value"`
+}
+
+// ComplianceRequirementFieldOptionCondition When to offer one accepted value, by the answer to another requirement on the same form.
+type ComplianceRequirementFieldOptionCondition struct {
+	// Field The `key` of the requirement whose answer decides.
+	Field string `json:"field"`
+
+	// Values The answers to that requirement this value is offered for.
+	Values []string `json:"values"`
 }
 
 // ComplianceSubjectID What is being registered. For `sms_sender` this is the `scr_` id returned when you register a sender for a country. For `number` it is the `nda_` id of a dedicated number you hold, as returned by `GET /v1/numbers`. For `number_emergency`, it is the `nes_` ID of the emergency service being registered. A shared short code (`nal_`) is not accepted: it is shared, so its ownership paperwork is not yours to file. For `identity` it is the `cid_` id of the party being registered, picked from the parties your workspace holds, as returned by `GET /v1/compliance/identities`.
@@ -18492,6 +18570,7 @@ type EmailBroadcast struct {
 	// - `quota_exceeded`: The send would have gone past your organization's daily or monthly email allowance, whichever runs out first. This can happen when the broadcast is being prepared, or partway through sending if the remaining recipients no longer fit. `failure_detail` gives you the count and the limit.
 	// - `internal_error`: Something went wrong on our side. Open a support ticket if it keeps happening.
 	// - `workspace_suspended`: The workspace is suspended, so the broadcast stopped sending. Recipients not yet sent to are not sent to, even after reactivation. Contact Bird support to reactivate the workspace.
+	// - `pause_expired`: The broadcast stayed paused for 35 days and was not resumed. Recipients not yet sent to were not sent to.
 	FailureReason *EmailBroadcastFailureReason `json:"failure_reason,omitempty"`
 
 	// From An email address with an optional display name.
@@ -18599,6 +18678,7 @@ type EmailBroadcastCategory string
 // - `quota_exceeded`: The send would have gone past your organization's daily or monthly email allowance, whichever runs out first. This can happen when the broadcast is being prepared, or partway through sending if the remaining recipients no longer fit. `failure_detail` gives you the count and the limit.
 // - `internal_error`: Something went wrong on our side. Open a support ticket if it keeps happening.
 // - `workspace_suspended`: The workspace is suspended, so the broadcast stopped sending. Recipients not yet sent to are not sent to, even after reactivation. Contact Bird support to reactivate the workspace.
+// - `pause_expired`: The broadcast stayed paused for 35 days and was not resumed. Recipients not yet sent to were not sent to.
 type EmailBroadcastFailureReason string
 
 // EmailBroadcastAutomaticSeeding How a broadcast takes part in automatic seeding. The seed pool, engagement profile and regions come from the workspace's automatic seeding settings.
@@ -18797,6 +18877,12 @@ type EmailBroadcastFailureParameters struct {
 //
 // Each interruption can wait up to 20 minutes for funds. An interruption for a sending limit (`send_limit_reached`) waits until 10 minutes after the next midnight UTC, when the daily limit resets. Checks, refused batches and partial top-ups during the same interruption do not extend its deadline. Automatic continuation or an explicit resume clears the hold; if sending later stops again, a new wait begins.
 type EmailBroadcastFundingHold struct {
+	// ExpiresAt When a paused broadcast stops for good if it is not resumed. It then fails with `pause_expired` and its remaining recipients are not sent. Each pause gets its own 35 days. Present only while `status` is `paused`, once the pause's expiry is set; servers start setting it in a later release, and a pause without it does not expire.
+	ExpiresAt *time.Time `json:"expires_at,omitempty"`
+
+	// Limit The sending limit that stopped the broadcast the last time we checked. Sent to callers who can read the organization's billing; for others it is absent even while a limit applies.
+	Limit *EmailBroadcastFundingHoldLimit `json:"limit,omitempty"`
+
 	// PausedAt When the broadcast paused. Present only while `status` is `paused`.
 	PausedAt *time.Time `json:"paused_at,omitempty"`
 
@@ -18808,9 +18894,43 @@ type EmailBroadcastFundingHold struct {
 	// - `send_limit_reached`: Sending stopped because the next batch would go over one of your organization's email sending limits, such as its daily limit. While `waiting_for_funds`, Bird checks once a minute and continues sending if the limit allows the next batch before `wait_until`, such as after the daily limit resets at midnight UTC. If the broadcast is `paused`, the limit did not allow sending before `wait_until`. Resume it once the limit allows more email, or cancel it.
 	Reason EmailBroadcastFundingHoldReason `json:"reason"`
 
+	// Resolution A suggestion for raising the limit in `limit`, based on your current plan and the published plans. It is advice: a limit we set for your organization, for example, stays after a plan change. Resuming the broadcast checks the limits: it sends what fits, or returns an error that names the limit. A later read can still show the previous suggestion, or none. Sent to callers who can read the organization's billing.
+	Resolution *EmailBroadcastFundingHoldResolution `json:"resolution,omitempty"`
+
 	// WaitUntil When the automatic wait ends, or ended. Absent when the broadcast paused without waiting.
 	WaitUntil *time.Time `json:"wait_until,omitempty"`
 }
+
+// EmailBroadcastFundingHoldLimit The sending limit that stopped the broadcast the last time we checked. Sent to callers who can read the organization's billing; for others it is absent even while a limit applies.
+type EmailBroadcastFundingHoldLimit struct {
+	// Key Which sending limit stopped the broadcast. Apart from `daily_limit`, the values match `EmailSendAllowanceLimitReason` and mean the same thing.
+	//
+	// - `daily_limit`: the organization's daily email limit. It resets at midnight UTC.
+	// - `plan`: the organization's monthly email sending cap for the billing period: the plan's monthly email limit, or one we have set for the organization. It can be higher than the plan's included volume.
+	// - `custom_limit`: a limit we have set for the organization. These limits currently report as `plan` or `daily_limit`. This value is declared in advance so reporting them as `custom_limit` will not be a breaking change.
+	// - `overage_off`: email overage is turned off, so sending stops at the included volume.
+	// - `overage_ceiling`: email overage is billed up to a configured multiple of the included volume, and the organization reached it.
+	// - `overdue_payment`: an overdue payment pauses email overage, so sending stops at the included volume.
+	// - `unfunded`: the balance cannot pay for email beyond the included volume.
+	Key EmailBroadcastFundingHoldLimitKey `json:"key"`
+
+	// ResetsAt When the limit resets. Absent when it does not reset, such as for `overdue_payment`, `unfunded` or a limit of zero.
+	ResetsAt *time.Time `json:"resets_at,omitempty"`
+
+	// Value How many emails the limit allows. Absent for `overdue_payment` and `unfunded`, which are not a number you can raise.
+	Value *int64 `json:"value,omitempty"`
+}
+
+// EmailBroadcastFundingHoldLimitKey Which sending limit stopped the broadcast. Apart from `daily_limit`, the values match `EmailSendAllowanceLimitReason` and mean the same thing.
+//
+// - `daily_limit`: the organization's daily email limit. It resets at midnight UTC.
+// - `plan`: the organization's monthly email sending cap for the billing period: the plan's monthly email limit, or one we have set for the organization. It can be higher than the plan's included volume.
+// - `custom_limit`: a limit we have set for the organization. These limits currently report as `plan` or `daily_limit`. This value is declared in advance so reporting them as `custom_limit` will not be a breaking change.
+// - `overage_off`: email overage is turned off, so sending stops at the included volume.
+// - `overage_ceiling`: email overage is billed up to a configured multiple of the included volume, and the organization reached it.
+// - `overdue_payment`: an overdue payment pauses email overage, so sending stops at the included volume.
+// - `unfunded`: the balance cannot pay for email beyond the included volume.
+type EmailBroadcastFundingHoldLimitKey string
 
 // EmailBroadcastFundingHoldReason Why sending stopped for funds or a sending limit.
 //
@@ -18819,6 +18939,35 @@ type EmailBroadcastFundingHold struct {
 // - `wait_expired`: Status is `paused`. The automatic wait ended before sending continued. Add funds if needed, then resume the broadcast.
 // - `send_limit_reached`: Sending stopped because the next batch would go over one of your organization's email sending limits, such as its daily limit. While `waiting_for_funds`, Bird checks once a minute and continues sending if the limit allows the next batch before `wait_until`, such as after the daily limit resets at midnight UTC. If the broadcast is `paused`, the limit did not allow sending before `wait_until`. Resume it once the limit allows more email, or cancel it.
 type EmailBroadcastFundingHoldReason string
+
+// EmailBroadcastFundingHoldResolution A suggestion for raising the limit in `limit`, based on your current plan and the published plans. It is advice: a limit we set for your organization, for example, stays after a plan change. Resuming the broadcast checks the limits: it sends what fits, or returns an error that names the limit. A later read can still show the previous suggestion, or none. Sent to callers who can read the organization's billing.
+type EmailBroadcastFundingHoldResolution struct {
+	// Action What can raise the limit that stopped the broadcast.
+	//
+	// - `upgrade_plan`: switch to the plan in `plan_id`, which has a higher limit.
+	// - `enable_overage`: turn email overage on, so sending can continue past the included volume.
+	// - `pay_invoice`: pay the overdue invoice.
+	// - `add_funds`: add funds to the balance.
+	// - `wait_for_reset`: no published plan raises the limit. It resets at `resets_at`.
+	// - `contact_sales`: no published plan raises the limit. Contact Bird to raise it.
+	Action EmailBroadcastFundingHoldResolutionAction `json:"action"`
+
+	// PlanId The plan to switch to. Present only for `upgrade_plan`.
+	PlanId *ProductID `json:"plan_id,omitempty"`
+
+	// ResetsAt When the limit resets. Present only for `wait_for_reset`.
+	ResetsAt *time.Time `json:"resets_at,omitempty"`
+}
+
+// EmailBroadcastFundingHoldResolutionAction What can raise the limit that stopped the broadcast.
+//
+// - `upgrade_plan`: switch to the plan in `plan_id`, which has a higher limit.
+// - `enable_overage`: turn email overage on, so sending can continue past the included volume.
+// - `pay_invoice`: pay the overdue invoice.
+// - `add_funds`: add funds to the balance.
+// - `wait_for_reset`: no published plan raises the limit. It resets at `resets_at`.
+// - `contact_sales`: no published plan raises the limit. Contact Bird to raise it.
+type EmailBroadcastFundingHoldResolutionAction string
 
 // EmailBroadcastHeaders Custom email headers as name and value pairs. Up to 25 of them, each value up to 998 characters.
 type EmailBroadcastHeaders map[string]string
@@ -34836,13 +34985,18 @@ type VoiceTrunkGateway struct {
 	DestinationFormat string              `json:"destination_format"`
 	Id                VoiceTrunkGatewayID `json:"id"`
 
-	// OriginationFormat How the calling number is spelled to this gateway, as a template whose
-	// `{number}` stands for the number without its leading `+`. It is stated
-	// in the `P-Asserted-Identity` header of the delivered call.
+	// OriginationFormat The format of the calling number sent to this gateway. On an ordinary
+	// call, the result is the user part of `From`. A withheld caller has an
+	// anonymous `From`. Use `{number}` for the digits without the leading
+	// `+`, or omit the placeholder for a fixed value.
+	// The default is E.164 (`+{number}`).
 	//
-	// A gateway that has not asked for anything else reports `+{number}`,
-	// which is E.164. A format with no `{number}` states that same identity on
-	// every call, whoever called.
+	// With the upcoming inbound routing update, Bird sends the selected identity
+	// header (P-Asserted-Identity by default) when the value matches the
+	// carrier-delivered caller, including its configured number format, or is an
+	// E.164 number the workspace may present. Otherwise Bird omits the header.
+	// If your PBX screens callers, verify that it accepts an ordinary call
+	// with the identity header absent before switching traffic.
 	OriginationFormat string `json:"origination_format"`
 
 	// Priority The gateway's place in the trunk's **All gateways (automatic)** hunt group, which tries the lowest priority first. Gateways sharing a priority take an equal share of calls, and any of them may be tried first on a given call. Hunt groups you build in the trunk's inbound routing in the dashboard set their own order.
@@ -34868,18 +35022,21 @@ type VoiceTrunkGatewayCreate struct {
 	// may contain.
 	DestinationFormat *string `json:"destination_format,omitempty"`
 
-	// OriginationFormat How this gateway wants the calling number spelled. Write a template whose
-	// `{number}` stands for the number without its leading `+`; the result is
-	// stated in the `P-Asserted-Identity` header of the delivered call.
+	// OriginationFormat The format of the calling number sent to this gateway. On an ordinary
+	// call, the result is the user part of `From`. A withheld caller has an
+	// anonymous `From`. Use `{number}` for the digits without the leading
+	// `+`, or omit the placeholder for a fixed value.
+	// Omit the field for E.164 (`+{number}`).
+	// A format can contain digits, letters and
+	// the characters `-_.!~*'()&=+$,;?/%#`. Use `{number}` at most once.
+	// Other placeholders are rejected.
 	//
-	// Omit it for E.164, which is `+{number}`. The template may add digits,
-	// letters and the characters `-_.!~*'()&=+$,;?/%#` around `{number}`, which
-	// may appear at most once, and anything else in braces is rejected so a
-	// misspelled placeholder cannot reach a call.
-	//
-	// A format with no `{number}` at all states the same identity on every call,
-	// which is what a peer that only accepts one authorized number wants. The
-	// call then carries nothing about who really called.
+	// With the upcoming inbound routing update, Bird sends the selected identity
+	// header (P-Asserted-Identity by default) when the value matches the
+	// carrier-delivered caller, including its configured number format, or is an
+	// E.164 number the workspace may present. Otherwise Bird omits the header.
+	// If your PBX screens callers, verify that it accepts an ordinary call
+	// with the identity header absent before switching traffic.
 	OriginationFormat *string `json:"origination_format,omitempty"`
 
 	// Priority The gateway's place in the trunk's **All gateways (automatic)** hunt group, which tries the lowest priority first. Give two gateways the same priority to share calls between them evenly. Hunt groups you build in the trunk's inbound routing in the dashboard set their own order.
@@ -34912,18 +35069,21 @@ type VoiceTrunkGatewayUpdate struct {
 	// the template may contain.
 	DestinationFormat *string `json:"destination_format,omitempty"`
 
-	// OriginationFormat How this gateway wants the calling number spelled, as a template whose
-	// `{number}` stands for the number without its leading `+`. The result is
-	// stated in the `P-Asserted-Identity` header of the delivered call.
+	// OriginationFormat The format of the calling number sent to this gateway. On an ordinary
+	// call, the result is the user part of `From`. A withheld caller has an
+	// anonymous `From`. Use `{number}` for the digits without the leading
+	// `+`, or omit the placeholder for a fixed value.
+	// Send an empty string to restore E.164 (`+{number}`).
+	// A format can contain digits, letters and
+	// the characters `-_.!~*'()&=+$,;?/%#`. Use `{number}` at most once.
+	// Other placeholders are rejected.
 	//
-	// Send an empty string to go back to E.164, which is `+{number}`. The template
-	// may add digits, letters and the characters `-_.!~*'()&=+$,;?/%#` around
-	// `{number}`, which may appear at most once, and anything else in braces is
-	// rejected so a misspelled placeholder cannot reach a call.
-	//
-	// A format with no `{number}` at all states the same identity on every call,
-	// which is what a peer that only accepts one authorized number wants. The
-	// call then carries nothing about who really called.
+	// With the upcoming inbound routing update, Bird sends the selected identity
+	// header (P-Asserted-Identity by default) when the value matches the
+	// carrier-delivered caller, including its configured number format, or is an
+	// E.164 number the workspace may present. Otherwise Bird omits the header.
+	// If your PBX screens callers, verify that it accepts an ordinary call
+	// with the identity header absent before switching traffic.
 	OriginationFormat *string `json:"origination_format,omitempty"`
 
 	// Priority The gateway's place in the trunk's **All gateways (automatic)** hunt group, which tries the lowest priority first. Give two gateways the same priority to share calls between them evenly. Hunt groups you build in the trunk's inbound routing in the dashboard set their own order.

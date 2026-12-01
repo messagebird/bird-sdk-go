@@ -1022,6 +1022,7 @@ const (
 	EmailBroadcastFailureReasonQuotaExceeded       EmailBroadcastFailureReason = "quota_exceeded"
 	EmailBroadcastFailureReasonInternalError       EmailBroadcastFailureReason = "internal_error"
 	EmailBroadcastFailureReasonWorkspaceSuspended  EmailBroadcastFailureReason = "workspace_suspended"
+	EmailBroadcastFailureReasonPauseExpired        EmailBroadcastFailureReason = "pause_expired"
 )
 
 // An absent bounce_type is how the wire expresses "unclassified", so there is

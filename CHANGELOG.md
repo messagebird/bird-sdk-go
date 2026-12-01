@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.157.0
+
+- Add `expires_at`, `limit` and `resolution` to an email broadcast's `funding_hold`, for when a paused broadcast stops for good, which limit stopped it and a suggested way to raise that limit. Servers start filling them in a later release, `limit` and `resolution` only for callers who can read the organization's billing.
+- An email broadcast's `failure_reason` can now be `pause_expired`, for a broadcast that stayed paused for 35 days without a resume. Servers start reporting it in a later release, and a paused broadcast does not expire before then. Treat a `failure_reason` you do not recognize as a failure rather than an error.
+- Listing SMS messages gains a `messaging_profile_id` filter for the messages sent or received under one messaging profile.
+- Document that downloading an Apple Messages attachment you sent or uploaded returns `410` once Apple refuses it past its expiry, and reword the attachment-gone error message so a refusal is not described as Apple deleting the file.
+- Clarify when Bird sends an identity header alongside From in the SIP trunk gateway field descriptions.
+
 ## 0.156.0
 
 - Compliance attachment uploads now accept MP4 recordings up to 25,000,000 bytes, for Apple Messages for Business review evidence, and return a `preview_url` for PDFs and MP4s.

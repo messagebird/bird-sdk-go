@@ -115,6 +115,7 @@ type (
 	ComplianceObligation                                   = oapi.ComplianceObligation
 	ComplianceRequirementField                             = oapi.ComplianceRequirementField
 	ComplianceRequirementFieldOption                       = oapi.ComplianceRequirementFieldOption
+	ComplianceRequirementFieldOptionCondition              = oapi.ComplianceRequirementFieldOptionCondition
 	ComplianceSubmissionItem                               = oapi.ComplianceSubmissionItem
 	ConnectionConfigPatch                                  = oapi.ConnectionConfigPatch
 	ContactMatchedOn                                       = oapi.ContactMatchedOn
@@ -146,6 +147,10 @@ type (
 	EmailBounceType                                        = oapi.EmailBounceType
 	EmailBroadcastAutomaticSeeding                         = oapi.EmailBroadcastAutomaticSeeding
 	EmailBroadcastFailureParameters                        = oapi.EmailBroadcastFailureParameters
+	EmailBroadcastFundingHoldLimit                         = oapi.EmailBroadcastFundingHoldLimit
+	EmailBroadcastFundingHoldLimitKey                      = oapi.EmailBroadcastFundingHoldLimitKey
+	EmailBroadcastFundingHoldResolution                    = oapi.EmailBroadcastFundingHoldResolution
+	EmailBroadcastFundingHoldResolutionAction              = oapi.EmailBroadcastFundingHoldResolutionAction
 	EmailBroadcastParameterOverrides                       = oapi.EmailBroadcastParameterOverrides
 	EmailBroadcastParameterProblem                         = oapi.EmailBroadcastParameterProblem
 	EmailBroadcastResolution                               = oapi.EmailBroadcastResolution
@@ -1187,6 +1192,25 @@ const (
 	EmailBounceTypeHard         EmailBounceType = "hard"
 	EmailBounceTypeSoft         EmailBounceType = "soft"
 	EmailBounceTypeUndetermined EmailBounceType = "undetermined"
+)
+
+const (
+	EmailBroadcastFundingHoldLimitKeyCustomLimit    EmailBroadcastFundingHoldLimitKey = "custom_limit"
+	EmailBroadcastFundingHoldLimitKeyDailyLimit     EmailBroadcastFundingHoldLimitKey = "daily_limit"
+	EmailBroadcastFundingHoldLimitKeyOverageCeiling EmailBroadcastFundingHoldLimitKey = "overage_ceiling"
+	EmailBroadcastFundingHoldLimitKeyOverageOff     EmailBroadcastFundingHoldLimitKey = "overage_off"
+	EmailBroadcastFundingHoldLimitKeyOverduePayment EmailBroadcastFundingHoldLimitKey = "overdue_payment"
+	EmailBroadcastFundingHoldLimitKeyPlan           EmailBroadcastFundingHoldLimitKey = "plan"
+	EmailBroadcastFundingHoldLimitKeyUnfunded       EmailBroadcastFundingHoldLimitKey = "unfunded"
+)
+
+const (
+	EmailBroadcastFundingHoldResolutionActionAddFunds      EmailBroadcastFundingHoldResolutionAction = "add_funds"
+	EmailBroadcastFundingHoldResolutionActionContactSales  EmailBroadcastFundingHoldResolutionAction = "contact_sales"
+	EmailBroadcastFundingHoldResolutionActionEnableOverage EmailBroadcastFundingHoldResolutionAction = "enable_overage"
+	EmailBroadcastFundingHoldResolutionActionPayInvoice    EmailBroadcastFundingHoldResolutionAction = "pay_invoice"
+	EmailBroadcastFundingHoldResolutionActionUpgradePlan   EmailBroadcastFundingHoldResolutionAction = "upgrade_plan"
+	EmailBroadcastFundingHoldResolutionActionWaitForReset  EmailBroadcastFundingHoldResolutionAction = "wait_for_reset"
 )
 
 const (
