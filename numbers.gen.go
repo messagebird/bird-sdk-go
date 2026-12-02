@@ -18,7 +18,7 @@ type NumbersListParams struct {
 	Reference string
 	// Return only the number matching these digits. Give a full number with its country code, however your own records spell it: `+12025550188`, `12025550188`, `0012025550188`, and `+1 202 555 0188` all resolve to the same number. Spacing and punctuation are fine once a leading `+` or `00` marks the country code, or when `country_code` names the country; a grouped spelling without either is refused rather than guessed at, and a national spelling (bare digits without the country code) matches only when `country_code` names the country. A short code is matched on its bare digits instead, and since the same short code can be allocated in more than one country, pass `country_code` alongside it to name which one. This filter narrows the list like the others rather than replacing them, so a country or capability filter still applies. To match a range of numbers rather than one, use `prefix`.
 	Number string
-	// Filter by the country a number belongs to, as an ISO 3166-1 alpha-2 code.
+	// Filter by the country a number belongs to, as an ISO 3166-1 alpha-2 code. A `uifn` number belongs to no country and carries `XX`.
 	CountryCode string
 	// Return only allocated numbers of this physical type after applying the country and prefix filters.
 	NumberType NumberType

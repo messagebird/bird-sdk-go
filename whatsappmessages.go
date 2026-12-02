@@ -18,7 +18,7 @@ import (
 // Client.Whatsapp.Messages.
 type WhatsappMessagesService struct{ resource }
 
-// WhatsAppMedia is media downloaded from a received WhatsApp message.
+// WhatsAppMedia is media downloaded from a WhatsApp message.
 // ContentType is what storage declared, which is the message's own mime_type.
 type WhatsAppMedia struct {
 	Data          []byte
@@ -26,14 +26,16 @@ type WhatsAppMedia struct {
 	ContentLength int64
 }
 
-// Media downloads the media on a received WhatsApp message — an image, video,
-// audio clip, sticker or document. mediaID is the id on the message's content
-// object, which Client.Whatsapp.Get returns.
+// Media downloads the media on a WhatsApp message — an image, video, audio
+// clip, sticker or document on a received message, or on one Bird sent from a
+// stored file. mediaID is the id on the message's content object, which
+// Client.Whatsapp.Get returns.
 //
 // Media expires with its message, 30 days after it arrives, and this returns a
-// 404 *APIError from then on. A 410 *APIError means only the file expired: the
-// message still lists the media's mime_type and caption. Messages sent through
-// Bird carry no stored media.
+// 404 *APIError from then on. A file Bird sent expires 30 days after it was
+// uploaded, which can be earlier. A 410 *APIError means only the file expired:
+// the message still lists the media's mime_type and caption. A message sent by
+// url carries no stored file.
 //
 // The second leg runs on a bare client rather than the client's own:
 // option.WithHTTPClient may carry auth middleware, and the presigned target

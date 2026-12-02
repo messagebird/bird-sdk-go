@@ -1901,6 +1901,7 @@ const (
 	ComplianceProgramShortCode     ComplianceProgram = "short_code"
 	ComplianceProgramShortCodeFteu ComplianceProgram = "short_code_fteu"
 	ComplianceProgramTollFree      ComplianceProgram = "toll_free"
+	ComplianceProgramUifn          ComplianceProgram = "uifn"
 )
 
 // Valid indicates whether the value is a known member of the ComplianceProgram enum.
@@ -1923,6 +1924,8 @@ func (e ComplianceProgram) Valid() bool {
 	case ComplianceProgramShortCodeFteu:
 		return true
 	case ComplianceProgramTollFree:
+		return true
+	case ComplianceProgramUifn:
 		return true
 	default:
 		return false
@@ -7115,6 +7118,7 @@ const (
 	NumberTypeShortCode     NumberType = "short_code"
 	NumberTypeShortCodeFteu NumberType = "short_code_fteu"
 	NumberTypeTollFree      NumberType = "toll_free"
+	NumberTypeUifn          NumberType = "uifn"
 )
 
 // Valid indicates whether the value is a known member of the NumberType enum.
@@ -7131,6 +7135,8 @@ func (e NumberType) Valid() bool {
 	case NumberTypeShortCodeFteu:
 		return true
 	case NumberTypeTollFree:
+		return true
+	case NumberTypeUifn:
 		return true
 	default:
 		return false
@@ -16874,7 +16880,7 @@ type ComplianceObligationReason string
 //     date.
 type ComplianceObligationState string
 
-// ComplianceProgram The registration program a country runs. Available programs depend on the registered resource. An SMS sender registers under an authority regime (`alpha` or `numeric`). A phone number proves ownership under its number type (`mobile`, `local`, `national`, `short_code`, `short_code_fteu`, or `toll_free`), matching the values of `NumberType`. An identity registers your business itself under `business`, internationally: its coordinate's country is always `ZZ`. A value is therefore only meaningful alongside the subject it describes. More are added as coverage grows, so treat this as an open set rather than a fixed list.
+// ComplianceProgram The registration program a country runs. Available programs depend on the registered resource. An SMS sender registers under an authority regime (`alpha` or `numeric`). A phone number proves ownership under its number type (`mobile`, `local`, `national`, `short_code`, `short_code_fteu`, `toll_free`, or `uifn`), matching the values of `NumberType`. A `uifn` number belongs to no country, so its coordinate's country is always `XX`. An identity registers your business itself under `business`, internationally: its coordinate's country is always `ZZ`. A value is therefore only meaningful alongside the subject it describes. More are added as coverage grows, so treat this as an open set rather than a fixed list.
 type ComplianceProgram string
 
 // ComplianceRequirement defines model for ComplianceRequirement.
@@ -17108,7 +17114,7 @@ type ComplianceSubmissionCreate struct {
 	// IdentityId An existing party this registration is for. It fills in the business details you left out from what that party already holds (except `business_website` on a business verification), and each single-value answer you file about the party is written back onto it for next time, whatever the verdict. Documents and multi-value answers are asked fresh each time. Send this or `identity`, never both. An id belonging to another organization is rejected; nothing is created here. When `subject_kind` is `identity`, send neither: `subject_id` already names the party.
 	IdentityId *ComplianceIdentityID `json:"identity_id,omitempty"`
 
-	// Program The registration program a country runs. Available programs depend on the registered resource. An SMS sender registers under an authority regime (`alpha` or `numeric`). A phone number proves ownership under its number type (`mobile`, `local`, `national`, `short_code`, `short_code_fteu`, or `toll_free`), matching the values of `NumberType`. An identity registers your business itself under `business`, internationally: its coordinate's country is always `ZZ`. A value is therefore only meaningful alongside the subject it describes. More are added as coverage grows, so treat this as an open set rather than a fixed list.
+	// Program The registration program a country runs. Available programs depend on the registered resource. An SMS sender registers under an authority regime (`alpha` or `numeric`). A phone number proves ownership under its number type (`mobile`, `local`, `national`, `short_code`, `short_code_fteu`, `toll_free`, or `uifn`), matching the values of `NumberType`. A `uifn` number belongs to no country, so its coordinate's country is always `XX`. An identity registers your business itself under `business`, internationally: its coordinate's country is always `ZZ`. A value is therefore only meaningful alongside the subject it describes. More are added as coverage grows, so treat this as an open set rather than a fixed list.
 	Program ComplianceProgram `json:"program"`
 
 	// SubjectId What is being registered. For `sms_sender` this is the `scr_` id returned when you register a sender for a country. For `number` it is the `nda_` id of a dedicated number you hold, as returned by `GET /v1/numbers`. For `number_emergency`, it is the `nes_` ID of the emergency service being registered. A shared short code (`nal_`) is not accepted: it is shared, so its ownership paperwork is not yours to file. For `identity` it is the `cid_` id of the party being registered, picked from the parties your workspace holds, as returned by `GET /v1/compliance/identities`.
@@ -28162,7 +28168,7 @@ type EventSMSReceivedData struct {
 	// From The sender: an E.164 number, or a short code or alphanumeric sender ID when the message came from one.
 	From string `json:"from"`
 
-	// InReplyToMessage The outbound message this one was paired with through its messaging profile's outbound matching. Absent when it was not paired.
+	// InReplyToMessage The latest eligible outbound message this reply was paired with through the reply's messaging profile's outbound matching (off by default). Eligible when the reply is attributed to a profile with `inbound.outbound_matching.enabled` set to `true` (a reply whose opening word matches another profile's `inbound.keyword` routes to that other profile ahead of the receiving number's binding), the outbound message was sent with `messaging_profile_id` naming that same profile from one of its reply numbers while matching was already on, the send was already recorded when the reply was processed, and the reply arrives within the matching window captured at acceptance and counted from `sent_at`. Absent when the message was not paired.
 	InReplyToMessage *SMSInReplyToMessage `json:"in_reply_to_message,omitempty"`
 
 	// MccMnc Mobile country code and mobile network code of the carrier. Absent when not known.
@@ -30143,7 +30149,9 @@ type Number struct {
 
 	// Capabilities Capabilities supported by this number.
 	Capabilities []NumberCapability `json:"capabilities"`
-	CountryCode  CountryCode        `json:"country_code"`
+
+	// CountryCode Country the number belongs to, as an ISO 3166-1 alpha-2 code. A `uifn` number belongs to no country and carries `XX`.
+	CountryCode CountryCode `json:"country_code"`
 
 	// Id Identifier of this allocated number. Pass it as `number_id` to read this number, or to cancel or release it when kind is dedicated.
 	Id AllocatedNumberID `json:"id"`
@@ -30157,7 +30165,7 @@ type Number struct {
 	// Number Phone number in E.164 format.
 	Number string `json:"number"`
 
-	// NumberType Physical type of this phone number.
+	// NumberType Physical type of this phone number. A `uifn` number receives voice calls only.
 	NumberType NumberType `json:"number_type"`
 
 	// Ownership Ownership paperwork and activation progress. `null` when no ownership requirements, recorded block, or recorded decision apply, or when requirements or progress cannot be read and no ownership block or decision has been recorded. A recorded block still returns an ownership object with `status: unknown` when progress cannot be read; retry the read. We manage the paperwork for shared short codes, so this field is always `null` for them. Other sending requirements can apply even when ownership registration is complete.
@@ -30284,7 +30292,7 @@ type NumberPricing struct {
 	RecurringPrice *Money `json:"recurring_price"`
 }
 
-// NumberType Physical type of a phone number. New number types may be added over time, so treat unrecognized values as supported types rather than errors.
+// NumberType Physical type of a phone number. A `uifn` is a universal international freephone number (+800): it belongs to no country, so its `country_code` is `XX`, and it receives voice calls only. New number types may be added over time, so treat unrecognized values as supported types rather than errors.
 type NumberType string
 
 // NumberUpdate defines model for NumberUpdate.
@@ -31363,7 +31371,7 @@ type SMSEventList struct {
 // SMSFileID defines model for SMSFileID.
 type SMSFileID = string
 
-// SMSInReplyToMessage The outbound message a received message was paired with. Bird pairs a reply with the last message the messaging profile sent this subscriber from the receiving number, within the profile's outbound-matching window. The pairing is inferred from timing; the subscriber does not report which message they answered.
+// SMSInReplyToMessage The outbound message a received message was paired with. Bird pairs a reply with the latest recorded outbound message sent to this subscriber with `messaging_profile_id` naming the reply's attributed profile and from the receiving number, within the matching window captured at acceptance and counted from `sent_at`. The pairing is inferred from timing; the subscriber does not report which message they answered.
 type SMSInReplyToMessage struct {
 	Id SMSMessageID `json:"id"`
 
@@ -31727,7 +31735,7 @@ type SMSMessage struct {
 	From string       `json:"from"`
 	Id   SMSMessageID `json:"id"`
 
-	// InReplyToMessage On a received message, the outbound message it was paired with through its messaging profile's outbound matching. Absent on outbound messages and on received messages that were not paired.
+	// InReplyToMessage On a received message, the latest eligible outbound message it was paired with through the reply's messaging profile's outbound matching (off by default). Eligible when the reply is attributed to a profile with `inbound.outbound_matching.enabled` set to `true` (a reply whose opening word matches another profile's `inbound.keyword` routes to that other profile ahead of the receiving number's binding), the outbound message was sent with `messaging_profile_id` naming that same profile from one of its reply numbers while matching was already on, the send was already recorded when the reply was processed, and the reply arrives within the matching window captured at acceptance and counted from `sent_at`. Absent on outbound messages and on unpaired received messages.
 	InReplyToMessage *SMSInReplyToMessage `json:"in_reply_to_message,omitempty"`
 
 	// LastError Failure detail for a message that could not be delivered or was rejected.
@@ -31843,7 +31851,7 @@ type SMSMessageSendRequest struct {
 	// AudienceId Preview feature: audience-targeted sends. Currently unavailable; supplying this field returns `422 SMSUnsupportedFeature`.
 	AudienceId *string `json:"audience_id,omitempty"`
 
-	// Binary Send an 8-bit binary payload instead of `text` or `template`. Requires `category` `transactional` and refuses `options.smart_encoding`. It is sent and charged as one segment.
+	// Binary Send an 8-bit binary payload instead of `text` or `template`. Requires explicit `category` `transactional` on the request (does not inherit a messaging profile's default category), ignores a profile's `smart_encoding`, and refuses `options.smart_encoding: true` (`false` or omitted is accepted). Sent and charged as one segment (`encoding: BINARY`, with `characters` counting decoded octets including `udh`).
 	Binary *SMSBinary `json:"binary,omitempty"`
 
 	// BroadcastId Preview feature: broadcast correlation. Currently unavailable; supplying this field returns `422 SMSUnsupportedFeature`.
@@ -31867,7 +31875,7 @@ type SMSMessageSendRequest struct {
 	// MediaUrls Absolute HTTP(S) attachment URLs accessible without authentication. A nonempty list selects MMS. Keep URLs accessible through delivery retries. The carrier checks downloads after acceptance: each file may be at most 600 KiB and the total at most 900 KiB. Unreachable, nonpublic or oversized media fails asynchronously through delivery status.
 	MediaUrls *[]string `json:"media_urls,omitempty"`
 
-	// MessagingProfileId The messaging profile that supplies this message's sender and defaults. Without `from`, Bird sends from the profile's sender for the destination country, or its default sender. An omitted `category` on a free-text send, `smart_encoding`, `cost_center`, `validity_period`, `options.callback_url` and `options.ignore_suppression` take the profile's settings, and values set on the message take precedence. A built-in template sends from Bird's system sender and ignores the profile's senders. A profile that does not exist in this workspace returns `422` `SMSMessagingProfileNotFound`, and a `from` bound to a different profile returns `422` `SMSMessagingProfileSenderBound`.
+	// MessagingProfileId The messaging profile that supplies this message's sender and defaults. Without `from`, Bird sends from the profile's sender for the destination country, or its default sender. An omitted `category` on a free-text send, `smart_encoding`, `cost_center`, `validity_period`, `options.callback_url` and `options.ignore_suppression` take the profile's settings, and values set on the message take precedence. Passing `messaging_profile_id` is also required for reply matching (`in_reply_to_message`): when the profile has `inbound.outbound_matching.enabled` set to `true` at acceptance and the message goes out from one of the profile's reply numbers, replies attributed to this profile within the window captured at acceptance can pair with this send unless a later recorded send supersedes it. An otherwise accepted send from that same number without `messaging_profile_id` is not recorded for pairing and cannot itself be matched (a reply can still match an earlier recorded send within its window); API keys limited to specific profiles require `messaging_profile_id` and return `403` `SMSMessagingProfileRequired` without it. A built-in template sends from Bird's system sender and ignores the profile's senders. A profile that does not exist in this workspace returns `422` `SMSMessagingProfileNotFound`, and a `from` bound to a different profile returns `422` `SMSMessagingProfileSenderBound`.
 	MessagingProfileId *string `json:"messaging_profile_id,omitempty"`
 
 	// Metadata Arbitrary JSON object stored on the message, returned on API reads, and echoed in webhook payloads. Maximum 2 KB serialized. Use metadata for per-send context like internal IDs and foreign keys. For low-cardinality filterable labels, use `tags` instead.
@@ -32019,7 +32027,7 @@ type SMSMessagingProfileInbound struct {
 	// Numbers The numbers that receive replies for this profile.
 	Numbers []SMSMessagingProfileInboundNumber `json:"numbers"`
 
-	// OutboundMatching Settings for pairing each reply with the message it answers, reported as the reply's `in_reply_to_message`. Bird pairs only messages sent from one of this profile's reply numbers while matching is on. Turning it off stops pairing, and turning it back on resumes it for messages still inside their window.
+	// OutboundMatching Settings for pairing each reply with the latest recorded outbound message it answers, reported as the reply's `in_reply_to_message`. A send is recorded for pairing when it names this profile in `messaging_profile_id`, uses one of this profile's reply numbers, and is accepted while matching is on (off by default, with no backfill). An otherwise accepted send from a reply number without `messaging_profile_id` is not recorded and cannot itself be matched (a reply can still match an earlier recorded send within its window; API keys limited to specific profiles return `403` without a profile ID). Each send captures the matching window duration at acceptance and counts it from `sent_at`, so later edits to `time_window` affect subsequent sends. Turning matching off stops pairing, and turning it back on resumes it for recorded messages still inside their captured window.
 	OutboundMatching SMSMessagingProfileOutboundMatching `json:"outbound_matching"`
 }
 
@@ -32034,7 +32042,7 @@ type SMSMessagingProfileInboundCreate struct {
 	// Numbers The numbers that receive replies for this profile.
 	Numbers *[]SMSMessagingProfileInboundNumber `json:"numbers,omitempty"`
 
-	// OutboundMatching Settings for pairing each reply with the message it answers, reported as the reply's `in_reply_to_message`. Bird pairs only messages sent from one of this profile's reply numbers while matching is on. Turning it off stops pairing, and turning it back on resumes it for messages still inside their window.
+	// OutboundMatching Settings for pairing each reply with the latest recorded outbound message it answers, reported as the reply's `in_reply_to_message`. A send is recorded for pairing when it names this profile in `messaging_profile_id`, uses one of this profile's reply numbers, and is accepted while matching is on (off by default, with no backfill). An otherwise accepted send from a reply number without `messaging_profile_id` is not recorded and cannot itself be matched (a reply can still match an earlier recorded send within its window; API keys limited to specific profiles return `403` without a profile ID). Each send captures the matching window duration at acceptance and counts it from `sent_at`, so later edits to `time_window` affect subsequent sends. Turning matching off stops pairing, and turning it back on resumes it for recorded messages still inside their captured window.
 	OutboundMatching *SMSMessagingProfileOutboundMatchingInput `json:"outbound_matching,omitempty"`
 }
 
@@ -32058,7 +32066,7 @@ type SMSMessagingProfileInboundUpdate struct {
 	// Numbers Replaces the numbers that receive replies. Send an empty array to remove them all.
 	Numbers *[]SMSMessagingProfileInboundNumber `json:"numbers,omitempty"`
 
-	// OutboundMatching Settings for pairing each reply with the message it answers, reported as the reply's `in_reply_to_message`. Bird pairs only messages sent from one of this profile's reply numbers while matching is on. Turning it off stops pairing, and turning it back on resumes it for messages still inside their window.
+	// OutboundMatching Settings for pairing each reply with the latest recorded outbound message it answers, reported as the reply's `in_reply_to_message`. A send is recorded for pairing when it names this profile in `messaging_profile_id`, uses one of this profile's reply numbers, and is accepted while matching is on (off by default, with no backfill). An otherwise accepted send from a reply number without `messaging_profile_id` is not recorded and cannot itself be matched (a reply can still match an earlier recorded send within its window; API keys limited to specific profiles return `403` without a profile ID). Each send captures the matching window duration at acceptance and counts it from `sent_at`, so later edits to `time_window` affect subsequent sends. Turning matching off stops pairing, and turning it back on resumes it for recorded messages still inside their captured window.
 	OutboundMatching *SMSMessagingProfileOutboundMatchingInput `json:"outbound_matching,omitempty"`
 }
 
@@ -32116,16 +32124,16 @@ type SMSMessagingProfileOptionsUpdate struct {
 	SmartEncoding *bool `json:"smart_encoding,omitempty"`
 }
 
-// SMSMessagingProfileOutboundMatching Settings for pairing each reply with the message it answers, reported as the reply's `in_reply_to_message`. Bird pairs only messages sent from one of this profile's reply numbers while matching is on. Turning it off stops pairing, and turning it back on resumes it for messages still inside their window.
+// SMSMessagingProfileOutboundMatching Settings for pairing each reply with the latest recorded outbound message it answers, reported as the reply's `in_reply_to_message`. A send is recorded for pairing when it names this profile in `messaging_profile_id`, uses one of this profile's reply numbers, and is accepted while matching is on (off by default, with no backfill). An otherwise accepted send from a reply number without `messaging_profile_id` is not recorded and cannot itself be matched (a reply can still match an earlier recorded send within its window; API keys limited to specific profiles return `403` without a profile ID). Each send captures the matching window duration at acceptance and counts it from `sent_at`, so later edits to `time_window` affect subsequent sends. Turning matching off stops pairing, and turning it back on resumes it for recorded messages still inside their captured window.
 type SMSMessagingProfileOutboundMatching struct {
-	// Enabled Whether replies are paired with the messages they answer.
+	// Enabled Whether replies are paired with the messages they answer. Defaults to `false` on a new profile.
 	Enabled bool `json:"enabled"`
 
 	// TimeWindow How long after a message is sent a reply can still be paired with it: one hour (`1h`), 24 hours (`1d`), or 168 hours (`7d`). `1d` is the default.
 	TimeWindow SMSMessagingProfileTimeWindow `json:"time_window"`
 }
 
-// SMSMessagingProfileOutboundMatchingInput Settings for pairing each reply with the message it answers, reported as the reply's `in_reply_to_message`. Bird pairs only messages sent from one of this profile's reply numbers while matching is on. Turning it off stops pairing, and turning it back on resumes it for messages still inside their window.
+// SMSMessagingProfileOutboundMatchingInput Settings for pairing each reply with the latest recorded outbound message it answers, reported as the reply's `in_reply_to_message`. A send is recorded for pairing when it names this profile in `messaging_profile_id`, uses one of this profile's reply numbers, and is accepted while matching is on (off by default, with no backfill). An otherwise accepted send from a reply number without `messaging_profile_id` is not recorded and cannot itself be matched (a reply can still match an earlier recorded send within its window; API keys limited to specific profiles return `403` without a profile ID). Each send captures the matching window duration at acceptance and counts it from `sent_at`, so later edits to `time_window` affect subsequent sends. Turning matching off stops pairing, and turning it back on resumes it for recorded messages still inside their captured window.
 type SMSMessagingProfileOutboundMatchingInput struct {
 	// Enabled Whether replies are paired with the messages they answer. A new profile defaults to `false`.
 	Enabled *bool `json:"enabled,omitempty"`
@@ -35951,13 +35959,13 @@ type WhatsAppAgentNotificationStatus string
 
 // WhatsAppAudio defines model for WhatsAppAudio.
 type WhatsAppAudio struct {
-	// Id ID of the stored file, to pass as `media_id` when fetching it. Absent on a message sent through Bird, whose file we never stored.
+	// Id ID of the stored file, to pass as `media_id` when fetching it. Present when Bird holds the file: on a received message, and on one Bird sent from a file stored with it. Absent on a message sent by `url`, whose file we never stored.
 	Id *WhatsAppFileID `json:"id,omitempty"`
 
-	// MimeType Media type WhatsApp reported for the file, for example `image/jpeg`. Absent on messages sent through Bird.
+	// MimeType Media type WhatsApp reported for the file, for example `image/jpeg`, or the stored type of a file Bird sent. Absent on messages sent by `url`.
 	MimeType *string `json:"mime_type,omitempty"`
 
-	// Url Where to fetch the media. On an inbound message, or one from the WhatsApp Business app, this is a Bird URL you fetch with your API key. The file expires with the message, 30 days after it arrives, and the link returns `404` from then on. If the file is gone while the message is still readable, the link returns `410`. On a message sent through Bird it is the URL the sender supplied, whose availability is the sender's to guarantee.
+	// Url Where to fetch the media. On an inbound message, or one from the WhatsApp Business app, this is a Bird URL you fetch with your API key. The file expires with the message, 30 days after it arrives, and the link returns `404` from then on. If the file is gone while the message is still readable, the link returns `410`. On a message Bird sent from a stored file it is the same Bird URL; that file expires 30 days after it was stored, which can be before the message does, and the link returns `410` from then on. On a message sent by `url` it is the URL the sender supplied, whose availability is the sender's to guarantee.
 	Url *string `json:"url,omitempty"`
 
 	// Voice Whether this is a voice note rather than an attached audio file. A voice note auto-downloads in the WhatsApp client and can be transcribed for the recipient.
@@ -36487,13 +36495,13 @@ type WhatsAppDocument struct {
 	// Filename The sender's own name for the file.
 	Filename *string `json:"filename,omitempty"`
 
-	// Id ID of the stored file, to pass as `media_id` when fetching it. Absent on a message sent through Bird, whose file we never stored.
+	// Id ID of the stored file, to pass as `media_id` when fetching it. Present when Bird holds the file: on a received message, and on one Bird sent from a file stored with it. Absent on a message sent by `url`, whose file we never stored.
 	Id *WhatsAppFileID `json:"id,omitempty"`
 
-	// MimeType Media type WhatsApp reported for the file, for example `image/jpeg`. Absent on messages sent through Bird.
+	// MimeType Media type WhatsApp reported for the file, for example `image/jpeg`, or the stored type of a file Bird sent. Absent on messages sent by `url`.
 	MimeType *string `json:"mime_type,omitempty"`
 
-	// Url Where to fetch the media. On an inbound message, or one from the WhatsApp Business app, this is a Bird URL you fetch with your API key. The file expires with the message, 30 days after it arrives, and the link returns `404` from then on. If the file is gone while the message is still readable, the link returns `410`. On a message sent through Bird it is the URL the sender supplied, whose availability is the sender's to guarantee.
+	// Url Where to fetch the media. On an inbound message, or one from the WhatsApp Business app, this is a Bird URL you fetch with your API key. The file expires with the message, 30 days after it arrives, and the link returns `404` from then on. If the file is gone while the message is still readable, the link returns `410`. On a message Bird sent from a stored file it is the same Bird URL; that file expires 30 days after it was stored, which can be before the message does, and the link returns `410` from then on. On a message sent by `url` it is the URL the sender supplied, whose availability is the sender's to guarantee.
 	Url *string `json:"url,omitempty"`
 }
 
@@ -36535,7 +36543,7 @@ type WhatsAppError struct {
 	// - `service_window_expired`: The 24-hour service window closed; send a template.
 	// - `rate_limited`: The send was throttled.
 	// - `recipient_suppressed`: The recipient is on the workspace suppression list.
-	// - `media_rejected`: WhatsApp could not fetch the media URL, or refused the file it found there; `description` carries its reason.
+	// - `media_rejected`: WhatsApp could not fetch the media URL, or refused the file it found there or the stored file Bird handed it; a stored file that expired or was removed before the message was sent is reported here too, and in rare cases an earlier attempt that Bird could not confirm may still have been delivered. `description` carries the reason.
 	// - `workspace_suspended`: The workspace is suspended, so Bird stopped this message and will not send it after reactivation. In rare cases an earlier attempt that Bird could not confirm may still have been delivered. A message refused after it was charged keeps its charge. Contact Bird support to reactivate the workspace.
 	//
 	// This is an open enum. Accept unrecognized values.
@@ -36560,7 +36568,7 @@ type WhatsAppError struct {
 // - `service_window_expired`: The 24-hour service window closed; send a template.
 // - `rate_limited`: The send was throttled.
 // - `recipient_suppressed`: The recipient is on the workspace suppression list.
-// - `media_rejected`: WhatsApp could not fetch the media URL, or refused the file it found there; `description` carries its reason.
+// - `media_rejected`: WhatsApp could not fetch the media URL, or refused the file it found there or the stored file Bird handed it; a stored file that expired or was removed before the message was sent is reported here too, and in rare cases an earlier attempt that Bird could not confirm may still have been delivered. `description` carries the reason.
 // - `workspace_suspended`: The workspace is suspended, so Bird stopped this message and will not send it after reactivation. In rare cases an earlier attempt that Bird could not confirm may still have been delivered. A message refused after it was charged keeps its charge. Contact Bird support to reactivate the workspace.
 //
 // This is an open enum. Accept unrecognized values.
@@ -36934,13 +36942,13 @@ type WhatsAppImage struct {
 	// Caption Text shown beneath the image. Absent when the sender wrote none.
 	Caption *string `json:"caption,omitempty"`
 
-	// Id ID of the stored file, to pass as `media_id` when fetching it. Absent on a message sent through Bird, whose file we never stored.
+	// Id ID of the stored file, to pass as `media_id` when fetching it. Present when Bird holds the file: on a received message, and on one Bird sent from a file stored with it. Absent on a message sent by `url`, whose file we never stored.
 	Id *WhatsAppFileID `json:"id,omitempty"`
 
-	// MimeType Media type WhatsApp reported for the file, for example `image/jpeg`. Absent on messages sent through Bird.
+	// MimeType Media type WhatsApp reported for the file, for example `image/jpeg`, or the stored type of a file Bird sent. Absent on messages sent by `url`.
 	MimeType *string `json:"mime_type,omitempty"`
 
-	// Url Where to fetch the media. On an inbound message, or one from the WhatsApp Business app, this is a Bird URL you fetch with your API key. The file expires with the message, 30 days after it arrives, and the link returns `404` from then on. If the file is gone while the message is still readable, the link returns `410`. On a message sent through Bird it is the URL the sender supplied, whose availability is the sender's to guarantee.
+	// Url Where to fetch the media. On an inbound message, or one from the WhatsApp Business app, this is a Bird URL you fetch with your API key. The file expires with the message, 30 days after it arrives, and the link returns `404` from then on. If the file is gone while the message is still readable, the link returns `410`. On a message Bird sent from a stored file it is the same Bird URL; that file expires 30 days after it was stored, which can be before the message does, and the link returns `410` from then on. On a message sent by `url` it is the URL the sender supplied, whose availability is the sender's to guarantee.
 	Url *string `json:"url,omitempty"`
 }
 
@@ -37658,13 +37666,13 @@ type WhatsAppLocationSend struct {
 
 // WhatsAppMedia Fields shared by every media content object on a WhatsApp message.
 type WhatsAppMedia struct {
-	// Id ID of the stored file, to pass as `media_id` when fetching it. Absent on a message sent through Bird, whose file we never stored.
+	// Id ID of the stored file, to pass as `media_id` when fetching it. Present when Bird holds the file: on a received message, and on one Bird sent from a file stored with it. Absent on a message sent by `url`, whose file we never stored.
 	Id *WhatsAppFileID `json:"id,omitempty"`
 
-	// MimeType Media type WhatsApp reported for the file, for example `image/jpeg`. Absent on messages sent through Bird.
+	// MimeType Media type WhatsApp reported for the file, for example `image/jpeg`, or the stored type of a file Bird sent. Absent on messages sent by `url`.
 	MimeType *string `json:"mime_type,omitempty"`
 
-	// Url Where to fetch the media. On an inbound message, or one from the WhatsApp Business app, this is a Bird URL you fetch with your API key. The file expires with the message, 30 days after it arrives, and the link returns `404` from then on. If the file is gone while the message is still readable, the link returns `410`. On a message sent through Bird it is the URL the sender supplied, whose availability is the sender's to guarantee.
+	// Url Where to fetch the media. On an inbound message, or one from the WhatsApp Business app, this is a Bird URL you fetch with your API key. The file expires with the message, 30 days after it arrives, and the link returns `404` from then on. If the file is gone while the message is still readable, the link returns `410`. On a message Bird sent from a stored file it is the same Bird URL; that file expires 30 days after it was stored, which can be before the message does, and the link returns `410` from then on. On a message sent by `url` it is the URL the sender supplied, whose availability is the sender's to guarantee.
 	Url *string `json:"url,omitempty"`
 }
 
@@ -38576,13 +38584,13 @@ type WhatsAppSticker struct {
 	// Animated Whether the sticker is animated. Absent on an outbound message.
 	Animated *bool `json:"animated,omitempty"`
 
-	// Id ID of the stored file, to pass as `media_id` when fetching it. Absent on a message sent through Bird, whose file we never stored.
+	// Id ID of the stored file, to pass as `media_id` when fetching it. Present when Bird holds the file: on a received message, and on one Bird sent from a file stored with it. Absent on a message sent by `url`, whose file we never stored.
 	Id *WhatsAppFileID `json:"id,omitempty"`
 
-	// MimeType Media type WhatsApp reported for the file, for example `image/jpeg`. Absent on messages sent through Bird.
+	// MimeType Media type WhatsApp reported for the file, for example `image/jpeg`, or the stored type of a file Bird sent. Absent on messages sent by `url`.
 	MimeType *string `json:"mime_type,omitempty"`
 
-	// Url Where to fetch the media. On an inbound message, or one from the WhatsApp Business app, this is a Bird URL you fetch with your API key. The file expires with the message, 30 days after it arrives, and the link returns `404` from then on. If the file is gone while the message is still readable, the link returns `410`. On a message sent through Bird it is the URL the sender supplied, whose availability is the sender's to guarantee.
+	// Url Where to fetch the media. On an inbound message, or one from the WhatsApp Business app, this is a Bird URL you fetch with your API key. The file expires with the message, 30 days after it arrives, and the link returns `404` from then on. If the file is gone while the message is still readable, the link returns `410`. On a message Bird sent from a stored file it is the same Bird URL; that file expires 30 days after it was stored, which can be before the message does, and the link returns `410` from then on. On a message sent by `url` it is the URL the sender supplied, whose availability is the sender's to guarantee.
 	Url *string `json:"url,omitempty"`
 }
 
@@ -39786,13 +39794,13 @@ type WhatsAppVideo struct {
 	// Caption Text shown beneath the video. Absent when the sender wrote none.
 	Caption *string `json:"caption,omitempty"`
 
-	// Id ID of the stored file, to pass as `media_id` when fetching it. Absent on a message sent through Bird, whose file we never stored.
+	// Id ID of the stored file, to pass as `media_id` when fetching it. Present when Bird holds the file: on a received message, and on one Bird sent from a file stored with it. Absent on a message sent by `url`, whose file we never stored.
 	Id *WhatsAppFileID `json:"id,omitempty"`
 
-	// MimeType Media type WhatsApp reported for the file, for example `image/jpeg`. Absent on messages sent through Bird.
+	// MimeType Media type WhatsApp reported for the file, for example `image/jpeg`, or the stored type of a file Bird sent. Absent on messages sent by `url`.
 	MimeType *string `json:"mime_type,omitempty"`
 
-	// Url Where to fetch the media. On an inbound message, or one from the WhatsApp Business app, this is a Bird URL you fetch with your API key. The file expires with the message, 30 days after it arrives, and the link returns `404` from then on. If the file is gone while the message is still readable, the link returns `410`. On a message sent through Bird it is the URL the sender supplied, whose availability is the sender's to guarantee.
+	// Url Where to fetch the media. On an inbound message, or one from the WhatsApp Business app, this is a Bird URL you fetch with your API key. The file expires with the message, 30 days after it arrives, and the link returns `404` from then on. If the file is gone while the message is still readable, the link returns `410`. On a message Bird sent from a stored file it is the same Bird URL; that file expires 30 days after it was stored, which can be before the message does, and the link returns `410` from then on. On a message sent by `url` it is the URL the sender supplied, whose availability is the sender's to guarantee.
 	Url *string `json:"url,omitempty"`
 }
 
@@ -47802,7 +47810,7 @@ type ListWorkspaceNumbersParams struct {
 	// Number Return only the number matching these digits. Give a full number with its country code, however your own records spell it: `+12025550188`, `12025550188`, `0012025550188`, and `+1 202 555 0188` all resolve to the same number. Spacing and punctuation are fine once a leading `+` or `00` marks the country code, or when `country_code` names the country; a grouped spelling without either is refused rather than guessed at, and a national spelling (bare digits without the country code) matches only when `country_code` names the country. A short code is matched on its bare digits instead, and since the same short code can be allocated in more than one country, pass `country_code` alongside it to name which one. This filter narrows the list like the others rather than replacing them, so a country or capability filter still applies. To match a range of numbers rather than one, use `prefix`.
 	Number *string `form:"number,omitempty" json:"number,omitempty"`
 
-	// CountryCode Filter by the country a number belongs to, as an ISO 3166-1 alpha-2 code.
+	// CountryCode Filter by the country a number belongs to, as an ISO 3166-1 alpha-2 code. A `uifn` number belongs to no country and carries `XX`.
 	CountryCode *string `form:"country_code,omitempty" json:"country_code,omitempty"`
 
 	// NumberType Return only allocated numbers of this physical type after applying the country and prefix filters.
@@ -47835,7 +47843,7 @@ type ListAvailableNumbersParams struct {
 	// CountryCode ISO 3166-1 alpha-2 country code to search in.
 	CountryCode string `form:"country_code" json:"country_code"`
 
-	// NumberType Return only numbers of this physical type after applying the country and prefix filters.
+	// NumberType Return only numbers of this physical type after applying the country and prefix filters. `uifn` is refused: Bird assigns those numbers and does not sell them.
 	NumberType *NumberType `form:"number_type,omitempty" json:"number_type,omitempty"`
 
 	// Prefix Return only numbers that start with these digits, matched right after the country dial code: with `country_code=US`, `prefix=212` matches +1 212 area-code numbers and `prefix=833` matches 833 toll-free numbers. Digits only. Leave out the country dial code and any national dialing prefix such as a leading 0. Short codes never match a prefix search.

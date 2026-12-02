@@ -278,6 +278,7 @@ const (
 	ComplianceProgramShortCode     = oapi.ComplianceProgramShortCode
 	ComplianceProgramShortCodeFteu = oapi.ComplianceProgramShortCodeFteu
 	ComplianceProgramTollFree      = oapi.ComplianceProgramTollFree
+	ComplianceProgramUifn          = oapi.ComplianceProgramUifn
 )
 
 // DestinationRegion is an open string on the wire: a value added by a newer server
@@ -786,6 +787,7 @@ const (
 	NumberTypeShortCode     = oapi.NumberTypeShortCode
 	NumberTypeShortCodeFteu = oapi.NumberTypeShortCodeFteu
 	NumberTypeTollFree      = oapi.NumberTypeTollFree
+	NumberTypeUifn          = oapi.NumberTypeUifn
 )
 
 // NumbersOrderStatus is an open string on the wire: a value added by a newer server

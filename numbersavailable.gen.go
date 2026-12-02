@@ -14,7 +14,7 @@ import (
 type NumbersAvailableListParams struct {
 	// ISO 3166-1 alpha-2 country code to search in.
 	CountryCode string
-	// Return only numbers of this physical type after applying the country and prefix filters.
+	// Return only numbers of this physical type after applying the country and prefix filters. `uifn` is refused: Bird assigns those numbers and does not sell them.
 	NumberType NumberType
 	// Return only numbers that start with these digits, matched right after the country dial code: with `country_code=US`, `prefix=212` matches +1 212 area-code numbers and `prefix=833` matches 833 toll-free numbers. Digits only. Leave out the country dial code and any national dialing prefix such as a leading 0. Short codes never match a prefix search.
 	Prefix string
