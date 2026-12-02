@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.158.0
+
+- Add `offered_when` to the options of a compliance requirement, naming the other requirement and the answers to it that an option is offered for. It is set on the `business_registration_type` options of a business verification form that asks for the registration country.
+- An email broadcast whose audience is larger than a daily or monthly sending limit now sends what the limits allow, then waits or pauses, so a broadcast's send quota reports `allowed` as the part that fits and `can_start` as true when any of it fits.
+
 ## 0.157.0
 
 - Add `expires_at`, `limit` and `resolution` to an email broadcast's `funding_hold`, for when a paused broadcast stops for good, which limit stopped it and a suggested way to raise that limit. Servers start filling them in a later release, `limit` and `resolution` only for callers who can read the organization's billing.
