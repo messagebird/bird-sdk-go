@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.159.0
+
+- Add the `uifn` value to the number types and the compliance programs, for universal international freephone numbers (+800).
+
 ## 0.158.1
 
 - Describe that a WhatsApp message Bird sent from a stored file serves that file alongside received media: the file expires 30 days after it was uploaded, so the download returns `410` while the message still exists and `404` once the message is gone; a message sent by `url` carries no stored file.
