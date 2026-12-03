@@ -53,7 +53,7 @@ func (s *ComplianceAttachmentsService) Create(ctx context.Context, params Compli
 	}
 	// The largest file the server takes, an MP4; it checks each type's own limit.
 	const maxFileBytes = 25_000_000
-	data, err := io.ReadAll(io.LimitReader(complianceUploadReader{ctx: ctx, reader: params.File}, maxFileBytes+1))
+	data, err := io.ReadAll(io.LimitReader(uploadReader{ctx: ctx, reader: params.File}, maxFileBytes+1))
 	if ctxErr := ctx.Err(); ctxErr != nil {
 		return nil, ctxErr
 	}
@@ -121,19 +121,27 @@ func attachmentUploadBody(filename string, data []byte, description *string) (st
 }
 
 func complianceFile(data []byte, header http.Header) *ComplianceFile {
-	file := &ComplianceFile{Data: data, ContentType: mediaContentType(header.Get("Content-Type"))}
-	if _, params, err := mime.ParseMediaType(header.Get("Content-Disposition")); err == nil {
-		file.Filename = params["filename"]
-	}
-	return file
+	return &ComplianceFile{Data: data, ContentType: mediaContentType(header.Get("Content-Type")), Filename: dispositionFilename(header)}
 }
 
-type complianceUploadReader struct {
+// dispositionFilename reads the filename a download's Content-Disposition
+// declares. mime.ParseMediaType prefers the RFC 5987 filename* over the ASCII
+// fallback the server also sends, so a non-ASCII name survives.
+func dispositionFilename(header http.Header) string {
+	if _, params, err := mime.ParseMediaType(header.Get("Content-Disposition")); err == nil {
+		return params["filename"]
+	}
+	return ""
+}
+
+// uploadReader reads an upload's file, checking ctx before each read so a
+// cancelled call stops buffering a large file.
+type uploadReader struct {
 	ctx    context.Context
 	reader io.Reader
 }
 
-func (r complianceUploadReader) Read(p []byte) (int, error) {
+func (r uploadReader) Read(p []byte) (int, error) {
 	if err := r.ctx.Err(); err != nil {
 		return 0, err
 	}

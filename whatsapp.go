@@ -45,6 +45,9 @@ type WhatsappService struct {
 
 	// Conversations reads and triages the inbox threads on those senders.
 	Conversations *WhatsappConversationsService
+
+	// Files uploads media once to send by id from one of those senders.
+	Files *WhatsappFilesService
 }
 
 // WhatsappSendParams is a single WhatsApp message send. Carry exactly one kind

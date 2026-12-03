@@ -510,6 +510,79 @@ func ExampleWhatsappMessagesService_Media() {
 	fmt.Println(media.ContentType, media.ContentLength)
 }
 
+// Upload a file once to send it to many recipients by id.
+func ExampleWhatsappFilesService_Create() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	invoice, err := os.Open("invoice-4821.pdf")
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer func() { _ = invoice.Close() }()
+	file, err := client.Whatsapp.Files.Create(context.Background(), bird.WhatsappFilesCreateParams{
+		From:     "+13124495648",
+		File:     invoice,
+		Filename: "invoice-4821.pdf",
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	// Send it from the same number as a document's FileId.
+	fmt.Println(file.Id, file.MimeType, file.ExpiresAt)
+}
+
+// Read a stored file's name, media type, size and expiry.
+func ExampleWhatsappFilesService_Get() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	file, err := client.Whatsapp.Files.Get(context.Background(), "waf_01kyb2m4xq7whs0d8n3prv6tez")
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(file.Name, file.MimeType, file.Size, file.ExpiresAt)
+}
+
+// Download a stored file's bytes.
+func ExampleWhatsappFilesService_Download() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	content, err := client.Whatsapp.Files.Download(context.Background(), "waf_01kyb2m4xq7whs0d8n3prv6tez")
+	if err != nil {
+		log.Fatal(err)
+	}
+	// Save it under a name you choose: the stored name may match a file you already have.
+	if err := os.WriteFile("invoice-4821-copy.pdf", content.Data, 0o600); err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(content.ContentType, len(content.Data))
+}
+
+// Send a stored file as a document, from the number it was uploaded with.
+func ExampleWhatsappService_Send_storedFile() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	msg, err := client.Whatsapp.Send(context.Background(), bird.WhatsappSendParams{
+		To:   "+15551234567",
+		From: "+13124495648",
+		Document: &bird.WhatsAppDocumentSend{
+			FileId:  bird.String("waf_01kyb2m4xq7whs0d8n3prv6tez"),
+			Caption: bird.String("Your invoice for order 4821"),
+		},
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(msg.Id, *msg.Status)
+}
+
 func ExampleWhatsappService_Send_freeForm() {
 	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
 	if err != nil {
@@ -7159,4 +7232,20 @@ func ExampleEmailBlocksLanguagesRevisionsService_Get() {
 		log.Fatal(err)
 	}
 	fmt.Println(revision.VersionNumber, revision.Fragment.FragmentHtml)
+}
+
+func ExampleNumbersService_CancelBulk() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	answer, err := client.Numbers.CancelBulk(context.Background(), bird.NumbersCancelBulkParams{
+		NumberIDs: []string{"nda_01krdgeqcxet5s7t44vh8rt9mg", "nda_01krdgeqcxet5s7t44vh8rt9mh"},
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	for _, item := range answer.Data {
+		fmt.Println(item.NumberId, item.Outcome)
+	}
 }

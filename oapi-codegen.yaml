@@ -184,6 +184,9 @@ output-options:
     - deleteWhatsAppMessageReaction
     - listWhatsAppMessageReactionEvents
     - getWhatsAppMessageMedia
+    - createWhatsAppFile
+    - getWhatsAppFile
+    - getWhatsAppFileContent
     - createWhatsAppTemplate
     - listWhatsAppTemplates
     - getWhatsAppTemplate
@@ -299,6 +302,7 @@ output-options:
     - updateWorkspaceNumber
     - releaseWorkspaceNumber
     - cancelWorkspaceNumber
+    - cancelWorkspaceNumberBulk
     - listAvailableNumbers
     - getAvailableNumber
     - createNumbersOrder

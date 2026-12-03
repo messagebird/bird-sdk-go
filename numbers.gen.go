@@ -62,6 +62,22 @@ func (p NumbersUpdateParams) toWire() oapi.NumberUpdate {
 	return body
 }
 
+// NumbersCancelBulkParams is the request body for cancel_bulk.
+type NumbersCancelBulkParams struct {
+	// Select up to 25 distinct numbers from one workspace.
+	NumberIDs []string
+}
+
+func (p NumbersCancelBulkParams) toWire() oapi.NumberBulkCancel {
+	body := oapi.NumberBulkCancel{}
+	numberIds := make([]oapi.AllocatedNumberID, len(p.NumberIDs))
+	for i, v := range p.NumberIDs {
+		numberIds[i] = oapi.AllocatedNumberID(v)
+	}
+	body.NumberIds = numberIds
+	return body
+}
+
 // ListPage fetches one page of results. Pass the previous page's NextCursor as
 // startingAfter to advance; "" starts from the first page.
 func (s *NumbersService) ListPage(ctx context.Context, params NumbersListParams, startingAfter string, opts ...option.RequestOption) (*NumberList, error) {
@@ -158,4 +174,22 @@ func (s *NumbersService) Cancel(ctx context.Context, numberId string, opts ...op
 		return nil, err
 	}
 	return &decoded, nil
+}
+
+func (s *NumbersService) CancelBulk(ctx context.Context, params NumbersCancelBulkParams, opts ...option.RequestOption) (*NumberBulkCancelResult, error) {
+	body, err := s.post(ctx, opts, func(ctx context.Context, idempotencyKey string, cfg requestConfig) (*http.Response, error) {
+		op := &oapi.CancelWorkspaceNumberBulkParams{}
+		if idempotencyKey != "" {
+			op.IdempotencyKey = &idempotencyKey
+		}
+		return s.client.oapi.CancelWorkspaceNumberBulk(ctx, op, params.toWire(), cfg...)
+	})
+	if err != nil {
+		return nil, err
+	}
+	var out NumberBulkCancelResult
+	if err := decodeBody(body, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
 }

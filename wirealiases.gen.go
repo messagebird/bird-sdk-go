@@ -104,6 +104,7 @@ type (
 	BillingPricingInterval                                 = oapi.BillingPricingInterval
 	BillingPricingModel                                    = oapi.BillingPricingModel
 	BillingWalletCollectionStatus                          = oapi.BillingWalletCollectionStatus
+	BulkRowError                                           = oapi.BulkRowError
 	ComplianceAnswer0                                      = oapi.ComplianceAnswer0
 	ComplianceAnswer1                                      = oapi.ComplianceAnswer1
 	ComplianceAnswer2                                      = oapi.ComplianceAnswer2
@@ -492,6 +493,8 @@ type (
 	MailboxStatsPoint                                      = oapi.MailboxStatsPoint
 	MailboxStatsSummary                                    = oapi.MailboxStatsSummary
 	MessageCost                                            = oapi.MessageCost
+	NumberBulkCancelResultItem                             = oapi.NumberBulkCancelResultItem
+	NumberCancellationOutcome                              = oapi.NumberCancellationOutcome
 	NumberKind                                             = oapi.NumberKind
 	NumberOwnership                                        = oapi.NumberOwnership
 	NumberOwnershipStatus                                  = oapi.NumberOwnershipStatus
@@ -1563,6 +1566,26 @@ const (
 )
 
 const (
+	BulkRowErrorTypeAuthError                BulkRowErrorType = "auth_error"
+	BulkRowErrorTypeBadRequestError          BulkRowErrorType = "bad_request_error"
+	BulkRowErrorTypeBillingError             BulkRowErrorType = "billing_error"
+	BulkRowErrorTypeClientClosedRequestError BulkRowErrorType = "client_closed_request_error"
+	BulkRowErrorTypeConflictError            BulkRowErrorType = "conflict_error"
+	BulkRowErrorTypeGoneError                BulkRowErrorType = "gone_error"
+	BulkRowErrorTypeInternalError            BulkRowErrorType = "internal_error"
+	BulkRowErrorTypeMisdirectedError         BulkRowErrorType = "misdirected_error"
+	BulkRowErrorTypeNotFoundError            BulkRowErrorType = "not_found_error"
+	BulkRowErrorTypeNotImplementedError      BulkRowErrorType = "not_implemented_error"
+	BulkRowErrorTypePayloadTooLargeError     BulkRowErrorType = "payload_too_large_error"
+	BulkRowErrorTypePermissionError          BulkRowErrorType = "permission_error"
+	BulkRowErrorTypePreconditionError        BulkRowErrorType = "precondition_error"
+	BulkRowErrorTypeRateLimitError           BulkRowErrorType = "rate_limit_error"
+	BulkRowErrorTypeServiceUnavailableError  BulkRowErrorType = "service_unavailable_error"
+	BulkRowErrorTypeTooEarlyError            BulkRowErrorType = "too_early_error"
+	BulkRowErrorTypeValidationError          BulkRowErrorType = "validation_error"
+)
+
+const (
 	EsimBalanceReportingAvailable   EsimBalanceReporting = "available"
 	EsimBalanceReportingUnavailable EsimBalanceReporting = "unavailable"
 )
@@ -2039,6 +2062,14 @@ const (
 const (
 	MessageDirectionInbound  MessageDirection = "inbound"
 	MessageDirectionOutbound MessageDirection = "outbound"
+)
+
+const (
+	NumberCancellationOutcomeFailed       NumberCancellationOutcome = "failed"
+	NumberCancellationOutcomeNotAttempted NumberCancellationOutcome = "not_attempted"
+	NumberCancellationOutcomeReleased     NumberCancellationOutcome = "released"
+	NumberCancellationOutcomeScheduled    NumberCancellationOutcome = "scheduled"
+	NumberCancellationOutcomeUnknown      NumberCancellationOutcome = "unknown"
 )
 
 const (

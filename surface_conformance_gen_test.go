@@ -184,6 +184,9 @@ func TestSurfaceConformance(t *testing.T) {
 	_ = c.Whatsapp.Reaction.Remove
 	_ = c.Whatsapp.Reaction.ListEvents
 	_ = c.Whatsapp.Messages.Media
+	_ = c.Whatsapp.Files.Create
+	_ = c.Whatsapp.Files.Get
+	_ = c.Whatsapp.Files.Download
 	_ = c.Whatsapp.Templates.Create
 	_ = c.Whatsapp.Templates.List
 	_ = c.Whatsapp.Templates.Get
@@ -299,6 +302,7 @@ func TestSurfaceConformance(t *testing.T) {
 	_ = c.Numbers.Update
 	_ = c.Numbers.Release
 	_ = c.Numbers.Cancel
+	_ = c.Numbers.CancelBulk
 	_ = c.Numbers.Available.List
 	_ = c.Numbers.Available.Get
 	_ = c.Numbers.Orders.Create

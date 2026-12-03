@@ -50,6 +50,9 @@ func Null[T any]() Nullable[T] { return nullable.NewNullNullable[T]() }
 // Public type aliases — the semver-locked names for the SDK's response and
 // enum types. Typed IDs are plain strings on the wire, so they need no alias.
 
+// BulkRowErrorType classifies an individual row in a bulk response.
+type BulkRowErrorType = oapi.ErrorType
+
 // EmailMessage is a sent message with aggregate delivery status.
 type EmailMessage = oapi.EmailMessage
 
@@ -503,17 +506,18 @@ type (
 	// Number is a number the workspace holds; NumberList is a page of them.
 	// AvailableNumber is one on sale and AvailableNumberList a page of those.
 	// NumbersOrder is a purchase and NumbersOrderList a page of purchases.
-	Number              = oapi.Number
-	NumberList          = oapi.NumberList
-	AvailableNumber     = oapi.AvailableNumber
-	AvailableNumberList = oapi.AvailableNumberList
-	NumbersOrder        = oapi.NumbersOrder
-	NumbersOrderList    = oapi.NumbersOrderList
-	DNSRecord           = oapi.DNSRecord
-	DomainDKIM          = oapi.DomainDKIM
-	DomainCapabilities  = oapi.DomainCapabilities
-	DomainCapability    = oapi.DomainCapability
-	DomainStatus        = oapi.DomainStatus
+	Number                        = oapi.Number
+	NumberList                    = oapi.NumberList
+	NumberBulkCancelResult = oapi.NumberBulkCancelResult
+	AvailableNumber               = oapi.AvailableNumber
+	AvailableNumberList           = oapi.AvailableNumberList
+	NumbersOrder                  = oapi.NumbersOrder
+	NumbersOrderList              = oapi.NumbersOrderList
+	DNSRecord                     = oapi.DNSRecord
+	DomainDKIM                    = oapi.DomainDKIM
+	DomainCapabilities            = oapi.DomainCapabilities
+	DomainCapability              = oapi.DomainCapability
+	DomainStatus                  = oapi.DomainStatus
 )
 
 type (
@@ -542,6 +546,9 @@ type (
 	WhatsAppMessage     = oapi.WhatsAppMessage
 	WhatsAppMessageList = oapi.WhatsAppMessageList
 )
+
+// WhatsAppFile is a file uploaded to send by id from one WhatsApp number.
+type WhatsAppFile = oapi.WhatsAppFile
 
 // WhatsAppMessageStatus is a message's delivery status.
 type WhatsAppMessageStatus = oapi.WhatsAppMessageStatus

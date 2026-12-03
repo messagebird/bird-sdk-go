@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.161.0
+
+- Cancel up to 25 workspace numbers in one request and read the cancellation outcome for each number.
+- Add `whatsapp.files.create`, `whatsapp.files.get` and `whatsapp.files.download` to upload a file once, read it back and download it, and send it by its `file_id` as a free-form message's image, video, audio, sticker or document, or as a template's media header, from the number it was uploaded with.
+
 ## 0.160.0
 
 - Listing SMS senders gains a `q` filter that matches part of the sender, ignoring case.
