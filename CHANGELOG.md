@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.160.0
+
+- Listing SMS senders gains a `q` filter that matches part of the sender, ignoring case.
+- Add `insufficient_quality_or_bid` as a WhatsApp message `last_error.code` (`error.code` on its events), reported instead of `undeliverable`. WhatsApp reports it when it did not deliver a marketing message because of the template's quality or, for a template with a maximum price, its bid.
+- The Update a voice number description no longer says that binding a sequence with recording needs preview access, and the Create a voice call description says how to look up the call's sequence run.
+
 ## 0.159.0
 
 - Add the `uifn` value to the number types and the compliance programs, for universal international freephone numbers (+800).

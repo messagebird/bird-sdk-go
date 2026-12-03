@@ -10184,21 +10184,24 @@ func (e WhatsAppDisplayNameStatus) Valid() bool {
 
 // Defines values for WhatsAppErrorCode.
 const (
-	WhatsAppErrorCodeInsufficientBalance  WhatsAppErrorCode = "insufficient_balance"
-	WhatsAppErrorCodeInternalError        WhatsAppErrorCode = "internal_error"
-	WhatsAppErrorCodeMediaRejected        WhatsAppErrorCode = "media_rejected"
-	WhatsAppErrorCodePriceNotFound        WhatsAppErrorCode = "price_not_found"
-	WhatsAppErrorCodeRateLimited          WhatsAppErrorCode = "rate_limited"
-	WhatsAppErrorCodeRecipientSuppressed  WhatsAppErrorCode = "recipient_suppressed"
-	WhatsAppErrorCodeServiceWindowExpired WhatsAppErrorCode = "service_window_expired"
-	WhatsAppErrorCodeUndeliverable        WhatsAppErrorCode = "undeliverable"
-	WhatsAppErrorCodeWorkspaceSuspended   WhatsAppErrorCode = "workspace_suspended"
+	WhatsAppErrorCodeInsufficientBalance      WhatsAppErrorCode = "insufficient_balance"
+	WhatsAppErrorCodeInsufficientQualityOrBid WhatsAppErrorCode = "insufficient_quality_or_bid"
+	WhatsAppErrorCodeInternalError            WhatsAppErrorCode = "internal_error"
+	WhatsAppErrorCodeMediaRejected            WhatsAppErrorCode = "media_rejected"
+	WhatsAppErrorCodePriceNotFound            WhatsAppErrorCode = "price_not_found"
+	WhatsAppErrorCodeRateLimited              WhatsAppErrorCode = "rate_limited"
+	WhatsAppErrorCodeRecipientSuppressed      WhatsAppErrorCode = "recipient_suppressed"
+	WhatsAppErrorCodeServiceWindowExpired     WhatsAppErrorCode = "service_window_expired"
+	WhatsAppErrorCodeUndeliverable            WhatsAppErrorCode = "undeliverable"
+	WhatsAppErrorCodeWorkspaceSuspended       WhatsAppErrorCode = "workspace_suspended"
 )
 
 // Valid indicates whether the value is a known member of the WhatsAppErrorCode enum.
 func (e WhatsAppErrorCode) Valid() bool {
 	switch e {
 	case WhatsAppErrorCodeInsufficientBalance:
+		return true
+	case WhatsAppErrorCodeInsufficientQualityOrBid:
 		return true
 	case WhatsAppErrorCodeInternalError:
 		return true
@@ -22736,7 +22739,7 @@ type EmailMessageSendRequest struct {
 	Headers *map[string]string `json:"headers,omitempty"`
 
 	// Html HTML body. At least one of html or text must be provided.
-	Html *string `json:"html,omitempty"`
+	Html *string `json:"html,omitempty" pii:"true"`
 
 	// IpPoolId ID of the IP pool to send from (`ipp_` prefix), or `ipp_shared` to route through the shared pool explicitly. Omit to use the sending domain's default pool in this workspace, or the organization's default when the domain has none. An unknown pool, or a pool with no dedicated IPs available to send from, is rejected with a `422`.
 	IpPoolId *string `json:"ip_pool_id,omitempty"`
@@ -22766,7 +22769,7 @@ type EmailMessageSendRequest struct {
 	Template *EmailTemplateSend `json:"template,omitempty"`
 
 	// Text Plain-text body. At least one of html or text must be provided.
-	Text *string `json:"text,omitempty"`
+	Text *string `json:"text,omitempty" pii:"true"`
 
 	// To Primary recipients. Each entry is a plain email string, an RFC 5322 mailbox string (`Jane <jane@acme.com>`), or an object with an optional display name.
 	To []EmailAddressInput `json:"to"`
@@ -31785,7 +31788,7 @@ type SMSMessage struct {
 	// TemplateVersionId The workspace published version or synthetic built-in version rendered at acceptance, or null for a free-text message. For a built-in template, `template_content_hash` identifies the exact catalogue source.
 	TemplateVersionId *SMSTemplateVersionID `json:"template_version_id,omitempty"`
 
-	// Text The message body. Absent on media-only or subject-only MMS and on a binary message, which returns `binary` instead. For a template send, this is the rendered text after parameter substitution. System template messages preserve the surrounding text and mask sensitive codes with one asterisk per digit. Authentication messages without declared sensitive variables return `**REDACTED**`. The recipient receives the real code; message history retains only its masked representation.
+	// Text The message body. Absent on media-only or subject-only MMS, on an inbound message that carried no content, and on a binary message, which returns `binary` instead. For a template send, this is the rendered text after parameter substitution. System template messages preserve the surrounding text and mask sensitive codes with one asterisk per digit. Authentication messages without declared sensitive variables return `**REDACTED**`. The recipient receives the real code; message history retains only its masked representation.
 	Text *string `json:"text,omitempty"`
 
 	// To Where the message went. On an outbound message this is the recipient's phone number in E.164 format; on an inbound one it is your own number that received it.
@@ -36545,6 +36548,7 @@ type WhatsAppError struct {
 	// - `recipient_suppressed`: The recipient is on the workspace suppression list.
 	// - `media_rejected`: WhatsApp could not fetch the media URL, or refused the file it found there or the stored file Bird handed it; a stored file that expired or was removed before the message was sent is reported here too, and in rare cases an earlier attempt that Bird could not confirm may still have been delivered. `description` carries the reason.
 	// - `workspace_suspended`: The workspace is suspended, so Bird stopped this message and will not send it after reactivation. In rare cases an earlier attempt that Bird could not confirm may still have been delivered. A message refused after it was charged keeps its charge. Contact Bird support to reactivate the workspace.
+	// - `insufficient_quality_or_bid`: WhatsApp did not deliver this marketing message because of the template's quality or, for a template with a maximum price, its bid. Raising either can help later sends but does not guarantee delivery.
 	//
 	// This is an open enum. Accept unrecognized values.
 	Code WhatsAppErrorCode `json:"code"`
@@ -36570,6 +36574,7 @@ type WhatsAppError struct {
 // - `recipient_suppressed`: The recipient is on the workspace suppression list.
 // - `media_rejected`: WhatsApp could not fetch the media URL, or refused the file it found there or the stored file Bird handed it; a stored file that expired or was removed before the message was sent is reported here too, and in rare cases an earlier attempt that Bird could not confirm may still have been delivered. `description` carries the reason.
 // - `workspace_suspended`: The workspace is suspended, so Bird stopped this message and will not send it after reactivation. In rare cases an earlier attempt that Bird could not confirm may still have been delivered. A message refused after it was charged keeps its charge. Contact Bird support to reactivate the workspace.
+// - `insufficient_quality_or_bid`: WhatsApp did not deliver this marketing message because of the template's quality or, for a template with a maximum price, its bid. Raising either can help later sends but does not guarantee delivery.
 //
 // This is an open enum. Accept unrecognized values.
 type WhatsAppErrorCode string
@@ -48752,6 +48757,9 @@ type GetSMSMessageMediaParams struct {
 type ListWorkspaceSMSSendersParams struct {
 	// Type Filter senders by source type: a dedicated number, shared shortcode, or alphanumeric sender string.
 	Type *SMSSenderSourceKind `form:"type,omitempty" json:"type,omitempty"`
+
+	// Q Matches part of the sender, ignoring case. Phone number matching also ignores formatting such as spaces, parentheses, and hyphens. Characters such as percent and underscore match literally.
+	Q *string `form:"q,omitempty" json:"q,omitempty"`
 
 	// NumberId Return the sender for one number you hold, using the ID from [List workspace numbers](/docs/api/reference/list-workspace-numbers). Exactly one sender exists per number, so this returns at most one result.
 	NumberId *AllocatedNumberID `form:"number_id,omitempty" json:"number_id,omitempty"`
@@ -102916,6 +102924,18 @@ func NewListWorkspaceSMSSendersRequest(server string, params *ListWorkspaceSMSSe
 		if params.Type != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "type", *params.Type, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Q != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "q", *params.Q, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {

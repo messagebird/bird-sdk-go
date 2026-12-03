@@ -1272,15 +1272,16 @@ const (
 type WhatsAppErrorCode = oapi.WhatsAppErrorCode
 
 const (
-	WhatsAppErrorCodeInsufficientBalance  = oapi.WhatsAppErrorCodeInsufficientBalance
-	WhatsAppErrorCodeInternalError        = oapi.WhatsAppErrorCodeInternalError
-	WhatsAppErrorCodeMediaRejected        = oapi.WhatsAppErrorCodeMediaRejected
-	WhatsAppErrorCodePriceNotFound        = oapi.WhatsAppErrorCodePriceNotFound
-	WhatsAppErrorCodeRateLimited          = oapi.WhatsAppErrorCodeRateLimited
-	WhatsAppErrorCodeRecipientSuppressed  = oapi.WhatsAppErrorCodeRecipientSuppressed
-	WhatsAppErrorCodeServiceWindowExpired = oapi.WhatsAppErrorCodeServiceWindowExpired
-	WhatsAppErrorCodeUndeliverable        = oapi.WhatsAppErrorCodeUndeliverable
-	WhatsAppErrorCodeWorkspaceSuspended   = oapi.WhatsAppErrorCodeWorkspaceSuspended
+	WhatsAppErrorCodeInsufficientBalance      = oapi.WhatsAppErrorCodeInsufficientBalance
+	WhatsAppErrorCodeInsufficientQualityOrBid = oapi.WhatsAppErrorCodeInsufficientQualityOrBid
+	WhatsAppErrorCodeInternalError            = oapi.WhatsAppErrorCodeInternalError
+	WhatsAppErrorCodeMediaRejected            = oapi.WhatsAppErrorCodeMediaRejected
+	WhatsAppErrorCodePriceNotFound            = oapi.WhatsAppErrorCodePriceNotFound
+	WhatsAppErrorCodeRateLimited              = oapi.WhatsAppErrorCodeRateLimited
+	WhatsAppErrorCodeRecipientSuppressed      = oapi.WhatsAppErrorCodeRecipientSuppressed
+	WhatsAppErrorCodeServiceWindowExpired     = oapi.WhatsAppErrorCodeServiceWindowExpired
+	WhatsAppErrorCodeUndeliverable            = oapi.WhatsAppErrorCodeUndeliverable
+	WhatsAppErrorCodeWorkspaceSuspended       = oapi.WhatsAppErrorCodeWorkspaceSuspended
 )
 
 // WhatsAppEventType is an open string on the wire: a value added by a newer server

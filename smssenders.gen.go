@@ -16,6 +16,8 @@ type SMSSenderCreateType = oapi.SMSSenderCreateType
 type SmsSendersListParams struct {
 	// Filter senders by source type: a dedicated number, shared shortcode, or alphanumeric sender string.
 	Type SMSSenderSourceKind
+	// Matches part of the sender, ignoring case. Phone number matching also ignores formatting such as spaces, parentheses, and hyphens. Characters such as percent and underscore match literally.
+	Q string
 	// Return the sender for one number you hold, using the ID from [List workspace numbers](/docs/api/reference/list-workspace-numbers). Exactly one sender exists per number, so this returns at most one result.
 	NumberID string
 	// Field to sort by. `created_at` (the default) sorts newest first with the default `order`. `sender` sorts alphabetically by the sender's own value (phone number, short code, or alphanumeric sender string), all treated as plain text.
@@ -33,6 +35,7 @@ type SmsSendersListParams struct {
 func (p SmsSendersListParams) toWire(startingAfter string) *oapi.ListWorkspaceSMSSendersParams {
 	return &oapi.ListWorkspaceSMSSendersParams{
 		Type:          optZero(p.Type),
+		Q:             optStr(p.Q),
 		NumberId:      optZero(p.NumberID),
 		Sort:          optZero(p.Sort),
 		Order:         optZero(p.Order),
