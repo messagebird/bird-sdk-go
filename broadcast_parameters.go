@@ -31,6 +31,9 @@ type BroadcastsValidateParams struct {
 type BroadcastsPreviewParams struct {
 	BroadcastsValidateParams
 	ContactID string `json:"contact_id,omitempty"`
+	// Validation defaults to strict, a 422 naming the missing value; relaxed renders it blank and
+	// lists it in Problems. Fallbacks apply first. Test never sends it.
+	Validation EmailBroadcastPreviewValidation `json:"validation,omitempty"`
 }
 
 type BroadcastsTestParams struct {
@@ -128,6 +131,9 @@ func (s *BroadcastsService) Preview(ctx context.Context, broadcastID string, par
 	requestBody := params.body()
 	if params.ContactID != "" {
 		requestBody["contact_id"] = params.ContactID
+	}
+	if params.Validation != "" {
+		requestBody["validation"] = string(params.Validation)
 	}
 	raw, err := json.Marshal(requestBody)
 	if err != nil {

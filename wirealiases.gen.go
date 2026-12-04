@@ -100,9 +100,21 @@ type (
 	AutomaticSeedingProgress                               = oapi.AutomaticSeedingProgress
 	AutomaticSeedingSource                                 = oapi.AutomaticSeedingSource
 	AvailableNumberPricing                                 = oapi.AvailableNumberPricing
+	BillingAMBRateUnit                                     = oapi.BillingAMBRateUnit
+	BillingEmailRateUnit                                   = oapi.BillingEmailRateUnit
 	BillingInterval                                        = oapi.BillingInterval
+	BillingLookupEmailRateUnit                             = oapi.BillingLookupEmailRateUnit
+	BillingLookupPhoneNumberRateUnit                       = oapi.BillingLookupPhoneNumberRateUnit
+	BillingMessageRateUnit                                 = oapi.BillingMessageRateUnit
+	BillingNumberRatePricing                               = oapi.BillingNumberRatePricing
+	BillingOperatorNetwork                                 = oapi.BillingOperatorNetwork
 	BillingPricingInterval                                 = oapi.BillingPricingInterval
-	BillingPricingModel                                    = oapi.BillingPricingModel
+	BillingRate                                            = oapi.BillingRate
+	BillingRateTimeUnit                                    = oapi.BillingRateTimeUnit
+	BillingSMS10DLCRatePricing                             = oapi.BillingSMS10DLCRatePricing
+	BillingSMS10DLCRateUnit                                = oapi.BillingSMS10DLCRateUnit
+	BillingSMSRateUnit                                     = oapi.BillingSMSRateUnit
+	BillingSMSSenderRatePricing                            = oapi.BillingSMSSenderRatePricing
 	BillingWalletCollectionStatus                          = oapi.BillingWalletCollectionStatus
 	BulkRowError                                           = oapi.BulkRowError
 	ComplianceAnswer0                                      = oapi.ComplianceAnswer0
@@ -1022,24 +1034,123 @@ const (
 )
 
 const (
+	BillingAMBRateItemInvitation           BillingAMBRateItem = "invitation"
+	BillingAMBRateItemMonthlyActiveContact BillingAMBRateItem = "monthly_active_contact"
+)
+
+const (
+	BillingAMBRateUnitContact    BillingAMBRateUnit = "contact"
+	BillingAMBRateUnitInvitation BillingAMBRateUnit = "invitation"
+)
+
+const (
+	BillingEmailRateItemDedicatedIp BillingEmailRateItem = "dedicated_ip"
+	BillingEmailRateItemEmail       BillingEmailRateItem = "email"
+)
+
+const (
+	BillingEmailRateUnitEmail     BillingEmailRateUnit = "email"
+	BillingEmailRateUnitIpAddress BillingEmailRateUnit = "ip_address"
+)
+
+const (
 	BillingIntervalDay   BillingInterval = "day"
 	BillingIntervalMonth BillingInterval = "month"
 	BillingIntervalYear  BillingInterval = "year"
 )
 
 const (
-	BillingPricingModelCounter          BillingPricingModel = "counter"
-	BillingPricingModelCustom           BillingPricingModel = "custom"
-	BillingPricingModelMetered          BillingPricingModel = "metered"
-	BillingPricingModelPlan             BillingPricingModel = "plan"
-	BillingPricingModelRateCard         BillingPricingModel = "rate_card"
-	BillingPricingModelUnitSubscription BillingPricingModel = "unit_subscription"
+	BillingLookupEmailRateUnitLookup BillingLookupEmailRateUnit = "lookup"
+)
+
+const (
+	BillingLookupPhoneNumberRateItemClassification BillingLookupPhoneNumberRateItem = "classification"
+	BillingLookupPhoneNumberRateItemLookup         BillingLookupPhoneNumberRateItem = "lookup"
+	BillingLookupPhoneNumberRateItemPorting        BillingLookupPhoneNumberRateItem = "porting"
+	BillingLookupPhoneNumberRateItemPresence       BillingLookupPhoneNumberRateItem = "presence"
+	BillingLookupPhoneNumberRateItemRoaming        BillingLookupPhoneNumberRateItem = "roaming"
+	BillingLookupPhoneNumberRateItemScore          BillingLookupPhoneNumberRateItem = "score"
+	BillingLookupPhoneNumberRateItemSimSwap        BillingLookupPhoneNumberRateItem = "sim_swap"
+)
+
+const (
+	BillingLookupPhoneNumberRateUnitLookup   BillingLookupPhoneNumberRateUnit = "lookup"
+	BillingLookupPhoneNumberRateUnitProperty BillingLookupPhoneNumberRateUnit = "property"
+)
+
+const (
+	BillingMessageRateUnitMessage BillingMessageRateUnit = "message"
+)
+
+const (
+	BillingRateCountrySortFieldCountryCode BillingRateCountrySortField = "country_code"
+)
+
+const (
+	BillingRateItemSortFieldItem BillingRateItemSortField = "item"
+)
+
+const (
+	BillingRateTimeUnitMinute BillingRateTimeUnit = "minute"
+)
+
+const (
+	BillingRateUnitSortFieldUnit BillingRateUnitSortField = "unit"
+)
+
+const (
+	BillingSMS10DLCRateItemBrandRegistration BillingSMS10DLCRateItem = "brand_registration"
+	BillingSMS10DLCRateItemCampaign          BillingSMS10DLCRateItem = "campaign"
+	BillingSMS10DLCRateItemCampaignVetting   BillingSMS10DLCRateItem = "campaign_vetting"
+)
+
+const (
+	BillingSMS10DLCRateUnitCampaign     BillingSMS10DLCRateUnit = "campaign"
+	BillingSMS10DLCRateUnitRegistration BillingSMS10DLCRateUnit = "registration"
+	BillingSMS10DLCRateUnitSubmission   BillingSMS10DLCRateUnit = "submission"
+)
+
+const (
+	BillingSMSRateUnitSegment BillingSMSRateUnit = "segment"
+)
+
+const (
+	BillingVoiceCallZoneDomestic      BillingVoiceCallZone = "domestic"
+	BillingVoiceCallZoneEea           BillingVoiceCallZone = "eea"
+	BillingVoiceCallZoneInternational BillingVoiceCallZone = "international"
+)
+
+const (
+	BillingVoiceCallerLineTypeFixed    BillingVoiceCallerLineType = "fixed"
+	BillingVoiceCallerLineTypeMobile   BillingVoiceCallerLineType = "mobile"
+	BillingVoiceCallerLineTypePayphone BillingVoiceCallerLineType = "payphone"
+)
+
+const (
+	BillingVoiceDestinationTypeFixed    BillingVoiceDestinationType = "fixed"
+	BillingVoiceDestinationTypeMobile   BillingVoiceDestinationType = "mobile"
+	BillingVoiceDestinationTypeTollFree BillingVoiceDestinationType = "toll_free"
+)
+
+const (
+	BillingVoiceFeatureCallHandling  BillingVoiceFeature = "call_handling"
+	BillingVoiceFeatureRecording     BillingVoiceFeature = "recording"
+	BillingVoiceFeatureTextToSpeech  BillingVoiceFeature = "text_to_speech"
+	BillingVoiceFeatureTranscription BillingVoiceFeature = "transcription"
 )
 
 const (
 	BillingWalletCollectionStatusExhausted  BillingWalletCollectionStatus = "exhausted"
 	BillingWalletCollectionStatusInProgress BillingWalletCollectionStatus = "in_progress"
 	BillingWalletCollectionStatusNone       BillingWalletCollectionStatus = "none"
+)
+
+const (
+	BillingWhatsAppRateCategoryAuthentication              BillingWhatsAppRateCategory = "authentication"
+	BillingWhatsAppRateCategoryAuthenticationInternational BillingWhatsAppRateCategory = "authentication_international"
+	BillingWhatsAppRateCategoryMarketing                   BillingWhatsAppRateCategory = "marketing"
+	BillingWhatsAppRateCategoryService                     BillingWhatsAppRateCategory = "service"
+	BillingWhatsAppRateCategoryUtility                     BillingWhatsAppRateCategory = "utility"
 )
 
 const (
@@ -1214,6 +1325,11 @@ const (
 	EmailBroadcastFundingHoldResolutionActionPayInvoice    EmailBroadcastFundingHoldResolutionAction = "pay_invoice"
 	EmailBroadcastFundingHoldResolutionActionUpgradePlan   EmailBroadcastFundingHoldResolutionAction = "upgrade_plan"
 	EmailBroadcastFundingHoldResolutionActionWaitForReset  EmailBroadcastFundingHoldResolutionAction = "wait_for_reset"
+)
+
+const (
+	EmailBroadcastPreviewValidationRelaxed EmailBroadcastPreviewValidation = "relaxed"
+	EmailBroadcastPreviewValidationStrict  EmailBroadcastPreviewValidation = "strict"
 )
 
 const (
@@ -2302,6 +2418,36 @@ const (
 	SuppressionScopeTypeFilterDomain    SuppressionScopeTypeFilter = "domain"
 	SuppressionScopeTypeFilterTopic     SuppressionScopeTypeFilter = "topic"
 	SuppressionScopeTypeFilterWorkspace SuppressionScopeTypeFilter = "workspace"
+)
+
+const (
+	TCRCampaignUseCaseAccountNotification       TCRCampaignUseCase = "account_notification"
+	TCRCampaignUseCaseAgentsFranchises          TCRCampaignUseCase = "agents_franchises"
+	TCRCampaignUseCaseCharity                   TCRCampaignUseCase = "charity"
+	TCRCampaignUseCaseCustomerCare              TCRCampaignUseCase = "customer_care"
+	TCRCampaignUseCaseDeliveryNotification      TCRCampaignUseCase = "delivery_notification"
+	TCRCampaignUseCaseFraudAlert                TCRCampaignUseCase = "fraud_alert"
+	TCRCampaignUseCaseHigherEducation           TCRCampaignUseCase = "higher_education"
+	TCRCampaignUseCaseK12Education              TCRCampaignUseCase = "k12_education"
+	TCRCampaignUseCaseLowVolume                 TCRCampaignUseCase = "low_volume"
+	TCRCampaignUseCaseM2m                       TCRCampaignUseCase = "m2m"
+	TCRCampaignUseCaseMarketing                 TCRCampaignUseCase = "marketing"
+	TCRCampaignUseCaseMixed                     TCRCampaignUseCase = "mixed"
+	TCRCampaignUseCasePolitical                 TCRCampaignUseCase = "political"
+	TCRCampaignUseCasePollingVoting             TCRCampaignUseCase = "polling_voting"
+	TCRCampaignUseCaseProxy                     TCRCampaignUseCase = "proxy"
+	TCRCampaignUseCasePublicServiceAnnouncement TCRCampaignUseCase = "public_service_announcement"
+	TCRCampaignUseCaseSecurityAlert             TCRCampaignUseCase = "security_alert"
+	TCRCampaignUseCaseSweepstake                TCRCampaignUseCase = "sweepstake"
+	TCRCampaignUseCaseTwoFactorAuthentication   TCRCampaignUseCase = "two_factor_authentication"
+)
+
+const (
+	TCREntityTypeGovernment     TCREntityType = "government"
+	TCREntityTypeNonProfit      TCREntityType = "non_profit"
+	TCREntityTypePrivateProfit  TCREntityType = "private_profit"
+	TCREntityTypePublicProfit   TCREntityType = "public_profit"
+	TCREntityTypeSoleProprietor TCREntityType = "sole_proprietor"
 )
 
 const (

@@ -86,8 +86,11 @@ type RateLimitContext struct {
 
 // QuotaContext is the quota limit that refused a resource change.
 type QuotaContext struct {
-	QuotaKey string `json:"quota_key"`
-	Scope    string `json:"scope"`
+	QuotaKey string  `json:"quota_key"`
+	Scope    string  `json:"scope"`
+	Limit    *int64  `json:"limit,omitempty"`
+	Usage    *int64  `json:"usage,omitempty"`
+	ResetsAt *string `json:"resets_at,omitempty"`
 }
 
 func (e *APIError) Error() string {

@@ -390,6 +390,22 @@ func TestSurfaceConformance(t *testing.T) {
 	_ = c.Email.Threads.Messages.Body
 	_ = c.Email.Threads.Messages.Reply
 	_ = c.Email.Threads.Messages.Attachments
+	_ = c.BillingRates.SmsOutbound
+	_ = c.BillingRates.SmsInbound
+	_ = c.BillingRates.MmsOutbound
+	_ = c.BillingRates.MmsInbound
+	_ = c.BillingRates.WhatsappOutbound
+	_ = c.BillingRates.VoiceOutbound
+	_ = c.BillingRates.VoiceInbound
+	_ = c.BillingRates.VoiceFeatures
+	_ = c.BillingRates.LookupEmail
+	_ = c.BillingRates.Amb
+	_ = c.BillingRates.Email
+	_ = c.BillingRates.LookupPhoneNumber
+	_ = c.BillingRates.SmsSenders
+	_ = c.BillingRates.Sms10dlc
+	_ = c.BillingRates.Numbers
+	_ = c.BillingRates.OperatorNetworks
 	_ = c.Organization.Workspaces.List
 	_ = c.Organization.Workspaces.Create
 	_ = c.Organization.Workspaces.Get
@@ -517,6 +533,5 @@ func TestSurfaceConformance(t *testing.T) {
 	_ = c.ComplianceIdentities.Create
 	_ = c.ComplianceIdentities.Update
 	_ = c.ComplianceIdentities.Delete
-	_ = c.BillingPrices.Resolve
 	_ = c.BillingWallets.List
 }

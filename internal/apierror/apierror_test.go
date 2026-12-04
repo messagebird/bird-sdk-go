@@ -127,6 +127,14 @@ func TestFromResponseSurfacesQuotaContext(t *testing.T) {
 	if refused.Quota == nil || *refused.Quota != want {
 		t.Fatalf("Quota = %+v, want %+v", refused.Quota, want)
 	}
+	enrichedBody := `{"error":{"type":"validation_error","code":"E06009","message":"x","quota":{"quota_key":"email_monthly_max","scope":"organization","limit":0,"usage":0,"resets_at":"2027-01-01T00:00:00Z"}}}`
+	enrichedErr := FromResponse(http.StatusUnprocessableEntity, []byte(enrichedBody), http.Header{})
+	if !errors.As(enrichedErr, &refused) || refused.Quota == nil {
+		t.Fatalf("got %+v, want enriched ValidationError with Quota", enrichedErr)
+	}
+	if refused.Quota.Limit == nil || *refused.Quota.Limit != 0 || refused.Quota.Usage == nil || *refused.Quota.Usage != 0 || refused.Quota.ResetsAt == nil || *refused.Quota.ResetsAt != "2027-01-01T00:00:00Z" {
+		t.Fatalf("Quota = %+v, want limit=0 usage=0 resets_at=2027-01-01T00:00:00Z", refused.Quota)
+	}
 	bare := FromResponse(http.StatusUnprocessableEntity, []byte(`{"error":{"type":"validation_error","code":"E06009","message":"x"}}`), http.Header{})
 	if !errors.As(bare, &refused) || refused.Quota != nil {
 		t.Fatalf("got %+v, want a ValidationError without Quota", bare)

@@ -323,16 +323,16 @@ func (e AMBConversationClosedReason) Valid() bool {
 
 // Defines values for AMBConversationOrigin.
 const (
-	EntryPoint AMBConversationOrigin = "entry_point"
-	Invitation AMBConversationOrigin = "invitation"
+	AMBConversationOriginEntryPoint AMBConversationOrigin = "entry_point"
+	AMBConversationOriginInvitation AMBConversationOrigin = "invitation"
 )
 
 // Valid indicates whether the value is a known member of the AMBConversationOrigin enum.
 func (e AMBConversationOrigin) Valid() bool {
 	switch e {
-	case EntryPoint:
+	case AMBConversationOriginEntryPoint:
 		return true
-	case Invitation:
+	case AMBConversationOriginInvitation:
 		return true
 	default:
 		return false
@@ -1656,6 +1656,78 @@ func (e AutomaticSeedingSourceState) Valid() bool {
 	}
 }
 
+// Defines values for BillingAMBRateItem.
+const (
+	BillingAMBRateItemInvitation           BillingAMBRateItem = "invitation"
+	BillingAMBRateItemMonthlyActiveContact BillingAMBRateItem = "monthly_active_contact"
+)
+
+// Valid indicates whether the value is a known member of the BillingAMBRateItem enum.
+func (e BillingAMBRateItem) Valid() bool {
+	switch e {
+	case BillingAMBRateItemInvitation:
+		return true
+	case BillingAMBRateItemMonthlyActiveContact:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BillingAMBRateUnit.
+const (
+	BillingAMBRateUnitContact    BillingAMBRateUnit = "contact"
+	BillingAMBRateUnitInvitation BillingAMBRateUnit = "invitation"
+)
+
+// Valid indicates whether the value is a known member of the BillingAMBRateUnit enum.
+func (e BillingAMBRateUnit) Valid() bool {
+	switch e {
+	case BillingAMBRateUnitContact:
+		return true
+	case BillingAMBRateUnitInvitation:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BillingEmailRateItem.
+const (
+	BillingEmailRateItemDedicatedIp BillingEmailRateItem = "dedicated_ip"
+	BillingEmailRateItemEmail       BillingEmailRateItem = "email"
+)
+
+// Valid indicates whether the value is a known member of the BillingEmailRateItem enum.
+func (e BillingEmailRateItem) Valid() bool {
+	switch e {
+	case BillingEmailRateItemDedicatedIp:
+		return true
+	case BillingEmailRateItemEmail:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BillingEmailRateUnit.
+const (
+	BillingEmailRateUnitEmail     BillingEmailRateUnit = "email"
+	BillingEmailRateUnitIpAddress BillingEmailRateUnit = "ip_address"
+)
+
+// Valid indicates whether the value is a known member of the BillingEmailRateUnit enum.
+func (e BillingEmailRateUnit) Valid() bool {
+	switch e {
+	case BillingEmailRateUnitEmail:
+		return true
+	case BillingEmailRateUnitIpAddress:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for BillingInterval.
 const (
 	BillingIntervalDay   BillingInterval = "day"
@@ -1677,30 +1749,285 @@ func (e BillingInterval) Valid() bool {
 	}
 }
 
-// Defines values for BillingPricingModel.
+// Defines values for BillingLookupEmailRateUnit.
 const (
-	BillingPricingModelCounter          BillingPricingModel = "counter"
-	BillingPricingModelCustom           BillingPricingModel = "custom"
-	BillingPricingModelMetered          BillingPricingModel = "metered"
-	BillingPricingModelPlan             BillingPricingModel = "plan"
-	BillingPricingModelRateCard         BillingPricingModel = "rate_card"
-	BillingPricingModelUnitSubscription BillingPricingModel = "unit_subscription"
+	BillingLookupEmailRateUnitLookup BillingLookupEmailRateUnit = "lookup"
 )
 
-// Valid indicates whether the value is a known member of the BillingPricingModel enum.
-func (e BillingPricingModel) Valid() bool {
+// Valid indicates whether the value is a known member of the BillingLookupEmailRateUnit enum.
+func (e BillingLookupEmailRateUnit) Valid() bool {
 	switch e {
-	case BillingPricingModelCounter:
+	case BillingLookupEmailRateUnitLookup:
 		return true
-	case BillingPricingModelCustom:
+	default:
+		return false
+	}
+}
+
+// Defines values for BillingLookupPhoneNumberRateItem.
+const (
+	BillingLookupPhoneNumberRateItemClassification BillingLookupPhoneNumberRateItem = "classification"
+	BillingLookupPhoneNumberRateItemLookup         BillingLookupPhoneNumberRateItem = "lookup"
+	BillingLookupPhoneNumberRateItemPorting        BillingLookupPhoneNumberRateItem = "porting"
+	BillingLookupPhoneNumberRateItemPresence       BillingLookupPhoneNumberRateItem = "presence"
+	BillingLookupPhoneNumberRateItemRoaming        BillingLookupPhoneNumberRateItem = "roaming"
+	BillingLookupPhoneNumberRateItemScore          BillingLookupPhoneNumberRateItem = "score"
+	BillingLookupPhoneNumberRateItemSimSwap        BillingLookupPhoneNumberRateItem = "sim_swap"
+)
+
+// Valid indicates whether the value is a known member of the BillingLookupPhoneNumberRateItem enum.
+func (e BillingLookupPhoneNumberRateItem) Valid() bool {
+	switch e {
+	case BillingLookupPhoneNumberRateItemClassification:
 		return true
-	case BillingPricingModelMetered:
+	case BillingLookupPhoneNumberRateItemLookup:
 		return true
-	case BillingPricingModelPlan:
+	case BillingLookupPhoneNumberRateItemPorting:
 		return true
-	case BillingPricingModelRateCard:
+	case BillingLookupPhoneNumberRateItemPresence:
 		return true
-	case BillingPricingModelUnitSubscription:
+	case BillingLookupPhoneNumberRateItemRoaming:
+		return true
+	case BillingLookupPhoneNumberRateItemScore:
+		return true
+	case BillingLookupPhoneNumberRateItemSimSwap:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BillingLookupPhoneNumberRateUnit.
+const (
+	Lookup   BillingLookupPhoneNumberRateUnit = "lookup"
+	Property BillingLookupPhoneNumberRateUnit = "property"
+)
+
+// Valid indicates whether the value is a known member of the BillingLookupPhoneNumberRateUnit enum.
+func (e BillingLookupPhoneNumberRateUnit) Valid() bool {
+	switch e {
+	case Lookup:
+		return true
+	case Property:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BillingMessageRateUnit.
+const (
+	Message BillingMessageRateUnit = "message"
+)
+
+// Valid indicates whether the value is a known member of the BillingMessageRateUnit enum.
+func (e BillingMessageRateUnit) Valid() bool {
+	switch e {
+	case Message:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BillingRateCountrySortField.
+const (
+	BillingRateCountrySortFieldCountryCode BillingRateCountrySortField = "country_code"
+)
+
+// Valid indicates whether the value is a known member of the BillingRateCountrySortField enum.
+func (e BillingRateCountrySortField) Valid() bool {
+	switch e {
+	case BillingRateCountrySortFieldCountryCode:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BillingRateItemSortField.
+const (
+	Item BillingRateItemSortField = "item"
+)
+
+// Valid indicates whether the value is a known member of the BillingRateItemSortField enum.
+func (e BillingRateItemSortField) Valid() bool {
+	switch e {
+	case Item:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BillingRateTimeUnit.
+const (
+	Minute BillingRateTimeUnit = "minute"
+)
+
+// Valid indicates whether the value is a known member of the BillingRateTimeUnit enum.
+func (e BillingRateTimeUnit) Valid() bool {
+	switch e {
+	case Minute:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BillingRateUnitSortField.
+const (
+	Unit BillingRateUnitSortField = "unit"
+)
+
+// Valid indicates whether the value is a known member of the BillingRateUnitSortField enum.
+func (e BillingRateUnitSortField) Valid() bool {
+	switch e {
+	case Unit:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BillingSMS10DLCRateItem.
+const (
+	BillingSMS10DLCRateItemBrandRegistration BillingSMS10DLCRateItem = "brand_registration"
+	BillingSMS10DLCRateItemCampaign          BillingSMS10DLCRateItem = "campaign"
+	BillingSMS10DLCRateItemCampaignVetting   BillingSMS10DLCRateItem = "campaign_vetting"
+)
+
+// Valid indicates whether the value is a known member of the BillingSMS10DLCRateItem enum.
+func (e BillingSMS10DLCRateItem) Valid() bool {
+	switch e {
+	case BillingSMS10DLCRateItemBrandRegistration:
+		return true
+	case BillingSMS10DLCRateItemCampaign:
+		return true
+	case BillingSMS10DLCRateItemCampaignVetting:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BillingSMS10DLCRateUnit.
+const (
+	BillingSMS10DLCRateUnitCampaign     BillingSMS10DLCRateUnit = "campaign"
+	BillingSMS10DLCRateUnitRegistration BillingSMS10DLCRateUnit = "registration"
+	BillingSMS10DLCRateUnitSubmission   BillingSMS10DLCRateUnit = "submission"
+)
+
+// Valid indicates whether the value is a known member of the BillingSMS10DLCRateUnit enum.
+func (e BillingSMS10DLCRateUnit) Valid() bool {
+	switch e {
+	case BillingSMS10DLCRateUnitCampaign:
+		return true
+	case BillingSMS10DLCRateUnitRegistration:
+		return true
+	case BillingSMS10DLCRateUnitSubmission:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BillingSMSRateUnit.
+const (
+	Segment BillingSMSRateUnit = "segment"
+)
+
+// Valid indicates whether the value is a known member of the BillingSMSRateUnit enum.
+func (e BillingSMSRateUnit) Valid() bool {
+	switch e {
+	case Segment:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BillingVoiceCallZone.
+const (
+	Domestic      BillingVoiceCallZone = "domestic"
+	Eea           BillingVoiceCallZone = "eea"
+	International BillingVoiceCallZone = "international"
+)
+
+// Valid indicates whether the value is a known member of the BillingVoiceCallZone enum.
+func (e BillingVoiceCallZone) Valid() bool {
+	switch e {
+	case Domestic:
+		return true
+	case Eea:
+		return true
+	case International:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BillingVoiceCallerLineType.
+const (
+	BillingVoiceCallerLineTypeFixed    BillingVoiceCallerLineType = "fixed"
+	BillingVoiceCallerLineTypeMobile   BillingVoiceCallerLineType = "mobile"
+	BillingVoiceCallerLineTypePayphone BillingVoiceCallerLineType = "payphone"
+)
+
+// Valid indicates whether the value is a known member of the BillingVoiceCallerLineType enum.
+func (e BillingVoiceCallerLineType) Valid() bool {
+	switch e {
+	case BillingVoiceCallerLineTypeFixed:
+		return true
+	case BillingVoiceCallerLineTypeMobile:
+		return true
+	case BillingVoiceCallerLineTypePayphone:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BillingVoiceDestinationType.
+const (
+	BillingVoiceDestinationTypeFixed    BillingVoiceDestinationType = "fixed"
+	BillingVoiceDestinationTypeMobile   BillingVoiceDestinationType = "mobile"
+	BillingVoiceDestinationTypeTollFree BillingVoiceDestinationType = "toll_free"
+)
+
+// Valid indicates whether the value is a known member of the BillingVoiceDestinationType enum.
+func (e BillingVoiceDestinationType) Valid() bool {
+	switch e {
+	case BillingVoiceDestinationTypeFixed:
+		return true
+	case BillingVoiceDestinationTypeMobile:
+		return true
+	case BillingVoiceDestinationTypeTollFree:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BillingVoiceFeature.
+const (
+	CallHandling  BillingVoiceFeature = "call_handling"
+	Recording     BillingVoiceFeature = "recording"
+	TextToSpeech  BillingVoiceFeature = "text_to_speech"
+	Transcription BillingVoiceFeature = "transcription"
+)
+
+// Valid indicates whether the value is a known member of the BillingVoiceFeature enum.
+func (e BillingVoiceFeature) Valid() bool {
+	switch e {
+	case CallHandling:
+		return true
+	case Recording:
+		return true
+	case TextToSpeech:
+		return true
+	case Transcription:
 		return true
 	default:
 		return false
@@ -1722,6 +2049,33 @@ func (e BillingWalletCollectionStatus) Valid() bool {
 	case BillingWalletCollectionStatusInProgress:
 		return true
 	case BillingWalletCollectionStatusNone:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BillingWhatsAppRateCategory.
+const (
+	BillingWhatsAppRateCategoryAuthentication              BillingWhatsAppRateCategory = "authentication"
+	BillingWhatsAppRateCategoryAuthenticationInternational BillingWhatsAppRateCategory = "authentication_international"
+	BillingWhatsAppRateCategoryMarketing                   BillingWhatsAppRateCategory = "marketing"
+	BillingWhatsAppRateCategoryService                     BillingWhatsAppRateCategory = "service"
+	BillingWhatsAppRateCategoryUtility                     BillingWhatsAppRateCategory = "utility"
+)
+
+// Valid indicates whether the value is a known member of the BillingWhatsAppRateCategory enum.
+func (e BillingWhatsAppRateCategory) Valid() bool {
+	switch e {
+	case BillingWhatsAppRateCategoryAuthentication:
+		return true
+	case BillingWhatsAppRateCategoryAuthenticationInternational:
+		return true
+	case BillingWhatsAppRateCategoryMarketing:
+		return true
+	case BillingWhatsAppRateCategoryService:
+		return true
+	case BillingWhatsAppRateCategoryUtility:
 		return true
 	default:
 		return false
@@ -2847,6 +3201,24 @@ func (e EmailBroadcastParameterProblemSite) Valid() bool {
 	case EmailBroadcastParameterProblemSiteSubject:
 		return true
 	case EmailBroadcastParameterProblemSiteText:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EmailBroadcastPreviewValidation.
+const (
+	EmailBroadcastPreviewValidationRelaxed EmailBroadcastPreviewValidation = "relaxed"
+	EmailBroadcastPreviewValidationStrict  EmailBroadcastPreviewValidation = "strict"
+)
+
+// Valid indicates whether the value is a known member of the EmailBroadcastPreviewValidation enum.
+func (e EmailBroadcastPreviewValidation) Valid() bool {
+	switch e {
+	case EmailBroadcastPreviewValidationRelaxed:
+		return true
+	case EmailBroadcastPreviewValidationStrict:
 		return true
 	default:
 		return false
@@ -4187,28 +4559,28 @@ func (e EmailRejectionReason) Valid() bool {
 
 // Defines values for EmailSendAllowanceLimitReason.
 const (
-	CustomLimit    EmailSendAllowanceLimitReason = "custom_limit"
-	OverageCeiling EmailSendAllowanceLimitReason = "overage_ceiling"
-	OverageOff     EmailSendAllowanceLimitReason = "overage_off"
-	OverduePayment EmailSendAllowanceLimitReason = "overdue_payment"
-	Plan           EmailSendAllowanceLimitReason = "plan"
-	Unfunded       EmailSendAllowanceLimitReason = "unfunded"
+	EmailSendAllowanceLimitReasonCustomLimit    EmailSendAllowanceLimitReason = "custom_limit"
+	EmailSendAllowanceLimitReasonOverageCeiling EmailSendAllowanceLimitReason = "overage_ceiling"
+	EmailSendAllowanceLimitReasonOverageOff     EmailSendAllowanceLimitReason = "overage_off"
+	EmailSendAllowanceLimitReasonOverduePayment EmailSendAllowanceLimitReason = "overdue_payment"
+	EmailSendAllowanceLimitReasonPlan           EmailSendAllowanceLimitReason = "plan"
+	EmailSendAllowanceLimitReasonUnfunded       EmailSendAllowanceLimitReason = "unfunded"
 )
 
 // Valid indicates whether the value is a known member of the EmailSendAllowanceLimitReason enum.
 func (e EmailSendAllowanceLimitReason) Valid() bool {
 	switch e {
-	case CustomLimit:
+	case EmailSendAllowanceLimitReasonCustomLimit:
 		return true
-	case OverageCeiling:
+	case EmailSendAllowanceLimitReasonOverageCeiling:
 		return true
-	case OverageOff:
+	case EmailSendAllowanceLimitReasonOverageOff:
 		return true
-	case OverduePayment:
+	case EmailSendAllowanceLimitReasonOverduePayment:
 		return true
-	case Plan:
+	case EmailSendAllowanceLimitReasonPlan:
 		return true
-	case Unfunded:
+	case EmailSendAllowanceLimitReasonUnfunded:
 		return true
 	default:
 		return false
@@ -8441,19 +8813,19 @@ func (e SMSSuppressionReasonFilter) Valid() bool {
 
 // Defines values for SMSTemplateCategory.
 const (
-	Authentication SMSTemplateCategory = "authentication"
-	Marketing      SMSTemplateCategory = "marketing"
-	Transactional  SMSTemplateCategory = "transactional"
+	SMSTemplateCategoryAuthentication SMSTemplateCategory = "authentication"
+	SMSTemplateCategoryMarketing      SMSTemplateCategory = "marketing"
+	SMSTemplateCategoryTransactional  SMSTemplateCategory = "transactional"
 )
 
 // Valid indicates whether the value is a known member of the SMSTemplateCategory enum.
 func (e SMSTemplateCategory) Valid() bool {
 	switch e {
-	case Authentication:
+	case SMSTemplateCategoryAuthentication:
 		return true
-	case Marketing:
+	case SMSTemplateCategoryMarketing:
 		return true
-	case Transactional:
+	case SMSTemplateCategoryTransactional:
 		return true
 	default:
 		return false
@@ -8640,6 +9012,102 @@ func (e SuppressionScopeTypeFilter) Valid() bool {
 	case SuppressionScopeTypeFilterTopic:
 		return true
 	case SuppressionScopeTypeFilterWorkspace:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TCRCampaignUseCase.
+const (
+	AccountNotification       TCRCampaignUseCase = "account_notification"
+	AgentsFranchises          TCRCampaignUseCase = "agents_franchises"
+	Charity                   TCRCampaignUseCase = "charity"
+	CustomerCare              TCRCampaignUseCase = "customer_care"
+	DeliveryNotification      TCRCampaignUseCase = "delivery_notification"
+	FraudAlert                TCRCampaignUseCase = "fraud_alert"
+	HigherEducation           TCRCampaignUseCase = "higher_education"
+	K12Education              TCRCampaignUseCase = "k12_education"
+	LowVolume                 TCRCampaignUseCase = "low_volume"
+	M2m                       TCRCampaignUseCase = "m2m"
+	Marketing                 TCRCampaignUseCase = "marketing"
+	Mixed                     TCRCampaignUseCase = "mixed"
+	Political                 TCRCampaignUseCase = "political"
+	PollingVoting             TCRCampaignUseCase = "polling_voting"
+	Proxy                     TCRCampaignUseCase = "proxy"
+	PublicServiceAnnouncement TCRCampaignUseCase = "public_service_announcement"
+	SecurityAlert             TCRCampaignUseCase = "security_alert"
+	Sweepstake                TCRCampaignUseCase = "sweepstake"
+	TwoFactorAuthentication   TCRCampaignUseCase = "two_factor_authentication"
+)
+
+// Valid indicates whether the value is a known member of the TCRCampaignUseCase enum.
+func (e TCRCampaignUseCase) Valid() bool {
+	switch e {
+	case AccountNotification:
+		return true
+	case AgentsFranchises:
+		return true
+	case Charity:
+		return true
+	case CustomerCare:
+		return true
+	case DeliveryNotification:
+		return true
+	case FraudAlert:
+		return true
+	case HigherEducation:
+		return true
+	case K12Education:
+		return true
+	case LowVolume:
+		return true
+	case M2m:
+		return true
+	case Marketing:
+		return true
+	case Mixed:
+		return true
+	case Political:
+		return true
+	case PollingVoting:
+		return true
+	case Proxy:
+		return true
+	case PublicServiceAnnouncement:
+		return true
+	case SecurityAlert:
+		return true
+	case Sweepstake:
+		return true
+	case TwoFactorAuthentication:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TCREntityType.
+const (
+	Government     TCREntityType = "government"
+	NonProfit      TCREntityType = "non_profit"
+	PrivateProfit  TCREntityType = "private_profit"
+	PublicProfit   TCREntityType = "public_profit"
+	SoleProprietor TCREntityType = "sole_proprietor"
+)
+
+// Valid indicates whether the value is a known member of the TCREntityType enum.
+func (e TCREntityType) Valid() bool {
+	switch e {
+	case Government:
+		return true
+	case NonProfit:
+		return true
+	case PrivateProfit:
+		return true
+	case PublicProfit:
+		return true
+	case SoleProprietor:
 		return true
 	default:
 		return false
@@ -16615,8 +17083,286 @@ type AvailableNumberPricing struct {
 	SetupPrice *Money `json:"setup_price"`
 }
 
+// BillingAMBRate What your organization pays for one unit of an Apple Messages for Business fee.
+type BillingAMBRate struct {
+	// Item What an Apple Messages for Business rate is for:
+	// - `monthly_active_contact`: One contact of one business in one workspace, charged at your first message to it in a calendar month, counted in UTC. The same person messaged by two businesses is two contacts.
+	// - `invitation`: One invitation, charged once before it is sent. The fee stays when the send then fails.
+	Item BillingAMBRateItem `json:"item"`
+
+	// Rate The price of one unit on a rate card, net of tax, in `currency_code`. Every amount is a decimal string. Where the rate is made of our own fee and a third-party fee we pass on, the two are stated as well, under the names they have in `cost` on a message; a fee that does not apply is left out.
+	Rate BillingRate `json:"rate"`
+
+	// Unit What one `rate` pays for.
+	Unit BillingAMBRateUnit `json:"unit"`
+}
+
+// BillingAMBRateItem What an Apple Messages for Business rate is for:
+// - `monthly_active_contact`: One contact of one business in one workspace, charged at your first message to it in a calendar month, counted in UTC. The same person messaged by two businesses is two contacts.
+// - `invitation`: One invitation, charged once before it is sent. The fee stays when the send then fails.
+type BillingAMBRateItem string
+
+// BillingAMBRateList defines model for BillingAMBRateList.
+type BillingAMBRateList struct {
+	Data []BillingAMBRate `json:"data"`
+
+	// NextCursor Cursor for the next page. Pass back as `starting_after` to advance forward. `null` when no next page exists.
+	NextCursor *string `json:"next_cursor"`
+
+	// PrevCursor Cursor for the previous page. Pass back as `ending_before` to step backward. `null` when no previous page exists.
+	PrevCursor *string `json:"prev_cursor"`
+
+	// RefreshCursor Refresh anchor, the first row of this response. Pass back as `ending_before` to fetch what precedes it in the current sort order. On a newest-first sort those are the items that have appeared since; on any other sort they are the items that sort earlier, so refreshing such a list means re-fetching it instead. Non-`null` whenever `data` is non-empty; `null` only on an empty page. Distinct from `prev_cursor`.
+	RefreshCursor *string `json:"refresh_cursor"`
+}
+
+// BillingAMBRateUnit What one `rate` pays for.
+type BillingAMBRateUnit string
+
+// BillingEmailRate What your organization pays for one unit of an email item: an email charged to your balance, or a dedicated IP address for one period.
+type BillingEmailRate struct {
+	// IntervalsPerCharge How many `recurring_period`s one charge bills at once, so a charge for an IP address your plan does not include is `rate` multiplied by this. It is your signed contract's billing frequency where one applies, and the product's own count otherwise. `null` on `email`.
+	IntervalsPerCharge *int `json:"intervals_per_charge"`
+
+	// Item What an email rate is for:
+	// - `email`: One email charged to your balance: a message accepted for one recipient, sent on its own or in a broadcast, or one inbound email delivered to you. Email inside your plan's allowance is not charged at this rate.
+	// - `dedicated_ip`: One dedicated IP address, charged per `recurring_period` for as long as you keep it.
+	Item BillingEmailRateItem `json:"item"`
+
+	// Rate The price of one unit on a rate card, net of tax, in `currency_code`. Every amount is a decimal string. Where the rate is made of our own fee and a third-party fee we pass on, the two are stated as well, under the names they have in `cost` on a message; a fee that does not apply is left out.
+	Rate BillingRate `json:"rate"`
+
+	// RecurringPeriod The period `rate` covers on `dedicated_ip`. `null` on `email`, which is charged per email.
+	RecurringPeriod *BillingPricingInterval `json:"recurring_period"`
+
+	// Unit What one `rate` pays for.
+	Unit BillingEmailRateUnit `json:"unit"`
+}
+
+// BillingEmailRateItem What an email rate is for:
+// - `email`: One email charged to your balance: a message accepted for one recipient, sent on its own or in a broadcast, or one inbound email delivered to you. Email inside your plan's allowance is not charged at this rate.
+// - `dedicated_ip`: One dedicated IP address, charged per `recurring_period` for as long as you keep it.
+type BillingEmailRateItem string
+
+// BillingEmailRateList defines model for BillingEmailRateList.
+type BillingEmailRateList struct {
+	Data []BillingEmailRate `json:"data"`
+
+	// NextCursor Cursor for the next page. Pass back as `starting_after` to advance forward. `null` when no next page exists.
+	NextCursor *string `json:"next_cursor"`
+
+	// PrevCursor Cursor for the previous page. Pass back as `ending_before` to step backward. `null` when no previous page exists.
+	PrevCursor *string `json:"prev_cursor"`
+
+	// RefreshCursor Refresh anchor, the first row of this response. Pass back as `ending_before` to fetch what precedes it in the current sort order. On a newest-first sort those are the items that have appeared since; on any other sort they are the items that sort earlier, so refreshing such a list means re-fetching it instead. Non-`null` whenever `data` is non-empty; `null` only on an empty page. Distinct from `prev_cursor`.
+	RefreshCursor *string `json:"refresh_cursor"`
+}
+
+// BillingEmailRateUnit What one `rate` pays for.
+type BillingEmailRateUnit string
+
 // BillingInterval The recurring interval one subscription charge covers.
 type BillingInterval string
+
+// BillingLookupEmailRate What your organization pays for one answered email lookup, at the pay-as-you-go price charged to your wallet. Lookups made under a Lookup plan follow that plan's allowance and overage terms, which are not quoted here.
+type BillingLookupEmailRate struct {
+	// Rate The price of one unit on a rate card, net of tax, in `currency_code`. Every amount is a decimal string. Where the rate is made of our own fee and a third-party fee we pass on, the two are stated as well, under the names they have in `cost` on a message; a fee that does not apply is left out.
+	Rate BillingRate `json:"rate"`
+
+	// Unit What one `rate` pays for.
+	Unit BillingLookupEmailRateUnit `json:"unit"`
+}
+
+// BillingLookupEmailRateList defines model for BillingLookupEmailRateList.
+type BillingLookupEmailRateList struct {
+	Data []BillingLookupEmailRate `json:"data"`
+
+	// NextCursor Cursor for the next page. Pass back as `starting_after` to advance forward. `null` when no next page exists.
+	NextCursor *string `json:"next_cursor"`
+
+	// PrevCursor Cursor for the previous page. Pass back as `ending_before` to step backward. `null` when no previous page exists.
+	PrevCursor *string `json:"prev_cursor"`
+
+	// RefreshCursor Refresh anchor, the first row of this response. Pass back as `ending_before` to fetch what precedes it in the current sort order. On a newest-first sort those are the items that have appeared since; on any other sort they are the items that sort earlier, so refreshing such a list means re-fetching it instead. Non-`null` whenever `data` is non-empty; `null` only on an empty page. Distinct from `prev_cursor`.
+	RefreshCursor *string `json:"refresh_cursor"`
+}
+
+// BillingLookupEmailRateUnit What one `rate` pays for.
+type BillingLookupEmailRateUnit string
+
+// BillingLookupPhoneNumberRate What your organization pays for one item of a phone number lookup. Rows with a `null` `country_code` or `mcc_mnc` are fallbacks. To find the rate of an item, look for its row with the number's country and network, then its country and a `null` network, then the row where both are `null`. The first row found is the rate.
+type BillingLookupPhoneNumberRate struct {
+	// CountryCode The country of the looked-up number this rate is specific to. `null` on a rate that applies to every country without a row of its own.
+	CountryCode *CountryCode `json:"country_code"`
+
+	// Item What a phone number lookup rate is for:
+	// - `lookup`: The lookup itself, charged once per lookup.
+	// - `classification`, `porting`, `presence`, `roaming`, `sim_swap`, `score`: One property, charged in addition to the lookup when you request it and it is delivered.
+	Item BillingLookupPhoneNumberRateItem `json:"item"`
+
+	// MccMnc The mobile network of the looked-up number this rate is specific to, as its MCC and MNC digits. `null` on a rate that applies to every network without a row of its own.
+	MccMnc *string `json:"mcc_mnc"`
+
+	// Rate The price of one unit on a rate card, net of tax, in `currency_code`. Every amount is a decimal string. Where the rate is made of our own fee and a third-party fee we pass on, the two are stated as well, under the names they have in `cost` on a message; a fee that does not apply is left out.
+	Rate BillingRate `json:"rate"`
+
+	// Unit What one `rate` pays for.
+	Unit BillingLookupPhoneNumberRateUnit `json:"unit"`
+}
+
+// BillingLookupPhoneNumberRateItem What a phone number lookup rate is for:
+// - `lookup`: The lookup itself, charged once per lookup.
+// - `classification`, `porting`, `presence`, `roaming`, `sim_swap`, `score`: One property, charged in addition to the lookup when you request it and it is delivered.
+type BillingLookupPhoneNumberRateItem string
+
+// BillingLookupPhoneNumberRateList defines model for BillingLookupPhoneNumberRateList.
+type BillingLookupPhoneNumberRateList struct {
+	Data []BillingLookupPhoneNumberRate `json:"data"`
+
+	// NextCursor Cursor for the next page. Pass back as `starting_after` to advance forward. `null` when no next page exists.
+	NextCursor *string `json:"next_cursor"`
+
+	// PrevCursor Cursor for the previous page. Pass back as `ending_before` to step backward. `null` when no previous page exists.
+	PrevCursor *string `json:"prev_cursor"`
+
+	// RefreshCursor Refresh anchor, the first row of this response. Pass back as `ending_before` to fetch what precedes it in the current sort order. On a newest-first sort those are the items that have appeared since; on any other sort they are the items that sort earlier, so refreshing such a list means re-fetching it instead. Non-`null` whenever `data` is non-empty; `null` only on an empty page. Distinct from `prev_cursor`.
+	RefreshCursor *string `json:"refresh_cursor"`
+}
+
+// BillingLookupPhoneNumberRateUnit What one `rate` pays for.
+type BillingLookupPhoneNumberRateUnit string
+
+// BillingMMSInboundRate What your organization pays to receive one MMS. Rows with a `null` `mcc_mnc` or `sender_type` are fallbacks. To find the rate for a message, take the rows for the country of the number that received it, then look for a row with the sender's network and the receiving number's type, then that network and a `null` type, then a `null` network and that type, then the row where both are `null`. The first row found is the rate.
+type BillingMMSInboundRate struct {
+	// CountryCode ISO 3166-1 alpha-2 country code.
+	CountryCode CountryCode `json:"country_code"`
+
+	// MccMnc The mobile network of the subscriber who sent the message, as its MCC and MNC digits, not the network of the receiving number. `null` on a rate that applies to every network without a row of its own.
+	MccMnc *string `json:"mcc_mnc"`
+
+	// Rate The price of one unit on a rate card, net of tax, in `currency_code`. Every amount is a decimal string. Where the rate is made of our own fee and a third-party fee we pass on, the two are stated as well, under the names they have in `cost` on a message; a fee that does not apply is left out.
+	Rate BillingRate `json:"rate"`
+
+	// SenderType The type of the receiving number this rate is specific to. A number that receives messages is a `long_code`, `short_code` or `toll_free`. `null` on a rate that applies to every number type without a row of its own.
+	SenderType *SMSSenderType `json:"sender_type"`
+
+	// Unit What a message rate is charged per:
+	// - `message`: One message, whatever its length.
+	Unit BillingMessageRateUnit `json:"unit"`
+}
+
+// BillingMMSInboundRateList defines model for BillingMMSInboundRateList.
+type BillingMMSInboundRateList struct {
+	Data []BillingMMSInboundRate `json:"data"`
+
+	// NextCursor Cursor for the next page. Pass back as `starting_after` to advance forward. `null` when no next page exists.
+	NextCursor *string `json:"next_cursor"`
+
+	// PrevCursor Cursor for the previous page. Pass back as `ending_before` to step backward. `null` when no previous page exists.
+	PrevCursor *string `json:"prev_cursor"`
+
+	// RefreshCursor Refresh anchor, the first row of this response. Pass back as `ending_before` to fetch what precedes it in the current sort order. On a newest-first sort those are the items that have appeared since; on any other sort they are the items that sort earlier, so refreshing such a list means re-fetching it instead. Non-`null` whenever `data` is non-empty; `null` only on an empty page. Distinct from `prev_cursor`.
+	RefreshCursor *string `json:"refresh_cursor"`
+}
+
+// BillingMMSOutboundRate What your organization pays to send one MMS to a destination. Rows with a `null` `category` or `mcc_mnc` are fallbacks. To find the rate for a message, take the rows for its destination country and sender type, then look for a row with the message's category and network, then its category and a `null` network, then a `null` category and its network, then the row where both are `null`. The first row found is the rate.
+type BillingMMSOutboundRate struct {
+	// Category The message category this rate is specific to. `null` on a rate that applies to every category without a row of its own.
+	Category *SMSMessageCategory `json:"category"`
+
+	// CountryCode ISO 3166-1 alpha-2 country code.
+	CountryCode CountryCode `json:"country_code"`
+
+	// MccMnc The destination mobile network this rate is specific to, as its MCC and MNC digits. `null` on a rate that applies to every network without a row of its own.
+	MccMnc *string `json:"mcc_mnc"`
+
+	// Rate The price of one unit on a rate card, net of tax, in `currency_code`. Every amount is a decimal string. Where the rate is made of our own fee and a third-party fee we pass on, the two are stated as well, under the names they have in `cost` on a message; a fee that does not apply is left out.
+	Rate BillingRate `json:"rate"`
+
+	// SenderType The kind of sender identity a message was sent from: a standard long-code number, a short code, an alphanumeric sender ID, or a toll-free number. Toll-free is its own value rather than a kind of long code, because it carries a separate regulatory regime and both sending policy and pricing key on it directly.
+	SenderType SMSSenderType `json:"sender_type"`
+
+	// Unit What a message rate is charged per:
+	// - `message`: One message, whatever its length.
+	Unit BillingMessageRateUnit `json:"unit"`
+}
+
+// BillingMMSOutboundRateList defines model for BillingMMSOutboundRateList.
+type BillingMMSOutboundRateList struct {
+	Data []BillingMMSOutboundRate `json:"data"`
+
+	// NextCursor Cursor for the next page. Pass back as `starting_after` to advance forward. `null` when no next page exists.
+	NextCursor *string `json:"next_cursor"`
+
+	// PrevCursor Cursor for the previous page. Pass back as `ending_before` to step backward. `null` when no previous page exists.
+	PrevCursor *string `json:"prev_cursor"`
+
+	// RefreshCursor Refresh anchor, the first row of this response. Pass back as `ending_before` to fetch what precedes it in the current sort order. On a newest-first sort those are the items that have appeared since; on any other sort they are the items that sort earlier, so refreshing such a list means re-fetching it instead. Non-`null` whenever `data` is non-empty; `null` only on an empty page. Distinct from `prev_cursor`.
+	RefreshCursor *string `json:"refresh_cursor"`
+}
+
+// BillingMessageRateUnit What a message rate is charged per:
+// - `message`: One message, whatever its length.
+type BillingMessageRateUnit string
+
+// BillingNumberRate What a phone number costs your organization to acquire in a country, by number type. It is the price a new number is subscribed at. A number you already hold can carry its own price, which is on the number itself.
+type BillingNumberRate struct {
+	// CountryCode ISO 3166-1 alpha-2 country code.
+	CountryCode CountryCode `json:"country_code"`
+
+	// NumberType Physical type of a phone number. A `uifn` is a universal international freephone number (+800): it belongs to no country, so its `country_code` is `XX`, and it receives voice calls only. New number types may be added over time, so treat unrecognized values as supported types rather than errors.
+	NumberType NumberType `json:"number_type"`
+
+	// Pricing What your organization pays for a new number, net of tax, in your billing currency. The fields have the meaning of the same fields on an available number's `pricing`.
+	Pricing BillingNumberRatePricing `json:"pricing"`
+}
+
+// BillingNumberRateList defines model for BillingNumberRateList.
+type BillingNumberRateList struct {
+	Data []BillingNumberRate `json:"data"`
+
+	// NextCursor Cursor for the next page. Pass back as `starting_after` to advance forward. `null` when no next page exists.
+	NextCursor *string `json:"next_cursor"`
+
+	// PrevCursor Cursor for the previous page. Pass back as `ending_before` to step backward. `null` when no previous page exists.
+	PrevCursor *string `json:"prev_cursor"`
+
+	// RefreshCursor Refresh anchor, the first row of this response. Pass back as `ending_before` to fetch what precedes it in the current sort order. On a newest-first sort those are the items that have appeared since; on any other sort they are the items that sort earlier, so refreshing such a list means re-fetching it instead. Non-`null` whenever `data` is non-empty; `null` only on an empty page. Distinct from `prev_cursor`.
+	RefreshCursor *string `json:"refresh_cursor"`
+}
+
+// BillingNumberRatePricing What your organization pays for a new number, net of tax, in your billing currency. The fields have the meaning of the same fields on an available number's `pricing`.
+type BillingNumberRatePricing struct {
+	// IntervalsPerCharge How many `recurring_period`s one charge bills at once. Your organization is charged `recurring_price` multiplied by this at purchase and at each renewal.
+	IntervalsPerCharge int `json:"intervals_per_charge"`
+
+	// RecurringPeriod A period: a unit and a count. A day is a fixed 24-hour UTC period. A larger `count` lengthens the period without multiplying the amount quoted for it.
+	RecurringPeriod BillingPricingInterval `json:"recurring_period"`
+	RecurringPrice  Money                  `json:"recurring_price"`
+
+	// SetupPrice One-off setup fee, net of tax. Its `amount` is `"0"` when the published fee is zero. `null` when no setup fee applies to this country and number type.
+	SetupPrice *Money `json:"setup_price"`
+}
+
+// BillingOperatorNetwork The operator one mobile network is grouped under when the network rows of the SMS and MMS rate cards are shown by operator.
+type BillingOperatorNetwork struct {
+	// MccMnc The mobile network, as its MCC and MNC digits, the same as on the SMS and MMS rate rows.
+	MccMnc string `json:"mcc_mnc"`
+
+	// Name The operator's display name. Every network of one operator carries the same name.
+	Name string `json:"name"`
+
+	// Operator The slug of the operator the network is grouped under.
+	Operator string `json:"operator"`
+}
+
+// BillingOperatorNetworkList defines model for BillingOperatorNetworkList.
+type BillingOperatorNetworkList struct {
+	Data []BillingOperatorNetwork `json:"data"`
+}
+
+// BillingPriceIncrement Billing increment as `initial/continue` whole seconds, both 1–999, for example, '60/6' bills a 60-second minimum then in 6-second steps.
+type BillingPriceIncrement = string
 
 // BillingPricingInterval A period: a unit and a count. A day is a fixed 24-hour UTC period. A larger `count` lengthens the period without multiplying the amount quoted for it.
 type BillingPricingInterval struct {
@@ -16627,78 +17373,350 @@ type BillingPricingInterval struct {
 	Unit BillingInterval `json:"unit"`
 }
 
-// BillingPricingModel How this product is priced.
-//
-//   - `plan`: it comes with the organization's subscribed plan, with usage tracked
-//     against that plan's included allowance.
-//   - `metered`: it is billed per unit beyond any included allowance.
-//   - `rate_card`: the per-unit price varies by attributes of the usage, such as
-//     destination, instead of being flat.
-//   - `unit_subscription`: it is a standalone add-on billed as its own recurring
-//     subscription, independent of the plan.
-//   - `custom`: a pricing arrangement that does not fit the other models.
-//   - `counter`: usage is recorded without enforcing a spending cap or blocking
-//     requests.
-type BillingPricingModel string
-
 // BillingProductSlug URL-safe identifier for a billing product. Lowercase letters and digits, separated by underscores. Must start with a letter.
 type BillingProductSlug = string
 
-// BillingResolvedPrice defines model for BillingResolvedPrice.
-type BillingResolvedPrice struct {
-	// BillingInterval The recurring interval one subscription charge covers.
-	BillingInterval *BillingInterval `json:"billing_interval,omitempty"`
+// BillingRate The price of one unit on a rate card, net of tax, in `currency_code`. Every amount is a decimal string. Where the rate is made of our own fee and a third-party fee we pass on, the two are stated as well, under the names they have in `cost` on a message; a fee that does not apply is left out.
+type BillingRate struct {
+	// Amount The price of one unit. Where the rate has two fees, it is the sum of the fees present.
+	Amount string `json:"amount"`
 
-	// BillingIntervalCount Compatibility alias for `intervals_per_charge`. Only present when `pricing_model` is `unit_subscription`, or `plan` with configured recurring terms. Omitted for other pricing models and plans without configured terms.
-	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	BillingIntervalCount *int `json:"billing_interval_count,omitempty"`
+	// CurrencyCode ISO 4217 three-letter currency code.
+	CurrencyCode CurrencyCode `json:"currency_code"`
 
-	// BillingUnitSize Number of units that form one chargeable block. Overage usage is ceiling-rounded to the nearest multiple of this value before the unit price is applied. A value of 1 charges per individual unit.
-	BillingUnitSize int64 `json:"billing_unit_size"`
+	// PassthroughAmount The third-party fee passed on for one unit. It is the rate behind `cost.passthrough_amount` on a message. Left out on a rate with a single fee, and where no such fee applies.
+	PassthroughAmount *string `json:"passthrough_amount,omitempty"`
 
-	// Dimensions Pricing dimensions that determined this price (for example, `country_code`, `sender_type`).
-	Dimensions map[string]string `json:"dimensions"`
+	// TransactionAmount Our own fee for one unit, on a rate made of two fees. It is the rate behind `cost.transaction_amount` on a message. Left out on a rate with a single fee, and where this fee is not priced.
+	TransactionAmount *string `json:"transaction_amount,omitempty"`
+}
 
-	// ExternalDescription Customer-facing description of the product this price was resolved for, when set.
-	ExternalDescription *string `json:"external_description,omitempty"`
-	GrossPrice          Money   `json:"gross_price"`
+// BillingRateCountrySortField Field that orders a rate card listed by country.
+type BillingRateCountrySortField string
 
-	// Included Whether your organization's next unit of this `unit_subscription` product, with the requested `dimensions`, is free because a plan includes it. It reflects the organization's current active entitlements, whatever `plan_id` is requested, so it does not describe a candidate plan. A unit with dimensions that no included pattern matches is not free. `unit_price` and `gross_price` stay the published price a unit pays beyond the included units. Always `false` for other pricing models.
-	Included bool `json:"included"`
+// BillingRateItemSortField Field that orders a rate card listed by item.
+type BillingRateItemSortField string
 
-	// Increment The billing rounding window for time-based products, expressed as `{initial_seconds}/{continuation_seconds}`. For example, `60/60` means each unit covers 60 seconds. `null` for per-unit products.
-	Increment *string `json:"increment,omitempty"`
+// BillingRateTimeUnit The time a rate is quoted for:
+// - `minute`: The rate is the price of one minute.
+type BillingRateTimeUnit string
 
-	// IntervalsPerCharge Number of complete pricing intervals bought by each recurring charge. Renewal duration is `pricing_interval.count` multiplied by this value. Present alongside `pricing_interval` for `unit_subscription` products and plans with configured recurring terms; omitted otherwise.
-	IntervalsPerCharge *int `json:"intervals_per_charge,omitempty"`
+// BillingRateUnitSortField Field that orders a rate card listed by unit.
+type BillingRateUnitSortField string
 
-	// IsPriced Whether a published price matched. True includes an explicitly published zero price. False means no price matched and the zero amounts are placeholders, not a quote.
-	IsPriced bool `json:"is_priced"`
+// BillingSMS10DLCRate What your organization pays for one US 10DLC registration fee. Carrier fees on messages and the fees of other sender registrations are not on this card.
+type BillingSMS10DLCRate struct {
+	// EntityType The brand entity type a `brand_registration` rate applies to. `null` on other items. A sole proprietor is not listed, because a sole proprietor brand cannot be registered yet.
+	EntityType *TCREntityType `json:"entity_type"`
 
-	// Name Display name of the product this price was resolved for.
-	Name string `json:"name"`
+	// Item What a US 10DLC registration rate is for:
+	// - `brand_registration`: Registering a brand, charged once for each registration submitted. Priced by the brand's `entity_type`.
+	// - `campaign`: Keeping a campaign registered, charged per `recurring_period` from the campaign's registration. Priced by the campaign's `use_case`.
+	// - `campaign_vetting`: The review of a campaign, charged once for each submission of the campaign.
+	Item BillingSMS10DLCRateItem `json:"item"`
 
-	// PricingInterval A period: a unit and a count. A day is a fixed 24-hour UTC period. A larger `count` lengthens the period without multiplying the amount quoted for it.
-	PricingInterval *BillingPricingInterval `json:"pricing_interval,omitempty"`
+	// Pricing The fee of one `unit`, net of tax, in your organization's billing currency, after your agreed prices are applied, in the shape the SMS sender rates use. A `brand_registration` or `campaign_vetting` fee is the `setup_price` and a `campaign` fee the `recurring_price`; the other price is `null`.
+	Pricing BillingSMS10DLCRatePricing `json:"pricing"`
 
-	// PricingModel How this product is priced.
-	//
-	// - `plan`: it comes with the organization's subscribed plan, with usage tracked
-	//   against that plan's included allowance.
-	// - `metered`: it is billed per unit beyond any included allowance.
-	// - `rate_card`: the per-unit price varies by attributes of the usage, such as
-	//   destination, instead of being flat.
-	// - `unit_subscription`: it is a standalone add-on billed as its own recurring
-	//   subscription, independent of the plan.
-	// - `custom`: a pricing arrangement that does not fit the other models.
-	// - `counter`: usage is recorded without enforcing a spending cap or blocking
-	//   requests.
-	PricingModel BillingPricingModel `json:"pricing_model"`
-	TaxAmount    Money               `json:"tax_amount"`
+	// Unit What one fee pays for.
+	Unit BillingSMS10DLCRateUnit `json:"unit"`
 
-	// TaxRate The tax rate applied to this price for your organization, as a decimal (for example `0.21` for 21%). `0` if your organization is tax-exempt or no tax applies.
-	TaxRate   string `json:"tax_rate"`
-	UnitPrice Money  `json:"unit_price"`
+	// UseCase The campaign use case a `campaign` rate applies to. `null` on other items.
+	UseCase *TCRCampaignUseCase `json:"use_case"`
+}
+
+// BillingSMS10DLCRateItem What a US 10DLC registration rate is for:
+// - `brand_registration`: Registering a brand, charged once for each registration submitted. Priced by the brand's `entity_type`.
+// - `campaign`: Keeping a campaign registered, charged per `recurring_period` from the campaign's registration. Priced by the campaign's `use_case`.
+// - `campaign_vetting`: The review of a campaign, charged once for each submission of the campaign.
+type BillingSMS10DLCRateItem string
+
+// BillingSMS10DLCRateList defines model for BillingSMS10DLCRateList.
+type BillingSMS10DLCRateList struct {
+	Data []BillingSMS10DLCRate `json:"data"`
+
+	// NextCursor Cursor for the next page. Pass back as `starting_after` to advance forward. `null` when no next page exists.
+	NextCursor *string `json:"next_cursor"`
+
+	// PrevCursor Cursor for the previous page. Pass back as `ending_before` to step backward. `null` when no previous page exists.
+	PrevCursor *string `json:"prev_cursor"`
+
+	// RefreshCursor Refresh anchor, the first row of this response. Pass back as `ending_before` to fetch what precedes it in the current sort order. On a newest-first sort those are the items that have appeared since; on any other sort they are the items that sort earlier, so refreshing such a list means re-fetching it instead. Non-`null` whenever `data` is non-empty; `null` only on an empty page. Distinct from `prev_cursor`.
+	RefreshCursor *string `json:"refresh_cursor"`
+}
+
+// BillingSMS10DLCRatePricing The fee of one `unit`, net of tax, in your organization's billing currency, after your agreed prices are applied, in the shape the SMS sender rates use. A `brand_registration` or `campaign_vetting` fee is the `setup_price` and a `campaign` fee the `recurring_price`; the other price is `null`.
+type BillingSMS10DLCRatePricing struct {
+	// IntervalsPerCharge How many `recurring_period`s one charge bills at once, so a charge is `recurring_price` multiplied by this. It is your signed contract's billing frequency where one applies, and the product's own count otherwise. `null` on a fee charged once.
+	IntervalsPerCharge *int `json:"intervals_per_charge"`
+
+	// RecurringPeriod The period `recurring_price` covers. `null` on a fee charged once.
+	RecurringPeriod *BillingPricingInterval `json:"recurring_period"`
+
+	// RecurringPrice The price per `recurring_period` a new campaign is subscribed at. A renewal is charged the rate that applies when it renews. `null` on a fee charged once.
+	RecurringPrice *Money `json:"recurring_price"`
+
+	// SetupPrice The fee charged once for each `unit`: a brand registration, or a campaign's submission for vetting. `null` on a `campaign` rate.
+	SetupPrice *Money `json:"setup_price"`
+}
+
+// BillingSMS10DLCRateUnit What one fee pays for.
+type BillingSMS10DLCRateUnit string
+
+// BillingSMSInboundRate What your organization pays to receive one SMS segment. Rows with a `null` `mcc_mnc` or `sender_type` are fallbacks. To find the rate for a message, take the rows for the country of the number that received it, then look for a row with the sender's network and the receiving number's type, then that network and a `null` type, then a `null` network and that type, then the row where both are `null`. The first row found is the rate.
+type BillingSMSInboundRate struct {
+	// CountryCode ISO 3166-1 alpha-2 country code.
+	CountryCode CountryCode `json:"country_code"`
+
+	// MccMnc The mobile network of the subscriber who sent the message, as its MCC and MNC digits, not the network of the receiving number. `null` on a rate that applies to every network without a row of its own.
+	MccMnc *string `json:"mcc_mnc"`
+
+	// Rate The price of one unit on a rate card, net of tax, in `currency_code`. Every amount is a decimal string. Where the rate is made of our own fee and a third-party fee we pass on, the two are stated as well, under the names they have in `cost` on a message; a fee that does not apply is left out.
+	Rate BillingRate `json:"rate"`
+
+	// SenderType The type of the receiving number this rate is specific to. A number that receives messages is a `long_code`, `short_code` or `toll_free`. `null` on a rate that applies to every number type without a row of its own.
+	SenderType *SMSSenderType `json:"sender_type"`
+
+	// Unit What an SMS rate is charged per:
+	// - `segment`: One message segment. A long message is sent as several segments and charged for each.
+	Unit BillingSMSRateUnit `json:"unit"`
+}
+
+// BillingSMSInboundRateList defines model for BillingSMSInboundRateList.
+type BillingSMSInboundRateList struct {
+	Data []BillingSMSInboundRate `json:"data"`
+
+	// NextCursor Cursor for the next page. Pass back as `starting_after` to advance forward. `null` when no next page exists.
+	NextCursor *string `json:"next_cursor"`
+
+	// PrevCursor Cursor for the previous page. Pass back as `ending_before` to step backward. `null` when no previous page exists.
+	PrevCursor *string `json:"prev_cursor"`
+
+	// RefreshCursor Refresh anchor, the first row of this response. Pass back as `ending_before` to fetch what precedes it in the current sort order. On a newest-first sort those are the items that have appeared since; on any other sort they are the items that sort earlier, so refreshing such a list means re-fetching it instead. Non-`null` whenever `data` is non-empty; `null` only on an empty page. Distinct from `prev_cursor`.
+	RefreshCursor *string `json:"refresh_cursor"`
+}
+
+// BillingSMSOutboundRate What your organization pays to send one SMS segment to a destination. Rows with a `null` `category` or `mcc_mnc` are fallbacks. To find the rate for a message, take the rows for its destination country and sender type, then look for a row with the message's category and network, then its category and a `null` network, then a `null` category and its network, then the row where both are `null`. The first row found is the rate.
+type BillingSMSOutboundRate struct {
+	// Category The message category this rate is specific to. `null` on a rate that applies to every category without a row of its own.
+	Category *SMSMessageCategory `json:"category"`
+
+	// CountryCode ISO 3166-1 alpha-2 country code.
+	CountryCode CountryCode `json:"country_code"`
+
+	// MccMnc The destination mobile network this rate is specific to, as its MCC and MNC digits. `null` on a rate that applies to every network without a row of its own.
+	MccMnc *string `json:"mcc_mnc"`
+
+	// Rate The price of one unit on a rate card, net of tax, in `currency_code`. Every amount is a decimal string. Where the rate is made of our own fee and a third-party fee we pass on, the two are stated as well, under the names they have in `cost` on a message; a fee that does not apply is left out.
+	Rate BillingRate `json:"rate"`
+
+	// SenderType The kind of sender identity a message was sent from: a standard long-code number, a short code, an alphanumeric sender ID, or a toll-free number. Toll-free is its own value rather than a kind of long code, because it carries a separate regulatory regime and both sending policy and pricing key on it directly.
+	SenderType SMSSenderType `json:"sender_type"`
+
+	// Unit What an SMS rate is charged per:
+	// - `segment`: One message segment. A long message is sent as several segments and charged for each.
+	Unit BillingSMSRateUnit `json:"unit"`
+}
+
+// BillingSMSOutboundRateList defines model for BillingSMSOutboundRateList.
+type BillingSMSOutboundRateList struct {
+	Data []BillingSMSOutboundRate `json:"data"`
+
+	// NextCursor Cursor for the next page. Pass back as `starting_after` to advance forward. `null` when no next page exists.
+	NextCursor *string `json:"next_cursor"`
+
+	// PrevCursor Cursor for the previous page. Pass back as `ending_before` to step backward. `null` when no previous page exists.
+	PrevCursor *string `json:"prev_cursor"`
+
+	// RefreshCursor Refresh anchor, the first row of this response. Pass back as `ending_before` to fetch what precedes it in the current sort order. On a newest-first sort those are the items that have appeared since; on any other sort they are the items that sort earlier, so refreshing such a list means re-fetching it instead. Non-`null` whenever `data` is non-empty; `null` only on an empty page. Distinct from `prev_cursor`.
+	RefreshCursor *string `json:"refresh_cursor"`
+}
+
+// BillingSMSRateUnit What an SMS rate is charged per:
+// - `segment`: One message segment. A long message is sent as several segments and charged for each.
+type BillingSMSRateUnit string
+
+// BillingSMSSenderRate What registering an SMS sender for a destination country costs your organization. Rows with a `null` `sender_type` are fallbacks: to find the fees of a sender, take the row for its destination country and sender type, then the row for that country with a `null` sender type. A country and sender type with no row has no sender registration fee; fees of other programmes, such as US 10DLC and toll-free verification, are not on this card.
+type BillingSMSSenderRate struct {
+	// CountryCode ISO 3166-1 alpha-2 country code.
+	CountryCode CountryCode `json:"country_code"`
+
+	// Pricing What your organization pays for a sender registration, net of tax, in your billing currency. At least one of the two fees is present on a row.
+	Pricing BillingSMSSenderRatePricing `json:"pricing"`
+
+	// SenderType The sender type these fees are specific to. `null` on a row that applies to every sender type in the country without a row of its own.
+	SenderType *SMSSenderType `json:"sender_type"`
+}
+
+// BillingSMSSenderRateList defines model for BillingSMSSenderRateList.
+type BillingSMSSenderRateList struct {
+	Data []BillingSMSSenderRate `json:"data"`
+
+	// NextCursor Cursor for the next page. Pass back as `starting_after` to advance forward. `null` when no next page exists.
+	NextCursor *string `json:"next_cursor"`
+
+	// PrevCursor Cursor for the previous page. Pass back as `ending_before` to step backward. `null` when no previous page exists.
+	PrevCursor *string `json:"prev_cursor"`
+
+	// RefreshCursor Refresh anchor, the first row of this response. Pass back as `ending_before` to fetch what precedes it in the current sort order. On a newest-first sort those are the items that have appeared since; on any other sort they are the items that sort earlier, so refreshing such a list means re-fetching it instead. Non-`null` whenever `data` is non-empty; `null` only on an empty page. Distinct from `prev_cursor`.
+	RefreshCursor *string `json:"refresh_cursor"`
+}
+
+// BillingSMSSenderRatePricing What your organization pays for a sender registration, net of tax, in your billing currency. At least one of the two fees is present on a row.
+type BillingSMSSenderRatePricing struct {
+	// IntervalsPerCharge How many `recurring_period`s one charge bills at once, so a charge is `recurring_price` multiplied by this. It is your signed contract's billing frequency where one applies, and the product's own count otherwise. `null` when no recurring fee applies.
+	IntervalsPerCharge *int `json:"intervals_per_charge"`
+
+	// RecurringPeriod The period `recurring_price` covers. `null` when no recurring fee applies.
+	RecurringPeriod *BillingPricingInterval `json:"recurring_period"`
+
+	// RecurringPrice The rate per `recurring_period` a new registration is subscribed at for keeping the sender registered, net of tax, after your agreed prices are applied. It is the rate before any registrations your plan includes, which are not charged. A renewal is charged the rate that applies when it renews. `null` when no recurring fee applies.
+	RecurringPrice *Money `json:"recurring_price"`
+
+	// SetupPrice One-off fee charged once for the registration, net of tax. Its `amount` is `"0"` when the published fee is zero. `null` when no registration fee applies.
+	SetupPrice *Money `json:"setup_price"`
+}
+
+// BillingVoiceCallZone Where a call comes from relative to its destination, decided from the country of the caller
+// ID the call presents:
+// - `domestic`: The caller is in the destination country.
+// - `eea`: The caller and the destination are in different countries of the European calling zone, which is the European Economic Area and the United Kingdom.
+// - `international`: Any other call, and any call whose caller ID is absent, is not verified or has no known country.
+type BillingVoiceCallZone string
+
+// BillingVoiceCallerLineType The kind of line a caller rings from:
+// - `fixed`: A landline.
+// - `mobile`: A mobile phone.
+// - `payphone`: A public payphone.
+type BillingVoiceCallerLineType string
+
+// BillingVoiceDestinationType The kind of line a call goes to:
+// - `mobile`: A mobile line.
+// - `fixed`: A fixed line, such as a landline.
+// - `toll_free`: A line that is free for its callers.
+type BillingVoiceDestinationType string
+
+// BillingVoiceFeature A call feature that is charged separately from the call rate:
+// - `call_handling`: Bird's per-minute fee for carrying a call. A call pays it once, however many legs it has.
+// - `recording`: Recording a call's audio.
+// - `transcription`: Turning a recording into text.
+// - `text_to_speech`: Speech prepared for a call. The full length of the prepared audio is charged, including audio reused from an earlier prompt and audio the caller hangs up on before it has played.
+type BillingVoiceFeature string
+
+// BillingVoiceFeatureRate What your organization pays for one call feature. The feature is charged separately from the rate of the call itself and from the other features.
+type BillingVoiceFeatureRate struct {
+	// Increment How the feature's duration is rounded before it is priced, as `{first}/{subsequent}` whole seconds. For example, `1/1` charges by the second and `60/60` charges whole minutes. To price a duration, round it up by the increment, multiply the seconds by `rate` and divide by 60. `null` when the price carries no increment.
+	Increment *BillingPriceIncrement `json:"increment"`
+
+	// Item A call feature that is charged separately from the call rate:
+	// - `call_handling`: Bird's per-minute fee for carrying a call. A call pays it once, however many legs it has.
+	// - `recording`: Recording a call's audio.
+	// - `transcription`: Turning a recording into text.
+	// - `text_to_speech`: Speech prepared for a call. The full length of the prepared audio is charged, including audio reused from an earlier prompt and audio the caller hangs up on before it has played.
+	Item BillingVoiceFeature `json:"item"`
+
+	// Rate The price of one unit on a rate card, net of tax, in `currency_code`. Every amount is a decimal string. Where the rate is made of our own fee and a third-party fee we pass on, the two are stated as well, under the names they have in `cost` on a message; a fee that does not apply is left out.
+	Rate BillingRate `json:"rate"`
+
+	// Unit The time a rate is quoted for:
+	// - `minute`: The rate is the price of one minute.
+	Unit BillingRateTimeUnit `json:"unit"`
+}
+
+// BillingVoiceFeatureRateList defines model for BillingVoiceFeatureRateList.
+type BillingVoiceFeatureRateList struct {
+	Data []BillingVoiceFeatureRate `json:"data"`
+
+	// NextCursor Cursor for the next page. Pass back as `starting_after` to advance forward. `null` when no next page exists.
+	NextCursor *string `json:"next_cursor"`
+
+	// PrevCursor Cursor for the previous page. Pass back as `ending_before` to step backward. `null` when no previous page exists.
+	PrevCursor *string `json:"prev_cursor"`
+
+	// RefreshCursor Refresh anchor, the first row of this response. Pass back as `ending_before` to fetch what precedes it in the current sort order. On a newest-first sort those are the items that have appeared since; on any other sort they are the items that sort earlier, so refreshing such a list means re-fetching it instead. Non-`null` whenever `data` is non-empty; `null` only on an empty page. Distinct from `prev_cursor`.
+	RefreshCursor *string `json:"refresh_cursor"`
+}
+
+// BillingVoiceInboundRate What your organization pays per minute for a call arriving on one of its numbers. It does not include the call handling fee or any other call feature, which are charged separately. Rows with a `null` `number_type` or `caller_line_type` are fallbacks. To find the rate for a call, take the rows for the country of the number that received it, then look for a row with the number's type and the caller's line, then that type and a `null` line, then a `null` type and that line, then the row where both are `null`. The first row found is the rate.
+type BillingVoiceInboundRate struct {
+	// CallerLineType The caller's line this rate is specific to. A line-specific rate applies only when the caller is in the number's own country; every other call pays the row with a `null` line. `null` on a rate that applies to every caller without a row of their own.
+	CallerLineType *BillingVoiceCallerLineType `json:"caller_line_type"`
+
+	// CountryCode ISO 3166-1 alpha-2 country code.
+	CountryCode CountryCode `json:"country_code"`
+
+	// Increment How the call's duration is rounded before it is priced, as `{first}/{subsequent}` whole seconds. For example, `1/1` charges by the second and `60/60` charges whole minutes. To price a call, round its duration up by the increment, multiply the seconds by `rate` and divide by 60. `null` when the price carries no increment.
+	Increment *BillingPriceIncrement `json:"increment"`
+
+	// NumberType The type of the receiving number this rate is specific to. `null` on a rate that applies to every number type without a row of its own.
+	NumberType *NumberType `json:"number_type"`
+
+	// Rate The price of one unit on a rate card, net of tax, in `currency_code`. Every amount is a decimal string. Where the rate is made of our own fee and a third-party fee we pass on, the two are stated as well, under the names they have in `cost` on a message; a fee that does not apply is left out.
+	Rate BillingRate `json:"rate"`
+
+	// Unit The time a rate is quoted for:
+	// - `minute`: The rate is the price of one minute.
+	Unit BillingRateTimeUnit `json:"unit"`
+}
+
+// BillingVoiceInboundRateList defines model for BillingVoiceInboundRateList.
+type BillingVoiceInboundRateList struct {
+	Data []BillingVoiceInboundRate `json:"data"`
+
+	// NextCursor Cursor for the next page. Pass back as `starting_after` to advance forward. `null` when no next page exists.
+	NextCursor *string `json:"next_cursor"`
+
+	// PrevCursor Cursor for the previous page. Pass back as `ending_before` to step backward. `null` when no previous page exists.
+	PrevCursor *string `json:"prev_cursor"`
+
+	// RefreshCursor Refresh anchor, the first row of this response. Pass back as `ending_before` to fetch what precedes it in the current sort order. On a newest-first sort those are the items that have appeared since; on any other sort they are the items that sort earlier, so refreshing such a list means re-fetching it instead. Non-`null` whenever `data` is non-empty; `null` only on an empty page. Distinct from `prev_cursor`.
+	RefreshCursor *string `json:"refresh_cursor"`
+}
+
+// BillingVoiceOutboundRate What your organization pays per minute for a call to the numbers of one breakout code, from one call zone. To find the rate for a call, find the breakout code of the dialled number in the prefixes download, then take the row with that code and the call's zone.
+type BillingVoiceOutboundRate struct {
+	// BreakoutCode The set of destination numbers this rate applies to. Codes can be renamed, split or merged when the breakout codes are revised, which changes `breakout_codes_version`.
+	BreakoutCode string `json:"breakout_code"`
+
+	// BreakoutCodesVersion The version of the breakout codes this row's code belongs to. The prefixes download carries the same number; when your copy has another, download it again.
+	BreakoutCodesVersion int `json:"breakout_codes_version"`
+
+	// CallZone Where a call comes from relative to its destination, decided from the country of the caller
+	// ID the call presents:
+	// - `domestic`: The caller is in the destination country.
+	// - `eea`: The caller and the destination are in different countries of the European calling zone, which is the European Economic Area and the United Kingdom.
+	// - `international`: Any other call, and any call whose caller ID is absent, is not verified or has no known country.
+	CallZone BillingVoiceCallZone `json:"call_zone"`
+
+	// CountryCode ISO 3166-1 alpha-2 country code.
+	CountryCode CountryCode `json:"country_code"`
+
+	// Increment How the call's duration is rounded before it is priced, as `{first}/{subsequent}` whole seconds. For example, `1/1` charges by the second and `60/60` charges whole minutes. To price a call, round its duration up by the increment, multiply the seconds by `rate` and divide by 60. `null` when the price carries no increment, and on a free rate, which is charged without one.
+	Increment *BillingPriceIncrement `json:"increment"`
+
+	// LineType The kind of line the code's numbers are. `null` when the code covers more than one kind of line, or lines Bird cannot classify; its rate still applies to every number its prefixes cover.
+	LineType *BillingVoiceDestinationType `json:"line_type"`
+
+	// Rate The price of one unit on a rate card, net of tax, in `currency_code`. Every amount is a decimal string. Where the rate is made of our own fee and a third-party fee we pass on, the two are stated as well, under the names they have in `cost` on a message; a fee that does not apply is left out.
+	Rate BillingRate `json:"rate"`
+
+	// Unit The time a rate is quoted for:
+	// - `minute`: The rate is the price of one minute.
+	Unit BillingRateTimeUnit `json:"unit"`
+}
+
+// BillingVoiceOutboundRateList defines model for BillingVoiceOutboundRateList.
+type BillingVoiceOutboundRateList struct {
+	Data []BillingVoiceOutboundRate `json:"data"`
+
+	// NextCursor Cursor for the next page. Pass back as `starting_after` to advance forward. `null` when no next page exists.
+	NextCursor *string `json:"next_cursor"`
+
+	// PrevCursor Cursor for the previous page. Pass back as `ending_before` to step backward. `null` when no previous page exists.
+	PrevCursor *string `json:"prev_cursor"`
+
+	// RefreshCursor Refresh anchor, the first row of this response. Pass back as `ending_before` to fetch what precedes it in the current sort order. On a newest-first sort those are the items that have appeared since; on any other sort they are the items that sort earlier, so refreshing such a list means re-fetching it instead. Non-`null` whenever `data` is non-empty; `null` only on an empty page. Distinct from `prev_cursor`.
+	RefreshCursor *string `json:"refresh_cursor"`
 }
 
 // BillingWallet defines model for BillingWallet.
@@ -16756,6 +17774,49 @@ type BillingWalletCollectionStatus string
 type BillingWalletList struct {
 	Data []BillingWallet `json:"data"`
 }
+
+// BillingWhatsAppOutboundRate What your organization pays to send one WhatsApp message to a country in a category.
+type BillingWhatsAppOutboundRate struct {
+	// Category The category a WhatsApp message is charged under:
+	// - `service`: A message that is not a template, and any message a Meta Business Agent sends.
+	// - `authentication`: A template message that delivers a one-time passcode.
+	// - `authentication_international`: An authentication message to a recipient in another country, as Meta bills it.
+	// - `utility`: A template message about something the recipient did or asked for.
+	// - `marketing`: A promotional template message.
+	Category BillingWhatsAppRateCategory `json:"category"`
+
+	// CountryCode ISO 3166-1 alpha-2 country code.
+	CountryCode CountryCode `json:"country_code"`
+
+	// Rate The price of one unit on a rate card, net of tax, in `currency_code`. Every amount is a decimal string. Where the rate is made of our own fee and a third-party fee we pass on, the two are stated as well, under the names they have in `cost` on a message; a fee that does not apply is left out.
+	Rate BillingRate `json:"rate"`
+
+	// Unit What a message rate is charged per:
+	// - `message`: One message, whatever its length.
+	Unit BillingMessageRateUnit `json:"unit"`
+}
+
+// BillingWhatsAppOutboundRateList defines model for BillingWhatsAppOutboundRateList.
+type BillingWhatsAppOutboundRateList struct {
+	Data []BillingWhatsAppOutboundRate `json:"data"`
+
+	// NextCursor Cursor for the next page. Pass back as `starting_after` to advance forward. `null` when no next page exists.
+	NextCursor *string `json:"next_cursor"`
+
+	// PrevCursor Cursor for the previous page. Pass back as `ending_before` to step backward. `null` when no previous page exists.
+	PrevCursor *string `json:"prev_cursor"`
+
+	// RefreshCursor Refresh anchor, the first row of this response. Pass back as `ending_before` to fetch what precedes it in the current sort order. On a newest-first sort those are the items that have appeared since; on any other sort they are the items that sort earlier, so refreshing such a list means re-fetching it instead. Non-`null` whenever `data` is non-empty; `null` only on an empty page. Distinct from `prev_cursor`.
+	RefreshCursor *string `json:"refresh_cursor"`
+}
+
+// BillingWhatsAppRateCategory The category a WhatsApp message is charged under:
+// - `service`: A message that is not a template, and any message a Meta Business Agent sends.
+// - `authentication`: A template message that delivers a one-time passcode.
+// - `authentication_international`: An authentication message to a recipient in another country, as Meta bills it.
+// - `utility`: A template message about something the recipient did or asked for.
+// - `marketing`: A promotional template message.
+type BillingWhatsAppRateCategory string
 
 // BrandID defines model for BrandID.
 type BrandID = string
@@ -19267,6 +20328,9 @@ type EmailBroadcastPreviewRequest struct {
 
 	// Template Replaces the template, language or parameters for this request. Null removes the template for this request.
 	Template nullable.Nullable[EmailBroadcastTemplateUpdate] `json:"template,omitempty"`
+
+	// Validation How the preview treats a missing value: a parameter with no value or contact data with no `contact_id`. Contact property fallbacks apply first. `strict` returns `422` naming it. `relaxed` renders it blank and lists it in `problems`. Defaults to `strict`.
+	Validation *EmailBroadcastPreviewValidation `json:"validation,omitempty"`
 }
 
 // EmailBroadcastPreviewResult A broadcast rendered for one contact, with the inputs it used. Preview sends nothing, and its unsubscribe link is a placeholder that unsubscribes no one.
@@ -19297,6 +20361,18 @@ type EmailBroadcastPreviewResult struct {
 	// Text The rendered plain-text body.
 	Text string `json:"text"`
 }
+
+// EmailBroadcastPreviewValidation How a broadcast preview treats a missing value.
+//
+// A contact property's fallback applies first in both modes, so a property with a fallback is
+// never missing. A value is missing when nothing fills it: a parameter with no value or contact
+// data with no `contact_id`.
+//
+// `strict` returns `422` naming the first missing value, the same refusal a test or send gives.
+//
+// `relaxed` previews anyway. Each missing value renders blank and is listed in `problems`, and a
+// test or send still refuses them.
+type EmailBroadcastPreviewValidation string
 
 // EmailBroadcastResolution The published template version and language a validation or preview checked. It does not fix the version a later send uses.
 type EmailBroadcastResolution struct {
@@ -20579,6 +21655,9 @@ type EmailEvent struct {
 	// - `admin`: an administrative refusal (relaying denied or blocklisted domain).
 	// - `undetermined`: the receiving server's response is ambiguous.
 	BounceType *EmailEventBounceType `json:"bounce_type,omitempty"`
+
+	// BroadcastId The broadcast stored on this event, so you can attribute engagement to the broadcast without an extra lookup. Null when the send was not part of a broadcast or the event carried no broadcast. An opt-out Bird records itself can recover the broadcast from the recipient's stored send even when the unsubscribe link named none, so it can name a broadcast where the webhook event reported null. Current servers always include the field.
+	BroadcastId *EmailBroadcastID `json:"broadcast_id,omitempty"`
 
 	// Country ISO 3166-1 alpha-2 country code derived from the client IP. Present on `email.opened` and `email.clicked` events when available.
 	Country *string `json:"country,omitempty"`
@@ -30777,14 +31856,23 @@ type ProductID = string
 
 // QuotaErrorContext The quota limit that refused a resource change. A change in a workspace is checked against its organization's limit and its workspace's limit, whether set manually or derived from the organization's automatic allocation; the organization limit is reported when both refuse. When scope is workspace, follow the response remediation instead of the error code's organization-wide recovery guidance. An organization administrator can adjust the workspace limit or the automatic allocation; the shared organization limit still applies. Bird sets the mTLS limits, so for those, contact your Bird representative.
 type QuotaErrorContext struct {
+	// Limit Effective limit for the refusing scope, when available.
+	Limit *int64 `json:"limit,omitempty"`
+
 	// QuotaKey Stable key of the quota that refused the change.
 	QuotaKey string `json:"quota_key"`
+
+	// ResetsAt When the periodic allowance resets, for period-scoped quotas.
+	ResetsAt *time.Time `json:"resets_at,omitempty"`
 
 	// Scope Which limit refused the request.
 	//
 	// - `organization`: the limit shared by every workspace in the organization.
 	// - `workspace`: the limit set for this workspace.
 	Scope QuotaScope `json:"scope"`
+
+	// Usage Current usage against the refusing scope before this request, when available.
+	Usage *int64 `json:"usage,omitempty"`
 }
 
 // QuotaScope Which limit refused the request.
@@ -33476,6 +34564,12 @@ type SuppressionScopeType string
 
 // SuppressionScopeTypeFilter defines model for SuppressionScopeTypeFilter.
 type SuppressionScopeTypeFilter string
+
+// TCRCampaignUseCase The messaging use case the campaign runs. `mixed` and `low_volume` are umbrella use cases that require a set of sub-use-cases drawn from this same list. `m2m` is machine-to-machine messaging with no human recipient. `agents_franchises` covers messaging sent by a business's agents or franchises on the brand's behalf. `proxy` covers messages relayed between two parties through an intermediary number, such as a marketplace connecting a buyer and a seller, without exposing either party's own number.
+type TCRCampaignUseCase string
+
+// TCREntityType The legal-entity classification of the brand. This determines which other fields are required. Sole proprietors must supply `contact_first_name`, `contact_last_name`, and `contact_mobile_phone`. Publicly traded companies must supply `stock_symbol`, `stock_exchange`, and `business_verification_email`. All other types must supply `legal_entity_name` and `business_registration_number`.
+type TCREntityType string
 
 // Tag Structured key/value label attached to a message or a call. Use tags for low-cardinality filtering dimensions (category, experiment ID, template ID); they surface in the list filter of whatever carries them.
 //
@@ -42576,6 +43670,510 @@ type GetAudienceMembershipStatisticsParams struct {
 	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
 }
 
+// ListBillingOperatorNetworksParams defines parameters for ListBillingOperatorNetworks.
+type ListBillingOperatorNetworksParams struct {
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// ListBillingAMBRatesParams defines parameters for ListBillingAMBRates.
+type ListBillingAMBRatesParams struct {
+	// Sort Field to sort by. Rates are ordered by item, the monthly active contact before the invitation.
+	Sort *BillingRateItemSortField `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Order Sort direction. Defaults to `asc`, which sorts alphabetically or from oldest to newest, depending on the selected sort field.
+	Order *OrderAsc `form:"order,omitempty" json:"order,omitempty"`
+
+	// Limit Maximum number of items to return per page.
+	Limit *PaginationLimit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// StartingAfter Cursor from the `next_cursor` field of a previous list response. Returns items immediately after the cursor position in the current sort order.
+	StartingAfter *StartingAfter `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+
+	// EndingBefore Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
+	EndingBefore *EndingBefore `form:"ending_before,omitempty" json:"ending_before,omitempty"`
+
+	// Item Return only the rate of this item.
+	Item *BillingAMBRateItem `form:"item,omitempty" json:"item,omitempty"`
+
+	// Currency The currency of the rates when the request carries no credential, `USD` when left out. With a credential the rates are in the organization's billing currency, and a different `currency` returns `422`.
+	Currency *CurrencyCode `form:"currency,omitempty" json:"currency,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// ListBillingEmailRatesParams defines parameters for ListBillingEmailRates.
+type ListBillingEmailRatesParams struct {
+	// Sort Field to sort by. Rates are ordered by item, the email before the dedicated IP address.
+	Sort *BillingRateItemSortField `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Order Sort direction. Defaults to `asc`, which sorts alphabetically or from oldest to newest, depending on the selected sort field.
+	Order *OrderAsc `form:"order,omitempty" json:"order,omitempty"`
+
+	// Limit Maximum number of items to return per page.
+	Limit *PaginationLimit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// StartingAfter Cursor from the `next_cursor` field of a previous list response. Returns items immediately after the cursor position in the current sort order.
+	StartingAfter *StartingAfter `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+
+	// EndingBefore Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
+	EndingBefore *EndingBefore `form:"ending_before,omitempty" json:"ending_before,omitempty"`
+
+	// Item Return only the rate of this item.
+	Item *BillingEmailRateItem `form:"item,omitempty" json:"item,omitempty"`
+
+	// Currency The currency of the rates when the request carries no credential, `USD` when left out. With a credential the rates are in the organization's billing currency, and a different `currency` returns `422`.
+	Currency *CurrencyCode `form:"currency,omitempty" json:"currency,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// ListBillingLookupEmailRatesParams defines parameters for ListBillingLookupEmailRates.
+type ListBillingLookupEmailRatesParams struct {
+	// Sort Field to sort by. The card has one row, so the order does not change it.
+	Sort *BillingRateUnitSortField `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Order Sort direction. Defaults to `asc`, which sorts alphabetically or from oldest to newest, depending on the selected sort field.
+	Order *OrderAsc `form:"order,omitempty" json:"order,omitempty"`
+
+	// Limit Maximum number of items to return per page.
+	Limit *PaginationLimit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// StartingAfter Cursor from the `next_cursor` field of a previous list response. Returns items immediately after the cursor position in the current sort order.
+	StartingAfter *StartingAfter `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+
+	// EndingBefore Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
+	EndingBefore *EndingBefore `form:"ending_before,omitempty" json:"ending_before,omitempty"`
+
+	// Currency The currency of the rates when the request carries no credential, `USD` when left out. With a credential the rates are in the organization's billing currency, and a different `currency` returns `422`.
+	Currency *CurrencyCode `form:"currency,omitempty" json:"currency,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// ListBillingLookupPhoneNumberRatesParams defines parameters for ListBillingLookupPhoneNumberRates.
+type ListBillingLookupPhoneNumberRatesParams struct {
+	// Sort Field to sort by. Rates are ordered by country, then item and network. The rates that apply to every country sort before every country in ascending order.
+	Sort *BillingRateCountrySortField `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Order Sort direction. Defaults to `asc`, which sorts alphabetically or from oldest to newest, depending on the selected sort field.
+	Order *OrderAsc `form:"order,omitempty" json:"order,omitempty"`
+
+	// Limit Maximum number of items to return per page.
+	Limit *PaginationLimit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// StartingAfter Cursor from the `next_cursor` field of a previous list response. Returns items immediately after the cursor position in the current sort order.
+	StartingAfter *StartingAfter `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+
+	// EndingBefore Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
+	EndingBefore *EndingBefore `form:"ending_before,omitempty" json:"ending_before,omitempty"`
+
+	// CountryCode Return the rates that apply to numbers of this country: the rates specific to it, and the rates with a `null` country, which apply wherever the country has no rate of its own.
+	CountryCode *CountryCode `form:"country_code,omitempty" json:"country_code,omitempty"`
+
+	// Item Return only the rates of this item.
+	Item *BillingLookupPhoneNumberRateItem `form:"item,omitempty" json:"item,omitempty"`
+
+	// Currency The currency of the rates when the request carries no credential, `USD` when left out. With a credential the rates are in the organization's billing currency, and a different `currency` returns `422`.
+	Currency *CurrencyCode `form:"currency,omitempty" json:"currency,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// ListBillingMMSInboundRatesParams defines parameters for ListBillingMMSInboundRates.
+type ListBillingMMSInboundRatesParams struct {
+	// Sort Field to sort by. Rates are ordered by country, then network and receiving number type.
+	Sort *BillingRateCountrySortField `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Order Sort direction. Defaults to `asc`, which sorts alphabetically or from oldest to newest, depending on the selected sort field.
+	Order *OrderAsc `form:"order,omitempty" json:"order,omitempty"`
+
+	// Limit Maximum number of items to return per page.
+	Limit *PaginationLimit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// StartingAfter Cursor from the `next_cursor` field of a previous list response. Returns items immediately after the cursor position in the current sort order.
+	StartingAfter *StartingAfter `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+
+	// EndingBefore Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
+	EndingBefore *EndingBefore `form:"ending_before,omitempty" json:"ending_before,omitempty"`
+
+	// CountryCode Return only rates for receiving numbers in this country.
+	CountryCode *CountryCode `form:"country_code,omitempty" json:"country_code,omitempty"`
+
+	// SenderType Return the rates that apply to receiving numbers of this type: the rates specific to it, and the rates with a `null` sender type, which apply wherever the type has no rate of its own. `alphanumeric` is rejected: such a sender cannot receive messages.
+	SenderType *SMSSenderType `form:"sender_type,omitempty" json:"sender_type,omitempty"`
+
+	// Currency The currency of the rates when the request carries no credential, `USD` when left out. With a credential the rates are in the organization's billing currency, and a different `currency` returns `422`.
+	Currency *CurrencyCode `form:"currency,omitempty" json:"currency,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// ListBillingMMSOutboundRatesParams defines parameters for ListBillingMMSOutboundRates.
+type ListBillingMMSOutboundRatesParams struct {
+	// Sort Field to sort by. Rates are ordered by destination country, then sender type, category and network.
+	Sort *BillingRateCountrySortField `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Order Sort direction. Defaults to `asc`, which sorts alphabetically or from oldest to newest, depending on the selected sort field.
+	Order *OrderAsc `form:"order,omitempty" json:"order,omitempty"`
+
+	// Limit Maximum number of items to return per page.
+	Limit *PaginationLimit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// StartingAfter Cursor from the `next_cursor` field of a previous list response. Returns items immediately after the cursor position in the current sort order.
+	StartingAfter *StartingAfter `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+
+	// EndingBefore Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
+	EndingBefore *EndingBefore `form:"ending_before,omitempty" json:"ending_before,omitempty"`
+
+	// CountryCode Return only rates for this destination country.
+	CountryCode *CountryCode `form:"country_code,omitempty" json:"country_code,omitempty"`
+
+	// SenderType Return only rates for this sender type. `alphanumeric` is rejected, because an MMS is sent from a number.
+	SenderType *SMSSenderType `form:"sender_type,omitempty" json:"sender_type,omitempty"`
+
+	// Category Return the rates that apply to this message category: the rates specific to it, and the rates with a `null` category, which apply wherever the category has no rate of its own.
+	Category *SMSMessageCategory `form:"category,omitempty" json:"category,omitempty"`
+
+	// Currency The currency of the rates when the request carries no credential, `USD` when left out. With a credential the rates are in the organization's billing currency, and a different `currency` returns `422`.
+	Currency *CurrencyCode `form:"currency,omitempty" json:"currency,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// ListBillingNumberRatesParams defines parameters for ListBillingNumberRates.
+type ListBillingNumberRatesParams struct {
+	// Sort Field to sort by. Rates are ordered by country, then number type.
+	Sort *BillingRateCountrySortField `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Order Sort direction. Defaults to `asc`, which sorts alphabetically or from oldest to newest, depending on the selected sort field.
+	Order *OrderAsc `form:"order,omitempty" json:"order,omitempty"`
+
+	// Limit Maximum number of items to return per page.
+	Limit *PaginationLimit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// StartingAfter Cursor from the `next_cursor` field of a previous list response. Returns items immediately after the cursor position in the current sort order.
+	StartingAfter *StartingAfter `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+
+	// EndingBefore Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
+	EndingBefore *EndingBefore `form:"ending_before,omitempty" json:"ending_before,omitempty"`
+
+	// CountryCode Return only rates for numbers in this country.
+	CountryCode *CountryCode `form:"country_code,omitempty" json:"country_code,omitempty"`
+
+	// NumberType Return only rates for numbers of this type.
+	NumberType *NumberType `form:"number_type,omitempty" json:"number_type,omitempty"`
+
+	// Currency The currency of the rates when the request carries no credential, `USD` when left out. With a credential the rates are in the organization's billing currency, and a different `currency` returns `422`.
+	Currency *CurrencyCode `form:"currency,omitempty" json:"currency,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// ListBillingSMS10DLCRatesParams defines parameters for ListBillingSMS10DLCRates.
+type ListBillingSMS10DLCRatesParams struct {
+	// Sort Field to sort by. Rates are ordered by item, the brand registration first and the campaign vetting last, then by entity type or use case.
+	Sort *BillingRateItemSortField `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Order Sort direction. Defaults to `asc`, which sorts alphabetically or from oldest to newest, depending on the selected sort field.
+	Order *OrderAsc `form:"order,omitempty" json:"order,omitempty"`
+
+	// Limit Maximum number of items to return per page.
+	Limit *PaginationLimit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// StartingAfter Cursor from the `next_cursor` field of a previous list response. Returns items immediately after the cursor position in the current sort order.
+	StartingAfter *StartingAfter `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+
+	// EndingBefore Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
+	EndingBefore *EndingBefore `form:"ending_before,omitempty" json:"ending_before,omitempty"`
+
+	// Item Return only the rates of this item.
+	Item *BillingSMS10DLCRateItem `form:"item,omitempty" json:"item,omitempty"`
+
+	// EntityType Return only the brand registration rate of this entity type.
+	EntityType *TCREntityType `form:"entity_type,omitempty" json:"entity_type,omitempty"`
+
+	// UseCase Return only the campaign rate of this use case.
+	UseCase *TCRCampaignUseCase `form:"use_case,omitempty" json:"use_case,omitempty"`
+
+	// Currency The currency of the rates when the request carries no credential, `USD` when left out. With a credential the rates are in the organization's billing currency, and a different `currency` returns `422`.
+	Currency *CurrencyCode `form:"currency,omitempty" json:"currency,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// ListBillingSMSInboundRatesParams defines parameters for ListBillingSMSInboundRates.
+type ListBillingSMSInboundRatesParams struct {
+	// Sort Field to sort by. Rates are ordered by country, then network and receiving number type.
+	Sort *BillingRateCountrySortField `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Order Sort direction. Defaults to `asc`, which sorts alphabetically or from oldest to newest, depending on the selected sort field.
+	Order *OrderAsc `form:"order,omitempty" json:"order,omitempty"`
+
+	// Limit Maximum number of items to return per page.
+	Limit *PaginationLimit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// StartingAfter Cursor from the `next_cursor` field of a previous list response. Returns items immediately after the cursor position in the current sort order.
+	StartingAfter *StartingAfter `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+
+	// EndingBefore Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
+	EndingBefore *EndingBefore `form:"ending_before,omitempty" json:"ending_before,omitempty"`
+
+	// CountryCode Return only rates for receiving numbers in this country.
+	CountryCode *CountryCode `form:"country_code,omitempty" json:"country_code,omitempty"`
+
+	// SenderType Return the rates that apply to receiving numbers of this type: the rates specific to it, and the rates with a `null` sender type, which apply wherever the type has no rate of its own. `alphanumeric` is rejected: such a sender cannot receive messages.
+	SenderType *SMSSenderType `form:"sender_type,omitempty" json:"sender_type,omitempty"`
+
+	// Currency The currency of the rates when the request carries no credential, `USD` when left out. With a credential the rates are in the organization's billing currency, and a different `currency` returns `422`.
+	Currency *CurrencyCode `form:"currency,omitempty" json:"currency,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// ListBillingSMSOutboundRatesParams defines parameters for ListBillingSMSOutboundRates.
+type ListBillingSMSOutboundRatesParams struct {
+	// Sort Field to sort by. Rates are ordered by destination country, then sender type, category and network.
+	Sort *BillingRateCountrySortField `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Order Sort direction. Defaults to `asc`, which sorts alphabetically or from oldest to newest, depending on the selected sort field.
+	Order *OrderAsc `form:"order,omitempty" json:"order,omitempty"`
+
+	// Limit Maximum number of items to return per page.
+	Limit *PaginationLimit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// StartingAfter Cursor from the `next_cursor` field of a previous list response. Returns items immediately after the cursor position in the current sort order.
+	StartingAfter *StartingAfter `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+
+	// EndingBefore Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
+	EndingBefore *EndingBefore `form:"ending_before,omitempty" json:"ending_before,omitempty"`
+
+	// CountryCode Return only rates for this destination country.
+	CountryCode *CountryCode `form:"country_code,omitempty" json:"country_code,omitempty"`
+
+	// SenderType Return only rates for this sender type.
+	SenderType *SMSSenderType `form:"sender_type,omitempty" json:"sender_type,omitempty"`
+
+	// Category Return the rates that apply to this message category: the rates specific to it, and the rates with a `null` category, which apply wherever the category has no rate of its own.
+	Category *SMSMessageCategory `form:"category,omitempty" json:"category,omitempty"`
+
+	// Currency The currency of the rates when the request carries no credential, `USD` when left out. With a credential the rates are in the organization's billing currency, and a different `currency` returns `422`.
+	Currency *CurrencyCode `form:"currency,omitempty" json:"currency,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// ListBillingSMSSenderRatesParams defines parameters for ListBillingSMSSenderRates.
+type ListBillingSMSSenderRatesParams struct {
+	// Sort Field to sort by. Rates are ordered by destination country, then sender type.
+	Sort *BillingRateCountrySortField `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Order Sort direction. Defaults to `asc`, which sorts alphabetically or from oldest to newest, depending on the selected sort field.
+	Order *OrderAsc `form:"order,omitempty" json:"order,omitempty"`
+
+	// Limit Maximum number of items to return per page.
+	Limit *PaginationLimit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// StartingAfter Cursor from the `next_cursor` field of a previous list response. Returns items immediately after the cursor position in the current sort order.
+	StartingAfter *StartingAfter `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+
+	// EndingBefore Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
+	EndingBefore *EndingBefore `form:"ending_before,omitempty" json:"ending_before,omitempty"`
+
+	// CountryCode Return only rates for senders registered for this destination country.
+	CountryCode *CountryCode `form:"country_code,omitempty" json:"country_code,omitempty"`
+
+	// SenderType Return the rates that apply to this sender type: the rates specific to it, and the rates with a `null` sender type.
+	SenderType *SMSSenderType `form:"sender_type,omitempty" json:"sender_type,omitempty"`
+
+	// Currency The currency of the rates when the request carries no credential, `USD` when left out. With a credential the rates are in the organization's billing currency, and a different `currency` returns `422`.
+	Currency *CurrencyCode `form:"currency,omitempty" json:"currency,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// ListBillingVoiceFeatureRatesParams defines parameters for ListBillingVoiceFeatureRates.
+type ListBillingVoiceFeatureRatesParams struct {
+	// Sort Field to sort by. Rates are ordered by item, in the order call handling, recording, transcription, text to speech.
+	Sort *BillingRateItemSortField `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Order Sort direction. Defaults to `asc`, which sorts alphabetically or from oldest to newest, depending on the selected sort field.
+	Order *OrderAsc `form:"order,omitempty" json:"order,omitempty"`
+
+	// Limit Maximum number of items to return per page.
+	Limit *PaginationLimit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// StartingAfter Cursor from the `next_cursor` field of a previous list response. Returns items immediately after the cursor position in the current sort order.
+	StartingAfter *StartingAfter `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+
+	// EndingBefore Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
+	EndingBefore *EndingBefore `form:"ending_before,omitempty" json:"ending_before,omitempty"`
+
+	// Item Return only the rate of this item.
+	Item *BillingVoiceFeature `form:"item,omitempty" json:"item,omitempty"`
+
+	// Currency The currency of the rates when the request carries no credential, `USD` when left out. With a credential the rates are in the organization's billing currency, and a different `currency` returns `422`.
+	Currency *CurrencyCode `form:"currency,omitempty" json:"currency,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// ListBillingVoiceInboundRatesParams defines parameters for ListBillingVoiceInboundRates.
+type ListBillingVoiceInboundRatesParams struct {
+	// Sort Field to sort by. Rates are ordered by country, then number type and caller line.
+	Sort *BillingRateCountrySortField `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Order Sort direction. Defaults to `asc`, which sorts alphabetically or from oldest to newest, depending on the selected sort field.
+	Order *OrderAsc `form:"order,omitempty" json:"order,omitempty"`
+
+	// Limit Maximum number of items to return per page.
+	Limit *PaginationLimit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// StartingAfter Cursor from the `next_cursor` field of a previous list response. Returns items immediately after the cursor position in the current sort order.
+	StartingAfter *StartingAfter `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+
+	// EndingBefore Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
+	EndingBefore *EndingBefore `form:"ending_before,omitempty" json:"ending_before,omitempty"`
+
+	// CountryCode Return only rates for numbers in this country.
+	CountryCode *CountryCode `form:"country_code,omitempty" json:"country_code,omitempty"`
+
+	// NumberType Return the rates that apply to numbers of this type: the rates specific to it, and the rates with a `null` number type, which apply wherever the type has no rate of its own. Only `mobile`, `local`, `national`, `toll_free` and `uifn` are accepted: a short code cannot receive calls. A `uifn` call is rated at the number's own country, `XX`, with no caller line.
+	NumberType *NumberType `form:"number_type,omitempty" json:"number_type,omitempty"`
+
+	// CallerLineType Return the rates specific to this kind of caller line, and the rates with a `null` caller line. A line-specific rate is charged only when the caller is in the receiving number's own country; every other call, and a line with no rate of its own, pays the `null` row.
+	CallerLineType *BillingVoiceCallerLineType `form:"caller_line_type,omitempty" json:"caller_line_type,omitempty"`
+
+	// Currency The currency of the rates when the request carries no credential, `USD` when left out. With a credential the rates are in the organization's billing currency, and a different `currency` returns `422`.
+	Currency *CurrencyCode `form:"currency,omitempty" json:"currency,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// ListBillingVoiceOutboundRatesParams defines parameters for ListBillingVoiceOutboundRates.
+type ListBillingVoiceOutboundRatesParams struct {
+	// Sort Field to sort by. Rates are ordered by destination country, then line type, breakout code and call zone.
+	Sort *BillingRateCountrySortField `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Order Sort direction. Defaults to `asc`, which sorts alphabetically or from oldest to newest, depending on the selected sort field.
+	Order *OrderAsc `form:"order,omitempty" json:"order,omitempty"`
+
+	// Limit Maximum number of items to return per page.
+	Limit *PaginationLimit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// StartingAfter Cursor from the `next_cursor` field of a previous list response. Returns items immediately after the cursor position in the current sort order.
+	StartingAfter *StartingAfter `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+
+	// EndingBefore Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
+	EndingBefore *EndingBefore `form:"ending_before,omitempty" json:"ending_before,omitempty"`
+
+	// CountryCode Return only rates whose `country_code` is this country. It is the country the breakout code is labelled with, the one on the prefix row a dialled number matches, which for a code that spans countries is not always the country of the number.
+	CountryCode *CountryCode `form:"country_code,omitempty" json:"country_code,omitempty"`
+
+	// LineType Return only rates for codes of this kind of line. Codes with a `null` line type are left out, so read without this filter to see them.
+	LineType *BillingVoiceDestinationType `form:"line_type,omitempty" json:"line_type,omitempty"`
+
+	// CallZone Return only rates for calls from this zone. A destination outside the European calling zone has no `eea` rate, so it has no rows under that filter.
+	CallZone *BillingVoiceCallZone `form:"call_zone,omitempty" json:"call_zone,omitempty"`
+
+	// Currency The currency of the rates when the request carries no credential, `USD` when left out. With a credential the rates are in the organization's billing currency, and a different `currency` returns `422`.
+	Currency *CurrencyCode `form:"currency,omitempty" json:"currency,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// ListBillingWhatsAppOutboundRatesParams defines parameters for ListBillingWhatsAppOutboundRates.
+type ListBillingWhatsAppOutboundRatesParams struct {
+	// Sort Field to sort by. Rates are ordered by destination country, then category.
+	Sort *BillingRateCountrySortField `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Order Sort direction. Defaults to `asc`, which sorts alphabetically or from oldest to newest, depending on the selected sort field.
+	Order *OrderAsc `form:"order,omitempty" json:"order,omitempty"`
+
+	// Limit Maximum number of items to return per page.
+	Limit *PaginationLimit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// StartingAfter Cursor from the `next_cursor` field of a previous list response. Returns items immediately after the cursor position in the current sort order.
+	StartingAfter *StartingAfter `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+
+	// EndingBefore Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
+	EndingBefore *EndingBefore `form:"ending_before,omitempty" json:"ending_before,omitempty"`
+
+	// CountryCode Return only rates for this destination country.
+	CountryCode *CountryCode `form:"country_code,omitempty" json:"country_code,omitempty"`
+
+	// Category Return only rates for this message category.
+	Category *BillingWhatsAppRateCategory `form:"category,omitempty" json:"category,omitempty"`
+
+	// Currency The currency of the rates when the request carries no credential, `USD` when left out. With a credential the rates are in the organization's billing currency, and a different `currency` returns `422`.
+	Currency *CurrencyCode `form:"currency,omitempty" json:"currency,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
 // ListComplianceAttachmentsParams defines parameters for ListComplianceAttachments.
 type ListComplianceAttachmentsParams struct {
 	// Sort Field to sort by. Defaults to `created_at`.
@@ -48268,27 +49866,6 @@ type ReleaseWorkspaceNumberParams struct {
 
 	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
 	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
-
-	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
-	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
-}
-
-// GetBillingResolvedPriceParams defines parameters for GetBillingResolvedPrice.
-type GetBillingResolvedPriceParams struct {
-	// ProductId Product ID to price. Provide exactly one of `product_id` or `product_slug`.
-	ProductId *ProductID `form:"product_id,omitempty" json:"product_id,omitempty"`
-
-	// ProductSlug Product slug to price. Provide exactly one of `product_id` or `product_slug`.
-	ProductSlug *string `form:"product_slug,omitempty" json:"product_slug,omitempty"`
-
-	// PlanId Published self-serve plan to price under in place of your current plan. Returns `404` if the plan is not an active self-serve plan. The response's `included` flag still reflects your current entitlements, not this plan.
-	PlanId *ProductID `form:"plan_id,omitempty" json:"plan_id,omitempty"`
-
-	// Dimensions Key-value pairs that refine attribute-based pricing, such as destination country or sender type. For example, `dimensions[country_code]=US`.
-	Dimensions *map[string]string `json:"dimensions,omitempty"`
-
-	// Currency Three-letter ISO currency code. Defaults to your organization's billing currency.
-	Currency *string `form:"currency,omitempty" json:"currency,omitempty"`
 
 	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
 	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
@@ -61941,6 +63518,54 @@ type ClientInterface interface {
 	// GetAudienceMembershipStatistics request
 	GetAudienceMembershipStatistics(ctx context.Context, audienceId AudienceID, params *GetAudienceMembershipStatisticsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListBillingOperatorNetworks request
+	ListBillingOperatorNetworks(ctx context.Context, params *ListBillingOperatorNetworksParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListBillingAMBRates request
+	ListBillingAMBRates(ctx context.Context, params *ListBillingAMBRatesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListBillingEmailRates request
+	ListBillingEmailRates(ctx context.Context, params *ListBillingEmailRatesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListBillingLookupEmailRates request
+	ListBillingLookupEmailRates(ctx context.Context, params *ListBillingLookupEmailRatesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListBillingLookupPhoneNumberRates request
+	ListBillingLookupPhoneNumberRates(ctx context.Context, params *ListBillingLookupPhoneNumberRatesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListBillingMMSInboundRates request
+	ListBillingMMSInboundRates(ctx context.Context, params *ListBillingMMSInboundRatesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListBillingMMSOutboundRates request
+	ListBillingMMSOutboundRates(ctx context.Context, params *ListBillingMMSOutboundRatesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListBillingNumberRates request
+	ListBillingNumberRates(ctx context.Context, params *ListBillingNumberRatesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListBillingSMS10DLCRates request
+	ListBillingSMS10DLCRates(ctx context.Context, params *ListBillingSMS10DLCRatesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListBillingSMSInboundRates request
+	ListBillingSMSInboundRates(ctx context.Context, params *ListBillingSMSInboundRatesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListBillingSMSOutboundRates request
+	ListBillingSMSOutboundRates(ctx context.Context, params *ListBillingSMSOutboundRatesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListBillingSMSSenderRates request
+	ListBillingSMSSenderRates(ctx context.Context, params *ListBillingSMSSenderRatesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListBillingVoiceFeatureRates request
+	ListBillingVoiceFeatureRates(ctx context.Context, params *ListBillingVoiceFeatureRatesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListBillingVoiceInboundRates request
+	ListBillingVoiceInboundRates(ctx context.Context, params *ListBillingVoiceInboundRatesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListBillingVoiceOutboundRates request
+	ListBillingVoiceOutboundRates(ctx context.Context, params *ListBillingVoiceOutboundRatesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListBillingWhatsAppOutboundRates request
+	ListBillingWhatsAppOutboundRates(ctx context.Context, params *ListBillingWhatsAppOutboundRatesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListComplianceAttachments request
 	ListComplianceAttachments(ctx context.Context, params *ListComplianceAttachmentsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -62736,9 +64361,6 @@ type ClientInterface interface {
 
 	// ReleaseWorkspaceNumber request
 	ReleaseWorkspaceNumber(ctx context.Context, numberId AllocatedNumberID, params *ReleaseWorkspaceNumberParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetBillingResolvedPrice request
-	GetBillingResolvedPrice(ctx context.Context, params *GetBillingResolvedPriceParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListBillingWallets request
 	ListBillingWallets(ctx context.Context, params *ListBillingWalletsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -64633,6 +66255,198 @@ func (c *Client) GetAudienceMembership(ctx context.Context, audienceId AudienceI
 
 func (c *Client) GetAudienceMembershipStatistics(ctx context.Context, audienceId AudienceID, params *GetAudienceMembershipStatisticsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetAudienceMembershipStatisticsRequest(c.Server, audienceId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListBillingOperatorNetworks(ctx context.Context, params *ListBillingOperatorNetworksParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListBillingOperatorNetworksRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListBillingAMBRates(ctx context.Context, params *ListBillingAMBRatesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListBillingAMBRatesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListBillingEmailRates(ctx context.Context, params *ListBillingEmailRatesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListBillingEmailRatesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListBillingLookupEmailRates(ctx context.Context, params *ListBillingLookupEmailRatesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListBillingLookupEmailRatesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListBillingLookupPhoneNumberRates(ctx context.Context, params *ListBillingLookupPhoneNumberRatesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListBillingLookupPhoneNumberRatesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListBillingMMSInboundRates(ctx context.Context, params *ListBillingMMSInboundRatesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListBillingMMSInboundRatesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListBillingMMSOutboundRates(ctx context.Context, params *ListBillingMMSOutboundRatesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListBillingMMSOutboundRatesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListBillingNumberRates(ctx context.Context, params *ListBillingNumberRatesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListBillingNumberRatesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListBillingSMS10DLCRates(ctx context.Context, params *ListBillingSMS10DLCRatesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListBillingSMS10DLCRatesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListBillingSMSInboundRates(ctx context.Context, params *ListBillingSMSInboundRatesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListBillingSMSInboundRatesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListBillingSMSOutboundRates(ctx context.Context, params *ListBillingSMSOutboundRatesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListBillingSMSOutboundRatesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListBillingSMSSenderRates(ctx context.Context, params *ListBillingSMSSenderRatesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListBillingSMSSenderRatesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListBillingVoiceFeatureRates(ctx context.Context, params *ListBillingVoiceFeatureRatesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListBillingVoiceFeatureRatesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListBillingVoiceInboundRates(ctx context.Context, params *ListBillingVoiceInboundRatesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListBillingVoiceInboundRatesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListBillingVoiceOutboundRates(ctx context.Context, params *ListBillingVoiceOutboundRatesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListBillingVoiceOutboundRatesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListBillingWhatsAppOutboundRates(ctx context.Context, params *ListBillingWhatsAppOutboundRatesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListBillingWhatsAppOutboundRatesRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -68065,18 +69879,6 @@ func (c *Client) UpdateWorkspaceNumber(ctx context.Context, numberId AllocatedNu
 
 func (c *Client) ReleaseWorkspaceNumber(ctx context.Context, numberId AllocatedNumberID, params *ReleaseWorkspaceNumberParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewReleaseWorkspaceNumberRequest(c.Server, numberId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) GetBillingResolvedPrice(ctx context.Context, params *GetBillingResolvedPriceParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetBillingResolvedPriceRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -79032,6 +80834,2519 @@ func NewGetAudienceMembershipStatisticsRequest(server string, audienceId Audienc
 		if params.To != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "to", *params.To, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListBillingOperatorNetworksRequest generates requests for ListBillingOperatorNetworks
+func NewListBillingOperatorNetworksRequest(server string, params *ListBillingOperatorNetworksParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/billing/operator-networks")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListBillingAMBRatesRequest generates requests for ListBillingAMBRates
+func NewListBillingAMBRatesRequest(server string, params *ListBillingAMBRatesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/billing/rates/amb")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Order != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "order", *params.Order, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StartingAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "starting_after", *params.StartingAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndingBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ending_before", *params.EndingBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Item != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "item", *params.Item, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Currency != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "currency", *params.Currency, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListBillingEmailRatesRequest generates requests for ListBillingEmailRates
+func NewListBillingEmailRatesRequest(server string, params *ListBillingEmailRatesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/billing/rates/email")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Order != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "order", *params.Order, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StartingAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "starting_after", *params.StartingAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndingBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ending_before", *params.EndingBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Item != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "item", *params.Item, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Currency != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "currency", *params.Currency, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListBillingLookupEmailRatesRequest generates requests for ListBillingLookupEmailRates
+func NewListBillingLookupEmailRatesRequest(server string, params *ListBillingLookupEmailRatesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/billing/rates/lookup-email")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Order != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "order", *params.Order, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StartingAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "starting_after", *params.StartingAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndingBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ending_before", *params.EndingBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Currency != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "currency", *params.Currency, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListBillingLookupPhoneNumberRatesRequest generates requests for ListBillingLookupPhoneNumberRates
+func NewListBillingLookupPhoneNumberRatesRequest(server string, params *ListBillingLookupPhoneNumberRatesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/billing/rates/lookup-phone-number")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Order != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "order", *params.Order, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StartingAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "starting_after", *params.StartingAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndingBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ending_before", *params.EndingBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CountryCode != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "country_code", *params.CountryCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Item != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "item", *params.Item, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Currency != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "currency", *params.Currency, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListBillingMMSInboundRatesRequest generates requests for ListBillingMMSInboundRates
+func NewListBillingMMSInboundRatesRequest(server string, params *ListBillingMMSInboundRatesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/billing/rates/mms-inbound")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Order != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "order", *params.Order, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StartingAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "starting_after", *params.StartingAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndingBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ending_before", *params.EndingBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CountryCode != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "country_code", *params.CountryCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SenderType != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sender_type", *params.SenderType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Currency != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "currency", *params.Currency, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListBillingMMSOutboundRatesRequest generates requests for ListBillingMMSOutboundRates
+func NewListBillingMMSOutboundRatesRequest(server string, params *ListBillingMMSOutboundRatesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/billing/rates/mms-outbound")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Order != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "order", *params.Order, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StartingAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "starting_after", *params.StartingAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndingBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ending_before", *params.EndingBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CountryCode != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "country_code", *params.CountryCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SenderType != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sender_type", *params.SenderType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Category != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "category", *params.Category, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Currency != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "currency", *params.Currency, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListBillingNumberRatesRequest generates requests for ListBillingNumberRates
+func NewListBillingNumberRatesRequest(server string, params *ListBillingNumberRatesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/billing/rates/numbers")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Order != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "order", *params.Order, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StartingAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "starting_after", *params.StartingAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndingBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ending_before", *params.EndingBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CountryCode != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "country_code", *params.CountryCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.NumberType != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "number_type", *params.NumberType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Currency != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "currency", *params.Currency, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListBillingSMS10DLCRatesRequest generates requests for ListBillingSMS10DLCRates
+func NewListBillingSMS10DLCRatesRequest(server string, params *ListBillingSMS10DLCRatesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/billing/rates/sms-10dlc")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Order != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "order", *params.Order, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StartingAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "starting_after", *params.StartingAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndingBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ending_before", *params.EndingBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Item != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "item", *params.Item, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EntityType != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "entity_type", *params.EntityType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.UseCase != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "use_case", *params.UseCase, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Currency != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "currency", *params.Currency, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListBillingSMSInboundRatesRequest generates requests for ListBillingSMSInboundRates
+func NewListBillingSMSInboundRatesRequest(server string, params *ListBillingSMSInboundRatesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/billing/rates/sms-inbound")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Order != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "order", *params.Order, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StartingAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "starting_after", *params.StartingAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndingBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ending_before", *params.EndingBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CountryCode != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "country_code", *params.CountryCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SenderType != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sender_type", *params.SenderType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Currency != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "currency", *params.Currency, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListBillingSMSOutboundRatesRequest generates requests for ListBillingSMSOutboundRates
+func NewListBillingSMSOutboundRatesRequest(server string, params *ListBillingSMSOutboundRatesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/billing/rates/sms-outbound")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Order != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "order", *params.Order, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StartingAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "starting_after", *params.StartingAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndingBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ending_before", *params.EndingBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CountryCode != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "country_code", *params.CountryCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SenderType != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sender_type", *params.SenderType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Category != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "category", *params.Category, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Currency != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "currency", *params.Currency, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListBillingSMSSenderRatesRequest generates requests for ListBillingSMSSenderRates
+func NewListBillingSMSSenderRatesRequest(server string, params *ListBillingSMSSenderRatesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/billing/rates/sms-senders")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Order != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "order", *params.Order, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StartingAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "starting_after", *params.StartingAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndingBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ending_before", *params.EndingBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CountryCode != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "country_code", *params.CountryCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SenderType != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sender_type", *params.SenderType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Currency != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "currency", *params.Currency, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListBillingVoiceFeatureRatesRequest generates requests for ListBillingVoiceFeatureRates
+func NewListBillingVoiceFeatureRatesRequest(server string, params *ListBillingVoiceFeatureRatesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/billing/rates/voice-features")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Order != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "order", *params.Order, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StartingAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "starting_after", *params.StartingAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndingBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ending_before", *params.EndingBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Item != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "item", *params.Item, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Currency != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "currency", *params.Currency, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListBillingVoiceInboundRatesRequest generates requests for ListBillingVoiceInboundRates
+func NewListBillingVoiceInboundRatesRequest(server string, params *ListBillingVoiceInboundRatesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/billing/rates/voice-inbound")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Order != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "order", *params.Order, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StartingAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "starting_after", *params.StartingAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndingBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ending_before", *params.EndingBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CountryCode != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "country_code", *params.CountryCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.NumberType != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "number_type", *params.NumberType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CallerLineType != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "caller_line_type", *params.CallerLineType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Currency != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "currency", *params.Currency, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListBillingVoiceOutboundRatesRequest generates requests for ListBillingVoiceOutboundRates
+func NewListBillingVoiceOutboundRatesRequest(server string, params *ListBillingVoiceOutboundRatesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/billing/rates/voice-outbound")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Order != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "order", *params.Order, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StartingAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "starting_after", *params.StartingAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndingBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ending_before", *params.EndingBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CountryCode != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "country_code", *params.CountryCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.LineType != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "line_type", *params.LineType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CallZone != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "call_zone", *params.CallZone, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Currency != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "currency", *params.Currency, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListBillingWhatsAppOutboundRatesRequest generates requests for ListBillingWhatsAppOutboundRates
+func NewListBillingWhatsAppOutboundRatesRequest(server string, params *ListBillingWhatsAppOutboundRatesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/billing/rates/whatsapp-outbound")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Order != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "order", *params.Order, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StartingAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "starting_after", *params.StartingAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndingBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ending_before", *params.EndingBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CountryCode != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "country_code", *params.CountryCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Category != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "category", *params.Category, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Currency != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "currency", *params.Currency, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -100691,123 +105006,6 @@ func NewReleaseWorkspaceNumberRequest(server string, numberId AllocatedNumberID,
 	return req, nil
 }
 
-// NewGetBillingResolvedPriceRequest generates requests for GetBillingResolvedPrice
-func NewGetBillingResolvedPriceRequest(server string, params *GetBillingResolvedPriceParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/organization/billing/prices/resolve")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.ProductId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "product_id", *params.ProductId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.ProductSlug != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "product_slug", *params.ProductSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.PlanId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "plan_id", *params.PlanId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Dimensions != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("deepObject", true, "dimensions", *params.Dimensions, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "object", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Currency != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "currency", *params.Currency, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-
-		if params.XOrganizationId != nil {
-			var headerParam0 string
-
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Organization-Id", headerParam0)
-		}
-
-	}
-
-	return req, nil
-}
-
 // NewListBillingWalletsRequest generates requests for ListBillingWallets
 func NewListBillingWalletsRequest(server string, params *ListBillingWalletsParams) (*http.Request, error) {
 	var err error
@@ -119776,6 +123974,54 @@ type ClientWithResponsesInterface interface {
 	// GetAudienceMembershipStatisticsWithResponse request
 	GetAudienceMembershipStatisticsWithResponse(ctx context.Context, audienceId AudienceID, params *GetAudienceMembershipStatisticsParams, reqEditors ...RequestEditorFn) (*GetAudienceMembershipStatisticsResponse, error)
 
+	// ListBillingOperatorNetworksWithResponse request
+	ListBillingOperatorNetworksWithResponse(ctx context.Context, params *ListBillingOperatorNetworksParams, reqEditors ...RequestEditorFn) (*ListBillingOperatorNetworksResponse, error)
+
+	// ListBillingAMBRatesWithResponse request
+	ListBillingAMBRatesWithResponse(ctx context.Context, params *ListBillingAMBRatesParams, reqEditors ...RequestEditorFn) (*ListBillingAMBRatesResponse, error)
+
+	// ListBillingEmailRatesWithResponse request
+	ListBillingEmailRatesWithResponse(ctx context.Context, params *ListBillingEmailRatesParams, reqEditors ...RequestEditorFn) (*ListBillingEmailRatesResponse, error)
+
+	// ListBillingLookupEmailRatesWithResponse request
+	ListBillingLookupEmailRatesWithResponse(ctx context.Context, params *ListBillingLookupEmailRatesParams, reqEditors ...RequestEditorFn) (*ListBillingLookupEmailRatesResponse, error)
+
+	// ListBillingLookupPhoneNumberRatesWithResponse request
+	ListBillingLookupPhoneNumberRatesWithResponse(ctx context.Context, params *ListBillingLookupPhoneNumberRatesParams, reqEditors ...RequestEditorFn) (*ListBillingLookupPhoneNumberRatesResponse, error)
+
+	// ListBillingMMSInboundRatesWithResponse request
+	ListBillingMMSInboundRatesWithResponse(ctx context.Context, params *ListBillingMMSInboundRatesParams, reqEditors ...RequestEditorFn) (*ListBillingMMSInboundRatesResponse, error)
+
+	// ListBillingMMSOutboundRatesWithResponse request
+	ListBillingMMSOutboundRatesWithResponse(ctx context.Context, params *ListBillingMMSOutboundRatesParams, reqEditors ...RequestEditorFn) (*ListBillingMMSOutboundRatesResponse, error)
+
+	// ListBillingNumberRatesWithResponse request
+	ListBillingNumberRatesWithResponse(ctx context.Context, params *ListBillingNumberRatesParams, reqEditors ...RequestEditorFn) (*ListBillingNumberRatesResponse, error)
+
+	// ListBillingSMS10DLCRatesWithResponse request
+	ListBillingSMS10DLCRatesWithResponse(ctx context.Context, params *ListBillingSMS10DLCRatesParams, reqEditors ...RequestEditorFn) (*ListBillingSMS10DLCRatesResponse, error)
+
+	// ListBillingSMSInboundRatesWithResponse request
+	ListBillingSMSInboundRatesWithResponse(ctx context.Context, params *ListBillingSMSInboundRatesParams, reqEditors ...RequestEditorFn) (*ListBillingSMSInboundRatesResponse, error)
+
+	// ListBillingSMSOutboundRatesWithResponse request
+	ListBillingSMSOutboundRatesWithResponse(ctx context.Context, params *ListBillingSMSOutboundRatesParams, reqEditors ...RequestEditorFn) (*ListBillingSMSOutboundRatesResponse, error)
+
+	// ListBillingSMSSenderRatesWithResponse request
+	ListBillingSMSSenderRatesWithResponse(ctx context.Context, params *ListBillingSMSSenderRatesParams, reqEditors ...RequestEditorFn) (*ListBillingSMSSenderRatesResponse, error)
+
+	// ListBillingVoiceFeatureRatesWithResponse request
+	ListBillingVoiceFeatureRatesWithResponse(ctx context.Context, params *ListBillingVoiceFeatureRatesParams, reqEditors ...RequestEditorFn) (*ListBillingVoiceFeatureRatesResponse, error)
+
+	// ListBillingVoiceInboundRatesWithResponse request
+	ListBillingVoiceInboundRatesWithResponse(ctx context.Context, params *ListBillingVoiceInboundRatesParams, reqEditors ...RequestEditorFn) (*ListBillingVoiceInboundRatesResponse, error)
+
+	// ListBillingVoiceOutboundRatesWithResponse request
+	ListBillingVoiceOutboundRatesWithResponse(ctx context.Context, params *ListBillingVoiceOutboundRatesParams, reqEditors ...RequestEditorFn) (*ListBillingVoiceOutboundRatesResponse, error)
+
+	// ListBillingWhatsAppOutboundRatesWithResponse request
+	ListBillingWhatsAppOutboundRatesWithResponse(ctx context.Context, params *ListBillingWhatsAppOutboundRatesParams, reqEditors ...RequestEditorFn) (*ListBillingWhatsAppOutboundRatesResponse, error)
+
 	// ListComplianceAttachmentsWithResponse request
 	ListComplianceAttachmentsWithResponse(ctx context.Context, params *ListComplianceAttachmentsParams, reqEditors ...RequestEditorFn) (*ListComplianceAttachmentsResponse, error)
 
@@ -120572,9 +124818,6 @@ type ClientWithResponsesInterface interface {
 	// ReleaseWorkspaceNumberWithResponse request
 	ReleaseWorkspaceNumberWithResponse(ctx context.Context, numberId AllocatedNumberID, params *ReleaseWorkspaceNumberParams, reqEditors ...RequestEditorFn) (*ReleaseWorkspaceNumberResponse, error)
 
-	// GetBillingResolvedPriceWithResponse request
-	GetBillingResolvedPriceWithResponse(ctx context.Context, params *GetBillingResolvedPriceParams, reqEditors ...RequestEditorFn) (*GetBillingResolvedPriceResponse, error)
-
 	// ListBillingWalletsWithResponse request
 	ListBillingWalletsWithResponse(ctx context.Context, params *ListBillingWalletsParams, reqEditors ...RequestEditorFn) (*ListBillingWalletsResponse, error)
 
@@ -121277,6 +125520,7 @@ type ListAMBBusinessAccountsResponse struct {
 	JSON422      *Unprocessable
 	JSON429      *RateLimited
 	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
 }
 
 // Status returns HTTPResponse.Status
@@ -121391,6 +125635,7 @@ type GetAMBBusinessAccountResponse struct {
 	JSON422      *Unprocessable
 	JSON429      *RateLimited
 	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
 }
 
 // Status returns HTTPResponse.Status
@@ -121467,6 +125712,7 @@ type GetAMBChannelSettingsResponse struct {
 	JSON422      *Unprocessable
 	JSON429      *RateLimited
 	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
 }
 
 // Status returns HTTPResponse.Status
@@ -121543,6 +125789,7 @@ type ListAMBBusinessAccountEventsResponse struct {
 	JSON422      *Unprocessable
 	JSON429      *RateLimited
 	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
 }
 
 // Status returns HTTPResponse.Status
@@ -121619,6 +125866,7 @@ type ListAMBBusinessAccountSubmissionsResponse struct {
 	JSON422      *Unprocessable
 	JSON429      *RateLimited
 	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
 }
 
 // Status returns HTTPResponse.Status
@@ -121695,6 +125943,7 @@ type ListAMBConversationsResponse struct {
 	JSON422      *Unprocessable
 	JSON429      *RateLimited
 	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
 }
 
 // Status returns HTTPResponse.Status
@@ -121732,6 +125981,7 @@ type GetAMBConversationResponse struct {
 	JSON422      *Unprocessable
 	JSON429      *RateLimited
 	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
 }
 
 // Status returns HTTPResponse.Status
@@ -121848,6 +126098,7 @@ type GetAMBAuthenticationResponse struct {
 	JSON422      *Unprocessable
 	JSON429      *RateLimited
 	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
 }
 
 // Status returns HTTPResponse.Status
@@ -122114,6 +126365,7 @@ type ListAMBRoutingRulesResponse struct {
 	JSON422      *Unprocessable
 	JSON429      *RateLimited
 	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
 }
 
 // Status returns HTTPResponse.Status
@@ -122228,6 +126480,7 @@ type GetAMBRoutingRuleResponse struct {
 	JSON422      *Unprocessable
 	JSON429      *RateLimited
 	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
 }
 
 // Status returns HTTPResponse.Status
@@ -122988,6 +127241,7 @@ type ListAMBSuppressionsResponse struct {
 	JSON422      *Unprocessable
 	JSON429      *RateLimited
 	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
 }
 
 // Status returns HTTPResponse.Status
@@ -123103,6 +127357,7 @@ type GetAMBSuppressionResponse struct {
 	JSON422      *Unprocessable
 	JSON429      *RateLimited
 	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
 }
 
 // Status returns HTTPResponse.Status
@@ -123140,6 +127395,7 @@ type ListAMBTemplatesResponse struct {
 	JSON422      *Unprocessable
 	JSON429      *RateLimited
 	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
 }
 
 // Status returns HTTPResponse.Status
@@ -123177,6 +127433,7 @@ type GetAMBTemplateResponse struct {
 	JSON422      *Unprocessable
 	JSON429      *RateLimited
 	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
 }
 
 // Status returns HTTPResponse.Status
@@ -123214,6 +127471,7 @@ type ListAMBTemplateVersionsResponse struct {
 	JSON422      *Unprocessable
 	JSON429      *RateLimited
 	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
 }
 
 // Status returns HTTPResponse.Status
@@ -123251,6 +127509,7 @@ type GetAMBTemplateVersionResponse struct {
 	JSON422      *Unprocessable
 	JSON429      *RateLimited
 	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
 }
 
 // Status returns HTTPResponse.Status
@@ -123288,6 +127547,7 @@ type ListAMBTemplateVersionLanguagesResponse struct {
 	JSON422      *Unprocessable
 	JSON429      *RateLimited
 	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
 }
 
 // Status returns HTTPResponse.Status
@@ -123325,6 +127585,7 @@ type GetAMBTemplateVersionLanguageResponse struct {
 	JSON422      *Unprocessable
 	JSON429      *RateLimited
 	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
 }
 
 // Status returns HTTPResponse.Status
@@ -124386,6 +128647,628 @@ func (r GetAudienceMembershipStatisticsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetAudienceMembershipStatisticsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListBillingOperatorNetworksResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *BillingOperatorNetworkList
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+}
+
+// Status returns HTTPResponse.Status
+func (r ListBillingOperatorNetworksResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListBillingOperatorNetworksResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListBillingOperatorNetworksResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListBillingAMBRatesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *BillingAMBRateList
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON412      *PreconditionFailed
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r ListBillingAMBRatesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListBillingAMBRatesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListBillingAMBRatesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListBillingEmailRatesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *BillingEmailRateList
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON412      *PreconditionFailed
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r ListBillingEmailRatesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListBillingEmailRatesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListBillingEmailRatesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListBillingLookupEmailRatesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *BillingLookupEmailRateList
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON412      *PreconditionFailed
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r ListBillingLookupEmailRatesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListBillingLookupEmailRatesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListBillingLookupEmailRatesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListBillingLookupPhoneNumberRatesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *BillingLookupPhoneNumberRateList
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON412      *PreconditionFailed
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r ListBillingLookupPhoneNumberRatesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListBillingLookupPhoneNumberRatesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListBillingLookupPhoneNumberRatesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListBillingMMSInboundRatesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *BillingMMSInboundRateList
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON412      *PreconditionFailed
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r ListBillingMMSInboundRatesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListBillingMMSInboundRatesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListBillingMMSInboundRatesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListBillingMMSOutboundRatesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *BillingMMSOutboundRateList
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON412      *PreconditionFailed
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r ListBillingMMSOutboundRatesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListBillingMMSOutboundRatesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListBillingMMSOutboundRatesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListBillingNumberRatesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *BillingNumberRateList
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON412      *PreconditionFailed
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r ListBillingNumberRatesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListBillingNumberRatesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListBillingNumberRatesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListBillingSMS10DLCRatesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *BillingSMS10DLCRateList
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON412      *PreconditionFailed
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r ListBillingSMS10DLCRatesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListBillingSMS10DLCRatesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListBillingSMS10DLCRatesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListBillingSMSInboundRatesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *BillingSMSInboundRateList
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON412      *PreconditionFailed
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r ListBillingSMSInboundRatesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListBillingSMSInboundRatesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListBillingSMSInboundRatesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListBillingSMSOutboundRatesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *BillingSMSOutboundRateList
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON412      *PreconditionFailed
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r ListBillingSMSOutboundRatesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListBillingSMSOutboundRatesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListBillingSMSOutboundRatesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListBillingSMSSenderRatesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *BillingSMSSenderRateList
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON412      *PreconditionFailed
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r ListBillingSMSSenderRatesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListBillingSMSSenderRatesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListBillingSMSSenderRatesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListBillingVoiceFeatureRatesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *BillingVoiceFeatureRateList
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON412      *PreconditionFailed
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r ListBillingVoiceFeatureRatesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListBillingVoiceFeatureRatesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListBillingVoiceFeatureRatesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListBillingVoiceInboundRatesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *BillingVoiceInboundRateList
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON412      *PreconditionFailed
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r ListBillingVoiceInboundRatesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListBillingVoiceInboundRatesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListBillingVoiceInboundRatesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListBillingVoiceOutboundRatesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *BillingVoiceOutboundRateList
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON412      *PreconditionFailed
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r ListBillingVoiceOutboundRatesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListBillingVoiceOutboundRatesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListBillingVoiceOutboundRatesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListBillingWhatsAppOutboundRatesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *BillingWhatsAppOutboundRateList
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON412      *PreconditionFailed
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r ListBillingWhatsAppOutboundRatesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListBillingWhatsAppOutboundRatesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListBillingWhatsAppOutboundRatesResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -132973,43 +137856,6 @@ func (r ReleaseWorkspaceNumberResponse) ContentType() string {
 	return ""
 }
 
-type GetBillingResolvedPriceResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	JSON200      *BillingResolvedPrice
-	JSON400      *BadRequest
-	JSON401      *Unauthorized
-	JSON403      *Forbidden
-	JSON404      *NotFound
-	JSON422      *Unprocessable
-	JSON429      *RateLimited
-	JSON500      *InternalError
-}
-
-// Status returns HTTPResponse.Status
-func (r GetBillingResolvedPriceResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetBillingResolvedPriceResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetBillingResolvedPriceResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 type ListBillingWalletsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -141272,6 +146118,150 @@ func (c *ClientWithResponses) GetAudienceMembershipStatisticsWithResponse(ctx co
 	return ParseGetAudienceMembershipStatisticsResponse(rsp)
 }
 
+// ListBillingOperatorNetworksWithResponse request returning *ListBillingOperatorNetworksResponse
+func (c *ClientWithResponses) ListBillingOperatorNetworksWithResponse(ctx context.Context, params *ListBillingOperatorNetworksParams, reqEditors ...RequestEditorFn) (*ListBillingOperatorNetworksResponse, error) {
+	rsp, err := c.ListBillingOperatorNetworks(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListBillingOperatorNetworksResponse(rsp)
+}
+
+// ListBillingAMBRatesWithResponse request returning *ListBillingAMBRatesResponse
+func (c *ClientWithResponses) ListBillingAMBRatesWithResponse(ctx context.Context, params *ListBillingAMBRatesParams, reqEditors ...RequestEditorFn) (*ListBillingAMBRatesResponse, error) {
+	rsp, err := c.ListBillingAMBRates(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListBillingAMBRatesResponse(rsp)
+}
+
+// ListBillingEmailRatesWithResponse request returning *ListBillingEmailRatesResponse
+func (c *ClientWithResponses) ListBillingEmailRatesWithResponse(ctx context.Context, params *ListBillingEmailRatesParams, reqEditors ...RequestEditorFn) (*ListBillingEmailRatesResponse, error) {
+	rsp, err := c.ListBillingEmailRates(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListBillingEmailRatesResponse(rsp)
+}
+
+// ListBillingLookupEmailRatesWithResponse request returning *ListBillingLookupEmailRatesResponse
+func (c *ClientWithResponses) ListBillingLookupEmailRatesWithResponse(ctx context.Context, params *ListBillingLookupEmailRatesParams, reqEditors ...RequestEditorFn) (*ListBillingLookupEmailRatesResponse, error) {
+	rsp, err := c.ListBillingLookupEmailRates(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListBillingLookupEmailRatesResponse(rsp)
+}
+
+// ListBillingLookupPhoneNumberRatesWithResponse request returning *ListBillingLookupPhoneNumberRatesResponse
+func (c *ClientWithResponses) ListBillingLookupPhoneNumberRatesWithResponse(ctx context.Context, params *ListBillingLookupPhoneNumberRatesParams, reqEditors ...RequestEditorFn) (*ListBillingLookupPhoneNumberRatesResponse, error) {
+	rsp, err := c.ListBillingLookupPhoneNumberRates(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListBillingLookupPhoneNumberRatesResponse(rsp)
+}
+
+// ListBillingMMSInboundRatesWithResponse request returning *ListBillingMMSInboundRatesResponse
+func (c *ClientWithResponses) ListBillingMMSInboundRatesWithResponse(ctx context.Context, params *ListBillingMMSInboundRatesParams, reqEditors ...RequestEditorFn) (*ListBillingMMSInboundRatesResponse, error) {
+	rsp, err := c.ListBillingMMSInboundRates(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListBillingMMSInboundRatesResponse(rsp)
+}
+
+// ListBillingMMSOutboundRatesWithResponse request returning *ListBillingMMSOutboundRatesResponse
+func (c *ClientWithResponses) ListBillingMMSOutboundRatesWithResponse(ctx context.Context, params *ListBillingMMSOutboundRatesParams, reqEditors ...RequestEditorFn) (*ListBillingMMSOutboundRatesResponse, error) {
+	rsp, err := c.ListBillingMMSOutboundRates(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListBillingMMSOutboundRatesResponse(rsp)
+}
+
+// ListBillingNumberRatesWithResponse request returning *ListBillingNumberRatesResponse
+func (c *ClientWithResponses) ListBillingNumberRatesWithResponse(ctx context.Context, params *ListBillingNumberRatesParams, reqEditors ...RequestEditorFn) (*ListBillingNumberRatesResponse, error) {
+	rsp, err := c.ListBillingNumberRates(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListBillingNumberRatesResponse(rsp)
+}
+
+// ListBillingSMS10DLCRatesWithResponse request returning *ListBillingSMS10DLCRatesResponse
+func (c *ClientWithResponses) ListBillingSMS10DLCRatesWithResponse(ctx context.Context, params *ListBillingSMS10DLCRatesParams, reqEditors ...RequestEditorFn) (*ListBillingSMS10DLCRatesResponse, error) {
+	rsp, err := c.ListBillingSMS10DLCRates(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListBillingSMS10DLCRatesResponse(rsp)
+}
+
+// ListBillingSMSInboundRatesWithResponse request returning *ListBillingSMSInboundRatesResponse
+func (c *ClientWithResponses) ListBillingSMSInboundRatesWithResponse(ctx context.Context, params *ListBillingSMSInboundRatesParams, reqEditors ...RequestEditorFn) (*ListBillingSMSInboundRatesResponse, error) {
+	rsp, err := c.ListBillingSMSInboundRates(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListBillingSMSInboundRatesResponse(rsp)
+}
+
+// ListBillingSMSOutboundRatesWithResponse request returning *ListBillingSMSOutboundRatesResponse
+func (c *ClientWithResponses) ListBillingSMSOutboundRatesWithResponse(ctx context.Context, params *ListBillingSMSOutboundRatesParams, reqEditors ...RequestEditorFn) (*ListBillingSMSOutboundRatesResponse, error) {
+	rsp, err := c.ListBillingSMSOutboundRates(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListBillingSMSOutboundRatesResponse(rsp)
+}
+
+// ListBillingSMSSenderRatesWithResponse request returning *ListBillingSMSSenderRatesResponse
+func (c *ClientWithResponses) ListBillingSMSSenderRatesWithResponse(ctx context.Context, params *ListBillingSMSSenderRatesParams, reqEditors ...RequestEditorFn) (*ListBillingSMSSenderRatesResponse, error) {
+	rsp, err := c.ListBillingSMSSenderRates(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListBillingSMSSenderRatesResponse(rsp)
+}
+
+// ListBillingVoiceFeatureRatesWithResponse request returning *ListBillingVoiceFeatureRatesResponse
+func (c *ClientWithResponses) ListBillingVoiceFeatureRatesWithResponse(ctx context.Context, params *ListBillingVoiceFeatureRatesParams, reqEditors ...RequestEditorFn) (*ListBillingVoiceFeatureRatesResponse, error) {
+	rsp, err := c.ListBillingVoiceFeatureRates(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListBillingVoiceFeatureRatesResponse(rsp)
+}
+
+// ListBillingVoiceInboundRatesWithResponse request returning *ListBillingVoiceInboundRatesResponse
+func (c *ClientWithResponses) ListBillingVoiceInboundRatesWithResponse(ctx context.Context, params *ListBillingVoiceInboundRatesParams, reqEditors ...RequestEditorFn) (*ListBillingVoiceInboundRatesResponse, error) {
+	rsp, err := c.ListBillingVoiceInboundRates(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListBillingVoiceInboundRatesResponse(rsp)
+}
+
+// ListBillingVoiceOutboundRatesWithResponse request returning *ListBillingVoiceOutboundRatesResponse
+func (c *ClientWithResponses) ListBillingVoiceOutboundRatesWithResponse(ctx context.Context, params *ListBillingVoiceOutboundRatesParams, reqEditors ...RequestEditorFn) (*ListBillingVoiceOutboundRatesResponse, error) {
+	rsp, err := c.ListBillingVoiceOutboundRates(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListBillingVoiceOutboundRatesResponse(rsp)
+}
+
+// ListBillingWhatsAppOutboundRatesWithResponse request returning *ListBillingWhatsAppOutboundRatesResponse
+func (c *ClientWithResponses) ListBillingWhatsAppOutboundRatesWithResponse(ctx context.Context, params *ListBillingWhatsAppOutboundRatesParams, reqEditors ...RequestEditorFn) (*ListBillingWhatsAppOutboundRatesResponse, error) {
+	rsp, err := c.ListBillingWhatsAppOutboundRates(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListBillingWhatsAppOutboundRatesResponse(rsp)
+}
+
 // ListComplianceAttachmentsWithResponse request returning *ListComplianceAttachmentsResponse
 func (c *ClientWithResponses) ListComplianceAttachmentsWithResponse(ctx context.Context, params *ListComplianceAttachmentsParams, reqEditors ...RequestEditorFn) (*ListComplianceAttachmentsResponse, error) {
 	rsp, err := c.ListComplianceAttachments(ctx, params, reqEditors...)
@@ -143784,15 +148774,6 @@ func (c *ClientWithResponses) ReleaseWorkspaceNumberWithResponse(ctx context.Con
 	return ParseReleaseWorkspaceNumberResponse(rsp)
 }
 
-// GetBillingResolvedPriceWithResponse request returning *GetBillingResolvedPriceResponse
-func (c *ClientWithResponses) GetBillingResolvedPriceWithResponse(ctx context.Context, params *GetBillingResolvedPriceParams, reqEditors ...RequestEditorFn) (*GetBillingResolvedPriceResponse, error) {
-	rsp, err := c.GetBillingResolvedPrice(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetBillingResolvedPriceResponse(rsp)
-}
-
 // ListBillingWalletsWithResponse request returning *ListBillingWalletsResponse
 func (c *ClientWithResponses) ListBillingWalletsWithResponse(ctx context.Context, params *ListBillingWalletsParams, reqEditors ...RequestEditorFn) (*ListBillingWalletsResponse, error) {
 	rsp, err := c.ListBillingWallets(ctx, params, reqEditors...)
@@ -146041,6 +151022,13 @@ func ParseListAMBBusinessAccountsResponse(rsp *http.Response) (*ListAMBBusinessA
 		}
 		response.JSON500 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
 	}
 
 	return response, nil
@@ -146287,6 +151275,13 @@ func ParseGetAMBBusinessAccountResponse(rsp *http.Response) (*GetAMBBusinessAcco
 		}
 		response.JSON500 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
 	}
 
 	return response, nil
@@ -146450,6 +151445,13 @@ func ParseGetAMBChannelSettingsResponse(rsp *http.Response) (*GetAMBChannelSetti
 			return nil, err
 		}
 		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
 
 	}
 
@@ -146615,6 +151617,13 @@ func ParseListAMBBusinessAccountEventsResponse(rsp *http.Response) (*ListAMBBusi
 		}
 		response.JSON500 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
 	}
 
 	return response, nil
@@ -146778,6 +151787,13 @@ func ParseListAMBBusinessAccountSubmissionsResponse(rsp *http.Response) (*ListAM
 			return nil, err
 		}
 		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
 
 	}
 
@@ -146943,6 +151959,13 @@ func ParseListAMBConversationsResponse(rsp *http.Response) (*ListAMBConversation
 		}
 		response.JSON500 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
 	}
 
 	return response, nil
@@ -147017,6 +152040,13 @@ func ParseGetAMBConversationResponse(rsp *http.Response) (*GetAMBConversationRes
 			return nil, err
 		}
 		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
 
 	}
 
@@ -147277,6 +152307,13 @@ func ParseGetAMBAuthenticationResponse(rsp *http.Response) (*GetAMBAuthenticatio
 			return nil, err
 		}
 		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
 
 	}
 
@@ -147852,6 +152889,13 @@ func ParseListAMBRoutingRulesResponse(rsp *http.Response) (*ListAMBRoutingRulesR
 		}
 		response.JSON500 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
 	}
 
 	return response, nil
@@ -148097,6 +153141,13 @@ func ParseGetAMBRoutingRuleResponse(rsp *http.Response) (*GetAMBRoutingRuleRespo
 			return nil, err
 		}
 		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
 
 	}
 
@@ -149738,6 +154789,13 @@ func ParseListAMBSuppressionsResponse(rsp *http.Response) (*ListAMBSuppressionsR
 		}
 		response.JSON500 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
 	}
 
 	return response, nil
@@ -149991,6 +155049,13 @@ func ParseGetAMBSuppressionResponse(rsp *http.Response) (*GetAMBSuppressionRespo
 		}
 		response.JSON500 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
 	}
 
 	return response, nil
@@ -150065,6 +155130,13 @@ func ParseListAMBTemplatesResponse(rsp *http.Response) (*ListAMBTemplatesRespons
 			return nil, err
 		}
 		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
 
 	}
 
@@ -150141,6 +155213,13 @@ func ParseGetAMBTemplateResponse(rsp *http.Response) (*GetAMBTemplateResponse, e
 		}
 		response.JSON500 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
 	}
 
 	return response, nil
@@ -150215,6 +155294,13 @@ func ParseListAMBTemplateVersionsResponse(rsp *http.Response) (*ListAMBTemplateV
 			return nil, err
 		}
 		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
 
 	}
 
@@ -150291,6 +155377,13 @@ func ParseGetAMBTemplateVersionResponse(rsp *http.Response) (*GetAMBTemplateVers
 		}
 		response.JSON500 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
 	}
 
 	return response, nil
@@ -150366,6 +155459,13 @@ func ParseListAMBTemplateVersionLanguagesResponse(rsp *http.Response) (*ListAMBT
 		}
 		response.JSON500 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
 	}
 
 	return response, nil
@@ -150440,6 +155540,13 @@ func ParseGetAMBTemplateVersionLanguageResponse(rsp *http.Response) (*GetAMBTemp
 			return nil, err
 		}
 		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
 
 	}
 
@@ -152731,6 +157838,1416 @@ func ParseGetAudienceMembershipStatisticsResponse(rsp *http.Response) (*GetAudie
 			return nil, err
 		}
 		response.JSON421 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListBillingOperatorNetworksResponse parses an HTTP response from a ListBillingOperatorNetworksWithResponse call
+func ParseListBillingOperatorNetworksResponse(rsp *http.Response) (*ListBillingOperatorNetworksResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListBillingOperatorNetworksResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BillingOperatorNetworkList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListBillingAMBRatesResponse parses an HTTP response from a ListBillingAMBRatesWithResponse call
+func ParseListBillingAMBRatesResponse(rsp *http.Response) (*ListBillingAMBRatesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListBillingAMBRatesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BillingAMBRateList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListBillingEmailRatesResponse parses an HTTP response from a ListBillingEmailRatesWithResponse call
+func ParseListBillingEmailRatesResponse(rsp *http.Response) (*ListBillingEmailRatesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListBillingEmailRatesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BillingEmailRateList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListBillingLookupEmailRatesResponse parses an HTTP response from a ListBillingLookupEmailRatesWithResponse call
+func ParseListBillingLookupEmailRatesResponse(rsp *http.Response) (*ListBillingLookupEmailRatesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListBillingLookupEmailRatesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BillingLookupEmailRateList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListBillingLookupPhoneNumberRatesResponse parses an HTTP response from a ListBillingLookupPhoneNumberRatesWithResponse call
+func ParseListBillingLookupPhoneNumberRatesResponse(rsp *http.Response) (*ListBillingLookupPhoneNumberRatesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListBillingLookupPhoneNumberRatesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BillingLookupPhoneNumberRateList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListBillingMMSInboundRatesResponse parses an HTTP response from a ListBillingMMSInboundRatesWithResponse call
+func ParseListBillingMMSInboundRatesResponse(rsp *http.Response) (*ListBillingMMSInboundRatesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListBillingMMSInboundRatesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BillingMMSInboundRateList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListBillingMMSOutboundRatesResponse parses an HTTP response from a ListBillingMMSOutboundRatesWithResponse call
+func ParseListBillingMMSOutboundRatesResponse(rsp *http.Response) (*ListBillingMMSOutboundRatesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListBillingMMSOutboundRatesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BillingMMSOutboundRateList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListBillingNumberRatesResponse parses an HTTP response from a ListBillingNumberRatesWithResponse call
+func ParseListBillingNumberRatesResponse(rsp *http.Response) (*ListBillingNumberRatesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListBillingNumberRatesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BillingNumberRateList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListBillingSMS10DLCRatesResponse parses an HTTP response from a ListBillingSMS10DLCRatesWithResponse call
+func ParseListBillingSMS10DLCRatesResponse(rsp *http.Response) (*ListBillingSMS10DLCRatesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListBillingSMS10DLCRatesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BillingSMS10DLCRateList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListBillingSMSInboundRatesResponse parses an HTTP response from a ListBillingSMSInboundRatesWithResponse call
+func ParseListBillingSMSInboundRatesResponse(rsp *http.Response) (*ListBillingSMSInboundRatesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListBillingSMSInboundRatesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BillingSMSInboundRateList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListBillingSMSOutboundRatesResponse parses an HTTP response from a ListBillingSMSOutboundRatesWithResponse call
+func ParseListBillingSMSOutboundRatesResponse(rsp *http.Response) (*ListBillingSMSOutboundRatesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListBillingSMSOutboundRatesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BillingSMSOutboundRateList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListBillingSMSSenderRatesResponse parses an HTTP response from a ListBillingSMSSenderRatesWithResponse call
+func ParseListBillingSMSSenderRatesResponse(rsp *http.Response) (*ListBillingSMSSenderRatesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListBillingSMSSenderRatesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BillingSMSSenderRateList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListBillingVoiceFeatureRatesResponse parses an HTTP response from a ListBillingVoiceFeatureRatesWithResponse call
+func ParseListBillingVoiceFeatureRatesResponse(rsp *http.Response) (*ListBillingVoiceFeatureRatesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListBillingVoiceFeatureRatesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BillingVoiceFeatureRateList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListBillingVoiceInboundRatesResponse parses an HTTP response from a ListBillingVoiceInboundRatesWithResponse call
+func ParseListBillingVoiceInboundRatesResponse(rsp *http.Response) (*ListBillingVoiceInboundRatesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListBillingVoiceInboundRatesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BillingVoiceInboundRateList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListBillingVoiceOutboundRatesResponse parses an HTTP response from a ListBillingVoiceOutboundRatesWithResponse call
+func ParseListBillingVoiceOutboundRatesResponse(rsp *http.Response) (*ListBillingVoiceOutboundRatesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListBillingVoiceOutboundRatesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BillingVoiceOutboundRateList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListBillingWhatsAppOutboundRatesResponse parses an HTTP response from a ListBillingWhatsAppOutboundRatesWithResponse call
+func ParseListBillingWhatsAppOutboundRatesResponse(rsp *http.Response) (*ListBillingWhatsAppOutboundRatesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListBillingWhatsAppOutboundRatesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BillingWhatsAppOutboundRateList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Unprocessable
@@ -171610,81 +178127,6 @@ func ParseReleaseWorkspaceNumberResponse(rsp *http.Response) (*ReleaseWorkspaceN
 			return nil, err
 		}
 		response.JSON503 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetBillingResolvedPriceResponse parses an HTTP response from a GetBillingResolvedPriceWithResponse call
-func ParseGetBillingResolvedPriceResponse(rsp *http.Response) (*GetBillingResolvedPriceResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetBillingResolvedPriceResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest BillingResolvedPrice
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest BadRequest
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Unauthorized
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Forbidden
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest NotFound
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest Unprocessable
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest RateLimited
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON429 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest InternalError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
 
 	}
 

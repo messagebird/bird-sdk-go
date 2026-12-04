@@ -1313,6 +1313,7 @@ type AssetFolderList = oapi.AssetFolderList
 type EmailBroadcastParameters = oapi.EmailBroadcastParameters
 type EmailBroadcastValidationResult = oapi.EmailBroadcastValidationResult
 type EmailBroadcastPreviewResult = oapi.EmailBroadcastPreviewResult
+type EmailBroadcastPreviewValidation = oapi.EmailBroadcastPreviewValidation
 type EmailTemplateParameters = oapi.EmailTemplateParameters
 
 type (
@@ -1321,9 +1322,57 @@ type (
 	SMSSenderSortField       = oapi.SMSSenderSortField
 	SMSSenderRequirementList = oapi.SMSSenderRequirementList
 	SMSCountryRegistration   = oapi.SMSCountryRegistration
-	BillingResolvedPrice     = oapi.BillingResolvedPrice
 	BillingWallet            = oapi.BillingWallet
 	BillingWalletList        = oapi.BillingWalletList
+)
+
+// The types the billing rates methods name; the types those reach are generated.
+type (
+	BillingAMBRate                   = oapi.BillingAMBRate
+	BillingAMBRateItem               = oapi.BillingAMBRateItem
+	BillingAMBRateList               = oapi.BillingAMBRateList
+	BillingEmailRate                 = oapi.BillingEmailRate
+	BillingEmailRateItem             = oapi.BillingEmailRateItem
+	BillingEmailRateList             = oapi.BillingEmailRateList
+	BillingLookupEmailRate           = oapi.BillingLookupEmailRate
+	BillingLookupEmailRateList       = oapi.BillingLookupEmailRateList
+	BillingLookupPhoneNumberRate     = oapi.BillingLookupPhoneNumberRate
+	BillingLookupPhoneNumberRateItem = oapi.BillingLookupPhoneNumberRateItem
+	BillingLookupPhoneNumberRateList = oapi.BillingLookupPhoneNumberRateList
+	BillingMMSInboundRate            = oapi.BillingMMSInboundRate
+	BillingMMSInboundRateList        = oapi.BillingMMSInboundRateList
+	BillingMMSOutboundRate           = oapi.BillingMMSOutboundRate
+	BillingMMSOutboundRateList       = oapi.BillingMMSOutboundRateList
+	BillingNumberRate                = oapi.BillingNumberRate
+	BillingNumberRateList            = oapi.BillingNumberRateList
+	BillingOperatorNetworkList       = oapi.BillingOperatorNetworkList
+	BillingRateCountrySortField      = oapi.BillingRateCountrySortField
+	BillingRateItemSortField         = oapi.BillingRateItemSortField
+	BillingRateUnitSortField         = oapi.BillingRateUnitSortField
+	BillingSMS10DLCRate              = oapi.BillingSMS10DLCRate
+	BillingSMS10DLCRateItem          = oapi.BillingSMS10DLCRateItem
+	BillingSMS10DLCRateList          = oapi.BillingSMS10DLCRateList
+	BillingSMSInboundRate            = oapi.BillingSMSInboundRate
+	BillingSMSInboundRateList        = oapi.BillingSMSInboundRateList
+	BillingSMSOutboundRate           = oapi.BillingSMSOutboundRate
+	BillingSMSOutboundRateList       = oapi.BillingSMSOutboundRateList
+	BillingSMSSenderRate             = oapi.BillingSMSSenderRate
+	BillingSMSSenderRateList         = oapi.BillingSMSSenderRateList
+	BillingVoiceCallerLineType       = oapi.BillingVoiceCallerLineType
+	BillingVoiceCallZone             = oapi.BillingVoiceCallZone
+	BillingVoiceDestinationType      = oapi.BillingVoiceDestinationType
+	BillingVoiceFeature              = oapi.BillingVoiceFeature
+	BillingVoiceFeatureRate          = oapi.BillingVoiceFeatureRate
+	BillingVoiceFeatureRateList      = oapi.BillingVoiceFeatureRateList
+	BillingVoiceInboundRate          = oapi.BillingVoiceInboundRate
+	BillingVoiceInboundRateList      = oapi.BillingVoiceInboundRateList
+	BillingVoiceOutboundRate         = oapi.BillingVoiceOutboundRate
+	BillingVoiceOutboundRateList     = oapi.BillingVoiceOutboundRateList
+	BillingWhatsAppOutboundRate      = oapi.BillingWhatsAppOutboundRate
+	BillingWhatsAppOutboundRateList  = oapi.BillingWhatsAppOutboundRateList
+	BillingWhatsAppRateCategory      = oapi.BillingWhatsAppRateCategory
+	TCRCampaignUseCase               = oapi.TCRCampaignUseCase
+	TCREntityType                    = oapi.TCREntityType
 )
 
 type Actor = oapi.Actor

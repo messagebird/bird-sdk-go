@@ -36,7 +36,7 @@ import (
 )
 
 const (
-	version = "0.161.0"
+	version = "0.162.0"
 	// userAgent is human-readable only; the API attributes the SDK from the
 	// Bird-* headers set in callEditors, not the UA.
 	userAgent = "bird-sdk-go/" + version
@@ -97,7 +97,7 @@ type Client struct {
 	SmsSenders             *SmsSendersService
 	SmsSenderRequirements  *SmsSenderRequirementsService
 	SmsSenderRegistrations *SmsSenderRegistrationsService
-	BillingPrices          *BillingPricesService
+	BillingRates           *BillingRatesService
 	BillingWallets         *BillingWalletsService
 
 	ComplianceDocumentTemplates *ComplianceDocumentTemplatesService
@@ -312,7 +312,7 @@ func NewClient(opts ...option.RequestOption) (*Client, error) {
 	c.SmsSenders = &SmsSendersService{resource{client: c}}
 	c.SmsSenderRequirements = &SmsSenderRequirementsService{resource{client: c}}
 	c.SmsSenderRegistrations = &SmsSenderRegistrationsService{resource{client: c}}
-	c.BillingPrices = &BillingPricesService{resource{client: c}}
+	c.BillingRates = &BillingRatesService{resource{client: c}}
 	c.BillingWallets = &BillingWalletsService{resource{client: c}}
 	c.ComplianceDocumentTemplates = &ComplianceDocumentTemplatesService{resource{client: c}}
 	c.Preferences = &PreferencesService{resource{client: c}}

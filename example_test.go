@@ -294,7 +294,11 @@ func ExampleWebhooksService_Unwrap() {
 	}
 	http.HandleFunc("/webhooks/bird", func(w http.ResponseWriter, r *http.Request) {
 		body, _ := io.ReadAll(r.Body)
-		event, err := client.Webhooks.Unwrap(body, r.Header)
+		event, err := client.Webhooks.Unwrap(
+			body,
+			r.Header,
+			option.WithWebhookSecret(os.Getenv("BIRD_WEBHOOK_SECRET")),
+		)
 		if err != nil {
 			http.Error(w, "invalid signature", http.StatusBadRequest)
 			return
@@ -6597,20 +6601,6 @@ func ExampleSmsSenderRegistrationsService_Create() {
 	fmt.Println(result)
 }
 
-func ExampleBillingPricesService_Resolve() {
-	// Use a delegated user OAuth token with org:billing:read in its issuing region.
-	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_OAUTH_ACCESS_TOKEN")), option.WithRegion("eu1"))
-	if err != nil {
-		log.Fatal(err)
-	}
-	ctx := context.Background()
-	result, err := client.BillingPrices.Resolve(ctx, bird.BillingPricesResolveParams{ProductSlug: "sms_sender_registration", Dimensions: map[string]string{"country_code": "NL", "sender_type": "alphanumeric"}})
-	if err != nil {
-		log.Fatal(err)
-	}
-	fmt.Println(result)
-}
-
 func ExampleBillingWalletsService_List() {
 	// Use a delegated user OAuth token with org:billing:read in its issuing region.
 	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_OAUTH_ACCESS_TOKEN")), option.WithRegion("eu1"))
@@ -7232,6 +7222,213 @@ func ExampleEmailBlocksLanguagesRevisionsService_Get() {
 		log.Fatal(err)
 	}
 	fmt.Println(revision.VersionNumber, revision.Fragment.FragmentHtml)
+}
+
+func ExampleBillingRatesService_SmsOutbound() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	for rate, err := range client.BillingRates.SmsOutbound(context.Background(), bird.BillingRatesSmsOutboundParams{CountryCode: "US"}) {
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Printf("%+v\n", *rate)
+	}
+}
+
+func ExampleBillingRatesService_SmsInbound() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	for rate, err := range client.BillingRates.SmsInbound(context.Background(), bird.BillingRatesSmsInboundParams{CountryCode: "US"}) {
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Printf("%+v\n", *rate)
+	}
+}
+
+func ExampleBillingRatesService_SmsSenders() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	for rate, err := range client.BillingRates.SmsSenders(context.Background(), bird.BillingRatesSmsSendersParams{CountryCode: "US"}) {
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Printf("%+v\n", *rate)
+	}
+}
+
+func ExampleBillingRatesService_Sms10dlc() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	for rate, err := range client.BillingRates.Sms10dlc(context.Background(), bird.BillingRatesSms10dlcParams{}) {
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Printf("%+v\n", *rate)
+	}
+}
+
+func ExampleBillingRatesService_MmsOutbound() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	for rate, err := range client.BillingRates.MmsOutbound(context.Background(), bird.BillingRatesMmsOutboundParams{CountryCode: "US"}) {
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Printf("%+v\n", *rate)
+	}
+}
+
+func ExampleBillingRatesService_MmsInbound() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	for rate, err := range client.BillingRates.MmsInbound(context.Background(), bird.BillingRatesMmsInboundParams{CountryCode: "US"}) {
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Printf("%+v\n", *rate)
+	}
+}
+
+func ExampleBillingRatesService_WhatsappOutbound() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	for rate, err := range client.BillingRates.WhatsappOutbound(context.Background(), bird.BillingRatesWhatsappOutboundParams{CountryCode: "US"}) {
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Printf("%+v\n", *rate)
+	}
+}
+
+func ExampleBillingRatesService_VoiceOutbound() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	for rate, err := range client.BillingRates.VoiceOutbound(context.Background(), bird.BillingRatesVoiceOutboundParams{CountryCode: "US"}) {
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Printf("%+v\n", *rate)
+	}
+}
+
+func ExampleBillingRatesService_VoiceInbound() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	for rate, err := range client.BillingRates.VoiceInbound(context.Background(), bird.BillingRatesVoiceInboundParams{CountryCode: "US"}) {
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Printf("%+v\n", *rate)
+	}
+}
+
+func ExampleBillingRatesService_VoiceFeatures() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	for rate, err := range client.BillingRates.VoiceFeatures(context.Background(), bird.BillingRatesVoiceFeaturesParams{}) {
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Printf("%+v\n", *rate)
+	}
+}
+
+func ExampleBillingRatesService_Numbers() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	for rate, err := range client.BillingRates.Numbers(context.Background(), bird.BillingRatesNumbersParams{CountryCode: "US"}) {
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Printf("%+v\n", *rate)
+	}
+}
+
+func ExampleBillingRatesService_Email() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	for rate, err := range client.BillingRates.Email(context.Background(), bird.BillingRatesEmailParams{}) {
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Printf("%+v\n", *rate)
+	}
+}
+
+func ExampleBillingRatesService_Amb() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	for rate, err := range client.BillingRates.Amb(context.Background(), bird.BillingRatesAmbParams{}) {
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Printf("%+v\n", *rate)
+	}
+}
+
+func ExampleBillingRatesService_LookupPhoneNumber() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	for rate, err := range client.BillingRates.LookupPhoneNumber(context.Background(), bird.BillingRatesLookupPhoneNumberParams{}) {
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Printf("%+v\n", *rate)
+	}
+}
+
+func ExampleBillingRatesService_LookupEmail() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	for rate, err := range client.BillingRates.LookupEmail(context.Background(), bird.BillingRatesLookupEmailParams{}) {
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Printf("%+v\n", *rate)
+	}
+}
+
+func ExampleBillingRatesService_OperatorNetworks() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	networks, err := client.BillingRates.OperatorNetworks(context.Background())
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(len(networks.Data))
 }
 
 func ExampleNumbersService_CancelBulk() {

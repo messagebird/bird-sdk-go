@@ -389,6 +389,22 @@ output-options:
     - getEmailThreadMessageBody
     - replyEmailThreadMessage
     - listEmailThreadMessageAttachments
+    - listBillingSMSOutboundRates
+    - listBillingSMSInboundRates
+    - listBillingMMSOutboundRates
+    - listBillingMMSInboundRates
+    - listBillingWhatsAppOutboundRates
+    - listBillingVoiceOutboundRates
+    - listBillingVoiceInboundRates
+    - listBillingVoiceFeatureRates
+    - listBillingLookupEmailRates
+    - listBillingAMBRates
+    - listBillingEmailRates
+    - listBillingLookupPhoneNumberRates
+    - listBillingSMSSenderRates
+    - listBillingSMS10DLCRates
+    - listBillingNumberRates
+    - listBillingOperatorNetworks
     - listWorkspaces
     - createWorkspace
     - getOrganizationWorkspace
@@ -516,5 +532,4 @@ output-options:
     - createComplianceIdentity
     - updateComplianceIdentity
     - deleteComplianceIdentity
-    - getBillingResolvedPrice
     - listBillingWallets

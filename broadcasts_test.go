@@ -289,3 +289,45 @@ func TestBroadcastsUpdateNestedTemplatePresence(t *testing.T) {
 		})
 	}
 }
+
+// A caller that leaves Validation unset keeps the 422, and a test send must
+// never carry it, since the test request refuses unknown fields.
+func TestBroadcastPreviewSendsValidationOnlyWhenSet(t *testing.T) {
+	t.Parallel()
+	var bodies []map[string]any
+	server := newServer(t, func(w http.ResponseWriter, r *http.Request) {
+		var body map[string]any
+		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+			t.Fatal(err)
+		}
+		bodies = append(bodies, body)
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write([]byte(`{}`))
+	})
+	client := newClient(t, server)
+	ctx := context.Background()
+	id := "eb_01krdgeqcxet5s7t44vh8rt9mg"
+	if _, err := client.Broadcasts.Preview(ctx, id, bird.BroadcastsPreviewParams{}); err != nil {
+		t.Fatal(err)
+	}
+	relaxed := bird.BroadcastsPreviewParams{Validation: bird.EmailBroadcastPreviewValidationRelaxed}
+	if _, err := client.Broadcasts.Preview(ctx, id, relaxed); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := client.Broadcasts.Test(ctx, id, bird.BroadcastsTestParams{BroadcastsPreviewParams: relaxed, To: "member@example.com", PreviewFingerprint: "matching"}, option.WithIdempotencyKey("preview-validation")); err != nil {
+		t.Fatal(err)
+	}
+	if len(bodies) != 3 {
+		t.Fatalf("captured calls: %d", len(bodies))
+	}
+	if _, ok := bodies[0]["validation"]; ok {
+		t.Errorf("unset option was sent: %v", bodies[0])
+	}
+	if got := bodies[1]["validation"]; got != "relaxed" {
+		t.Errorf("preview validation: got %v", got)
+	}
+	if _, ok := bodies[2]["validation"]; ok {
+		t.Errorf("test send carried the preview option: %v", bodies[2])
+	}
+}
