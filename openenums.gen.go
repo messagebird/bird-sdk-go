@@ -1468,6 +1468,16 @@ const (
 	WhatsAppNumberThroughputLevelStandard = oapi.WhatsAppNumberThroughputLevelStandard
 )
 
+// WhatsAppReferralSourceType is an open string on the wire: a value added by a newer server
+// deserializes unchanged, so compare against the WhatsAppReferralSourceType* constants with a
+// default branch rather than treating the set as closed.
+type WhatsAppReferralSourceType = oapi.WhatsAppReferralSourceType
+
+const (
+	WhatsAppReferralSourceTypeAd   = oapi.WhatsAppReferralSourceTypeAd
+	WhatsAppReferralSourceTypePost = oapi.WhatsAppReferralSourceTypePost
+)
+
 // WhatsAppStatsMessageCategory is an open string on the wire: a value added by a newer server
 // deserializes unchanged, so compare against the WhatsAppStatsMessageCategory* constants with a
 // default branch rather than treating the set as closed.

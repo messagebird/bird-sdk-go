@@ -1860,12 +1860,15 @@ func (e BillingMessageRateUnit) Valid() bool {
 // Defines values for BillingRateCountrySortField.
 const (
 	BillingRateCountrySortFieldCountryCode BillingRateCountrySortField = "country_code"
+	BillingRateCountrySortFieldCountryName BillingRateCountrySortField = "country_name"
 )
 
 // Valid indicates whether the value is a known member of the BillingRateCountrySortField enum.
 func (e BillingRateCountrySortField) Valid() bool {
 	switch e {
 	case BillingRateCountrySortFieldCountryCode:
+		return true
+	case BillingRateCountrySortFieldCountryName:
 		return true
 	default:
 		return false
@@ -11682,6 +11685,24 @@ func (e WhatsAppReceivedEventType) Valid() bool {
 	}
 }
 
+// Defines values for WhatsAppReferralSourceType.
+const (
+	WhatsAppReferralSourceTypeAd   WhatsAppReferralSourceType = "ad"
+	WhatsAppReferralSourceTypePost WhatsAppReferralSourceType = "post"
+)
+
+// Valid indicates whether the value is a known member of the WhatsAppReferralSourceType enum.
+func (e WhatsAppReferralSourceType) Valid() bool {
+	switch e {
+	case WhatsAppReferralSourceTypeAd:
+		return true
+	case WhatsAppReferralSourceTypePost:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for WhatsAppStatsMessageCategory.
 const (
 	WhatsAppStatsMessageCategoryAuthentication WhatsAppStatsMessageCategory = "authentication"
@@ -17499,7 +17520,7 @@ type BillingRate struct {
 	TransactionAmount *string `json:"transaction_amount,omitempty"`
 }
 
-// BillingRateCountrySortField Field that orders a rate card listed by country.
+// BillingRateCountrySortField Field that orders a rate card listed by country. `country_code` orders by ISO 3166-1 alpha-2 code; `country_name` orders by English country name.
 type BillingRateCountrySortField string
 
 // BillingRateItemSortField Field that orders a rate card listed by item.
@@ -30460,6 +30481,9 @@ type EventWhatsAppReceivedData struct {
 	// Origin Where the message came from when it did not come through Bird live, the same value `GET /v1/whatsapp/messages/{message_id}` returns. Absent when the contact sent the message to Bird.
 	Origin *WhatsAppMessageOrigin `json:"origin,omitempty"`
 
+	// Referral The Click-to-WhatsApp ad or post the contact tapped before sending this message, so you can route the entry without reading the message back. Present only on the message sent from it.
+	Referral *WhatsAppReferral `json:"referral,omitempty"`
+
 	// Sticker Sticker the contact sent.
 	Sticker *WhatsAppSticker `json:"sticker,omitempty"`
 
@@ -37663,6 +37687,9 @@ type WhatsAppConversation struct {
 	// LastMessage A pointer to the most recent message in this conversation. It names the message; read its content through the conversation's message list. Null when the conversation has no message yet.
 	LastMessage *WhatsAppConversationLastMessage `json:"last_message"`
 
+	// LastReferral The newest Click-to-WhatsApp referral in this conversation, kept when a later message has none. Another ad or post tap replaces it. Null when no message in the conversation came from one, and for group conversations.
+	LastReferral *WhatsAppConversationReferral `json:"last_referral"`
+
 	// Recipient The other side of the conversation: the contact, or the group it takes place in. A group conversation carries `group_id` and null contact identity fields.
 	Recipient WhatsAppConversationRecipient `json:"recipient"`
 
@@ -37763,6 +37790,45 @@ type WhatsAppConversationRecipient struct {
 
 	// Username Contact's WhatsApp username without a leading `@`, or null when none has been recorded. Messages cannot be addressed by username.
 	Username *string `json:"username"`
+}
+
+// WhatsAppConversationReferral defines model for WhatsAppConversationReferral.
+type WhatsAppConversationReferral struct {
+	// Body The primary text the ad or post showed.
+	Body *string `json:"body,omitempty"`
+
+	// CtwaClid Click ID Meta issued for this tap. Each tap gets a new one. Absent for a post, and for an ad shown in WhatsApp Status.
+	CtwaClid *string `json:"ctwa_clid,omitempty"`
+
+	// Headline The headline the ad or post showed.
+	Headline *string `json:"headline,omitempty"`
+
+	// Media The image or video the ad or post showed. The links are WhatsApp's own and expire, so copy the media if you need to keep it.
+	Media *WhatsAppReferralMedia `json:"media,omitempty"`
+
+	// MessageId The inbound message the referral arrived on.
+	MessageId WhatsAppMessageID `json:"message_id"`
+
+	// ReceivedAt When the contact sent that message.
+	ReceivedAt time.Time `json:"received_at"`
+
+	// Ref A reference value Meta sends on some referrals, passed through as received. Meta has not documented its meaning.
+	Ref *string `json:"ref,omitempty"`
+
+	// SourceId Meta ID of the ad or post the contact tapped.
+	SourceId *string `json:"source_id,omitempty"`
+
+	// SourceType What the contact tapped before writing, as Meta reports it.
+	//
+	// - `ad`: a Click-to-WhatsApp ad. `source_id` is the ad's ID, and `ctwa_clid` is present unless the ad ran in WhatsApp Status.
+	// - `post`: a post rather than an ad. `source_id` is the post's ID, and there is no `ctwa_clid`.
+	SourceType *WhatsAppReferralSourceType `json:"source_type,omitempty"`
+
+	// SourceUrl Link to the ad or post.
+	SourceUrl *string `json:"source_url,omitempty"`
+
+	// WelcomeMessage The greeting Meta showed before the contact wrote.
+	WelcomeMessage *string `json:"welcome_message,omitempty"`
 }
 
 // WhatsAppConversationServiceWindow The 24-hour customer-service window, measured from the most recent message this contact sent. Free-form messages are accepted while it is open; once it closes, only a template can start the conversation again.
@@ -38366,6 +38432,18 @@ type WhatsAppImageSend struct {
 	Url string `json:"url,omitempty"`
 }
 
+// WhatsAppInboundAdStatsPoint Received-message count for a single Click-to-WhatsApp ad over the requested period.
+type WhatsAppInboundAdStatsPoint struct {
+	// AdId Meta ID of the ad, the referral's `source_id` on each message the ad started.
+	AdId string `json:"ad_id"`
+
+	// Headline Newest headline Meta sent for the ad among the counted entries; with `phone_number`, among that number's entries only. Absent when none of them had a headline.
+	Headline *string `json:"headline,omitempty"`
+
+	// Received Distinct messages in the period whose referral named this ad, one for each tap followed by a message; with `phone_number`, only that number's. High-volume counts are approximate.
+	Received int `json:"received"`
+}
+
 // WhatsAppInboundPhoneNumberStatsPoint Received-message count for a single business phone number over the requested period.
 type WhatsAppInboundPhoneNumberStatsPoint struct {
 	// PhoneNumber The business phone number that received the messages, in E.164 form.
@@ -38373,6 +38451,30 @@ type WhatsAppInboundPhoneNumberStatsPoint struct {
 
 	// Received Distinct messages the number received in the period.
 	Received *int `json:"received,omitempty"`
+}
+
+// WhatsAppInboundPostStatsPoint Received-message count for a single post over the requested period.
+type WhatsAppInboundPostStatsPoint struct {
+	// Headline Newest headline Meta sent for the post among the counted entries; with `phone_number`, among that number's entries only. Absent when none of them had a headline.
+	Headline *string `json:"headline,omitempty"`
+
+	// PostId Meta ID of the post, the referral's `source_id` on each message the post started.
+	PostId string `json:"post_id"`
+
+	// Received Distinct messages in the period whose referral named this post, one for each tap followed by a message; with `phone_number`, only that number's. High-volume counts are approximate.
+	Received int `json:"received"`
+}
+
+// WhatsAppInboundStatsByAdResponse Per-ad breakdown of received messages for the requested period, ranked by volume descending and capped at the requested `limit` (default 50, max 200).
+type WhatsAppInboundStatsByAdResponse struct {
+	// Data Ad rows ranked by received-message volume descending, capped at the requested `limit`. An ad with no messages in the period is absent rather than zero-filled.
+	Data []WhatsAppInboundAdStatsPoint `json:"data"`
+
+	// Period The window the server actually computed against. The summary serves two window grains: calendar days (bounds are YYYY-MM-DD) and hours (bounds are RFC 3339 instants on the hour). The grain of `from` and `to` mirrors the grain of the request's bounds.
+	Period WhatsAppStatsSummaryPeriod `json:"period"`
+
+	// Total Total distinct ads with received messages in the period, regardless of `limit`; with `phone_number`, the ads that number received messages from. When it exceeds the number of rows returned, the ranking was capped; raise `limit` (up to 200) or narrow the window to see more.
+	Total int `json:"total"`
 }
 
 // WhatsAppInboundStatsByPhoneNumberResponse Per-phone-number breakdown of received messages for the requested period, ranked by volume descending and capped at the requested `limit` (default 50, max 200).
@@ -38385,6 +38487,18 @@ type WhatsAppInboundStatsByPhoneNumberResponse struct {
 
 	// Total Total distinct phone numbers with received messages in the period, regardless of `limit`. When it exceeds the number of rows returned, the ranking was capped; raise `limit` (up to 200) or narrow the window to see more.
 	Total *int `json:"total,omitempty"`
+}
+
+// WhatsAppInboundStatsByPostResponse Per-post breakdown of received messages for the requested period, ranked by volume descending and capped at the requested `limit` (default 50, max 200).
+type WhatsAppInboundStatsByPostResponse struct {
+	// Data Post rows ranked by received-message volume descending, capped at the requested `limit`. A post with no messages in the period is absent rather than zero-filled.
+	Data []WhatsAppInboundPostStatsPoint `json:"data"`
+
+	// Period The window the server actually computed against. The summary serves two window grains: calendar days (bounds are YYYY-MM-DD) and hours (bounds are RFC 3339 instants on the hour). The grain of `from` and `to` mirrors the grain of the request's bounds.
+	Period WhatsAppStatsSummaryPeriod `json:"period"`
+
+	// Total Total distinct posts with received messages in the period, regardless of `limit`; with `phone_number`, the posts that number received messages from. When it exceeds the number of rows returned, the ranking was capped; raise `limit` (up to 200) or narrow the window to see more.
+	Total int `json:"total"`
 }
 
 // WhatsAppInboundStatsComparison The received-message count for the equal-length, inclusive period ending immediately before the requested start, together with the change between the two periods. Present only when `compare=previous_period` is requested. The change is already computed, so a percentage difference needs no second request.
@@ -39185,6 +39299,9 @@ type WhatsAppMessage struct {
 	// Reference The `reference` from the send request. Absent when the send set none, and on inbound messages.
 	Reference *MessageReference `json:"reference,omitempty"`
 
+	// Referral The Click-to-WhatsApp ad or post the contact tapped before sending this message. Present only on the inbound message sent from it. Later messages in the conversation have none, and another tap sends a new one.
+	Referral *WhatsAppReferral `json:"referral,omitempty"`
+
 	// SentAt When the message was handed to the WhatsApp network. Null until then.
 	SentAt *time.Time             `json:"sent_at,omitempty"`
 	Status *WhatsAppMessageStatus `json:"status,omitempty"`
@@ -39448,6 +39565,9 @@ type WhatsAppMetaHealthVerdict string
 
 // WhatsAppNumber defines model for WhatsAppNumber.
 type WhatsAppNumber struct {
+	// ConversationsEnabled Whether Bird keeps a conversation for every contact or group this number messages. While it is on, each thread appears in the conversation list with its unread count, labels and most recent message. Turning it off stops new conversations from being kept and stops existing ones from being updated; it deletes nothing. Existing conversations and their labels stay as they are, and only their messages expire.
+	ConversationsEnabled *bool `json:"conversations_enabled,omitempty"`
+
 	// CreatedAt When this number was submitted for connection.
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 
@@ -39521,6 +39641,18 @@ type WhatsAppNumber struct {
 
 	// Waba The WhatsApp Business Account this number is connected under. Present only for a number your workspace connected itself.
 	Waba *string `json:"waba,omitempty"`
+}
+
+// WhatsAppNumberCreate defines model for WhatsAppNumberCreate.
+type WhatsAppNumberCreate struct {
+	// DataLocalizationRegion A country where WhatsApp can store a business phone number's message content at rest, as its two-letter ISO 3166 code.
+	DataLocalizationRegion *WhatsAppDataLocalizationRegion `json:"data_localization_region,omitempty"`
+
+	// Name Your workspace's own label for the number while we prepare it, used until you finish connecting it. Leave it out and the number's own phone number stands in. Finishing embedded signup replaces it with the label given there, and renaming the number afterwards sets the one that lasts. This has no bearing on what WhatsApp displays to people the number messages.
+	Name *string `json:"name,omitempty"`
+
+	// NumberId The number you hold with us to connect to WhatsApp, as its id in GET /v1/numbers (`nda_` prefix). This is not the WhatsApp number's own `wan_` id that update and delete take. It must be a number of your own, not one you share with other workspaces: WhatsApp takes exclusive ownership of it. It must also be able to receive a text or a call, because WhatsApp verifies ownership by sending a code over one of them.
+	NumberId NumbersDedicatedAllocationID `json:"number_id"`
 }
 
 // WhatsAppNumberError Why a number's connection was refused for good. `code` is the standardized reason. `description` explains the failure where one was recorded, and `meta_error_code` carries WhatsApp's own code when available. It accompanies the `failed` status only; a number still being retried carries no error.
@@ -39676,6 +39808,15 @@ type WhatsAppNumberStatus string
 // WhatsAppNumberThroughputLevel How fast WhatsApp lets this number send, as WhatsApp's own level token. `standard` is 80 messages per second; WhatsApp upgrades an eligible number to 1,000 per second automatically. Values are WhatsApp's own tokens, lower-cased. This enum is open because WhatsApp publishes no vocabulary for the field. The `standard` value is the only value Bird has measured. The upgraded level's token remains unknown until a number returns it.
 type WhatsAppNumberThroughputLevel string
 
+// WhatsAppNumberUpdate defines model for WhatsAppNumberUpdate.
+type WhatsAppNumberUpdate struct {
+	// ConversationsEnabled Turn conversation tracking on or off for this number. While it is on, each contact or group this number messages gets a conversation carrying its unread count, labels and most recent message. Turning it off stops new conversations from being kept and stops existing ones from being updated; it deletes nothing.
+	ConversationsEnabled *bool `json:"conversations_enabled,omitempty"`
+
+	// Name Your workspace's own label for this number. This has no bearing on what WhatsApp displays to people the number messages.
+	Name *string `json:"name,omitempty"`
+}
+
 // WhatsAppPhoneNumberStatsPoint Lifecycle counts, rates, and engagement for one business phone number over the requested period, including whether the number is shared.
 type WhatsAppPhoneNumberStatsPoint struct {
 	Delivery   *WhatsAppDeliveryStats   `json:"delivery,omitempty"`
@@ -39809,6 +39950,60 @@ type WhatsAppReadReceiptRequest struct {
 
 // WhatsAppReceivedEventType Event type.
 type WhatsAppReceivedEventType string
+
+// WhatsAppReferral defines model for WhatsAppReferral.
+type WhatsAppReferral = WhatsAppReferralFields
+
+// WhatsAppReferralFields defines model for WhatsAppReferralFields.
+type WhatsAppReferralFields struct {
+	// Body The primary text the ad or post showed.
+	Body *string `json:"body,omitempty"`
+
+	// CtwaClid Click ID Meta issued for this tap. Each tap gets a new one. Absent for a post, and for an ad shown in WhatsApp Status.
+	CtwaClid *string `json:"ctwa_clid,omitempty"`
+
+	// Headline The headline the ad or post showed.
+	Headline *string `json:"headline,omitempty"`
+
+	// Media The image or video the ad or post showed. The links are WhatsApp's own and expire, so copy the media if you need to keep it.
+	Media *WhatsAppReferralMedia `json:"media,omitempty"`
+
+	// Ref A reference value Meta sends on some referrals, passed through as received. Meta has not documented its meaning.
+	Ref *string `json:"ref,omitempty"`
+
+	// SourceId Meta ID of the ad or post the contact tapped.
+	SourceId *string `json:"source_id,omitempty"`
+
+	// SourceType What the contact tapped before writing, as Meta reports it.
+	//
+	// - `ad`: a Click-to-WhatsApp ad. `source_id` is the ad's ID, and `ctwa_clid` is present unless the ad ran in WhatsApp Status.
+	// - `post`: a post rather than an ad. `source_id` is the post's ID, and there is no `ctwa_clid`.
+	SourceType *WhatsAppReferralSourceType `json:"source_type,omitempty"`
+
+	// SourceUrl Link to the ad or post.
+	SourceUrl *string `json:"source_url,omitempty"`
+
+	// WelcomeMessage The greeting Meta showed before the contact wrote.
+	WelcomeMessage *string `json:"welcome_message,omitempty"`
+}
+
+// WhatsAppReferralMedia The image or video the ad or post showed. The links are WhatsApp's own and expire, so copy the media if you need to keep it.
+type WhatsAppReferralMedia struct {
+	// ThumbnailUrl Link to a still frame of the video. Absent for an image.
+	ThumbnailUrl *string `json:"thumbnail_url,omitempty"`
+
+	// Type Whether the ad or post showed an image or a video.
+	Type *string `json:"type,omitempty"`
+
+	// Url Link to the image or video.
+	Url *string `json:"url,omitempty"`
+}
+
+// WhatsAppReferralSourceType What the contact tapped before writing, as Meta reports it.
+//
+// - `ad`: a Click-to-WhatsApp ad. `source_id` is the ad's ID, and `ctwa_clid` is present unless the ad ran in WhatsApp Status.
+// - `post`: a post rather than an ad. `source_id` is the post's ID, and there is no `ctwa_clid`.
+type WhatsAppReferralSourceType string
 
 // WhatsAppStatsByCountryResponse Per-country breakdown for the requested period, ranked by accepted volume descending and capped at the requested `limit` (default 50, max 200).
 type WhatsAppStatsByCountryResponse struct {
@@ -53776,8 +53971,101 @@ type ListWhatsAppNumbersParams struct {
 	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
 }
 
+// CreateWhatsAppNumberParams defines parameters for CreateWhatsAppNumber.
+type CreateWhatsAppNumberParams struct {
+	// IdempotencyKey Client-supplied key. On operations supporting request deduplication, a retained
+	// response is replayed for duplicate requests with the same key within the
+	// idempotency window (3 hours by default). This protection requires a workspace,
+	// organization, or staff-account scope. User-only and unscoped unauthenticated operations,
+	// streams, and operations with a separate replay contract do not use this
+	// response replay.
+	//
+	// On a supported operation, if idempotency protection is unavailable before execution, the API returns
+	// `503 IdempotencyUnavailable` (E01033) without executing this attempt. Retry with
+	// backoff using the same key and request. An operation that takes effect before
+	// its response is retained can still execute again on retry.
+	//
+	// Two distinct 409 errors signal misuse:
+	//
+	// - `request_in_progress` (E01004): The same key is currently being
+	//   processed by a concurrent request. Wait briefly and retry. The lock expires within 30 seconds.
+	// - `idempotency_key_reuse` (E01005): The same key has already completed
+	//   against a different request body or method. Generate a new key.
+	//
+	// Recommended key format is `<event-type>/<entity-id>` (for example `welcome-user/usr_abc123`).
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// DeleteWhatsAppNumberParams defines parameters for DeleteWhatsAppNumber.
+type DeleteWhatsAppNumberParams struct {
+	// IdempotencyKey Client-supplied key. On operations supporting request deduplication, a retained
+	// response is replayed for duplicate requests with the same key within the
+	// idempotency window (3 hours by default). This protection requires a workspace,
+	// organization, or staff-account scope. User-only and unscoped unauthenticated operations,
+	// streams, and operations with a separate replay contract do not use this
+	// response replay.
+	//
+	// On a supported operation, if idempotency protection is unavailable before execution, the API returns
+	// `503 IdempotencyUnavailable` (E01033) without executing this attempt. Retry with
+	// backoff using the same key and request. An operation that takes effect before
+	// its response is retained can still execute again on retry.
+	//
+	// Two distinct 409 errors signal misuse:
+	//
+	// - `request_in_progress` (E01004): The same key is currently being
+	//   processed by a concurrent request. Wait briefly and retry. The lock expires within 30 seconds.
+	// - `idempotency_key_reuse` (E01005): The same key has already completed
+	//   against a different request body or method. Generate a new key.
+	//
+	// Recommended key format is `<event-type>/<entity-id>` (for example `welcome-user/usr_abc123`).
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
 // GetWhatsAppNumberParams defines parameters for GetWhatsAppNumber.
 type GetWhatsAppNumberParams struct {
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// UpdateWhatsAppNumberParams defines parameters for UpdateWhatsAppNumber.
+type UpdateWhatsAppNumberParams struct {
+	// IdempotencyKey Client-supplied key. On operations supporting request deduplication, a retained
+	// response is replayed for duplicate requests with the same key within the
+	// idempotency window (3 hours by default). This protection requires a workspace,
+	// organization, or staff-account scope. User-only and unscoped unauthenticated operations,
+	// streams, and operations with a separate replay contract do not use this
+	// response replay.
+	//
+	// On a supported operation, if idempotency protection is unavailable before execution, the API returns
+	// `503 IdempotencyUnavailable` (E01033) without executing this attempt. Retry with
+	// backoff using the same key and request. An operation that takes effect before
+	// its response is retained can still execute again on retry.
+	//
+	// Two distinct 409 errors signal misuse:
+	//
+	// - `request_in_progress` (E01004): The same key is currently being
+	//   processed by a concurrent request. Wait briefly and retry. The lock expires within 30 seconds.
+	// - `idempotency_key_reuse` (E01005): The same key has already completed
+	//   against a different request body or method. Generate a new key.
+	//
+	// Recommended key format is `<event-type>/<entity-id>` (for example `welcome-user/usr_abc123`).
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
 	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
 	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
 
@@ -53920,6 +54208,30 @@ type GetWhatsAppStatsHourlyParams struct {
 	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
 }
 
+// GetWhatsAppInboundStatsByAdParams defines parameters for GetWhatsAppInboundStatsByAd.
+type GetWhatsAppInboundStatsByAdParams struct {
+	// From Inclusive start of the window, a calendar day (YYYY-MM-DD). Interpreted in `timezone`, or UTC when omitted. Must not be after `to`. Max window 365 days. Defaults to 30 days before `to` when omitted.
+	From *openapi_types.Date `form:"from,omitempty" json:"from,omitempty"`
+
+	// To Inclusive end of the window, a calendar day (YYYY-MM-DD). Interpreted in `timezone`, or UTC when omitted. Max window 365 days. Defaults to today in that timezone when omitted.
+	To *openapi_types.Date `form:"to,omitempty" json:"to,omitempty"`
+
+	// Timezone IANA timezone identifier used to group statistics, for example `Asia/Kathmandu`. The default is UTC. Day and hour boundaries, including the default window when `from` and `to` are omitted, follow this timezone. When this parameter is set, pass `from` and `to` as calendar days or `Z` instants instead of timestamps with explicit UTC offsets.
+	Timezone *StatsTimezone `form:"timezone,omitempty" json:"timezone,omitempty"`
+
+	// PhoneNumber Count only the entries this business phone number received, in E.164 form: each row's count and headline, and `total`, then cover that number alone. Matches the `phone_number` key on a row of the inbound per-phone-number breakdown. When omitted, each ad's row counts every number it reached.
+	PhoneNumber *string `form:"phone_number,omitempty" json:"phone_number,omitempty"`
+
+	// Limit Maximum number of ad rows to return, ranked by received-message volume descending.
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
 // GetWhatsAppInboundStatsDailyParams defines parameters for GetWhatsAppInboundStatsDaily.
 type GetWhatsAppInboundStatsDailyParams struct {
 	// From Start date (inclusive), YYYY-MM-DD. Interpreted as a calendar day in `timezone` (a UTC day when `timezone` is omitted). The window may not exceed 365 days. Defaults to 30 days before `to` when omitted.
@@ -53968,6 +54280,30 @@ type GetWhatsAppInboundStatsByPhoneNumberParams struct {
 	Timezone *StatsTimezone `form:"timezone,omitempty" json:"timezone,omitempty"`
 
 	// Limit Maximum number of phone-number rows to return, ranked by received-message volume descending.
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// GetWhatsAppInboundStatsByPostParams defines parameters for GetWhatsAppInboundStatsByPost.
+type GetWhatsAppInboundStatsByPostParams struct {
+	// From Inclusive start of the window, a calendar day (YYYY-MM-DD). Interpreted in `timezone`, or UTC when omitted. Must not be after `to`. Max window 365 days. Defaults to 30 days before `to` when omitted.
+	From *openapi_types.Date `form:"from,omitempty" json:"from,omitempty"`
+
+	// To Inclusive end of the window, a calendar day (YYYY-MM-DD). Interpreted in `timezone`, or UTC when omitted. Max window 365 days. Defaults to today in that timezone when omitted.
+	To *openapi_types.Date `form:"to,omitempty" json:"to,omitempty"`
+
+	// Timezone IANA timezone identifier used to group statistics, for example `Asia/Kathmandu`. The default is UTC. Day and hour boundaries, including the default window when `from` and `to` are omitted, follow this timezone. When this parameter is set, pass `from` and `to` as calendar days or `Z` instants instead of timestamps with explicit UTC offsets.
+	Timezone *StatsTimezone `form:"timezone,omitempty" json:"timezone,omitempty"`
+
+	// PhoneNumber Count only the entries this business phone number received, in E.164 form: each row's count and headline, and `total`, then cover that number alone. Matches the `phone_number` key on a row of the inbound per-phone-number breakdown. When omitted, each post's row counts every number it reached.
+	PhoneNumber *string `form:"phone_number,omitempty" json:"phone_number,omitempty"`
+
+	// Limit Maximum number of post rows to return, ranked by received-message volume descending.
 	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
 
 	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
@@ -55049,6 +55385,12 @@ type UpsertWhatsAppMessageReactionJSONRequestBody = WhatsAppReactionUpsert
 
 // SendWhatsAppReadReceiptJSONRequestBody defines body for SendWhatsAppReadReceipt for application/json ContentType.
 type SendWhatsAppReadReceiptJSONRequestBody = WhatsAppReadReceiptRequest
+
+// CreateWhatsAppNumberJSONRequestBody defines body for CreateWhatsAppNumber for application/json ContentType.
+type CreateWhatsAppNumberJSONRequestBody = WhatsAppNumberCreate
+
+// UpdateWhatsAppNumberJSONRequestBody defines body for UpdateWhatsAppNumber for application/json ContentType.
+type UpdateWhatsAppNumberJSONRequestBody = WhatsAppNumberUpdate
 
 // CreateWhatsAppSuppressionJSONRequestBody defines body for CreateWhatsAppSuppression for application/json ContentType.
 type CreateWhatsAppSuppressionJSONRequestBody = WhatsAppSuppressionCreate
@@ -65048,8 +65390,21 @@ type ClientInterface interface {
 	// ListWhatsAppNumbers request
 	ListWhatsAppNumbers(ctx context.Context, params *ListWhatsAppNumbersParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// CreateWhatsAppNumberWithBody request with any body
+	CreateWhatsAppNumberWithBody(ctx context.Context, params *CreateWhatsAppNumberParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CreateWhatsAppNumber(ctx context.Context, params *CreateWhatsAppNumberParams, body CreateWhatsAppNumberJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteWhatsAppNumber request
+	DeleteWhatsAppNumber(ctx context.Context, numberId WhatsAppNumberID, params *DeleteWhatsAppNumberParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetWhatsAppNumber request
 	GetWhatsAppNumber(ctx context.Context, numberId WhatsAppNumberID, params *GetWhatsAppNumberParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateWhatsAppNumberWithBody request with any body
+	UpdateWhatsAppNumberWithBody(ctx context.Context, numberId WhatsAppNumberID, params *UpdateWhatsAppNumberParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	UpdateWhatsAppNumber(ctx context.Context, numberId WhatsAppNumberID, params *UpdateWhatsAppNumberParams, body UpdateWhatsAppNumberJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListWhatsAppNumberEvents request
 	ListWhatsAppNumberEvents(ctx context.Context, numberId WhatsAppNumberID, params *ListWhatsAppNumberEventsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -65069,6 +65424,9 @@ type ClientInterface interface {
 	// GetWhatsAppStatsHourly request
 	GetWhatsAppStatsHourly(ctx context.Context, params *GetWhatsAppStatsHourlyParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetWhatsAppInboundStatsByAd request
+	GetWhatsAppInboundStatsByAd(ctx context.Context, params *GetWhatsAppInboundStatsByAdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetWhatsAppInboundStatsDaily request
 	GetWhatsAppInboundStatsDaily(ctx context.Context, params *GetWhatsAppInboundStatsDailyParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -65077,6 +65435,9 @@ type ClientInterface interface {
 
 	// GetWhatsAppInboundStatsByPhoneNumber request
 	GetWhatsAppInboundStatsByPhoneNumber(ctx context.Context, params *GetWhatsAppInboundStatsByPhoneNumberParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetWhatsAppInboundStatsByPost request
+	GetWhatsAppInboundStatsByPost(ctx context.Context, params *GetWhatsAppInboundStatsByPostParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetWhatsAppInboundStatsSummary request
 	GetWhatsAppInboundStatsSummary(ctx context.Context, params *GetWhatsAppInboundStatsSummaryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -72431,8 +72792,68 @@ func (c *Client) ListWhatsAppNumbers(ctx context.Context, params *ListWhatsAppNu
 	return c.Client.Do(req)
 }
 
+func (c *Client) CreateWhatsAppNumberWithBody(ctx context.Context, params *CreateWhatsAppNumberParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateWhatsAppNumberRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateWhatsAppNumber(ctx context.Context, params *CreateWhatsAppNumberParams, body CreateWhatsAppNumberJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateWhatsAppNumberRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) DeleteWhatsAppNumber(ctx context.Context, numberId WhatsAppNumberID, params *DeleteWhatsAppNumberParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteWhatsAppNumberRequest(c.Server, numberId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) GetWhatsAppNumber(ctx context.Context, numberId WhatsAppNumberID, params *GetWhatsAppNumberParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetWhatsAppNumberRequest(c.Server, numberId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateWhatsAppNumberWithBody(ctx context.Context, numberId WhatsAppNumberID, params *UpdateWhatsAppNumberParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateWhatsAppNumberRequestWithBody(c.Server, numberId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateWhatsAppNumber(ctx context.Context, numberId WhatsAppNumberID, params *UpdateWhatsAppNumberParams, body UpdateWhatsAppNumberJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateWhatsAppNumberRequest(c.Server, numberId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -72515,6 +72936,18 @@ func (c *Client) GetWhatsAppStatsHourly(ctx context.Context, params *GetWhatsApp
 	return c.Client.Do(req)
 }
 
+func (c *Client) GetWhatsAppInboundStatsByAd(ctx context.Context, params *GetWhatsAppInboundStatsByAdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetWhatsAppInboundStatsByAdRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) GetWhatsAppInboundStatsDaily(ctx context.Context, params *GetWhatsAppInboundStatsDailyParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetWhatsAppInboundStatsDailyRequest(c.Server, params)
 	if err != nil {
@@ -72541,6 +72974,18 @@ func (c *Client) GetWhatsAppInboundStatsHourly(ctx context.Context, params *GetW
 
 func (c *Client) GetWhatsAppInboundStatsByPhoneNumber(ctx context.Context, params *GetWhatsAppInboundStatsByPhoneNumberParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetWhatsAppInboundStatsByPhoneNumberRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetWhatsAppInboundStatsByPost(ctx context.Context, params *GetWhatsAppInboundStatsByPostParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetWhatsAppInboundStatsByPostRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -119944,6 +120389,154 @@ func NewListWhatsAppNumbersRequest(server string, params *ListWhatsAppNumbersPar
 	return req, nil
 }
 
+// NewCreateWhatsAppNumberRequest calls the generic CreateWhatsAppNumber builder with application/json body
+func NewCreateWhatsAppNumberRequest(server string, params *CreateWhatsAppNumberParams, body CreateWhatsAppNumberJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateWhatsAppNumberRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewCreateWhatsAppNumberRequestWithBody generates requests for CreateWhatsAppNumber with any type of body
+func NewCreateWhatsAppNumberRequestWithBody(server string, params *CreateWhatsAppNumberParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/whatsapp/numbers")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.XWorkspaceId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam1)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam2 string
+
+			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam2)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDeleteWhatsAppNumberRequest generates requests for DeleteWhatsAppNumber
+func NewDeleteWhatsAppNumberRequest(server string, numberId WhatsAppNumberID, params *DeleteWhatsAppNumberParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "number_id", numberId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/whatsapp/numbers/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.XWorkspaceId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam1)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam2 string
+
+			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam2)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewGetWhatsAppNumberRequest generates requests for GetWhatsAppNumber
 func NewGetWhatsAppNumberRequest(server string, numberId WhatsAppNumberID, params *GetWhatsAppNumberParams) (*http.Request, error) {
 	var err error
@@ -119997,6 +120590,90 @@ func NewGetWhatsAppNumberRequest(server string, numberId WhatsAppNumberID, param
 			}
 
 			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewUpdateWhatsAppNumberRequest calls the generic UpdateWhatsAppNumber builder with application/json body
+func NewUpdateWhatsAppNumberRequest(server string, numberId WhatsAppNumberID, params *UpdateWhatsAppNumberParams, body UpdateWhatsAppNumberJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateWhatsAppNumberRequestWithBody(server, numberId, params, "application/json", bodyReader)
+}
+
+// NewUpdateWhatsAppNumberRequestWithBody generates requests for UpdateWhatsAppNumber with any type of body
+func NewUpdateWhatsAppNumberRequestWithBody(server string, numberId WhatsAppNumberID, params *UpdateWhatsAppNumberParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "number_id", numberId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/whatsapp/numbers/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.XWorkspaceId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam1)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam2 string
+
+			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam2)
 		}
 
 	}
@@ -120735,6 +121412,134 @@ func NewGetWhatsAppStatsHourlyRequest(server string, params *GetWhatsAppStatsHou
 	return req, nil
 }
 
+// NewGetWhatsAppInboundStatsByAdRequest generates requests for GetWhatsAppInboundStatsByAd
+func NewGetWhatsAppInboundStatsByAdRequest(server string, params *GetWhatsAppInboundStatsByAdParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/whatsapp/stats/inbound/ads")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.From != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from", *params.From, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.To != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "to", *params.To, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Timezone != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "timezone", *params.Timezone, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PhoneNumber != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "phone_number", *params.PhoneNumber, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewGetWhatsAppInboundStatsDailyRequest generates requests for GetWhatsAppInboundStatsDaily
 func NewGetWhatsAppInboundStatsDailyRequest(server string, params *GetWhatsAppInboundStatsDailyParams) (*http.Request, error) {
 	var err error
@@ -120998,6 +121803,134 @@ func NewGetWhatsAppInboundStatsByPhoneNumberRequest(server string, params *GetWh
 		if params.Timezone != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "timezone", *params.Timezone, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetWhatsAppInboundStatsByPostRequest generates requests for GetWhatsAppInboundStatsByPost
+func NewGetWhatsAppInboundStatsByPostRequest(server string, params *GetWhatsAppInboundStatsByPostParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/whatsapp/stats/inbound/posts")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.From != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from", *params.From, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.To != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "to", *params.To, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Timezone != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "timezone", *params.Timezone, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PhoneNumber != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "phone_number", *params.PhoneNumber, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -125540,8 +126473,21 @@ type ClientWithResponsesInterface interface {
 	// ListWhatsAppNumbersWithResponse request
 	ListWhatsAppNumbersWithResponse(ctx context.Context, params *ListWhatsAppNumbersParams, reqEditors ...RequestEditorFn) (*ListWhatsAppNumbersResponse, error)
 
+	// CreateWhatsAppNumberWithBodyWithResponse request with any body
+	CreateWhatsAppNumberWithBodyWithResponse(ctx context.Context, params *CreateWhatsAppNumberParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateWhatsAppNumberResponse, error)
+
+	CreateWhatsAppNumberWithResponse(ctx context.Context, params *CreateWhatsAppNumberParams, body CreateWhatsAppNumberJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateWhatsAppNumberResponse, error)
+
+	// DeleteWhatsAppNumberWithResponse request
+	DeleteWhatsAppNumberWithResponse(ctx context.Context, numberId WhatsAppNumberID, params *DeleteWhatsAppNumberParams, reqEditors ...RequestEditorFn) (*DeleteWhatsAppNumberResponse, error)
+
 	// GetWhatsAppNumberWithResponse request
 	GetWhatsAppNumberWithResponse(ctx context.Context, numberId WhatsAppNumberID, params *GetWhatsAppNumberParams, reqEditors ...RequestEditorFn) (*GetWhatsAppNumberResponse, error)
+
+	// UpdateWhatsAppNumberWithBodyWithResponse request with any body
+	UpdateWhatsAppNumberWithBodyWithResponse(ctx context.Context, numberId WhatsAppNumberID, params *UpdateWhatsAppNumberParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateWhatsAppNumberResponse, error)
+
+	UpdateWhatsAppNumberWithResponse(ctx context.Context, numberId WhatsAppNumberID, params *UpdateWhatsAppNumberParams, body UpdateWhatsAppNumberJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateWhatsAppNumberResponse, error)
 
 	// ListWhatsAppNumberEventsWithResponse request
 	ListWhatsAppNumberEventsWithResponse(ctx context.Context, numberId WhatsAppNumberID, params *ListWhatsAppNumberEventsParams, reqEditors ...RequestEditorFn) (*ListWhatsAppNumberEventsResponse, error)
@@ -125561,6 +126507,9 @@ type ClientWithResponsesInterface interface {
 	// GetWhatsAppStatsHourlyWithResponse request
 	GetWhatsAppStatsHourlyWithResponse(ctx context.Context, params *GetWhatsAppStatsHourlyParams, reqEditors ...RequestEditorFn) (*GetWhatsAppStatsHourlyResponse, error)
 
+	// GetWhatsAppInboundStatsByAdWithResponse request
+	GetWhatsAppInboundStatsByAdWithResponse(ctx context.Context, params *GetWhatsAppInboundStatsByAdParams, reqEditors ...RequestEditorFn) (*GetWhatsAppInboundStatsByAdResponse, error)
+
 	// GetWhatsAppInboundStatsDailyWithResponse request
 	GetWhatsAppInboundStatsDailyWithResponse(ctx context.Context, params *GetWhatsAppInboundStatsDailyParams, reqEditors ...RequestEditorFn) (*GetWhatsAppInboundStatsDailyResponse, error)
 
@@ -125569,6 +126518,9 @@ type ClientWithResponsesInterface interface {
 
 	// GetWhatsAppInboundStatsByPhoneNumberWithResponse request
 	GetWhatsAppInboundStatsByPhoneNumberWithResponse(ctx context.Context, params *GetWhatsAppInboundStatsByPhoneNumberParams, reqEditors ...RequestEditorFn) (*GetWhatsAppInboundStatsByPhoneNumberResponse, error)
+
+	// GetWhatsAppInboundStatsByPostWithResponse request
+	GetWhatsAppInboundStatsByPostWithResponse(ctx context.Context, params *GetWhatsAppInboundStatsByPostParams, reqEditors ...RequestEditorFn) (*GetWhatsAppInboundStatsByPostResponse, error)
 
 	// GetWhatsAppInboundStatsSummaryWithResponse request
 	GetWhatsAppInboundStatsSummaryWithResponse(ctx context.Context, params *GetWhatsAppInboundStatsSummaryParams, reqEditors ...RequestEditorFn) (*GetWhatsAppInboundStatsSummaryResponse, error)
@@ -143878,6 +144830,83 @@ func (r ListWhatsAppNumbersResponse) ContentType() string {
 	return ""
 }
 
+type CreateWhatsAppNumberResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON202      *WhatsAppNumber
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON409      *Conflict
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateWhatsAppNumberResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateWhatsAppNumberResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateWhatsAppNumberResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteWhatsAppNumberResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON409      *Conflict
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteWhatsAppNumberResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteWhatsAppNumberResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteWhatsAppNumberResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetWhatsAppNumberResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -143909,6 +144938,45 @@ func (r GetWhatsAppNumberResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetWhatsAppNumberResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateWhatsAppNumberResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *WhatsAppNumber
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON409      *Conflict
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateWhatsAppNumberResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateWhatsAppNumberResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateWhatsAppNumberResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -144143,6 +145211,44 @@ func (r GetWhatsAppStatsHourlyResponse) ContentType() string {
 	return ""
 }
 
+type GetWhatsAppInboundStatsByAdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *WhatsAppInboundStatsByAdResponse
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r GetWhatsAppInboundStatsByAdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetWhatsAppInboundStatsByAdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetWhatsAppInboundStatsByAdResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetWhatsAppInboundStatsDailyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -144251,6 +145357,44 @@ func (r GetWhatsAppInboundStatsByPhoneNumberResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetWhatsAppInboundStatsByPhoneNumberResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetWhatsAppInboundStatsByPostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *WhatsAppInboundStatsByPostResponse
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r GetWhatsAppInboundStatsByPostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetWhatsAppInboundStatsByPostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetWhatsAppInboundStatsByPostResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -150702,6 +151846,32 @@ func (c *ClientWithResponses) ListWhatsAppNumbersWithResponse(ctx context.Contex
 	return ParseListWhatsAppNumbersResponse(rsp)
 }
 
+// CreateWhatsAppNumberWithBodyWithResponse request with arbitrary body returning *CreateWhatsAppNumberResponse
+func (c *ClientWithResponses) CreateWhatsAppNumberWithBodyWithResponse(ctx context.Context, params *CreateWhatsAppNumberParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateWhatsAppNumberResponse, error) {
+	rsp, err := c.CreateWhatsAppNumberWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateWhatsAppNumberResponse(rsp)
+}
+
+func (c *ClientWithResponses) CreateWhatsAppNumberWithResponse(ctx context.Context, params *CreateWhatsAppNumberParams, body CreateWhatsAppNumberJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateWhatsAppNumberResponse, error) {
+	rsp, err := c.CreateWhatsAppNumber(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateWhatsAppNumberResponse(rsp)
+}
+
+// DeleteWhatsAppNumberWithResponse request returning *DeleteWhatsAppNumberResponse
+func (c *ClientWithResponses) DeleteWhatsAppNumberWithResponse(ctx context.Context, numberId WhatsAppNumberID, params *DeleteWhatsAppNumberParams, reqEditors ...RequestEditorFn) (*DeleteWhatsAppNumberResponse, error) {
+	rsp, err := c.DeleteWhatsAppNumber(ctx, numberId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteWhatsAppNumberResponse(rsp)
+}
+
 // GetWhatsAppNumberWithResponse request returning *GetWhatsAppNumberResponse
 func (c *ClientWithResponses) GetWhatsAppNumberWithResponse(ctx context.Context, numberId WhatsAppNumberID, params *GetWhatsAppNumberParams, reqEditors ...RequestEditorFn) (*GetWhatsAppNumberResponse, error) {
 	rsp, err := c.GetWhatsAppNumber(ctx, numberId, params, reqEditors...)
@@ -150709,6 +151879,23 @@ func (c *ClientWithResponses) GetWhatsAppNumberWithResponse(ctx context.Context,
 		return nil, err
 	}
 	return ParseGetWhatsAppNumberResponse(rsp)
+}
+
+// UpdateWhatsAppNumberWithBodyWithResponse request with arbitrary body returning *UpdateWhatsAppNumberResponse
+func (c *ClientWithResponses) UpdateWhatsAppNumberWithBodyWithResponse(ctx context.Context, numberId WhatsAppNumberID, params *UpdateWhatsAppNumberParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateWhatsAppNumberResponse, error) {
+	rsp, err := c.UpdateWhatsAppNumberWithBody(ctx, numberId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateWhatsAppNumberResponse(rsp)
+}
+
+func (c *ClientWithResponses) UpdateWhatsAppNumberWithResponse(ctx context.Context, numberId WhatsAppNumberID, params *UpdateWhatsAppNumberParams, body UpdateWhatsAppNumberJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateWhatsAppNumberResponse, error) {
+	rsp, err := c.UpdateWhatsAppNumber(ctx, numberId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateWhatsAppNumberResponse(rsp)
 }
 
 // ListWhatsAppNumberEventsWithResponse request returning *ListWhatsAppNumberEventsResponse
@@ -150765,6 +151952,15 @@ func (c *ClientWithResponses) GetWhatsAppStatsHourlyWithResponse(ctx context.Con
 	return ParseGetWhatsAppStatsHourlyResponse(rsp)
 }
 
+// GetWhatsAppInboundStatsByAdWithResponse request returning *GetWhatsAppInboundStatsByAdResponse
+func (c *ClientWithResponses) GetWhatsAppInboundStatsByAdWithResponse(ctx context.Context, params *GetWhatsAppInboundStatsByAdParams, reqEditors ...RequestEditorFn) (*GetWhatsAppInboundStatsByAdResponse, error) {
+	rsp, err := c.GetWhatsAppInboundStatsByAd(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetWhatsAppInboundStatsByAdResponse(rsp)
+}
+
 // GetWhatsAppInboundStatsDailyWithResponse request returning *GetWhatsAppInboundStatsDailyResponse
 func (c *ClientWithResponses) GetWhatsAppInboundStatsDailyWithResponse(ctx context.Context, params *GetWhatsAppInboundStatsDailyParams, reqEditors ...RequestEditorFn) (*GetWhatsAppInboundStatsDailyResponse, error) {
 	rsp, err := c.GetWhatsAppInboundStatsDaily(ctx, params, reqEditors...)
@@ -150790,6 +151986,15 @@ func (c *ClientWithResponses) GetWhatsAppInboundStatsByPhoneNumberWithResponse(c
 		return nil, err
 	}
 	return ParseGetWhatsAppInboundStatsByPhoneNumberResponse(rsp)
+}
+
+// GetWhatsAppInboundStatsByPostWithResponse request returning *GetWhatsAppInboundStatsByPostResponse
+func (c *ClientWithResponses) GetWhatsAppInboundStatsByPostWithResponse(ctx context.Context, params *GetWhatsAppInboundStatsByPostParams, reqEditors ...RequestEditorFn) (*GetWhatsAppInboundStatsByPostResponse, error) {
+	rsp, err := c.GetWhatsAppInboundStatsByPost(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetWhatsAppInboundStatsByPostResponse(rsp)
 }
 
 // GetWhatsAppInboundStatsSummaryWithResponse request returning *GetWhatsAppInboundStatsSummaryResponse
@@ -190955,6 +192160,177 @@ func ParseListWhatsAppNumbersResponse(rsp *http.Response) (*ListWhatsAppNumbersR
 	return response, nil
 }
 
+// ParseCreateWhatsAppNumberResponse parses an HTTP response from a CreateWhatsAppNumberWithResponse call
+func ParseCreateWhatsAppNumberResponse(rsp *http.Response) (*CreateWhatsAppNumberResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateWhatsAppNumberResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest WhatsAppNumber
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteWhatsAppNumberResponse parses an HTTP response from a DeleteWhatsAppNumberWithResponse call
+func ParseDeleteWhatsAppNumberResponse(rsp *http.Response) (*DeleteWhatsAppNumberResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteWhatsAppNumberResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetWhatsAppNumberResponse parses an HTTP response from a GetWhatsAppNumberWithResponse call
 func ParseGetWhatsAppNumberResponse(rsp *http.Response) (*GetWhatsAppNumberResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -191024,6 +192400,95 @@ func ParseGetWhatsAppNumberResponse(rsp *http.Response) (*GetWhatsAppNumberRespo
 			return nil, err
 		}
 		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateWhatsAppNumberResponse parses an HTTP response from a UpdateWhatsAppNumberWithResponse call
+func ParseUpdateWhatsAppNumberResponse(rsp *http.Response) (*UpdateWhatsAppNumberResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateWhatsAppNumberResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WhatsAppNumber
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
 
 	}
 
@@ -191522,6 +192987,88 @@ func ParseGetWhatsAppStatsHourlyResponse(rsp *http.Response) (*GetWhatsAppStatsH
 	return response, nil
 }
 
+// ParseGetWhatsAppInboundStatsByAdResponse parses an HTTP response from a GetWhatsAppInboundStatsByAdWithResponse call
+func ParseGetWhatsAppInboundStatsByAdResponse(rsp *http.Response) (*GetWhatsAppInboundStatsByAdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetWhatsAppInboundStatsByAdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WhatsAppInboundStatsByAdResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetWhatsAppInboundStatsDailyResponse parses an HTTP response from a GetWhatsAppInboundStatsDailyWithResponse call
 func ParseGetWhatsAppInboundStatsDailyResponse(rsp *http.Response) (*GetWhatsAppInboundStatsDailyResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -191702,6 +193249,88 @@ func ParseGetWhatsAppInboundStatsByPhoneNumberResponse(rsp *http.Response) (*Get
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest WhatsAppInboundStatsByPhoneNumberResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetWhatsAppInboundStatsByPostResponse parses an HTTP response from a GetWhatsAppInboundStatsByPostWithResponse call
+func ParseGetWhatsAppInboundStatsByPostResponse(rsp *http.Response) (*GetWhatsAppInboundStatsByPostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetWhatsAppInboundStatsByPostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WhatsAppInboundStatsByPostResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

@@ -641,6 +641,7 @@ type (
 	WhatsAppContactUrl                                     = oapi.WhatsAppContactUrl
 	WhatsAppConversationLastMessage                        = oapi.WhatsAppConversationLastMessage
 	WhatsAppConversationRecipient                          = oapi.WhatsAppConversationRecipient
+	WhatsAppConversationReferral                           = oapi.WhatsAppConversationReferral
 	WhatsAppConversationServiceWindow                      = oapi.WhatsAppConversationServiceWindow
 	WhatsAppCountryStatsPoint                              = oapi.WhatsAppCountryStatsPoint
 	WhatsAppDeliveryCounts                                 = oapi.WhatsAppDeliveryCounts
@@ -654,7 +655,9 @@ type (
 	WhatsAppGroupJoinRequestRevokedEventType               = oapi.WhatsAppGroupJoinRequestRevokedEventType
 	WhatsAppGroupJoinRequestSummary                        = oapi.WhatsAppGroupJoinRequestSummary
 	WhatsAppImage                                          = oapi.WhatsAppImage
+	WhatsAppInboundAdStatsPoint                            = oapi.WhatsAppInboundAdStatsPoint
 	WhatsAppInboundPhoneNumberStatsPoint                   = oapi.WhatsAppInboundPhoneNumberStatsPoint
+	WhatsAppInboundPostStatsPoint                          = oapi.WhatsAppInboundPostStatsPoint
 	WhatsAppInboundStatsComparison                         = oapi.WhatsAppInboundStatsComparison
 	WhatsAppInboundStatsComparisonDelta                    = oapi.WhatsAppInboundStatsComparisonDelta
 	WhatsAppInboundStatsPoint                              = oapi.WhatsAppInboundStatsPoint
@@ -698,6 +701,9 @@ type (
 	WhatsAppReactedEventType                               = oapi.WhatsAppReactedEventType
 	WhatsAppReactionEventStatus                            = oapi.WhatsAppReactionEventStatus
 	WhatsAppReceivedEventType                              = oapi.WhatsAppReceivedEventType
+	WhatsAppReferral                                       = oapi.WhatsAppReferral
+	WhatsAppReferralFields                                 = oapi.WhatsAppReferralFields
+	WhatsAppReferralMedia                                  = oapi.WhatsAppReferralMedia
 	WhatsAppStatsComparison                                = oapi.WhatsAppStatsComparison
 	WhatsAppStatsComparisonDelta                           = oapi.WhatsAppStatsComparisonDelta
 	WhatsAppStatsPoint                                     = oapi.WhatsAppStatsPoint
@@ -1096,6 +1102,7 @@ const (
 
 const (
 	BillingRateCountrySortFieldCountryCode BillingRateCountrySortField = "country_code"
+	BillingRateCountrySortFieldCountryName BillingRateCountrySortField = "country_name"
 )
 
 const (

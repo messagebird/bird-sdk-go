@@ -3701,6 +3701,44 @@ func ExampleWhatsappStatsInboundService_ByPhoneNumber() {
 	}
 }
 
+// ByAd shows which Click-to-WhatsApp ads started conversations. A post referral
+// counts in ByPost instead.
+func ExampleWhatsappStatsInboundService_ByAd() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	stats, err := client.Whatsapp.Stats.Inbound.ByAd(context.Background(), bird.WhatsappStatsInboundByAdParams{
+		From: time.Now().AddDate(0, -1, 0),
+		To:   time.Now(),
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	for _, row := range stats.Data {
+		fmt.Println(row.AdId, row.Received)
+	}
+}
+
+// ByPost shows which posts started conversations. Only referrals whose source
+// type is post count. Ads are in ByAd.
+func ExampleWhatsappStatsInboundService_ByPost() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	stats, err := client.Whatsapp.Stats.Inbound.ByPost(context.Background(), bird.WhatsappStatsInboundByPostParams{
+		From: time.Now().AddDate(0, -1, 0),
+		To:   time.Now(),
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	for _, row := range stats.Data {
+		fmt.Println(row.PostId, row.Received)
+	}
+}
+
 // List the workspace's own email templates.
 func ExampleEmailTemplatesService_List() {
 	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
@@ -3806,6 +3844,50 @@ func ExampleWhatsappNumbersService_Get() {
 		log.Fatal(err)
 	}
 	fmt.Println(number.PhoneNumber, number.Status)
+}
+
+// Connect a number the workspace holds with Bird to WhatsApp.
+func ExampleWhatsappNumbersService_Create() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	number, err := client.Whatsapp.Numbers.Create(context.Background(), bird.WhatsappNumbersCreateParams{
+		NumberID: "nda_01krdgeqcxet5s7t44vh8rt9mg",
+		Name:     bird.String("Support US"),
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	// preparing; read it back until awaiting_signup, then open finish_setup_url.
+	fmt.Println(*number.Id, *number.Status)
+}
+
+// Rename a WhatsApp number and turn conversations on for it.
+func ExampleWhatsappNumbersService_Update() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	number, err := client.Whatsapp.Numbers.Update(context.Background(), "wan_01krdgeqcxet5s7t44vh8rt9mg", bird.WhatsappNumbersUpdateParams{
+		Name:                 bird.String("Support US"),
+		ConversationsEnabled: bird.Bool(true),
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(*number.Name, *number.ConversationsEnabled)
+}
+
+// Disconnect a WhatsApp number from the workspace.
+func ExampleWhatsappNumbersService_Delete() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := client.Whatsapp.Numbers.Delete(context.Background(), "wan_01krdgeqcxet5s7t44vh8rt9mg"); err != nil {
+		log.Fatal(err)
+	}
 }
 
 // Read the business profile WhatsApp shows to people a number messages.

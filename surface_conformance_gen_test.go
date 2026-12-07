@@ -220,6 +220,9 @@ func TestSurfaceConformance(t *testing.T) {
 	_ = c.Whatsapp.Numbers.Get
 	_ = c.Whatsapp.Numbers.ListEvents
 	_ = c.Whatsapp.BusinessAccounts.List
+	_ = c.Whatsapp.Numbers.Create
+	_ = c.Whatsapp.Numbers.Update
+	_ = c.Whatsapp.Numbers.Delete
 	_ = c.Whatsapp.Numbers.Profile.Get
 	_ = c.Whatsapp.BusinessAccounts.Get
 	_ = c.Whatsapp.KeywordRules.List
@@ -253,6 +256,8 @@ func TestSurfaceConformance(t *testing.T) {
 	_ = c.Whatsapp.Stats.Inbound.Daily
 	_ = c.Whatsapp.Stats.Inbound.Hourly
 	_ = c.Whatsapp.Stats.Inbound.ByPhoneNumber
+	_ = c.Whatsapp.Stats.Inbound.ByAd
+	_ = c.Whatsapp.Stats.Inbound.ByPost
 	_ = c.Voice.Calls.Create
 	_ = c.Voice.Calls.Recordings.List
 	_ = c.Voice.Calls.Transcript

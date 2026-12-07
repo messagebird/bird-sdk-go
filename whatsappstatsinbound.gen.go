@@ -88,6 +88,54 @@ func (p WhatsappStatsInboundByPhoneNumberParams) toWire() *oapi.GetWhatsAppInbou
 	}
 }
 
+// WhatsappStatsInboundByAdParams filters the by_ad read.
+type WhatsappStatsInboundByAdParams struct {
+	// Inclusive start of the window, a calendar day (YYYY-MM-DD). Interpreted in `timezone`, or UTC when omitted. Must not be after `to`. Max window 365 days. Defaults to 30 days before `to` when omitted.
+	From time.Time
+	// Inclusive end of the window, a calendar day (YYYY-MM-DD). Interpreted in `timezone`, or UTC when omitted. Max window 365 days. Defaults to today in that timezone when omitted.
+	To time.Time
+	// IANA timezone identifier used to group statistics, for example `Asia/Kathmandu`. The default is UTC. Day and hour boundaries, including the default window when `from` and `to` are omitted, follow this timezone. When this parameter is set, pass `from` and `to` as calendar days or `Z` instants instead of timestamps with explicit UTC offsets.
+	Timezone string
+	// Count only the entries this business phone number received, in E.164 form: each row's count and headline, and `total`, then cover that number alone. Matches the `phone_number` key on a row of the inbound per-phone-number breakdown. When omitted, each ad's row counts every number it reached.
+	PhoneNumber string
+	// Maximum number of ad rows to return, ranked by received-message volume descending.
+	Limit int
+}
+
+func (p WhatsappStatsInboundByAdParams) toWire() *oapi.GetWhatsAppInboundStatsByAdParams {
+	return &oapi.GetWhatsAppInboundStatsByAdParams{
+		From:        optDate(p.From),
+		To:          optDate(p.To),
+		Timezone:    optStr(p.Timezone),
+		PhoneNumber: optStr(p.PhoneNumber),
+		Limit:       optInt(p.Limit),
+	}
+}
+
+// WhatsappStatsInboundByPostParams filters the by_post read.
+type WhatsappStatsInboundByPostParams struct {
+	// Inclusive start of the window, a calendar day (YYYY-MM-DD). Interpreted in `timezone`, or UTC when omitted. Must not be after `to`. Max window 365 days. Defaults to 30 days before `to` when omitted.
+	From time.Time
+	// Inclusive end of the window, a calendar day (YYYY-MM-DD). Interpreted in `timezone`, or UTC when omitted. Max window 365 days. Defaults to today in that timezone when omitted.
+	To time.Time
+	// IANA timezone identifier used to group statistics, for example `Asia/Kathmandu`. The default is UTC. Day and hour boundaries, including the default window when `from` and `to` are omitted, follow this timezone. When this parameter is set, pass `from` and `to` as calendar days or `Z` instants instead of timestamps with explicit UTC offsets.
+	Timezone string
+	// Count only the entries this business phone number received, in E.164 form: each row's count and headline, and `total`, then cover that number alone. Matches the `phone_number` key on a row of the inbound per-phone-number breakdown. When omitted, each post's row counts every number it reached.
+	PhoneNumber string
+	// Maximum number of post rows to return, ranked by received-message volume descending.
+	Limit int
+}
+
+func (p WhatsappStatsInboundByPostParams) toWire() *oapi.GetWhatsAppInboundStatsByPostParams {
+	return &oapi.GetWhatsAppInboundStatsByPostParams{
+		From:        optDate(p.From),
+		To:          optDate(p.To),
+		Timezone:    optStr(p.Timezone),
+		PhoneNumber: optStr(p.PhoneNumber),
+		Limit:       optInt(p.Limit),
+	}
+}
+
 // Summary Aggregate count of the WhatsApp messages your workspace received in one window, with the delta against the window immediately before when `compare` is set to `previous_period`. Inbound is counted separately from outbound: this answers "how much are customers writing to us", where `whatsapp.stats.summary` answers "how much are we sending".
 func (s *WhatsappStatsInboundService) Summary(ctx context.Context, params WhatsappStatsInboundSummaryParams, opts ...option.RequestOption) (*WhatsAppInboundStatsSummaryResponse, error) {
 	body, err := s.get(ctx, opts, func(ctx context.Context, cfg requestConfig) (*http.Response, error) {
@@ -142,6 +190,36 @@ func (s *WhatsappStatsInboundService) ByPhoneNumber(ctx context.Context, params 
 		return nil, err
 	}
 	var out WhatsAppInboundStatsByPhoneNumberResponse
+	if err := decodeBody(body, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ByAd Received WhatsApp message counts grouped by the Click-to-WhatsApp ad that started them, ranked by volume. Use it to see which ads bring customers into a conversation. Only referrals with `source_type` `ad` and an ad ID count. A `post` referral counts in the by-post breakdown instead. Each row names the ad's Meta ID and, when Meta sent one, its newest headline. Narrow to one receiving number with `phone_number`. Cap the rows with `limit` (default 50, max 200).
+func (s *WhatsappStatsInboundService) ByAd(ctx context.Context, params WhatsappStatsInboundByAdParams, opts ...option.RequestOption) (*WhatsAppInboundStatsByAdResponse, error) {
+	body, err := s.get(ctx, opts, func(ctx context.Context, cfg requestConfig) (*http.Response, error) {
+		return s.client.oapi.GetWhatsAppInboundStatsByAd(ctx, params.toWire(), cfg...)
+	})
+	if err != nil {
+		return nil, err
+	}
+	var out WhatsAppInboundStatsByAdResponse
+	if err := decodeBody(body, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ByPost Received WhatsApp message counts grouped by the post that started them, ranked by volume. Use it to see which posts bring customers into a conversation. Each row names the post's Meta ID and, when Meta sent one, its newest headline. Ads are counted by the by-ad breakdown, not here. Narrow to one receiving number with `phone_number`. Cap the rows with `limit` (default 50, max 200).
+func (s *WhatsappStatsInboundService) ByPost(ctx context.Context, params WhatsappStatsInboundByPostParams, opts ...option.RequestOption) (*WhatsAppInboundStatsByPostResponse, error) {
+	body, err := s.get(ctx, opts, func(ctx context.Context, cfg requestConfig) (*http.Response, error) {
+		return s.client.oapi.GetWhatsAppInboundStatsByPost(ctx, params.toWire(), cfg...)
+	})
+	if err != nil {
+		return nil, err
+	}
+	var out WhatsAppInboundStatsByPostResponse
 	if err := decodeBody(body, &out); err != nil {
 		return nil, err
 	}

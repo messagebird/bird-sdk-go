@@ -220,6 +220,9 @@ output-options:
     - getWhatsAppNumber
     - listWhatsAppNumberEvents
     - listWhatsAppBusinessAccounts
+    - createWhatsAppNumber
+    - updateWhatsAppNumber
+    - deleteWhatsAppNumber
     - getWhatsAppNumberProfile
     - getWhatsAppBusinessAccount
     - listWhatsAppKeywordRules
@@ -253,6 +256,8 @@ output-options:
     - getWhatsAppInboundStatsDaily
     - getWhatsAppInboundStatsHourly
     - getWhatsAppInboundStatsByPhoneNumber
+    - getWhatsAppInboundStatsByAd
+    - getWhatsAppInboundStatsByPost
     - createVoiceCall
     - listVoiceCallRecordings
     - getVoiceCallTranscript

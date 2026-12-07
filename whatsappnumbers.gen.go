@@ -10,6 +10,8 @@ import (
 	"github.com/messagebird/bird-sdk-go/option"
 )
 
+type WhatsAppDataLocalizationRegion = oapi.WhatsAppDataLocalizationRegion
+
 // WhatsappNumbersListParams filters the list. Zero-value fields are omitted.
 type WhatsappNumbersListParams struct {
 	// Filter to a single WhatsApp Business Account by its Meta-assigned ID. Use the `waba` of a connected WhatsApp Business Account, or the `waba` on a number this list returns. A platform-managed number belongs to no WhatsApp Business Account and is never returned when this is set, so pairing it with `scope=system` always returns an empty page. An account this workspace does not hold returns an empty page.
@@ -73,6 +75,41 @@ func (p WhatsappNumbersListEventsParams) toWire(startingAfter string) *oapi.List
 		EndingBefore:  optStr(p.EndingBefore),
 		StartingAfter: optStr(startingAfter),
 	}
+}
+
+// WhatsappNumbersCreateParams is the request body for create.
+type WhatsappNumbersCreateParams struct {
+	// The number you hold with us to connect to WhatsApp, as its id in GET /v1/numbers (`nda_` prefix). This is not the WhatsApp number's own `wan_` id that update and delete take. It must be a number of your own, not one you share with other workspaces: WhatsApp takes exclusive ownership of it. It must also be able to receive a text or a call, because WhatsApp verifies ownership by sending a code over one of them.
+	NumberID string
+	// Your workspace's own label for the number while we prepare it, used until you finish connecting it. Leave it out and the number's own phone number stands in. Finishing embedded signup replaces it with the label given there, and renaming the number afterwards sets the one that lasts. This has no bearing on what WhatsApp displays to people the number messages.
+	Name *string
+	// Store this number's message content at rest in a specific country, given as its two-letter ISO 3166 code. Leave it out to use WhatsApp's default storage. This cannot be changed once the number is connected, so set it now if your organization requires it.
+	DataLocalizationRegion *WhatsAppDataLocalizationRegion
+}
+
+func (p WhatsappNumbersCreateParams) toWire() oapi.WhatsAppNumberCreate {
+	body := oapi.WhatsAppNumberCreate{}
+	body.NumberId = p.NumberID
+	body.Name = p.Name
+	if p.DataLocalizationRegion != nil {
+		body.DataLocalizationRegion = p.DataLocalizationRegion
+	}
+	return body
+}
+
+// WhatsappNumbersUpdateParams is the request body for update.
+type WhatsappNumbersUpdateParams struct {
+	// Your workspace's own label for this number. This has no bearing on what WhatsApp displays to people the number messages.
+	Name *string
+	// Turn conversation tracking on or off for this number. While it is on, each contact or group this number messages gets a conversation carrying its unread count, labels and most recent message. Turning it off stops new conversations from being kept and stops existing ones from being updated; it deletes nothing.
+	ConversationsEnabled *bool
+}
+
+func (p WhatsappNumbersUpdateParams) toWire() oapi.WhatsAppNumberUpdate {
+	body := oapi.WhatsAppNumberUpdate{}
+	body.Name = p.Name
+	body.ConversationsEnabled = p.ConversationsEnabled
+	return body
 }
 
 // ListPage fetches one page of results. Pass the previous page's NextCursor as
@@ -154,4 +191,54 @@ func (s *WhatsappNumbersService) ListEvents(ctx context.Context, numberId string
 		}
 		return page.Data, page.NextCursor, nil
 	})
+}
+
+// Create Connect a number the workspace already holds to WhatsApp. Take the number's id from `numbers.list`, where a connectable number is a dedicated one (`nda_` prefix) that can receive a text or a call; WhatsApp proves ownership for you, so no verification code is asked for. The number comes back `preparing` and takes a couple of minutes. Read it back with `whatsapp.numbers.get` until it reports `awaiting_signup`, at which point it carries `finish_setup_url` (a browser flow behind an OAuth screen that a person must complete, and that no operation here can substitute for). `failed` means it could not be prepared and `error` says why. A number held with another provider connects in the dashboard; see [WhatsApp numbers](https://bird.com/docs/guides/whatsapp/numbers/overview). [Coexistence](https://bird.com/docs/guides/whatsapp/coexistence) connects a WhatsApp Business app number while the app keeps working on the same number; standard setup connects a number without keeping any WhatsApp app active. A number in personal WhatsApp either moves to the WhatsApp Business app for coexistence, or has its WhatsApp account deleted before standard setup, after which it no longer works in WhatsApp.
+func (s *WhatsappNumbersService) Create(ctx context.Context, params WhatsappNumbersCreateParams, opts ...option.RequestOption) (*WhatsAppNumber, error) {
+	body, err := s.post(ctx, opts, func(ctx context.Context, idempotencyKey string, cfg requestConfig) (*http.Response, error) {
+		op := &oapi.CreateWhatsAppNumberParams{}
+		if idempotencyKey != "" {
+			op.IdempotencyKey = &idempotencyKey
+		}
+		return s.client.oapi.CreateWhatsAppNumber(ctx, op, params.toWire(), cfg...)
+	})
+	if err != nil {
+		return nil, err
+	}
+	var out WhatsAppNumber
+	if err := decodeBody(body, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// Update Change your workspace's own label for a WhatsApp number your workspace connected, or turn conversations on or off for it. A `system` number Bird connected on your behalf cannot be updated. Turning conversations off fails while the number is also on the WhatsApp Business app.
+func (s *WhatsappNumbersService) Update(ctx context.Context, numberId string, params WhatsappNumbersUpdateParams, opts ...option.RequestOption) (*WhatsAppNumber, error) {
+	body, err := s.post(ctx, opts, func(ctx context.Context, idempotencyKey string, cfg requestConfig) (*http.Response, error) {
+		op := &oapi.UpdateWhatsAppNumberParams{}
+		if idempotencyKey != "" {
+			op.IdempotencyKey = &idempotencyKey
+		}
+		return s.client.oapi.UpdateWhatsAppNumber(ctx, oapi.WhatsAppNumberID(numberId), op, params.toWire(), cfg...)
+	})
+	if err != nil {
+		return nil, err
+	}
+	var out WhatsAppNumber
+	if err := decodeBody(body, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// Delete Disconnect a WhatsApp number from the workspace so it can no longer send.
+func (s *WhatsappNumbersService) Delete(ctx context.Context, numberId string, opts ...option.RequestOption) error {
+	_, err := s.post(ctx, opts, func(ctx context.Context, idempotencyKey string, cfg requestConfig) (*http.Response, error) {
+		op := &oapi.DeleteWhatsAppNumberParams{}
+		if idempotencyKey != "" {
+			op.IdempotencyKey = &idempotencyKey
+		}
+		return s.client.oapi.DeleteWhatsAppNumber(ctx, oapi.WhatsAppNumberID(numberId), op, cfg...)
+	})
+	return err
 }

@@ -9,8 +9,6 @@ import (
 	"github.com/messagebird/bird-sdk-go/option"
 )
 
-type WhatsAppDataLocalizationRegion = oapi.WhatsAppDataLocalizationRegion
-
 // OrganizationWorkspacesWhatsappNumbersCreateParams is the request body for create.
 type OrganizationWorkspacesWhatsappNumbersCreateParams struct {
 	// The WhatsApp Business Account your Embedded Signup returned, from the session info's `messaging_account_ids`.

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.165.0
+
+- Apple Messages template version and language reads gain `apple_pay`, the payment bubble, reply bubble, image and total label of an Apple Pay message template, and its `shipping_contact_fields`, `billing_contact_fields` and `fallback_url` checkout defaults.
+- Add `country_name` to the `sort` option on country-based billing rate cards so rates can be ordered alphabetically by English country name (`country_code` remains the default).
+- Add `whatsapp.stats.inbound.by_ad`, which counts the received WhatsApp messages each Click-to-WhatsApp ad started.
+- Add `whatsapp.stats.inbound.by_post`, which counts the received WhatsApp messages each post started.
+- Add `whatsapp.numbers.create`, `update` and `delete`: connect a number you hold with Bird to WhatsApp, rename a number or turn its conversations on or off, and disconnect a number. WhatsApp numbers now report `conversations_enabled`, and a number's events can carry `whatsapp_number.conversations_updated`.
+- Add `referral` to WhatsApp messages and to the `whatsapp.received` webhook event, and `last_referral` to WhatsApp conversations. They hold the Click-to-WhatsApp ad or post the contact tapped before writing. `last_referral` is always present on a conversation read and is `null` when no message had a referral, so a typed conversation fixture needs the key.
+
 ## 0.164.0
 
 - Listing WhatsApp numbers now accepts `q` to search by name or number, a repeatable `quality_rating` filter, and `sort` by `name`, `phone_number`, or `quality_rating`.

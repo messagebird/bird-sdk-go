@@ -1,7 +1,7 @@
 package bird
 
-// WhatsappNumbersService reads the WhatsApp numbers this workspace can send
-// from, and the state WhatsApp reports for each. Reach it via
+// WhatsappNumbersService connects, reads, updates and disconnects the WhatsApp
+// numbers this workspace can send from. Reach it via
 // Client.Whatsapp.Numbers.
 type WhatsappNumbersService struct {
 	resource
