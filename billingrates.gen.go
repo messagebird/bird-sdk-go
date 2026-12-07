@@ -181,12 +181,14 @@ type BillingRatesVoiceOutboundParams struct {
 	Limit int
 	// Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
 	EndingBefore string
-	// Return only rates whose `country_code` is this country. It is the country the breakout code is labelled with, the one on the prefix row a dialled number matches, which for a code that spans countries is not always the country of the number.
+	// Return only rates whose `country_code` is this country. It is the country the breakout code is labelled with, the one on the prefix row a dialled number matches, which for a code that spans countries is not always the country of the number. With `number`, it filters on the country of the number.
 	CountryCode string
 	// Return only rates for codes of this kind of line. Codes with a `null` line type are left out, so read without this filter to see them.
 	LineType BillingVoiceDestinationType
 	// Return only rates for calls from this zone. A destination outside the European calling zone has no `eea` rate, so it has no rows under that filter.
 	CallZone BillingVoiceCallZone
+	// Return the rates for a call to this dialled number, in international format, such as `31612345678`. The response has a row for each call zone with a rate, at most three, at the current rates under the number's country, which is the `country_code` of the rows. A call is charged at the rate in effect when it is placed. `limit` does not apply. For a code that spans countries, that row can differ from the row the list shows for the same code. `breakout_code` and `line_type` are those of the number's longest matching prefix. The list is empty when no rate matches the request, such as a premium-rate number, a country Voice does not offer or a filter that leaves no row. The other filters still apply, and a pagination cursor returns `422`. The CSV export does not take `number`. The leading `+` is optional and `00` works in its place. In a URL you write yourself, percent-encode the `+` as `%2B`. Because the number is in the URL, it can appear in proxies, access logs and browser history.
+	Number string
 	// The currency of the rates when the request carries no credential, `USD` when left out. With a credential the rates are in the organization's billing currency, and a different `currency` returns `422`.
 	Currency string
 }
@@ -200,6 +202,7 @@ func (p BillingRatesVoiceOutboundParams) toWire(startingAfter string) *oapi.List
 		CountryCode:   optZero(p.CountryCode),
 		LineType:      optZero(p.LineType),
 		CallZone:      optZero(p.CallZone),
+		Number:        optStr(p.Number),
 		Currency:      optZero(p.Currency),
 		StartingAfter: optStr(startingAfter),
 	}
@@ -656,7 +659,7 @@ func (s *BillingRatesService) VoiceOutboundPage(ctx context.Context, params Bill
 	return &out, nil
 }
 
-// VoiceOutbound Read the published per-minute rates for the outbound leg of a call, per destination country, breakout code and call zone, in your organization's billing currency with your agreed prices applied, net of tax. This is the network rate for the leg only: the call handling fee and any other feature the call uses are on the voice features card and are charged on top. To find the rate for a dialled number, take the breakout code of its longest matching prefix, then the row for that code and the caller's zone. The prefixes are not on this surface: read them with GET /v1/billing/rates/voice-outbound/prefixes. A null line_type means the code covers more than one kind of line, or lines Bird cannot classify; its rate still applies to every number its prefixes cover. A row is the rate for the country its breakout code is labelled with, and country_code filters on that label. A call is rated under the country of the dialled number, so for a code that spans countries, such as one under +1, the row is not an exact quote of the charge. Every row and prefix carries breakout_codes_version: when it changes between pages, a later page comes back empty, or it differs between rows and prefixes, read both again.
+// VoiceOutbound Read the published per-minute rates for the outbound leg of a call, per destination country, breakout code and call zone, in your organization's billing currency with your agreed prices applied, net of tax. This is the network rate for the leg only: the call handling fee and any other feature the call uses are on the voice features card and are charged on top. To find the rate for a dialled number, send it as number: the rows returned are the current rates for a call to that number from each call zone, and call_zone narrows them to the caller's zone. With number, country_code filters on the number's country, which is the country_code of the rows returned. An empty list means no rate matched the request. Remove country_code, line_type and call_zone to check whether the number has a rate at all. To rate many numbers yourself, read the prefixes with GET /v1/billing/rates/voice-outbound/prefixes and take the breakout code of the number's longest matching prefix. A null line_type means the code covers more than one kind of line, or lines Bird cannot classify; its rate still applies to every number its prefixes cover. A row is the rate for the country its breakout code is labelled with, and country_code filters on that label. A call is rated under the country of the dialled number, so for a code that spans countries, such as one under +1, the row is not an exact quote of the charge. The rows returned for a number are rated under the number's country. They are the rates published now, and a call placed later is charged at the rate in effect when it is placed. Every row and prefix carries breakout_codes_version: when it changes between pages, a later page comes back empty, or it differs between rows and prefixes, read both again.
 // Range over it; the second value is non-nil only on the iteration where a
 // fetch failed.
 func (s *BillingRatesService) VoiceOutbound(ctx context.Context, params BillingRatesVoiceOutboundParams, opts ...option.RequestOption) iter.Seq2[*BillingVoiceOutboundRate, error] {

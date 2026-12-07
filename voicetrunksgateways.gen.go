@@ -15,7 +15,7 @@ type VoiceTrunksGatewaysCreateParams struct {
 	SipURI string
 	// The gateway's place in the trunk's **All gateways (automatic)** hunt group, which tries the lowest priority first. Give two gateways the same priority to share calls between them evenly. Hunt groups you build in the trunk's inbound routing in the dashboard set their own order.
 	Priority int
-	// The format of the calling number sent to this gateway. On an ordinary call, the result is the user part of `From`. A withheld caller has an anonymous `From`. Use `{number}` for the digits without the leading `+`, or omit the placeholder for a fixed value. Omit the field for E.164 (`+{number}`). A format can contain digits, letters and the characters `-_.!~*'()&=+$,;?/%#`. Use `{number}` at most once. Other placeholders are rejected. With the upcoming inbound routing update, Bird sends the selected identity header (P-Asserted-Identity by default) when the value matches the carrier-delivered caller, including its configured number format, or is an E.164 number the workspace may present. Otherwise Bird omits the header. If your PBX screens callers, verify that it accepts an ordinary call with the identity header absent before switching traffic.
+	// The format of the calling number sent to this gateway. On an ordinary call, the result is the user part of `From`. A withheld caller has an anonymous `From`. Use `{number}` for the digits without the leading `+`, or omit the placeholder for a fixed value. Omit the field for E.164 (`+{number}`). A format can contain digits, letters and the characters `-_.!~*'()&=+$,;?/%#`. Use `{number}` at most once. Other placeholders are rejected. When a number (DID) routes a call directly to this trunk, Bird sends the selected identity header (P-Asserted-Identity by default) when the value matches the carrier-delivered caller, including its configured number format, or is an E.164 number the workspace may present. Otherwise Bird omits the header. A Voice Sequence dialing this trunk can supply its own caller. If your PBX screens callers, verify that it accepts an ordinary call with the identity header absent before switching traffic.
 	OriginationFormat *string
 	// How this gateway formats the dialed number. In the template, `{number}` represents the number without its leading `+`. The result is placed before the `sip_uri` host. For example, `1234#{number}` formats `+31201234567` as `sip:1234#31201234567@pbx.example.com:5060`. Omit it for E.164, which is `+{number}`. A format with no `{number}` at all sends every number this trunk answers to one fixed number, so `777000447973` reaches `sip:777000447973@pbx.example.com:5060` whatever was dialed. The same rules as `origination_format` apply to what the template may contain.
 	DestinationFormat *string
@@ -36,7 +36,7 @@ type VoiceTrunksGatewaysUpdateParams struct {
 	SipURI *string
 	// The gateway's place in the trunk's **All gateways (automatic)** hunt group, which tries the lowest priority first. Give two gateways the same priority to share calls between them evenly. Hunt groups you build in the trunk's inbound routing in the dashboard set their own order.
 	Priority *int
-	// The format of the calling number sent to this gateway. On an ordinary call, the result is the user part of `From`. A withheld caller has an anonymous `From`. Use `{number}` for the digits without the leading `+`, or omit the placeholder for a fixed value. Send an empty string to restore E.164 (`+{number}`). A format can contain digits, letters and the characters `-_.!~*'()&=+$,;?/%#`. Use `{number}` at most once. Other placeholders are rejected. With the upcoming inbound routing update, Bird sends the selected identity header (P-Asserted-Identity by default) when the value matches the carrier-delivered caller, including its configured number format, or is an E.164 number the workspace may present. Otherwise Bird omits the header. If your PBX screens callers, verify that it accepts an ordinary call with the identity header absent before switching traffic.
+	// The format of the calling number sent to this gateway. On an ordinary call, the result is the user part of `From`. A withheld caller has an anonymous `From`. Use `{number}` for the digits without the leading `+`, or omit the placeholder for a fixed value. Send an empty string to restore E.164 (`+{number}`). A format can contain digits, letters and the characters `-_.!~*'()&=+$,;?/%#`. Use `{number}` at most once. Other placeholders are rejected. When a number (DID) routes a call directly to this trunk, Bird sends the selected identity header (P-Asserted-Identity by default) when the value matches the carrier-delivered caller, including its configured number format, or is an E.164 number the workspace may present. Otherwise Bird omits the header. A Voice Sequence dialing this trunk can supply its own caller. If your PBX screens callers, verify that it accepts an ordinary call with the identity header absent before switching traffic.
 	OriginationFormat *string
 	// How this gateway formats the dialed number. In the template, `{number}` represents the number without its leading `+`. The result is placed before the `sip_uri` host. For example, `1234#{number}` formats `+31201234567` as `sip:1234#31201234567@pbx.example.com:5060`. Send an empty string to go back to E.164, which is `+{number}`. A format with no `{number}` at all sends every number this trunk answers to one fixed number, so `777000447973` reaches `sip:777000447973@pbx.example.com:5060` whatever was dialed. The same rules as `origination_format` apply to what the template may contain.
 	DestinationFormat *string
@@ -81,7 +81,7 @@ func (s *VoiceTrunksGatewaysService) Get(ctx context.Context, trunkId string, ga
 	return &out, nil
 }
 
-// Create Add an address for inbound call delivery. Enable inbound calling on the trunk first; a trunk supports up to 20 gateways.
+// Create Add a gateway address to a trunk with DID delivery or outbound calling enabled. A trunk supports up to 20 gateways.
 func (s *VoiceTrunksGatewaysService) Create(ctx context.Context, trunkId string, params VoiceTrunksGatewaysCreateParams, opts ...option.RequestOption) (*VoiceTrunkGateway, error) {
 	body, err := s.post(ctx, opts, func(ctx context.Context, idempotencyKey string, cfg requestConfig) (*http.Response, error) {
 		op := &oapi.CreateVoiceTrunkGatewayParams{}
@@ -100,7 +100,7 @@ func (s *VoiceTrunksGatewaysService) Create(ctx context.Context, trunkId string,
 	return &out, nil
 }
 
-// Update Change an inbound gateway address, priority, or number formats. Omitted fields stay unchanged; an empty format restores E.164. Requires inbound calling enabled.
+// Update Change a gateway address, priority, or number formats. Enable DID delivery or outbound calling on the trunk first.
 func (s *VoiceTrunksGatewaysService) Update(ctx context.Context, trunkId string, gatewayId string, params VoiceTrunksGatewaysUpdateParams, opts ...option.RequestOption) (*VoiceTrunkGateway, error) {
 	body, err := s.post(ctx, opts, func(ctx context.Context, idempotencyKey string, cfg requestConfig) (*http.Response, error) {
 		op := &oapi.UpdateVoiceTrunkGatewayParams{}
@@ -119,7 +119,7 @@ func (s *VoiceTrunksGatewaysService) Update(ctx context.Context, trunkId string,
 	return &out, nil
 }
 
-// Delete Remove an inbound gateway. Removing the last gateway stops new inbound delivery through the trunk. Requires inbound calling enabled.
+// Delete Remove a gateway from a trunk with DID delivery or outbound calling enabled. Calls that need this gateway lose that delivery target.
 func (s *VoiceTrunksGatewaysService) Delete(ctx context.Context, trunkId string, gatewayId string, opts ...option.RequestOption) error {
 	_, err := s.post(ctx, opts, func(ctx context.Context, idempotencyKey string, cfg requestConfig) (*http.Response, error) {
 		op := &oapi.DeleteVoiceTrunkGatewayParams{}

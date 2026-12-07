@@ -9555,6 +9555,21 @@ func (e VoiceLegMediaState) Valid() bool {
 	}
 }
 
+// Defines values for VoiceLegNoRouteCause.
+const (
+	VoiceLegNoRouteCauseInboundRuleConditionFailed VoiceLegNoRouteCause = "inbound_rule_condition_failed"
+)
+
+// Valid indicates whether the value is a known member of the VoiceLegNoRouteCause enum.
+func (e VoiceLegNoRouteCause) Valid() bool {
+	switch e {
+	case VoiceLegNoRouteCauseInboundRuleConditionFailed:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for VoiceLegRejectionReason.
 const (
 	VoiceLegRejectionReasonCallNotPermitted            VoiceLegRejectionReason = "call_not_permitted"
@@ -17673,7 +17688,7 @@ type BillingVoiceInboundRateList struct {
 	RefreshCursor *string `json:"refresh_cursor"`
 }
 
-// BillingVoiceOutboundRate What your organization pays per minute for a call to the numbers of one breakout code, from one call zone. To find the rate for a call, find the breakout code of the dialled number in the prefixes download, then take the row with that code and the call's zone.
+// BillingVoiceOutboundRate What your organization pays per minute for a call to the numbers of one breakout code, from one call zone. To find the rate for a call, send the dialled number as `number` on the list, or find its breakout code in the prefixes download, then take the row with that code and the call's zone.
 type BillingVoiceOutboundRate struct {
 	// BreakoutCode The set of destination numbers this rate applies to. Codes can be renamed, split or merged when the breakout codes are revised, which changes `breakout_codes_version`.
 	BreakoutCode string `json:"breakout_code"`
@@ -34457,6 +34472,9 @@ type SMSTemplateVersionSummary struct {
 type ShareDomainDnsRequest struct {
 	// Emails Email recipients for the domain's current DNS records. The first address is the direct recipient and the rest are copied on the same email; duplicates are ignored. Any invalid address fails the whole request with `422`.
 	Emails []openapi_types.Email `json:"emails"`
+
+	// IncludeReceiving Adds the MX records that route the domain's incoming email to Bird. They are included only while receiving is enabled for the domain. Bird's MX records use priority 10. Mail goes to the lowest priority number and is split between records with the same number, so check the domain's existing MX records before publishing these.
+	IncludeReceiving *bool `json:"include_receiving,omitempty"`
 }
 
 // SortOrder Sort direction, ascending or descending.
@@ -35243,8 +35261,9 @@ type VoiceLeg struct {
 	Id   VoiceCallID `json:"id"`
 
 	// Media How the leg's audio travelled between us and your side. Absent when we recorded nothing about it, including on legs recorded before this field existed.
-	Media        *VoiceLegMediaPath `json:"media,omitempty"`
-	MediaQuality *VoiceMediaQuality `json:"media_quality,omitempty"`
+	Media        *VoiceLegMediaPath    `json:"media,omitempty"`
+	MediaQuality *VoiceMediaQuality    `json:"media_quality,omitempty"`
+	NoRouteCause *VoiceLegNoRouteCause `json:"no_route_cause,omitempty"`
 
 	// OverdialSuffix Digits appended to this leg's destination number, preserving leading zeroes. Absent for a call without overdial.
 	OverdialSuffix *string `json:"overdial_suffix,omitempty"`
@@ -35449,6 +35468,9 @@ type VoiceLegMediaPath struct {
 // period.
 type VoiceLegMediaState string
 
+// VoiceLegNoRouteCause A confirmed cause of a settled leg's `no_route_found` rejection. `inbound_rule_condition_failed` means an inbound trunk rule condition could not be evaluated. Check the condition and whether the data it expects is present and has the expected type. If you cannot view the rule, give a workspace administrator or support the leg ID. For a `no_route_found` rejection without this field, including on older legs, contact support with the leg ID to investigate routing.
+type VoiceLegNoRouteCause string
+
 // VoiceLegRecording defines model for VoiceLegRecording.
 type VoiceLegRecording struct {
 	// CallId `null` on a recording captured before calls existed.
@@ -35546,6 +35568,11 @@ type VoiceLegRecordings struct {
 //     do not reach your PBX and have route type `reject`. Find the number under
 //     **Numbers** and follow its current ownership or activation step.
 //
+//   - `no_route_found`: Bird could not route the call. If the leg's
+//     `no_route_cause` is `inbound_rule_condition_failed`, check the condition
+//     and whether the data it expects is present and has the expected type.
+//     Otherwise, contact support with the leg ID to investigate routing.
+//
 //   - `destination_not_enabled`: Calling to this destination country is disabled.
 //     Enable it in your voice destination settings.
 //
@@ -35590,8 +35617,6 @@ type VoiceLegRecordings struct {
 //     a new trunk. For a SIP user's call, the trunk has no outbound routing, or
 //     the phone dialled a number without a country code on a trunk with no
 //     `country`: set the trunk's country or dial in international format.
-//   - `no_route_found`: A dial plan is attached, but no rule in it covers this
-//     destination.
 //   - `destination_blocked`: The destination is blocked by our routing
 //     configuration.
 //   - `call_not_permitted`: The leg could not be priced for your account.
@@ -36227,10 +36252,11 @@ type VoiceTrunkGateway struct {
 	// `+`, or omit the placeholder for a fixed value.
 	// The default is E.164 (`+{number}`).
 	//
-	// With the upcoming inbound routing update, Bird sends the selected identity
-	// header (P-Asserted-Identity by default) when the value matches the
+	// When a number (DID) routes a call directly to this trunk, Bird sends
+	// the selected identity header (P-Asserted-Identity by default) when the value matches the
 	// carrier-delivered caller, including its configured number format, or is an
 	// E.164 number the workspace may present. Otherwise Bird omits the header.
+	// A Voice Sequence dialing this trunk can supply its own caller.
 	// If your PBX screens callers, verify that it accepts an ordinary call
 	// with the identity header absent before switching traffic.
 	OriginationFormat string `json:"origination_format"`
@@ -36267,10 +36293,11 @@ type VoiceTrunkGatewayCreate struct {
 	// the characters `-_.!~*'()&=+$,;?/%#`. Use `{number}` at most once.
 	// Other placeholders are rejected.
 	//
-	// With the upcoming inbound routing update, Bird sends the selected identity
-	// header (P-Asserted-Identity by default) when the value matches the
+	// When a number (DID) routes a call directly to this trunk, Bird sends
+	// the selected identity header (P-Asserted-Identity by default) when the value matches the
 	// carrier-delivered caller, including its configured number format, or is an
 	// E.164 number the workspace may present. Otherwise Bird omits the header.
+	// A Voice Sequence dialing this trunk can supply its own caller.
 	// If your PBX screens callers, verify that it accepts an ordinary call
 	// with the identity header absent before switching traffic.
 	OriginationFormat *string `json:"origination_format,omitempty"`
@@ -36314,10 +36341,11 @@ type VoiceTrunkGatewayUpdate struct {
 	// the characters `-_.!~*'()&=+$,;?/%#`. Use `{number}` at most once.
 	// Other placeholders are rejected.
 	//
-	// With the upcoming inbound routing update, Bird sends the selected identity
-	// header (P-Asserted-Identity by default) when the value matches the
+	// When a number (DID) routes a call directly to this trunk, Bird sends
+	// the selected identity header (P-Asserted-Identity by default) when the value matches the
 	// carrier-delivered caller, including its configured number format, or is an
 	// E.164 number the workspace may present. Otherwise Bird omits the header.
+	// A Voice Sequence dialing this trunk can supply its own caller.
 	// If your PBX screens callers, verify that it accepts an ordinary call
 	// with the identity header absent before switching traffic.
 	OriginationFormat *string `json:"origination_format,omitempty"`
@@ -44122,7 +44150,7 @@ type ListBillingVoiceOutboundRatesParams struct {
 	// EndingBefore Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
 	EndingBefore *EndingBefore `form:"ending_before,omitempty" json:"ending_before,omitempty"`
 
-	// CountryCode Return only rates whose `country_code` is this country. It is the country the breakout code is labelled with, the one on the prefix row a dialled number matches, which for a code that spans countries is not always the country of the number.
+	// CountryCode Return only rates whose `country_code` is this country. It is the country the breakout code is labelled with, the one on the prefix row a dialled number matches, which for a code that spans countries is not always the country of the number. With `number`, it filters on the country of the number.
 	CountryCode *CountryCode `form:"country_code,omitempty" json:"country_code,omitempty"`
 
 	// LineType Return only rates for codes of this kind of line. Codes with a `null` line type are left out, so read without this filter to see them.
@@ -44130,6 +44158,9 @@ type ListBillingVoiceOutboundRatesParams struct {
 
 	// CallZone Return only rates for calls from this zone. A destination outside the European calling zone has no `eea` rate, so it has no rows under that filter.
 	CallZone *BillingVoiceCallZone `form:"call_zone,omitempty" json:"call_zone,omitempty"`
+
+	// Number Return the rates for a call to this dialled number, in international format, such as `31612345678`. The response has a row for each call zone with a rate, at most three, at the current rates under the number's country, which is the `country_code` of the rows. A call is charged at the rate in effect when it is placed. `limit` does not apply. For a code that spans countries, that row can differ from the row the list shows for the same code. `breakout_code` and `line_type` are those of the number's longest matching prefix. The list is empty when no rate matches the request, such as a premium-rate number, a country Voice does not offer or a filter that leaves no row. The other filters still apply, and a pagination cursor returns `422`. The CSV export does not take `number`. The leading `+` is optional and `00` works in its place. In a URL you write yourself, percent-encode the `+` as `%2B`. Because the number is in the URL, it can appear in proxies, access logs and browser history.
+	Number *string `form:"number,omitempty" json:"number,omitempty"`
 
 	// Currency The currency of the rates when the request carries no credential, `USD` when left out. With a credential the rates are in the organization's billing currency, and a different `currency` returns `422`.
 	Currency *CurrencyCode `form:"currency,omitempty" json:"currency,omitempty"`
@@ -83171,6 +83202,18 @@ func NewListBillingVoiceOutboundRatesRequest(server string, params *ListBillingV
 		if params.CallZone != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "call_zone", *params.CallZone, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Number != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "number", *params.Number, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {

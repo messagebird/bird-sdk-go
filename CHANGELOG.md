@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.163.0
+
+- Listing outbound call rates gains a `number` filter, which returns the rates for a call to one dialled number.
+- Add `no_route_cause` to voice legs when Bird can confirm why a call returned `no_route_found`.
+- Describe the identity header a gateway receives when a number routes directly to its trunk, including ordinary calls where Bird sends neither P-Asserted-Identity nor Remote-Party-ID.
+- You can now create, update, and delete gateways on a trunk with outbound calling enabled even when `did_delivery_enabled` is false. Gateway writes on a trunk with all caller types disabled return E21090. Assigning a number to a trunk still requires DID delivery and returns E21052 when disabled.
+
 ## 0.162.0
 
 - **Breaking:** the billing prices resource and its resolve method are removed. The billing rates resource returns your organization's rates net of tax and works with an API key. It does not return a price with tax or a quote for a chosen plan.

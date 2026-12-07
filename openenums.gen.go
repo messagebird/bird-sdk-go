@@ -1078,6 +1078,15 @@ const (
 	VoiceLegMediaEncryptionSdes = oapi.VoiceLegMediaEncryptionSdes
 )
 
+// VoiceLegNoRouteCause is an open string on the wire: a value added by a newer server
+// deserializes unchanged, so compare against the VoiceLegNoRouteCause* constants with a
+// default branch rather than treating the set as closed.
+type VoiceLegNoRouteCause = oapi.VoiceLegNoRouteCause
+
+const (
+	VoiceLegNoRouteCauseInboundRuleConditionFailed = oapi.VoiceLegNoRouteCauseInboundRuleConditionFailed
+)
+
 // VoiceLegRejectionReason is an open string on the wire: a value added by a newer server
 // deserializes unchanged, so compare against the VoiceLegRejectionReason* constants with a
 // default branch rather than treating the set as closed.
