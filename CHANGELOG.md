@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.164.0
+
+- Listing WhatsApp numbers now accepts `q` to search by name or number, a repeatable `quality_rating` filter, and `sort` by `name`, `phone_number`, or `quality_rating`.
+
 ## 0.163.0
 
 - Listing outbound call rates gains a `number` filter, which returns the rates for a call to one dialled number.

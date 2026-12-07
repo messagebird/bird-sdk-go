@@ -16,11 +16,15 @@ type WhatsappNumbersListParams struct {
 	Waba string
 	// Filter to a single number. The value is read as an international number and normalized before matching, so `+31612340001`, `+31 6 1234 0001`, `0031612340001` and `31612340001` are the same filter. A value that cannot be normalized is matched exactly as given. A number this workspace cannot send from returns an empty page, rather than being rejected.
 	PhoneNumber string
+	// Case-insensitive substring match against the number's `name` and `phone_number`. When the whole term is a phone number, spaces, parentheses, and hyphens are ignored and a leading `00` reads as `+`. Percent signs, underscores, and backslashes are literal characters. Surrounding whitespace is trimmed, and an empty value applies no filter.
+	Q string
 	// Filter by the number's WhatsApp state: the `status` a number in this list carries. Every value matches that status exactly, so repeat the parameter for each state you want. `pending` covers both a number WhatsApp reports as not registered and one it has reported no state for at all, while the two states before that keep their own values: a number we are still verifying carries `preparing`, and one waiting for someone to finish signup carries `awaiting_signup`. Asking for all three reaches every connection that has not finished, plus any finished one WhatsApp has not reported on yet. `failed` matches a connection refused permanently. A value this vocabulary does not recognize matches nothing, rather than being rejected. Omit to return numbers in every state.
 	Status []WhatsAppNumberStatus
+	// Filter by the number's `quality_rating`. Repeat the parameter for each rating you want. A number WhatsApp has not rated yet carries no `quality_rating` and matches no value. A value this vocabulary does not recognize matches nothing, rather than being rejected.
+	QualityRating []WhatsAppNumberQualityRating
 	// Filter by ownership tier: `system` for platform-managed numbers and `workspace` for numbers your workspace connected. Omit to return both. A `system` number belongs to no WhatsApp Business Account, so pairing this with `waba` always returns an empty page.
 	Scope WhatsAppNumberScope
-	// Field to sort by.
+	// Field to sort by. `order` defaults to `desc`, so pass `order=asc` for `name` and `phone_number` from A to Z or `quality_rating` best first. In ascending order, `quality_rating` sorts `green`, `yellow`, `red`, then `unknown`, then numbers with no rating or an unrecognized one. A number with no `phone_number` sorts first in ascending order.
 	Sort WhatsAppNumberSortField
 	// Sort direction. Defaults to `desc`, which sorts from newest to oldest or largest to smallest, depending on the selected sort field.
 	Order SortOrder
@@ -36,7 +40,9 @@ func (p WhatsappNumbersListParams) toWire(startingAfter string) *oapi.ListWhatsA
 	return &oapi.ListWhatsAppNumbersParams{
 		Waba:          optStr(p.Waba),
 		PhoneNumber:   optStr(p.PhoneNumber),
+		Q:             optStr(p.Q),
 		Status:        optSlice(p.Status),
+		QualityRating: optSlice(p.QualityRating),
 		Scope:         optZero(p.Scope),
 		Sort:          optZero(p.Sort),
 		Order:         optZero(p.Order),

@@ -813,6 +813,33 @@ func (e AMBNativeRichLinkImageMimeType) Valid() bool {
 	}
 }
 
+// Defines values for AMBPaymentContactField.
+const (
+	AMBPaymentContactFieldEmail         AMBPaymentContactField = "email"
+	AMBPaymentContactFieldName          AMBPaymentContactField = "name"
+	AMBPaymentContactFieldPhone         AMBPaymentContactField = "phone"
+	AMBPaymentContactFieldPhoneticName  AMBPaymentContactField = "phonetic_name"
+	AMBPaymentContactFieldPostalAddress AMBPaymentContactField = "postal_address"
+)
+
+// Valid indicates whether the value is a known member of the AMBPaymentContactField enum.
+func (e AMBPaymentContactField) Valid() bool {
+	switch e {
+	case AMBPaymentContactFieldEmail:
+		return true
+	case AMBPaymentContactFieldName:
+		return true
+	case AMBPaymentContactFieldPhone:
+		return true
+	case AMBPaymentContactFieldPhoneticName:
+		return true
+	case AMBPaymentContactFieldPostalAddress:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AMBReceivedEventType.
 const (
 	AmbReceived AMBReceivedEventType = "amb.received"
@@ -7253,13 +7280,13 @@ func (e MTLSState) Valid() bool {
 
 // Defines values for MailboxChannel.
 const (
-	MailboxChannelEmail MailboxChannel = "email"
+	Email MailboxChannel = "email"
 )
 
 // Valid indicates whether the value is a known member of the MailboxChannel enum.
 func (e MailboxChannel) Valid() bool {
 	switch e {
-	case MailboxChannelEmail:
+	case Email:
 		return true
 	default:
 		return false
@@ -9698,13 +9725,13 @@ func (e VoiceNumberProviderType) Valid() bool {
 
 // Defines values for VoiceNumberSortField.
 const (
-	PhoneNumber VoiceNumberSortField = "phone_number"
+	VoiceNumberSortFieldPhoneNumber VoiceNumberSortField = "phone_number"
 )
 
 // Valid indicates whether the value is a known member of the VoiceNumberSortField enum.
 func (e VoiceNumberSortField) Valid() bool {
 	switch e {
-	case PhoneNumber:
+	case VoiceNumberSortFieldPhoneNumber:
 		return true
 	default:
 		return false
@@ -11492,13 +11519,22 @@ func (e WhatsAppNumberScope) Valid() bool {
 
 // Defines values for WhatsAppNumberSortField.
 const (
-	WhatsAppNumberSortFieldCreatedAt WhatsAppNumberSortField = "created_at"
+	WhatsAppNumberSortFieldCreatedAt     WhatsAppNumberSortField = "created_at"
+	WhatsAppNumberSortFieldName          WhatsAppNumberSortField = "name"
+	WhatsAppNumberSortFieldPhoneNumber   WhatsAppNumberSortField = "phone_number"
+	WhatsAppNumberSortFieldQualityRating WhatsAppNumberSortField = "quality_rating"
 )
 
 // Valid indicates whether the value is a known member of the WhatsAppNumberSortField enum.
 func (e WhatsAppNumberSortField) Valid() bool {
 	switch e {
 	case WhatsAppNumberSortFieldCreatedAt:
+		return true
+	case WhatsAppNumberSortFieldName:
+		return true
+	case WhatsAppNumberSortFieldPhoneNumber:
+		return true
+	case WhatsAppNumberSortFieldQualityRating:
 		return true
 	default:
 		return false
@@ -12521,16 +12557,16 @@ func (e GetEmailCompetitiveNotableCampaignsParamsRange) Valid() bool {
 
 // Defines values for ListDomainsParamsSort.
 const (
-	ListDomainsParamsSortCreatedAt ListDomainsParamsSort = "created_at"
-	ListDomainsParamsSortName      ListDomainsParamsSort = "name"
+	CreatedAt ListDomainsParamsSort = "created_at"
+	Name      ListDomainsParamsSort = "name"
 )
 
 // Valid indicates whether the value is a known member of the ListDomainsParamsSort enum.
 func (e ListDomainsParamsSort) Valid() bool {
 	switch e {
-	case ListDomainsParamsSortCreatedAt:
+	case CreatedAt:
 		return true
-	case ListDomainsParamsSortName:
+	case Name:
 		return true
 	default:
 		return false
@@ -12773,6 +12809,48 @@ func (e ListEmailThreadMessagesParamsInclude) Valid() bool {
 
 // AMBAcceptedEventType Always `amb.accepted` for this event.
 type AMBAcceptedEventType string
+
+// AMBApplePayMessage The message an Apple Pay request sends: the payment bubble and its image, the reply bubble that replaces it once the customer finishes the Apple Pay sheet, and the label beside the total on the sheet. Only a template holds it. An Apple Pay request renders the template and sends it. A message send does not accept it. Amounts, the currency, line items and shipping options come from the payment request, never from the template. The template can set the contact details Apple Pay asks for and the fallback link, for a request that leaves them out. These belong to the template: every language, and every read of a language, uses the default language's. A language keeps the values it was saved with, so making it the default makes those the template's. Bird fills the variables `amount`, `currency_code` and `order_reference` from the payment request. `amount` is the request's `amount` with its currency's minor-unit digits, such as `120.00`. It leaves out shipping options and later checkout updates, so the total the Apple Pay sheet asks the customer to pay can differ from it. Show it only as `{{ amount }}` or `{{ amount | money: currency_code }}`. Bird rejects a template that uses it any other way. Use `currency_code` and `order_reference` as text, or `currency_code` as the currency of `money`.
+type AMBApplePayMessage struct {
+	// BillingContactFields Billing contact details Apple Pay asks the customer to confirm when a payment request that names this template leaves out `billing_contact_fields`. A request that sends an empty list asks for none. Every language uses the default language's. Apple Pay returns only the postal address and name on the billing contact, so only `postal_address` and `name` are accepted.
+	BillingContactFields *[]AMBPaymentContactField `json:"billing_contact_fields,omitempty"`
+
+	// FallbackUrl HTTPS page Apple opens when the customer's device can't pay with Apple Pay, when a payment request that names this template leaves out `fallback_url`. It may contain `{{ }}` placeholders, such as `https://shop.example.com/orders/{{ order_reference }}`, whose values are inserted as they are. Rendered, it is an HTTPS URL of at most 2,048 bytes without user information. Every language uses the default language's.
+	FallbackUrl *string `json:"fallback_url,omitempty"`
+
+	// Images The payment bubble's image, whose `identifier` is the bubble's `image_identifier`.
+	Images []AMBNativeImage `json:"images"`
+
+	// ReceivedMessage The payment bubble the customer receives. Messages shows it in the large style, the only style Apple supports for Apple Pay.
+	ReceivedMessage AMBApplePayReceivedMessage `json:"received_message"`
+
+	// ReplyMessage The bubble Messages shows after the customer completes the Apple Pay sheet. Apple's reply doesn't confirm that the payment settled, so use a title that doesn't state the outcome, such as `Payment`, the title Bird's own reply bubble has.
+	ReplyMessage AMBApplePayReplyMessage `json:"reply_message"`
+
+	// ShippingContactFields Shipping contact details Apple Pay asks the customer to confirm when a payment request that names this template leaves out `shipping_contact_fields`. A request that sends an empty list asks for none. Every language uses the default language's.
+	ShippingContactFields *[]AMBPaymentContactField `json:"shipping_contact_fields,omitempty"`
+
+	// TotalLabel Label beside the total on the Apple Pay sheet. Rendered, it is at most 100 characters and 256 UTF-8 bytes. Omit it to show the merchant display name. It may contain `{{ }}` placeholders.
+	TotalLabel *string `json:"total_label,omitempty"`
+}
+
+// AMBApplePayReceivedMessage The payment bubble the customer receives. Messages shows it in the large style, the only style Apple supports for Apple Pay.
+type AMBApplePayReceivedMessage struct {
+	// ImageIdentifier Identifier of the bubble's image in `images`.
+	ImageIdentifier string `json:"image_identifier"`
+
+	// Subtitle Secondary text shown below the title, such as the order reference. Rendered, it is 1 to 512 characters. It may contain `{{ }}` placeholders.
+	Subtitle string `json:"subtitle"`
+
+	// Title Text shown on the bubble. Rendered, it is 1 to 100 characters. It may contain `{{ }}` placeholders.
+	Title string `json:"title"`
+}
+
+// AMBApplePayReplyMessage The bubble Messages shows after the customer completes the Apple Pay sheet. Apple's reply doesn't confirm that the payment settled, so use a title that doesn't state the outcome, such as `Payment`, the title Bird's own reply bubble has.
+type AMBApplePayReplyMessage struct {
+	// Title Text shown on the bubble. Rendered, it is 1 to 100 characters. It may contain `{{ }}` placeholders.
+	Title string `json:"title"`
+}
 
 // AMBAttachment A file Apple holds for one business account. Send it again by passing `id` as `attachment_id` in `text.attachments`. Only the business account in `business_account_id` can send it; a send from another business account is refused with a `422` `AMBAttachmentBusinessMismatch`. `message_id` is absent for an uploaded attachment.
 type AMBAttachment struct {
@@ -13194,7 +13272,7 @@ type AMBChannelSettingsUpdate struct {
 	LogoAssetId nullable.Nullable[AssetID] `json:"logo_asset_id,omitempty"`
 }
 
-// AMBContentKind Derived message classification for filtering and statistics. Send requests use the `text`, `rich_link` and `interactive` keys. `apple_pay` and `authenticate` appear on existing messages. Sends do not accept them, and templates do not accept `apple_pay`. A sign-in message template has the kind `authenticate`.
+// AMBContentKind Derived message classification for filtering and statistics. Send requests use the `text`, `rich_link` and `interactive` keys. `apple_pay` and `authenticate` appear on existing messages. Sends do not accept them. A sign-in message template has the kind `authenticate`, and an Apple Pay message template has the kind `apple_pay`.
 //
 // - text: Text, optionally with a subject.
 // - attachment: One or more files, images, audio clips, or videos.
@@ -13205,7 +13283,7 @@ type AMBChannelSettingsUpdate struct {
 // - form: A multi-page form.
 // - imessage_app: A custom iMessage app interaction on a compatible device.
 // - interactive: An opaque interactive reference whose subtype is unknown.
-// - apple_pay: An Apple Pay request, or the customer's response to one. Apple Pay requests are in preview.
+// - apple_pay: An Apple Pay request, the customer's response to one, or an Apple Pay message template. Apple Pay requests are in preview.
 // - authenticate: A sign-in request, the customer's response to one, or a sign-in message template.
 type AMBContentKind string
 
@@ -14179,7 +14257,7 @@ type AMBMessage struct {
 	// InteractiveReply What the customer answered, on an inbound message replying to an interactive message.
 	InteractiveReply *AMBInteractiveReply `json:"interactive_reply,omitempty"`
 
-	// Kind Derived message classification for filtering and statistics. Send requests use the `text`, `rich_link` and `interactive` keys. `apple_pay` and `authenticate` appear on existing messages. Sends do not accept them, and templates do not accept `apple_pay`. A sign-in message template has the kind `authenticate`.
+	// Kind Derived message classification for filtering and statistics. Send requests use the `text`, `rich_link` and `interactive` keys. `apple_pay` and `authenticate` appear on existing messages. Sends do not accept them. A sign-in message template has the kind `authenticate`, and an Apple Pay message template has the kind `apple_pay`.
 	//
 	// - text: Text, optionally with a subject.
 	// - attachment: One or more files, images, audio clips, or videos.
@@ -14190,7 +14268,7 @@ type AMBMessage struct {
 	// - form: A multi-page form.
 	// - imessage_app: A custom iMessage app interaction on a compatible device.
 	// - interactive: An opaque interactive reference whose subtype is unknown.
-	// - apple_pay: An Apple Pay request, or the customer's response to one. Apple Pay requests are in preview.
+	// - apple_pay: An Apple Pay request, the customer's response to one, or an Apple Pay message template. Apple Pay requests are in preview.
 	// - authenticate: A sign-in request, the customer's response to one, or a sign-in message template.
 	Kind AMBContentKind `json:"kind"`
 
@@ -14365,7 +14443,7 @@ type AMBMessageKindStatsPoint struct {
 	// Latency Processing-latency percentiles in milliseconds for the requested scope, from acceptance to Apple handoff. Apple Messages for Business has no delivery receipt, so there is no `delivery` or `total` member beside `processing`. Conversation response timing is reported separately in `first_response`. Always present; every percentile is null when no qualifying message in scope has a measurement.
 	Latency *AMBStatsLatency `json:"latency,omitempty"`
 
-	// MessageKind Derived message classification for filtering and statistics. Send requests use the `text`, `rich_link` and `interactive` keys. `apple_pay` and `authenticate` appear on existing messages. Sends do not accept them, and templates do not accept `apple_pay`. A sign-in message template has the kind `authenticate`.
+	// MessageKind Derived message classification for filtering and statistics. Send requests use the `text`, `rich_link` and `interactive` keys. `apple_pay` and `authenticate` appear on existing messages. Sends do not accept them. A sign-in message template has the kind `authenticate`, and an Apple Pay message template has the kind `apple_pay`.
 	//
 	// - text: Text, optionally with a subject.
 	// - attachment: One or more files, images, audio clips, or videos.
@@ -14376,7 +14454,7 @@ type AMBMessageKindStatsPoint struct {
 	// - form: A multi-page form.
 	// - imessage_app: A custom iMessage app interaction on a compatible device.
 	// - interactive: An opaque interactive reference whose subtype is unknown.
-	// - apple_pay: An Apple Pay request, or the customer's response to one. Apple Pay requests are in preview.
+	// - apple_pay: An Apple Pay request, the customer's response to one, or an Apple Pay message template. Apple Pay requests are in preview.
 	// - authenticate: A sign-in request, the customer's response to one, or a sign-in message template.
 	MessageKind AMBContentKind `json:"message_kind"`
 }
@@ -14800,6 +14878,15 @@ type AMBOutboundStatsCounts struct {
 	// SentRate Share of accepted messages Apple acknowledged, computed as `sent / accepted`. Null when no messages were accepted in scope. This stands where other channels report a delivery rate.
 	SentRate *float32 `json:"sent_rate,omitempty"`
 }
+
+// AMBPaymentContactField A contact detail Apple Pay asks the customer to confirm:
+//
+// - `postal_address`: Street address, city, region, postal code and country.
+// - `name`: Given and family name.
+// - `phone`: Phone number.
+// - `email`: Email address.
+// - `phonetic_name`: Phonetic given and family name.
+type AMBPaymentContactField string
 
 // AMBPaymentID defines model for AMBPaymentID.
 type AMBPaymentID = string
@@ -15462,7 +15549,7 @@ type AMBTemplate struct {
 	// Category Why messages use this template, fixed at creation. On Apple Messages the category describes intent and becomes the message's reporting `category`; it grants and restricts nothing. Use `marketing` for promotions and `transactional` for service messages.
 	Category AMBTemplateCategory `json:"category"`
 
-	// ContentKind Derived message classification for filtering and statistics. Send requests use the `text`, `rich_link` and `interactive` keys. `apple_pay` and `authenticate` appear on existing messages. Sends do not accept them, and templates do not accept `apple_pay`. A sign-in message template has the kind `authenticate`.
+	// ContentKind Derived message classification for filtering and statistics. Send requests use the `text`, `rich_link` and `interactive` keys. `apple_pay` and `authenticate` appear on existing messages. Sends do not accept them. A sign-in message template has the kind `authenticate`, and an Apple Pay message template has the kind `apple_pay`.
 	//
 	// - text: Text, optionally with a subject.
 	// - attachment: One or more files, images, audio clips, or videos.
@@ -15473,7 +15560,7 @@ type AMBTemplate struct {
 	// - form: A multi-page form.
 	// - imessage_app: A custom iMessage app interaction on a compatible device.
 	// - interactive: An opaque interactive reference whose subtype is unknown.
-	// - apple_pay: An Apple Pay request, or the customer's response to one. Apple Pay requests are in preview.
+	// - apple_pay: An Apple Pay request, the customer's response to one, or an Apple Pay message template. Apple Pay requests are in preview.
 	// - authenticate: A sign-in request, the customer's response to one, or a sign-in message template.
 	ContentKind AMBContentKind `json:"content_kind"`
 
@@ -15561,6 +15648,9 @@ type AMBTemplateID = string
 
 // AMBTemplateLanguage One language's full Apple Messages template content and revision metadata.
 type AMBTemplateLanguage struct {
+	// ApplePay Stored Apple Pay message. Includes its `{{ variable }}` placeholders.
+	ApplePay *AMBApplePayMessage `json:"apple_pay,omitempty"`
+
 	// ContentHash A fingerprint of Apple Messages template content, prefixed with its algorithm. Compare it within this API version to identify the exact source without transferring it.
 	ContentHash *AMBTemplateContentHash `json:"content_hash,omitempty"`
 
@@ -15669,7 +15759,7 @@ type AMBTemplateSummary struct {
 	// Category Why messages use this template, fixed at creation. On Apple Messages the category describes intent and becomes the message's reporting `category`; it grants and restricts nothing. Use `marketing` for promotions and `transactional` for service messages.
 	Category AMBTemplateCategory `json:"category"`
 
-	// ContentKind Derived message classification for filtering and statistics. Send requests use the `text`, `rich_link` and `interactive` keys. `apple_pay` and `authenticate` appear on existing messages. Sends do not accept them, and templates do not accept `apple_pay`. A sign-in message template has the kind `authenticate`.
+	// ContentKind Derived message classification for filtering and statistics. Send requests use the `text`, `rich_link` and `interactive` keys. `apple_pay` and `authenticate` appear on existing messages. Sends do not accept them. A sign-in message template has the kind `authenticate`, and an Apple Pay message template has the kind `apple_pay`.
 	//
 	// - text: Text, optionally with a subject.
 	// - attachment: One or more files, images, audio clips, or videos.
@@ -15680,7 +15770,7 @@ type AMBTemplateSummary struct {
 	// - form: A multi-page form.
 	// - imessage_app: A custom iMessage app interaction on a compatible device.
 	// - interactive: An opaque interactive reference whose subtype is unknown.
-	// - apple_pay: An Apple Pay request, or the customer's response to one. Apple Pay requests are in preview.
+	// - apple_pay: An Apple Pay request, the customer's response to one, or an Apple Pay message template. Apple Pay requests are in preview.
 	// - authenticate: A sign-in request, the customer's response to one, or a sign-in message template.
 	ContentKind AMBContentKind `json:"content_kind"`
 
@@ -15782,6 +15872,9 @@ type AMBTemplateVersionID = string
 
 // AMBTemplateVersionLanguage One language's content and revision metadata within a version.
 type AMBTemplateVersionLanguage struct {
+	// ApplePay Stored Apple Pay message. Includes its `{{ variable }}` placeholders.
+	ApplePay *AMBApplePayMessage `json:"apple_pay,omitempty"`
+
 	// ContentHash A fingerprint of Apple Messages template content, prefixed with its algorithm. Compare it within this API version to identify the exact source without transferring it.
 	ContentHash *AMBTemplateContentHash `json:"content_hash,omitempty"`
 
@@ -53646,13 +53739,19 @@ type ListWhatsAppNumbersParams struct {
 	// PhoneNumber Filter to a single number. The value is read as an international number and normalized before matching, so `+31612340001`, `+31 6 1234 0001`, `0031612340001` and `31612340001` are the same filter. A value that cannot be normalized is matched exactly as given. A number this workspace cannot send from returns an empty page, rather than being rejected.
 	PhoneNumber *string `form:"phone_number,omitempty" json:"phone_number,omitempty"`
 
+	// Q Case-insensitive substring match against the number's `name` and `phone_number`. When the whole term is a phone number, spaces, parentheses, and hyphens are ignored and a leading `00` reads as `+`. Percent signs, underscores, and backslashes are literal characters. Surrounding whitespace is trimmed, and an empty value applies no filter.
+	Q *string `form:"q,omitempty" json:"q,omitempty"`
+
 	// Status Filter by the number's WhatsApp state: the `status` a number in this list carries. Every value matches that status exactly, so repeat the parameter for each state you want. `pending` covers both a number WhatsApp reports as not registered and one it has reported no state for at all, while the two states before that keep their own values: a number we are still verifying carries `preparing`, and one waiting for someone to finish signup carries `awaiting_signup`. Asking for all three reaches every connection that has not finished, plus any finished one WhatsApp has not reported on yet. `failed` matches a connection refused permanently. A value this vocabulary does not recognize matches nothing, rather than being rejected. Omit to return numbers in every state.
 	Status *[]WhatsAppNumberStatus `form:"status,omitempty" json:"status,omitempty"`
+
+	// QualityRating Filter by the number's `quality_rating`. Repeat the parameter for each rating you want. A number WhatsApp has not rated yet carries no `quality_rating` and matches no value. A value this vocabulary does not recognize matches nothing, rather than being rejected.
+	QualityRating *[]WhatsAppNumberQualityRating `form:"quality_rating,omitempty" json:"quality_rating,omitempty"`
 
 	// Scope Filter by ownership tier: `system` for platform-managed numbers and `workspace` for numbers your workspace connected. Omit to return both. A `system` number belongs to no WhatsApp Business Account, so pairing this with `waba` always returns an empty page.
 	Scope *WhatsAppNumberScope `form:"scope,omitempty" json:"scope,omitempty"`
 
-	// Sort Field to sort by.
+	// Sort Field to sort by. `order` defaults to `desc`, so pass `order=asc` for `name` and `phone_number` from A to Z or `quality_rating` best first. In ascending order, `quality_rating` sorts `green`, `yellow`, `red`, then `unknown`, then numbers with no rating or an unrecognized one. A number with no `phone_number` sorts first in ascending order.
 	Sort *WhatsAppNumberSortField `form:"sort,omitempty" json:"sort,omitempty"`
 
 	// Order Sort direction. Defaults to `desc`, which sorts from newest to oldest or largest to smallest, depending on the selected sort field.
@@ -119685,9 +119784,33 @@ func NewListWhatsAppNumbersRequest(server string, params *ListWhatsAppNumbersPar
 
 		}
 
+		if params.Q != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "q", *params.Q, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Status != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.QualityRating != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "quality_rating", *params.QualityRating, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {

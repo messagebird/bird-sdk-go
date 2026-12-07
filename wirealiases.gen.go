@@ -6,6 +6,9 @@ import "github.com/messagebird/bird-sdk-go/internal/oapi"
 
 type (
 	AMBAcceptedEventType                                   = oapi.AMBAcceptedEventType
+	AMBApplePayMessage                                     = oapi.AMBApplePayMessage
+	AMBApplePayReceivedMessage                             = oapi.AMBApplePayReceivedMessage
+	AMBApplePayReplyMessage                                = oapi.AMBApplePayReplyMessage
 	AMBAuthenticationStatus                                = oapi.AMBAuthenticationStatus
 	AMBAuthenticationTemplate0                             = oapi.AMBAuthenticationTemplate0
 	AMBAuthenticationTemplate1                             = oapi.AMBAuthenticationTemplate1
@@ -62,6 +65,7 @@ type (
 	AMBNativeInboundPayment                                = oapi.AMBNativeInboundPayment
 	AMBNativeInboundQuickReply                             = oapi.AMBNativeInboundQuickReply
 	AMBOutboundStatsCounts                                 = oapi.AMBOutboundStatsCounts
+	AMBPaymentContactField                                 = oapi.AMBPaymentContactField
 	AMBReceivedEventType                                   = oapi.AMBReceivedEventType
 	AMBRejectedEventType                                   = oapi.AMBRejectedEventType
 	AMBRichLink0                                           = oapi.AMBRichLink0
@@ -879,6 +883,14 @@ const (
 
 const (
 	AMBNativeRichLinkImageMimeTypeImagePng AMBNativeRichLinkImageMimeType = "image/png"
+)
+
+const (
+	AMBPaymentContactFieldEmail         AMBPaymentContactField = "email"
+	AMBPaymentContactFieldName          AMBPaymentContactField = "name"
+	AMBPaymentContactFieldPhone         AMBPaymentContactField = "phone"
+	AMBPaymentContactFieldPhoneticName  AMBPaymentContactField = "phonetic_name"
+	AMBPaymentContactFieldPostalAddress AMBPaymentContactField = "postal_address"
 )
 
 const (
@@ -2727,7 +2739,10 @@ const (
 )
 
 const (
-	WhatsAppNumberSortFieldCreatedAt WhatsAppNumberSortField = "created_at"
+	WhatsAppNumberSortFieldCreatedAt     WhatsAppNumberSortField = "created_at"
+	WhatsAppNumberSortFieldName          WhatsAppNumberSortField = "name"
+	WhatsAppNumberSortFieldPhoneNumber   WhatsAppNumberSortField = "phone_number"
+	WhatsAppNumberSortFieldQualityRating WhatsAppNumberSortField = "quality_rating"
 )
 
 const (
