@@ -35071,6 +35071,26 @@ type VerificationTo struct {
 // VerifyVerificationFailedEventType Always `verify.verification.failed` for this event.
 type VerifyVerificationFailedEventType string
 
+// VoiceActor defines model for VoiceActor.
+type VoiceActor struct {
+	// DisplayName The label the actor is shown under: typically a member's name or email address, the API key's name, or the SIP user's display name. Null when it could not be resolved.
+	DisplayName *string `json:"display_name,omitempty"`
+
+	// Id Actor identifier.
+	Id string `json:"id"`
+
+	// Type New actor types may be added. Treat unrecognized values as future types, not errors.
+	// - `user`: a member's own session.
+	// - `api_key`: a workspace API key.
+	// - `oauth_token`: a token issued to a caller on a member's behalf.
+	// - `system`: an action we perform without a customer actor.
+	// - `sso`: an organization's SSO connection.
+	// - `service_account`: a workspace's connected Integration acting with no member behind it.
+	// - `automation`: an automation execution in your workspace.
+	// - `sip_user`: the SIP user (`vsu_` ID) whose device placed or started it.
+	Type string `json:"type"`
+}
+
 // VoiceCall A call summary. Call reads report observed state. Call creation returns an immutable acceptance snapshot: `started_at` and `ended_at` are `null`, the boolean observation fields are `false`, and `parties` is empty. Replays return that same snapshot after the call progresses.
 type VoiceCall struct {
 	// Direction Direction of the initial leg.
@@ -35438,8 +35458,8 @@ type VoiceInboundForwardAs string
 
 // VoiceLeg defines model for VoiceLeg.
 type VoiceLeg struct {
-	// Actor Who placed the leg: the API key whose credentials it used, the integration acting for the workspace, or the user who placed it from a browser or the CLI. Absent when the leg was admitted only by its source IP address, or when no actor was recorded.
-	Actor *Actor `json:"actor,omitempty"`
+	// Actor Who placed the leg: the API key whose credentials it used, the integration acting for the workspace, the user who placed it from a browser or the CLI, or the SIP user whose device placed it. Absent when the leg was admitted only by its source IP address, or when no actor was recorded.
+	Actor *VoiceActor `json:"actor,omitempty"`
 
 	// AnsweredAt When the leg was answered (`200` OK received). `null` for unanswered legs.
 	AnsweredAt *time.Time `json:"answered_at,omitempty"`

@@ -911,6 +911,7 @@ const (
 type WhatsAppTag = oapi.Tag
 
 type (
+	VoiceActor            = oapi.VoiceActor
 	VoiceLeg              = oapi.VoiceLeg
 	VoiceLegList          = oapi.VoiceLegList
 	VoiceTrunkGateway     = oapi.VoiceTrunkGateway
