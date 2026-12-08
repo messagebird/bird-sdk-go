@@ -11,6 +11,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"strconv"
 	"time"
 
 	"github.com/google/uuid"
@@ -7527,4 +7528,27 @@ func ExampleNumbersService_CancelBulk() {
 	for _, item := range answer.Data {
 		fmt.Println(item.NumberId, item.Outcome)
 	}
+}
+
+// SignSIPUserToken signs a credential for a browser or app on your backend, with
+// no request to Bird. Take the external ID from your own authenticated session.
+func ExampleSignSIPUserToken() {
+	keyNumber, err := strconv.Atoi(os.Getenv("BIRD_SIP_SIGNING_KEY_NUMBER"))
+	if err != nil {
+		log.Fatal(err)
+	}
+	// Take the external ID from your authenticated session, never from the request.
+	externalID := "agent-1042"
+	credential, err := bird.SignSIPUserToken(bird.SIPUserTokenParams{
+		Secret:      os.Getenv("BIRD_SIP_SIGNING_KEY_SECRET"),
+		KeyNumber:   keyNumber,
+		TrunkDomain: "01kxp5bb9qf878642atrf0xy5r.trunk.eu1.sip.bird.com",
+		ExternalID:  externalID,
+		Lifetime:    time.Hour,
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	// Return the credential to the signed-in user's browser or app as JSON.
+	_ = json.NewEncoder(os.Stdout).Encode(credential)
 }
