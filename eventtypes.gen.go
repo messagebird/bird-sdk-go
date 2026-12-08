@@ -65,6 +65,7 @@ const (
 	EventTypeVoiceCallAnswered               = oapi.EventTypeVoiceCallAnswered
 	EventTypeVoiceCallEnded                  = oapi.EventTypeVoiceCallEnded
 	EventTypeVoiceCallInitiated              = oapi.EventTypeVoiceCallInitiated
+	EventTypeVoiceCallTranscriptCompleted    = oapi.EventTypeVoiceCallTranscriptCompleted
 	EventTypeWhatsappAccepted                = oapi.EventTypeWhatsappAccepted
 	EventTypeWhatsappDelivered               = oapi.EventTypeWhatsappDelivered
 	EventTypeWhatsappFailed                  = oapi.EventTypeWhatsappFailed

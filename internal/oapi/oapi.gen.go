@@ -9468,6 +9468,21 @@ func (e VoiceCallStatus) Valid() bool {
 	}
 }
 
+// Defines values for VoiceCallTranscriptCompletedEventType.
+const (
+	VoiceCallTranscriptCompleted VoiceCallTranscriptCompletedEventType = "voice_call.transcript_completed"
+)
+
+// Valid indicates whether the value is a known member of the VoiceCallTranscriptCompletedEventType enum.
+func (e VoiceCallTranscriptCompletedEventType) Valid() bool {
+	switch e {
+	case VoiceCallTranscriptCompleted:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for VoiceInboundConfigurationError.
 const (
 	UnsupportedRouteType VoiceInboundConfigurationError = "unsupported_route_type"
@@ -10167,6 +10182,7 @@ const (
 	EventTypeVoiceCallAnswered               WebhookEventType = "voice_call.answered"
 	EventTypeVoiceCallEnded                  WebhookEventType = "voice_call.ended"
 	EventTypeVoiceCallInitiated              WebhookEventType = "voice_call.initiated"
+	EventTypeVoiceCallTranscriptCompleted    WebhookEventType = "voice_call.transcript_completed"
 	EventTypeWhatsappAccepted                WebhookEventType = "whatsapp.accepted"
 	EventTypeWhatsappDelivered               WebhookEventType = "whatsapp.delivered"
 	EventTypeWhatsappFailed                  WebhookEventType = "whatsapp.failed"
@@ -10292,6 +10308,8 @@ func (e WebhookEventType) Valid() bool {
 	case EventTypeVoiceCallEnded:
 		return true
 	case EventTypeVoiceCallInitiated:
+		return true
+	case EventTypeVoiceCallTranscriptCompleted:
 		return true
 	case EventTypeWhatsappAccepted:
 		return true
@@ -30200,6 +30218,42 @@ type EventVoiceCallInitiatedType string
 // EventVoiceCallInitiatedData Identity fields shared by every voice call lifecycle event payload.
 type EventVoiceCallInitiatedData = EventVoiceBase
 
+// EventVoiceCallTranscriptCompleted All transcripts for an ended voice call have settled and are ready to read.
+type EventVoiceCallTranscriptCompleted struct {
+	// Data Metadata for a voice call whose transcripts have settled. Fetch the merged captions with `GET /v1/voice/calls/{call_id}/transcript`.
+	Data EventVoiceCallTranscriptCompletedData `json:"data"`
+
+	// Timestamp When all call transcripts settled, independent of webhook delivery time.
+	Timestamp time.Time `json:"timestamp"`
+
+	// Type Always `voice_call.transcript_completed` for this event.
+	Type VoiceCallTranscriptCompletedEventType `json:"type"`
+}
+
+// EventVoiceCallTranscriptCompletedData Metadata for a voice call whose transcripts have settled. Fetch the merged captions with `GET /v1/voice/calls/{call_id}/transcript`.
+type EventVoiceCallTranscriptCompletedData struct {
+	CallId VoiceSessionID `json:"call_id"`
+
+	// Complete `true` when every transcribed stream for the call succeeded; `false` when at least one stream's transcription failed or a recording capture was abandoned.
+	Complete bool `json:"complete"`
+
+	// Direction Whether the call was placed from your side, by your PBX, the API, the browser or Bird dialing onward for you (outbound), or arrived from a remote party (inbound).
+	Direction VoiceCallDirection `json:"direction"`
+
+	// EndedAt When the call ended.
+	EndedAt time.Time `json:"ended_at"`
+
+	// From Initial caller identifier: an E.164 phone number, SIP URI, user ID, or `anonymous` when an inbound PSTN caller withheld caller ID. `null` when unavailable.
+	From *string `json:"from"`
+
+	// StartedAt When the call started.
+	StartedAt time.Time `json:"started_at"`
+
+	// To Initial destination or workspace phone number (E.164 or SIP URI), or `null` when unavailable.
+	To          *string     `json:"to"`
+	WorkspaceId WorkspaceID `json:"workspace_id"`
+}
+
 // EventWhatsAppAccepted The API accepted and charged the send request.
 type EventWhatsAppAccepted struct {
 	// Data Payload of the whatsapp.accepted event.
@@ -35226,7 +35280,15 @@ type VoiceCallTranscript struct {
 
 	// Parties Each distinct stored party heard in `cues`, once. A stream with no recorded party adds nothing here; its cues carry a `null` party.
 	Parties []VoiceParty `json:"parties"`
+
+	// Text The merged call transcript formatted as speaker-attributed lines in spoken
+	// order, prefixed with relative `[MM:SS]` (or `[H:MM:SS]`) timecodes when
+	// cues are timed. Empty string when the call has no cues.
+	Text string `json:"text"`
 }
+
+// VoiceCallTranscriptCompletedEventType Always `voice_call.transcript_completed` for this event.
+type VoiceCallTranscriptCompletedEventType string
 
 // VoiceCallTranscriptCue defines model for VoiceCallTranscriptCue.
 type VoiceCallTranscriptCue struct {
@@ -62197,6 +62259,34 @@ func (t *WebhookEvent) MergeEventVoiceCallInitiated(v EventVoiceCallInitiated) e
 	return err
 }
 
+// AsEventVoiceCallTranscriptCompleted returns the union data inside the WebhookEvent as a EventVoiceCallTranscriptCompleted
+func (t WebhookEvent) AsEventVoiceCallTranscriptCompleted() (EventVoiceCallTranscriptCompleted, error) {
+	var body EventVoiceCallTranscriptCompleted
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEventVoiceCallTranscriptCompleted overwrites any union data inside the WebhookEvent as the provided EventVoiceCallTranscriptCompleted
+func (t *WebhookEvent) FromEventVoiceCallTranscriptCompleted(v EventVoiceCallTranscriptCompleted) error {
+	v.Type = "voice_call.transcript_completed"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEventVoiceCallTranscriptCompleted performs a merge with any union data inside the WebhookEvent, using the provided EventVoiceCallTranscriptCompleted
+func (t *WebhookEvent) MergeEventVoiceCallTranscriptCompleted(v EventVoiceCallTranscriptCompleted) error {
+	v.Type = "voice_call.transcript_completed"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsEventWhatsAppAccepted returns the union data inside the WebhookEvent as a EventWhatsAppAccepted
 func (t WebhookEvent) AsEventWhatsAppAccepted() (EventWhatsAppAccepted, error) {
 	var body EventWhatsAppAccepted
@@ -62629,6 +62719,8 @@ func (t WebhookEvent) ValueByDiscriminator() (interface{}, error) {
 		return t.AsEventVoiceCallEnded()
 	case "voice_call.initiated":
 		return t.AsEventVoiceCallInitiated()
+	case "voice_call.transcript_completed":
+		return t.AsEventVoiceCallTranscriptCompleted()
 	case "whatsapp.accepted":
 		return t.AsEventWhatsAppAccepted()
 	case "whatsapp.delivered":

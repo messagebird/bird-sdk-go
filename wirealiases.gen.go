@@ -457,6 +457,8 @@ type (
 	VoiceCallInitiatedEvent                                = oapi.EventVoiceCallInitiated
 	VoiceCallInitiatedEventData                            = oapi.EventVoiceCallInitiatedData
 	VoiceCallInitiatedEventType                            = oapi.EventVoiceCallInitiatedType
+	VoiceCallTranscriptCompletedEvent                      = oapi.EventVoiceCallTranscriptCompleted
+	VoiceCallTranscriptCompletedEventData                  = oapi.EventVoiceCallTranscriptCompletedData
 	WhatsAppAcceptedEvent                                  = oapi.EventWhatsAppAccepted
 	WhatsAppAcceptedEventData                              = oapi.EventWhatsAppAcceptedData
 	WhatsAppAcceptedEventType                              = oapi.EventWhatsAppAcceptedType
@@ -579,6 +581,7 @@ type (
 	VerifyVerificationFailedEventType                      = oapi.VerifyVerificationFailedEventType
 	VoiceCallRouteSequence                                 = oapi.VoiceCallRouteSequence
 	VoiceCallSequence                                      = oapi.VoiceCallSequence
+	VoiceCallTranscriptCompletedEventType                  = oapi.VoiceCallTranscriptCompletedEventType
 	VoiceDailySpendLimit                                   = oapi.VoiceDailySpendLimit
 	VoiceDestinationDailySpendLimit                        = oapi.VoiceDestinationDailySpendLimit
 	VoiceInboundConfiguration                              = oapi.VoiceInboundConfiguration
@@ -2521,6 +2524,10 @@ const (
 	VoiceCallStatusRejected   VoiceCallStatus = "rejected"
 	VoiceCallStatusRinging    VoiceCallStatus = "ringing"
 	VoiceCallStatusUnknown    VoiceCallStatus = "unknown"
+)
+
+const (
+	VoiceCallTranscriptCompletedEventTypeVoiceCallTranscriptCompleted VoiceCallTranscriptCompletedEventType = "voice_call.transcript_completed"
 )
 
 const (
