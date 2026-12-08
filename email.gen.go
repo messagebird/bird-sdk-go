@@ -25,6 +25,8 @@ type EmailListParams struct {
 	BroadcastID string
 	// Filter by aggregate delivery status.
 	Status EmailMessageStatus
+	// Return only messages where at least one recipient opened, clicked, or unsubscribed. Only messages still in the log can match: a recent click on an older message does not extend how long that message is kept.
+	Engagement EmailMessageEngagement
 	// Filter by tag. Accepts `name` to match any record carrying that tag name, or `name:value` to match a specific tag pair (for example `category:welcome`). Repeat the parameter to add more tags. A record must match every tag listed to be returned.
 	Tag []string
 	// Keep only messages whose `reference` is exactly this value. The match is case-sensitive, and several messages can share a reference.
@@ -45,6 +47,7 @@ func (p EmailListParams) toWire(startingAfter string) *oapi.ListEmailMessagesPar
 		CreatedBefore: optTime(p.CreatedBefore),
 		BroadcastId:   optZero(p.BroadcastID),
 		Status:        optZero(p.Status),
+		Engagement:    optZero(p.Engagement),
 		Tag:           optSlice(p.Tag),
 		Reference:     optZero(p.Reference),
 		Category:      optZero(p.Category),

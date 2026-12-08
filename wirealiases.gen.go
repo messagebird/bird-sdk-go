@@ -1511,6 +1511,12 @@ const (
 )
 
 const (
+	EmailMessageEngagementClicked      EmailMessageEngagement = "clicked"
+	EmailMessageEngagementOpened       EmailMessageEngagement = "opened"
+	EmailMessageEngagementUnsubscribed EmailMessageEngagement = "unsubscribed"
+)
+
+const (
 	EmailStatsQueryDimensionAgentFamily           EmailStatsQueryDimension = "agent_family"
 	EmailStatsQueryDimensionBrandId               EmailStatsQueryDimension = "brand_id"
 	EmailStatsQueryDimensionBroadcastId           EmailStatsQueryDimension = "broadcast_id"

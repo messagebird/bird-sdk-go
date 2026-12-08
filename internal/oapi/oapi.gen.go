@@ -4413,6 +4413,27 @@ func (e EmailMessageCategory) Valid() bool {
 	}
 }
 
+// Defines values for EmailMessageEngagement.
+const (
+	Clicked      EmailMessageEngagement = "clicked"
+	Opened       EmailMessageEngagement = "opened"
+	Unsubscribed EmailMessageEngagement = "unsubscribed"
+)
+
+// Valid indicates whether the value is a known member of the EmailMessageEngagement enum.
+func (e EmailMessageEngagement) Valid() bool {
+	switch e {
+	case Clicked:
+		return true
+	case Opened:
+		return true
+	case Unsubscribed:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EmailMessageStatus.
 const (
 	EmailMessageStatusAccepted       EmailMessageStatus = "accepted"
@@ -24006,6 +24027,13 @@ type EmailMessageContent struct {
 	// Text The plain-text body of the message as delivered, if it was stored.
 	Text *string `json:"text,omitempty"`
 }
+
+// EmailMessageEngagement Something a recipient did after the message reached them. A message matches when at least one of its recipients did it:
+//
+// - `opened`: Opened the message. Opens that a mail client loaded automatically, such as Apple Mail Privacy Protection, do not count.
+// - `clicked`: Clicked a tracked link.
+// - `unsubscribed`: Unsubscribed through the link in the message or the mail client's unsubscribe button.
+type EmailMessageEngagement string
 
 // EmailMessageList defines model for EmailMessageList.
 type EmailMessageList struct {
@@ -47277,6 +47305,9 @@ type ListEmailMessagesParams struct {
 
 	// Status Filter by aggregate delivery status.
 	Status *EmailMessageStatus `form:"status,omitempty" json:"status,omitempty"`
+
+	// Engagement Return only messages where at least one recipient opened, clicked, or unsubscribed. Only messages still in the log can match: a recent click on an older message does not extend how long that message is kept.
+	Engagement *EmailMessageEngagement `form:"engagement,omitempty" json:"engagement,omitempty"`
 
 	// Tag Filter by tag. Accepts `name` to match any record carrying that tag name, or `name:value` to match a specific tag pair (for example `category:welcome`). Repeat the parameter to add more tags. A record must match every tag listed to be returned.
 	Tag *TagFilter `form:"tag,omitempty" json:"tag,omitempty"`
@@ -94017,6 +94048,18 @@ func NewListEmailMessagesRequest(server string, params *ListEmailMessagesParams)
 		if params.Status != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Engagement != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "engagement", *params.Engagement, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {

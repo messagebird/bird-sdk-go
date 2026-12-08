@@ -185,6 +185,8 @@ type (
 	EmailMessageStatus = oapi.EmailMessageStatus
 	// EmailMessageCategory is an alias of Category, used by the read filters.
 	EmailMessageCategory = oapi.EmailMessageCategory
+	// EmailMessageEngagement is what a recipient did after delivery, used by the read filters.
+	EmailMessageEngagement = oapi.EmailMessageEngagement
 	// ContactIdentifierFilter is which identifier a contact has on file, used by the read filters.
 	ContactIdentifierFilter = oapi.ContactIdentifierFilter
 	// SMSStatsSortMetric is the metric an SMS-stats breakdown sorts by, for the
