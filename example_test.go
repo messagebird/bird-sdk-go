@@ -7398,6 +7398,32 @@ func ExampleBillingRatesService_WhatsappOutbound() {
 	}
 }
 
+func ExampleBillingRatesService_WhatsappCallingOutbound() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	for rate, err := range client.BillingRates.WhatsappCallingOutbound(context.Background(), bird.BillingRatesWhatsappCallingOutboundParams{CountryCode: "US"}) {
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Printf("%+v\n", *rate)
+	}
+}
+
+func ExampleBillingRatesService_WhatsappCallingInbound() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	for rate, err := range client.BillingRates.WhatsappCallingInbound(context.Background(), bird.BillingRatesWhatsappCallingInboundParams{}) {
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Printf("%+v\n", *rate)
+	}
+}
+
 func ExampleBillingRatesService_VoiceOutbound() {
 	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
 	if err != nil {

@@ -24,7 +24,9 @@ type SIPUserTokenParams struct {
 	// 01kxp5bb9qf878642atrf0xy5r.trunk.eu1.sip.bird.com.
 	TrunkDomain string
 	// ExternalID is the SIP user's external ID. Bird creates the SIP user on
-	// its first registration.
+	// its first registration. It is signed in lowercase, so IDs that differ
+	// only by case are one SIP user: name it in lowercase everywhere else,
+	// such as in routing data.
 	ExternalID string
 	// Lifetime is from 5 minutes to 7 days, in whole seconds. Zero means one hour.
 	Lifetime time.Duration

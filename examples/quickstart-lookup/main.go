@@ -17,8 +17,9 @@ func main() {
 	}
 	ctx := context.Background()
 
-	// What is this number? The base lookup always answers the country, the
-	// serving network and a coarse line type, and it always bills once.
+	// What is this number? The base lookup always answers a coarse line type and
+	// always bills once. The country is absent for a number in no single country,
+	// such as a non-geographic range, and the serving network when none is known.
 	number, err := client.Lookup.PhoneNumber(ctx, bird.LookupPhoneNumberParams{
 		PhoneNumber: "+31612345678",
 		Type:        []bird.LookupProperty{"porting", "score"},
@@ -26,7 +27,10 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	fmt.Println(*number.CountryCode, *number.LineType)
+	if number.CountryCode != nil {
+		fmt.Println("country", *number.CountryCode)
+	}
+	fmt.Println("line type", *number.LineType)
 
 	// Each requested property is billed only when it is delivered, so read the
 	// status before the value. Anything other than "ok" means "not answered".

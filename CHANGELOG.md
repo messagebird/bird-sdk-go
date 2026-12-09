@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.170.0
+
+- Add outbound and inbound WhatsApp calling rate card reads under billing rates.
+
 ## 0.169.0
 
 - Add `bird.SignSIPUserToken()`, which signs a SIP user token credential for a browser or app with a trunk signing key, without a request to Bird, and returns the WebSocket URL, SIP address, Auth ID, password and expiry the client connects with.

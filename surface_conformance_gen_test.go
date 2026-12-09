@@ -400,6 +400,8 @@ func TestSurfaceConformance(t *testing.T) {
 	_ = c.BillingRates.MmsOutbound
 	_ = c.BillingRates.MmsInbound
 	_ = c.BillingRates.WhatsappOutbound
+	_ = c.BillingRates.WhatsappCallingOutbound
+	_ = c.BillingRates.WhatsappCallingInbound
 	_ = c.BillingRates.VoiceOutbound
 	_ = c.BillingRates.VoiceInbound
 	_ = c.BillingRates.VoiceFeatures

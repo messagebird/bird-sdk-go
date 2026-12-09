@@ -171,6 +171,59 @@ func (p BillingRatesWhatsappOutboundParams) toWire(startingAfter string) *oapi.L
 	}
 }
 
+// BillingRatesWhatsappCallingOutboundParams filters the list. Zero-value fields are omitted.
+type BillingRatesWhatsappCallingOutboundParams struct {
+	// Field to sort by. Rates are ordered by destination country.
+	Sort BillingRateCountrySortField
+	// Sort direction. Defaults to `asc`, which sorts alphabetically or from oldest to newest, depending on the selected sort field.
+	Order SortOrder
+	// Maximum number of items to return per page.
+	Limit int
+	// Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
+	EndingBefore string
+	// Return only rates for this destination country.
+	CountryCode string
+	// The currency of the rates when the request carries no credential, `USD` when left out. With a credential the rates are in the organization's billing currency, and a different `currency` returns `422`.
+	Currency string
+}
+
+func (p BillingRatesWhatsappCallingOutboundParams) toWire(startingAfter string) *oapi.ListBillingWhatsAppCallingOutboundRatesParams {
+	return &oapi.ListBillingWhatsAppCallingOutboundRatesParams{
+		Sort:          optZero(p.Sort),
+		Order:         optZero(p.Order),
+		Limit:         optInt(p.Limit),
+		EndingBefore:  optStr(p.EndingBefore),
+		CountryCode:   optZero(p.CountryCode),
+		Currency:      optZero(p.Currency),
+		StartingAfter: optStr(startingAfter),
+	}
+}
+
+// BillingRatesWhatsappCallingInboundParams filters the list. Zero-value fields are omitted.
+type BillingRatesWhatsappCallingInboundParams struct {
+	// Field to sort by. The card has one row, so the order does not change it.
+	Sort BillingRateUnitSortField
+	// Sort direction. Defaults to `asc`, which sorts alphabetically or from oldest to newest, depending on the selected sort field.
+	Order SortOrder
+	// Maximum number of items to return per page.
+	Limit int
+	// Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
+	EndingBefore string
+	// The currency of the rates when the request carries no credential, `USD` when left out. With a credential the rates are in the organization's billing currency, and a different `currency` returns `422`.
+	Currency string
+}
+
+func (p BillingRatesWhatsappCallingInboundParams) toWire(startingAfter string) *oapi.ListBillingWhatsAppCallingInboundRatesParams {
+	return &oapi.ListBillingWhatsAppCallingInboundRatesParams{
+		Sort:          optZero(p.Sort),
+		Order:         optZero(p.Order),
+		Limit:         optInt(p.Limit),
+		EndingBefore:  optStr(p.EndingBefore),
+		Currency:      optZero(p.Currency),
+		StartingAfter: optStr(startingAfter),
+	}
+}
+
 // BillingRatesVoiceOutboundParams filters the list. Zero-value fields are omitted.
 type BillingRatesVoiceOutboundParams struct {
 	// Field to sort by. Rates are ordered by destination country, then line type, breakout code and call zone.
@@ -636,6 +689,72 @@ func (s *BillingRatesService) WhatsappOutbound(ctx context.Context, params Billi
 			pageParams.EndingBefore = ""
 		}
 		page, err := s.WhatsappOutboundPage(ctx, pageParams, cursor, opts...)
+		if err != nil {
+			return nil, nil, err
+		}
+		return page.Data, page.NextCursor, nil
+	})
+}
+
+// WhatsappCallingOutboundPage fetches one page of results. Pass the previous page's NextCursor as
+// startingAfter to advance; "" starts from the first page.
+func (s *BillingRatesService) WhatsappCallingOutboundPage(ctx context.Context, params BillingRatesWhatsappCallingOutboundParams, startingAfter string, opts ...option.RequestOption) (*BillingWhatsAppCallingOutboundRateList, error) {
+	body, err := s.get(ctx, opts, func(ctx context.Context, cfg requestConfig) (*http.Response, error) {
+		return s.client.oapi.ListBillingWhatsAppCallingOutboundRates(ctx, params.toWire(startingAfter), cfg...)
+	})
+	if err != nil {
+		return nil, err
+	}
+	var out BillingWhatsAppCallingOutboundRateList
+	if err := decodeBody(body, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// WhatsappCallingOutbound Read what you pay per minute to place an outbound (business-initiated) WhatsApp call, per destination country, in your organization's billing currency with your agreed prices applied, net of tax. transaction_amount is our call fee, passthrough_amount is Meta's fee for the destination country, and amount is their sum; increment is the billing step in seconds. Voice call handling is charged separately on the voice-features rate card. Filter by country_code to read one country.
+// Range over it; the second value is non-nil only on the iteration where a
+// fetch failed.
+func (s *BillingRatesService) WhatsappCallingOutbound(ctx context.Context, params BillingRatesWhatsappCallingOutboundParams, opts ...option.RequestOption) iter.Seq2[*BillingWhatsAppCallingOutboundRate, error] {
+	return paginate(func(cursor string) ([]BillingWhatsAppCallingOutboundRate, *string, error) {
+		pageParams := params
+		if cursor != "" {
+			pageParams.EndingBefore = ""
+		}
+		page, err := s.WhatsappCallingOutboundPage(ctx, pageParams, cursor, opts...)
+		if err != nil {
+			return nil, nil, err
+		}
+		return page.Data, page.NextCursor, nil
+	})
+}
+
+// WhatsappCallingInboundPage fetches one page of results. Pass the previous page's NextCursor as
+// startingAfter to advance; "" starts from the first page.
+func (s *BillingRatesService) WhatsappCallingInboundPage(ctx context.Context, params BillingRatesWhatsappCallingInboundParams, startingAfter string, opts ...option.RequestOption) (*BillingWhatsAppCallingInboundRateList, error) {
+	body, err := s.get(ctx, opts, func(ctx context.Context, cfg requestConfig) (*http.Response, error) {
+		return s.client.oapi.ListBillingWhatsAppCallingInboundRates(ctx, params.toWire(startingAfter), cfg...)
+	})
+	if err != nil {
+		return nil, err
+	}
+	var out BillingWhatsAppCallingInboundRateList
+	if err := decodeBody(body, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// WhatsappCallingInbound Read what you pay per minute to receive an inbound (user-initiated) WhatsApp call, whatever the caller's country, in your organization's billing currency with your agreed prices applied, net of tax. Meta charges no fee for inbound WhatsApp calls. increment is the billing step in seconds. Voice call handling is charged separately on the voice-features rate card.
+// Range over it; the second value is non-nil only on the iteration where a
+// fetch failed.
+func (s *BillingRatesService) WhatsappCallingInbound(ctx context.Context, params BillingRatesWhatsappCallingInboundParams, opts ...option.RequestOption) iter.Seq2[*BillingWhatsAppCallingInboundRate, error] {
+	return paginate(func(cursor string) ([]BillingWhatsAppCallingInboundRate, *string, error) {
+		pageParams := params
+		if cursor != "" {
+			pageParams.EndingBefore = ""
+		}
+		page, err := s.WhatsappCallingInboundPage(ctx, pageParams, cursor, opts...)
 		if err != nil {
 			return nil, nil, err
 		}
