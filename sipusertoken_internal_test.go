@@ -6,10 +6,11 @@ import (
 	"time"
 )
 
+const sipUserTokenVectorKey = "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"
+
 // The test vector the SIP users guide published, which backend/internal/app/voice/sipusers/digest.go verifies.
 var sipUserTokenVector = SIPUserTokenParams{
-	Secret:      "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
-	KeyNumber:   1,
+	Secret:      "bsk_1_" + sipUserTokenVectorKey,
 	TrunkDomain: "01kxp5bb9qf878642atrf0xy5r.trunk.eu1.sip.bird.com",
 	ExternalID:  "agent-1042",
 	Lifetime:    time.Hour,
@@ -38,7 +39,9 @@ func TestSignSIPUserTokenMatchesThePublishedVector(t *testing.T) {
 func TestSignSIPUserTokenRefusesInvalidParams(t *testing.T) {
 	for name, edit := range map[string]func(*SIPUserTokenParams){
 		"short secret":    func(p *SIPUserTokenParams) { p.Secret = "too-short" },
-		"key number":      func(p *SIPUserTokenParams) { p.KeyNumber = 65536 },
+		"bare secret":     func(p *SIPUserTokenParams) { p.Secret = sipUserTokenVectorKey },
+		"key number":      func(p *SIPUserTokenParams) { p.Secret = "bsk_65536_" + sipUserTokenVectorKey },
+		"no key number":   func(p *SIPUserTokenParams) { p.Secret = "bsk__" + sipUserTokenVectorKey },
 		"short lifetime":  func(p *SIPUserTokenParams) { p.Lifetime = 299 * time.Second },
 		"long lifetime":   func(p *SIPUserTokenParams) { p.Lifetime = 7*24*time.Hour + time.Second },
 		"not a trunk":     func(p *SIPUserTokenParams) { p.TrunkDomain = "sip.example.com" },

@@ -11,7 +11,6 @@ import (
 	"log"
 	"net/http"
 	"os"
-	"strconv"
 	"time"
 
 	"github.com/google/uuid"
@@ -5302,6 +5301,7 @@ func ExampleAmbBusinessAccountsSubmissionsService_Create() {
 		ReadinessAttachmentID: "tca_01krdgeqcxet5s7t44vh8rt9mg",
 		UseCasesAttachmentID:  "tca_01krdgeqcxet5s7t44vh8rt9mh",
 		VideoAttachmentID:     "tca_01krdgeqcxet5s7t44vh8rt9mj",
+		BusinessWebsite:       "https://www.example.com",
 	})
 	if err != nil {
 		log.Fatal(err)
@@ -5428,6 +5428,43 @@ func ExampleAmbConversationsService_RequestAuthentication() {
 		log.Fatal(err)
 	}
 	fmt.Println(auth.Id, auth.Status)
+}
+
+func ExampleAmbConversationsService_RequestPayment() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	ctx := context.Background()
+	payment, err := client.Amb.Conversations.RequestPayment(
+		ctx,
+		"acv_01krdgeqcxet5s7t44vh8rt9mg",
+		bird.AmbConversationsRequestPaymentParams{
+			Environment:    "test",
+			OrderReference: "FL-4821",
+			Amount:         "120.00",
+			CurrencyCode:   "USD",
+			Description:    bird.String("Spring bouquet"),
+		},
+	)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(payment.Id, payment.Status)
+}
+
+func ExampleAmbConversationsService_ListPayments() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	ctx := context.Background()
+	for item, err := range client.Amb.Conversations.ListPayments(ctx, "acv_01krdgeqcxet5s7t44vh8rt9mg", bird.AmbConversationsListPaymentsParams{Limit: 2}) {
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Println(item)
+	}
 }
 
 func ExampleAmbConversationsService_List() {
@@ -7559,15 +7596,10 @@ func ExampleNumbersService_CancelBulk() {
 // SignSIPUserToken signs a credential for a browser or app on your backend, with
 // no request to Bird. Take the external ID from your own authenticated session.
 func ExampleSignSIPUserToken() {
-	keyNumber, err := strconv.Atoi(os.Getenv("BIRD_SIP_SIGNING_KEY_NUMBER"))
-	if err != nil {
-		log.Fatal(err)
-	}
 	// Take the external ID from your authenticated session, never from the request.
 	externalID := "agent-1042"
 	credential, err := bird.SignSIPUserToken(bird.SIPUserTokenParams{
-		Secret:      os.Getenv("BIRD_SIP_SIGNING_KEY_SECRET"),
-		KeyNumber:   keyNumber,
+		Secret:      os.Getenv("BIRD_SIP_SIGNING_KEY"),
 		TrunkDomain: "01kxp5bb9qf878642atrf0xy5r.trunk.eu1.sip.bird.com",
 		ExternalID:  externalID,
 		Lifetime:    time.Hour,

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.171.0
+
+- Add the `amb.payment.updated` webhook event type for Apple Pay requests in Apple Messages conversations. Each event has the payment's new status and version, so you can learn whether the customer paid.
+- Add Apple Messages for Business payment methods (`amb.conversations.request_payment`/`amb.conversations.list_payments` in Python, `amb.conversations.requestPayment`/`amb.conversations.listPayments` in TypeScript and PHP, and `Amb.Conversations.RequestPayment`/`Amb.Conversations.ListPayments` in Go) to request an Apple Pay payment in a conversation and list the conversation's payments and their outcomes. A payment request can name an Apple Pay message template in `template`, by `id` or `slug`, with an optional `language` and with `parameters` for the template's other required variables (Bird fills `amount`, `currency_code`, and `order_reference` from the payment, so leave those out, and omit `parameters` when nothing else is required), to send that template's bubbles, image, total label, and checkout defaults.
+- Add the `live_content_kind` and `has_required_variables` filters to the Apple Messages template list. Both match a template's live version, by its content kind and by whether it has variables the caller must fill, for example to find Apple Pay templates for a payment request's `template`. A matching starter template marked `customize_before_use` still needs customizing before a request can send it.
+- **Breaking:** Apple Messages business account submissions require `business_website`, the brand's public website. The API refuses a submission without one on every client version, so send it with each submission.
+- `ComplianceAttachments.Create` sends an MP4 recording up to 50,000,000 bytes for Apple Messages for Business review evidence. It refused anything over 25,000,000 bytes before the request.
+- **Breaking:** `bird.SignSIPUserToken()` now reads the key number from the signing key's secret, which takes the form `bsk_<key number>_<key>` shown when the key is created, so pass that secret and drop the separate key number. For a key whose secret you stored without its number, join them as `bsk_<key number>_<secret>`.
+- Update the README with a new header image, quickstart and framework guide links, and corrected code samples.
+- Update package descriptions, keywords, and README documentation to reflect Apple Messages for Business, voice calls, lookup, and Apple Pay support.
+
 ## 0.170.0
 
 - Add outbound and inbound WhatsApp calling rate card reads under billing rates.

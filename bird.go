@@ -1,14 +1,15 @@
 // Package bird is the official Go SDK for the Bird API.
 //
-// It covers email, SMS, WhatsApp, verification, and Realtime on one typed
-// client, and offers a curated resource surface, a typed error hierarchy,
-// context cancellation, functional options, safe retries with reused
-// idempotency keys, range-over-func pagination, and webhook verification.
+// It covers email, SMS, WhatsApp, Apple Messages for Business, voice calls,
+// verification, lookup, and Realtime on one typed client, and offers a curated
+// resource surface, a typed error hierarchy, context cancellation, functional
+// options, safe retries with reused idempotency keys, range-over-func
+// pagination, and webhook verification.
 //
 //	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
 //	if err != nil { ... }
 //	msg, err := client.Email.Send(ctx, bird.EmailSendParams{
-//		From: "hello@acme.com", To: []string{"customer@example.com"},
+//		From: "hello@example.com", To: []string{"customer@example.com"},
 //		Subject: "Welcome", HTML: "<h1>Hi</h1>",
 //	})
 package bird
@@ -36,7 +37,7 @@ import (
 )
 
 const (
-	version = "0.170.0"
+	version = "0.171.0"
 	// userAgent is human-readable only; the API attributes the SDK from the
 	// Bird-* headers set in callEditors, not the UA.
 	userAgent = "bird-sdk-go/" + version

@@ -99,11 +99,11 @@ func TestComplianceAttachmentsCreateMultipart(t *testing.T) {
 	}
 }
 
-// The largest file the server takes, a 25,000,000-byte recording, is sent
+// The largest file the server takes, a 50,000,000-byte recording, is sent
 // whole; the server applies each type's own limit.
 func TestComplianceAttachmentsCreateSendsTheLargestRecording(t *testing.T) {
 	t.Parallel()
-	recording := make([]byte, 25_000_000)
+	recording := make([]byte, 50_000_000)
 	var seen uploadSeen
 	server := newServer(t, func(w http.ResponseWriter, r *http.Request) {
 		seen = readUpload(t, r)
@@ -235,7 +235,7 @@ func TestComplianceAttachmentsCreateRejectsInvalidInputBeforeSending(t *testing.
 			var reader io.Reader
 			switch scenario {
 			case "oversized":
-				remaining := 25_000_000 + 1
+				remaining := 50_000_000 + 1
 				reader = uploadReaderFunc(func(p []byte) (int, error) {
 					if remaining == 0 {
 						t.Fatal("read beyond the upload limit plus one byte")
@@ -273,7 +273,7 @@ func TestComplianceAttachmentsCreateRejectsInvalidInputBeforeSending(t *testing.
 				File: reader, Filename: "proof.pdf",
 			})
 			if scenario == "oversized" {
-				if err == nil || !strings.Contains(err.Error(), "25,000,000 bytes") {
+				if err == nil || !strings.Contains(err.Error(), "50,000,000 bytes") {
 					t.Fatalf("error = %v, want upload size refusal", err)
 				}
 			} else if err != context.Canceled {

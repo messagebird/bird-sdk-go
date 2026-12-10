@@ -445,6 +445,8 @@ func TestSurfaceConformance(t *testing.T) {
 	_ = c.Amb.Conversations.Typing
 	_ = c.Amb.Conversations.RequestAuthentication
 	_ = c.Amb.Conversations.GetAuthentication
+	_ = c.Amb.Conversations.RequestPayment
+	_ = c.Amb.Conversations.ListPayments
 	_ = c.Amb.Conversations.List
 	_ = c.Amb.ListEvents
 	_ = c.Amb.Get

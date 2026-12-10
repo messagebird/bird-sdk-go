@@ -1271,6 +1271,7 @@ type AMBMessageList = oapi.AMBMessageList
 type AMBMessagePart = oapi.AMBMessagePart
 type AMBMessageSource = oapi.AMBMessageSource
 type AMBMessageStatus = oapi.AMBMessageStatus
+type AMBPaymentList = oapi.AMBPaymentList
 type AMBRoutingRule = oapi.AMBRoutingRule
 type AMBRoutingRuleList = oapi.AMBRoutingRuleList
 type AMBStatsByBusinessResponse = oapi.AMBStatsByBusinessResponse

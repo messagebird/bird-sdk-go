@@ -18,8 +18,12 @@ type AmbTemplatesListParams struct {
 	Category AMBTemplateCategory
 	// Return templates with this lifecycle status.
 	Status TemplateStatus
-	// Return templates whose live or draft content is this kind.
+	// Return templates whose `content_kind` is this kind. A workspace template reports its draft's kind, which can differ from the live version a send uses. Use `live_content_kind` to match what a send uses.
 	ContentKind AMBContentKind
+	// Return templates whose live version is this kind, such as `apple_pay` for a payment request's `template`. A template that has never been published matches no kind.
+	LiveContentKind AMBContentKind
+	// Filter by whether the live version declares a required variable the caller must set. Bird fills an Apple Pay template's `amount`, `currency_code` and `order_reference`, so those don't count. `false` lists templates that can be sent without `parameters`. A template that has never been published matches neither value. Omit to return both.
+	HasRequiredVariables *bool
 	// Return templates whose published content contains this language, after the tag is canonicalized. Draft-only languages do not match.
 	Language string
 	// A case-insensitive substring search across slug, name, and description.
@@ -36,17 +40,19 @@ type AmbTemplatesListParams struct {
 
 func (p AmbTemplatesListParams) toWire(startingAfter string) *oapi.ListAMBTemplatesParams {
 	return &oapi.ListAMBTemplatesParams{
-		Scope:         optZero(p.Scope),
-		Category:      optZero(p.Category),
-		Status:        optZero(p.Status),
-		ContentKind:   optZero(p.ContentKind),
-		Language:      optZero(p.Language),
-		Q:             optStr(p.Q),
-		Sort:          optZero(p.Sort),
-		Order:         optZero(p.Order),
-		Limit:         optInt(p.Limit),
-		EndingBefore:  optStr(p.EndingBefore),
-		StartingAfter: optStr(startingAfter),
+		Scope:                optZero(p.Scope),
+		Category:             optZero(p.Category),
+		Status:               optZero(p.Status),
+		ContentKind:          optZero(p.ContentKind),
+		LiveContentKind:      optZero(p.LiveContentKind),
+		HasRequiredVariables: p.HasRequiredVariables,
+		Language:             optZero(p.Language),
+		Q:                    optStr(p.Q),
+		Sort:                 optZero(p.Sort),
+		Order:                optZero(p.Order),
+		Limit:                optInt(p.Limit),
+		EndingBefore:         optStr(p.EndingBefore),
+		StartingAfter:        optStr(startingAfter),
 	}
 }
 
@@ -66,7 +72,7 @@ func (s *AmbTemplatesService) ListPage(ctx context.Context, params AmbTemplatesL
 	return &out, nil
 }
 
-// List List workspace and built-in Apple Messages templates as a cursor page. Filter by scope, category, status, content kind, language, or a search across slug, name, and description. Read a version to retrieve content and variables.
+// List List workspace and built-in Apple Messages templates as a cursor page. Filter by scope, category, status, content kind, the live version's kind, whether the live version has required variables, language, or a search across slug, name, and description. Read a version to retrieve content and variables.
 // Range over it; the second value is non-nil only on the iteration where a
 // fetch failed.
 func (s *AmbTemplatesService) List(ctx context.Context, params AmbTemplatesListParams, opts ...option.RequestOption) iter.Seq2[*AMBTemplateSummary, error] {

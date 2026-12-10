@@ -1,6 +1,25 @@
+<!-- The hero is served from bird.com so PyPI, pkg.go.dev, Packagist, and GitHub load the same file. -->
+<a href="https://bird.com/docs/sdks/go">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://bird.com/images/sdks/readme-hero/go-dark.png">
+    <img alt="Send email, SMS, and WhatsApp from Go: a Bird SDK code sample that sends an email and prints its ID with the status accepted" src="https://bird.com/images/sdks/readme-hero/go-light.png" width="100%">
+  </picture>
+</a>
+
+<p align="center">
+  <a href="https://bird.com/docs/get-started/quickstarts/go/email"><b>Quickstart</b></a> ·
+  <a href="https://bird.com/docs/sdks/go"><b>SDK docs</b></a> ·
+  <a href="https://bird.com/docs/api"><b>API reference</b></a>
+</p>
+
+<p align="center">
+  Framework guides:
+  <a href="https://bird.com/docs/get-started/quickstarts/go/gin/email">Gin</a>
+</p>
+
 # Bird Go SDK
 
-The official Go SDK for the [Bird](https://bird.com) API: email, SMS, WhatsApp, verification, and Realtime, over one typed client.
+The official Go SDK for the [Bird](https://bird.com) API. Send email, SMS, and WhatsApp, reply to customers in Apple Messages for Business, place voice calls, verify customers, look up phone numbers and email addresses, and publish Realtime events from one typed client. Requests and responses are Go structs generated from Bird's public API, and failures are typed errors you branch on with `errors.As`. Automatic retries reuse one [idempotency key](https://bird.com/docs/guides/idempotency), so a retried send is accepted only once. The client picks the region from the API key's prefix.
 
 ```bash
 go get github.com/messagebird/bird-sdk-go
@@ -8,22 +27,22 @@ go get github.com/messagebird/bird-sdk-go
 
 Requires Go 1.24+.
 
-> This SDK is generated from Bird's public OpenAPI bundle inside Bird's internal monorepo, which is the single source of truth; this repository tracks tagged releases. Generation runs in the monorepo, so `make generate` won't work from a clone here — see [CONTRIBUTING.md](./CONTRIBUTING.md).
+> This repository is a read-only release mirror tracking tagged releases. Code generation runs upstream, so `make generate` does not run from a clone here. See [CONTRIBUTING.md](https://github.com/messagebird/bird-sdk-go/blob/main/CONTRIBUTING.md).
 
 ## Overview
 
 `bird.NewClient(option.WithAPIKey(...))` returns a client whose region is inferred from the API key's prefix (`bk_{region}_…` or `bm_{region}_…`); pass `option.WithBaseURL` or `option.WithRegion` to override. `option.WithClientCertificate(certFile, keyFile)` presents a client certificate on every request and resolves the region to its mTLS endpoint; it cannot be combined with `option.WithHTTPClient`. From there:
 
-- **`client.Email`** — `Send`, `Get`, `List` (auto-paginating; `ListPage` for manual cursors).
-- **`client.Sms`** — `Send` (free text or a stored template), `SendBatch`, `Get`, `List` (auto-paginating; `ListPage` for manual cursors). `client.SmsTemplates` (`List`, `Get`) browses the templates a send can name.
-- **`client.Whatsapp`** — `Send` (a template, or free-form text/media/location), `Get`, `List` (auto-paginating; `ListPage` for manual cursors), `ListEvents` (a message's delivery timeline). Browse your workspace's approved templates in the Bird dashboard.
-- **`client.Verify`** — `Verifications.Create` (send a one-time passcode) and `Verifications.Check` (validate the code a recipient submitted).
-- **`client.Lookup`** — `PhoneNumber` (what a number is: country, serving network, line type, plus paid properties named in `Type`) and `Email` (whether an address is worth sending to). Every answer is billed: the base number lookup once plus once per **delivered** property, an email lookup once per answered address. Only a property block whose `Status` is `"ok"` carries a value, and only that one is billed, so read the status before the value.
-- **`client.Realtime`** — `Publish`, `PublishBatch`, plus `Channels` (`List`, `Get`, `Members`) and `Members.Disconnect`. Every call takes the Realtime app id and needs the app's own credentials on top of the API key: `option.WithRealtimeCredentials(key, secret)`, at construction or per call.
-- **`client.Contacts`** — `Create`, `Get`, `Update`, `Delete`, `Batch`, `List` (auto-paginating). `client.Audiences` groups them (`Create`, `Get`, `Update`, `Delete`, `List`, plus `ListContacts`, `AddContacts`, `RemoveContacts`, `RemoveContact`), and `client.ContactProperties` defines the fields a contact carries (`Create`, `Get`, `Update`, `List`, `Archive`, `Unarchive`).
-- **`client.Domains`** — `Create`, `Get`, `Update`, `Delete`, `List`, and `Verify` (check a sending domain's DNS).
-- **`client.Webhooks`** — `Unwrap` (verify a signed event into a typed value).
-- **Typed errors.** A failure is a `*bird.APIError` (or a richer `*bird.RateLimitError` / `*bird.ValidationError`) you branch on with `errors.As`. An error from the Bird API carries a readable `Message`, a stable `Code` such as `E01001`, and a `DocURL` to that code's page, which says what went wrong and what to do. Every code is listed at [bird.com/docs/api/errors](https://bird.com/docs/api/errors). When a response has no code or docs link, such as one from a proxy, `Code` and `DocURL` are empty. Transient failures (timeouts, 429, 5xx) are retried automatically with a reused idempotency key. A media or recording download retries its Bird API request this way; the storage download that follows is one attempt within the call's timeout.
+- **`client.Email`**: `Send`, `Get`, and `List` (auto-paginating; `ListPage` for manual cursors).
+- **`client.Sms`**: `Send` (free text or a stored template), `SendBatch`, `Get`, and `List` (auto-paginating; `ListPage` for manual cursors). `client.SmsTemplates` (`List`, `Get`) browses the templates a send can name.
+- **`client.Whatsapp`**: `Send` (a template, or free-form text/media/location), `Get`, `List` (auto-paginating; `ListPage` for manual cursors), and `ListEvents` (a message's delivery timeline). `client.Whatsapp.Templates` (`List`, `Get`) browses the templates a send can name.
+- **`client.Verify`**: `Verifications.Create` (send a one-time passcode) and `Verifications.Check` (validate the code a recipient submitted).
+- **`client.Lookup`**: `PhoneNumber` (what a number is: country, serving network, line type, plus paid properties named in `Type`) and `Email` (whether an address is worth sending to). Every answer is billed: the base number lookup once plus once per **delivered** property, an email lookup once per answered address. Only a property block whose `Status` is `"ok"` carries a value, and only that one is billed, so read the status before the value.
+- **`client.Realtime`**: `Publish`, `PublishBatch`, plus `Channels` (`List`, `Get`, `Members`) and `Members.Disconnect`. Every call takes the Realtime app ID and needs the app's own credentials on top of the API key: `option.WithRealtimeCredentials(key, secret)`, at construction or per call.
+- **`client.Contacts`**: `Create`, `Get`, `Update`, `Delete`, `Batch`, and `List` (auto-paginating). `client.Audiences` groups them (`Create`, `Get`, `Update`, `Delete`, `List`, plus `ListContacts`, `AddContacts`, `RemoveContacts`, `RemoveContact`), and `client.ContactProperties` defines the fields a contact carries (`Create`, `Get`, `Update`, `List`, `Archive`, `Unarchive`).
+- **`client.Domains`**: `Create`, `Get`, `Update`, `Delete`, `List`, and `Verify` (check a sending domain's DNS).
+- **`client.Webhooks`**: `Create`, `Get`, `List`, `Update`, `Delete`, `Test`, `Attempts`, `Replay`, `RotateSecret`, and `Unwrap` (verify a signed event into a typed value).
+- **Typed errors.** A failure from the API is a `*bird.APIError` (or a richer `*bird.RateLimitError` / `*bird.ValidationError`) you branch on with `errors.As`; a network failure is a `*bird.ConnectionError` or `*bird.TimeoutError`, and an unset [required nullable field](#nullable-request-fields) fails before sending with `*bird.RequestValidationError`; other missing fields are checked by the API. An error from the Bird API carries a readable `Message`, a stable `Code` such as `E01001`, and a `DocURL` to that code's page, which says what went wrong and what to do. Every code is listed at [bird.com/docs/api/errors](https://bird.com/docs/api/errors). When a response has no code or docs link, such as one from a proxy, `Code` and `DocURL` are empty. Transient failures (network errors, timeouts, 408, 429, 500, 502, 503, 504) are retried automatically, twice by default (`option.WithMaxRetries`), with a reused idempotency key. A media or recording download retries its Bird API request this way; the storage download that follows is one attempt within the call's timeout.
 - **Options** configure the client and override per call (`option.WithEmailDefaults`, `WithTimeout`, `WithIdempotencyKey`, …).
 - **`client.Get/Post/Put/Patch/Delete`** reach endpoints outside the curated surface.
 
@@ -31,56 +50,22 @@ Optional collection fields in generated request params distinguish `nil` from an
 
 ## Nullable request fields
 
-Use `bird.Value(value)` to send a value and `bird.Null[T]()` to send explicit null. The zero `Nullable[T]` omits an optional property. A required nullable property must be initialized: otherwise the call returns `*bird.RequestValidationError` with its `Field` path before sending, without retrying. For example, clear a number's inbound route with `VoiceInboundConfigurationPut{Route: bird.Null[bird.VoiceCallRouteWritable]()}`.
+Nullable request fields use `bird.Nullable[T]` so you can distinguish omitting a field from sending JSON `null`:
 
-The following public fields change from pointers to `Nullable[T]`. Update struct literals to use `Value` or `Null`; test presence with `IsSpecified()`, test null with `IsNull()`, and read a non-null value with `MustGet()`.
+- Use `bird.Value(value)` to send a value and `bird.Null[T]()` to send JSON `null`.
+- Leave an optional `Nullable[T]` field at its zero value to omit it.
+- Initialize required nullable fields (such as `VoiceInboundConfigurationPut.Route`, `VoiceVerifiedNumbersUpdateParams.Name`, `VoiceDailySpendLimitUpdate.WorkspaceLimit`, and `VoiceDestinationDailySpendLimitUpdate.Limit`) with `bird.Value(...)` or `bird.Null[T]()`. Leaving a required nullable field unset returns `*bird.RequestValidationError` with its `Field` path before sending, without retrying.
+- For untyped nullable fields such as `ContactPropertyCreateParams.FallbackValue` or `RealtimePublishParams.Data`, use `bird.Value[any](value)` or `bird.Null[any]()`.
+- When a `Nullable[T]` type is shared between requests and responses (such as Apple Messages list-picker types), test presence with `IsSpecified()`, test null with `IsNull()`, and read a non-null value with `MustGet()`.
 
-| Field                                        | Before                              | After                                        |
-| -------------------------------------------- | ----------------------------------- | -------------------------------------------- |
-| `VoiceInboundConfigurationPut.Route`         | `*VoiceCallRouteWritable`           | `Nullable[VoiceCallRouteWritable]`           |
-| `VoiceSequenceSavedExecutionCallSample.Orig` | `*VoiceSequenceSavedExecutionParty` | `Nullable[VoiceSequenceSavedExecutionParty]` |
-| `VoiceSequenceSavedExecutionCallSample.Dest` | `*VoiceSequenceSavedExecutionParty` | `Nullable[VoiceSequenceSavedExecutionParty]` |
-| `AMBListPickerItem.ImageIdentifier`          | `*string`                           | `Nullable[string]`                           |
-| `AMBListPickerItem.Subtitle`                 | `*string`                           | `Nullable[string]`                           |
-| `AMBListPickerSection.Order`                 | `*int`                              | `Nullable[int]`                              |
-
-Apple Messages list-picker types are shared by requests and responses, so reading these three response fields also uses the nullable methods. Response-only fields keep their pointer types.
-
-Untyped nullable request fields also carry explicit presence:
-
-| Public parameter field                      | Before | After           |
-| ------------------------------------------- | ------ | --------------- |
-| `ContactPropertyCreateParams.FallbackValue` | `any`  | `Nullable[any]` |
-| `ContactPropertyUpdateParams.FallbackValue` | `any`  | `Nullable[any]` |
-| `RealtimePublishParams.Data`                | `any`  | `Nullable[any]` |
-| `RealtimeBatchEventParams.Data`             | `any`  | `Nullable[any]` |
-| `RealtimeMemberSendParams.Data`             | `any`  | `Nullable[any]` |
-
-Use `bird.Value[any](value)` for a payload or fallback and `bird.Null[any]()` for JSON null. Realtime null delivers a null payload; contact-property update null removes its fallback.
-
-`VoiceVerifiedNumbersUpdateParams.Name` retains `Nullable[string]` but now requires an explicit label or null.
-
-Closed update objects now state fields already required by server validation:
-
-| Public Go field                    | Before    | After    |
-| ---------------------------------- | --------- | -------- |
-| `VoiceRingGroupsUpdateParams.Name` | `*string` | `string` |
-
-For example, replace `VoiceRingGroupsUpdateParams{Name: bird.Ptr("Support")}` with `VoiceRingGroupsUpdateParams{Name: "Support"}`. `AdminMarketingStillUpdate.Name` is staff-only and adds no public SDK field.
-
-`VoiceTrunkMediaUpdate.Encryption` is optional so a media update can change sites alone. Replace `VoiceTrunkMediaUpdate{Encryption: mode}` with `VoiceTrunkMediaUpdate{Encryption: bird.Ptr(mode)}`.
-
-`VoiceDailySpendLimitUpdate.WorkspaceLimit` and `VoiceDestinationDailySpendLimitUpdate.Limit` already use `Nullable[Money]`; they now reject an unset value locally as required by the API.
+If you are upgrading from before `v0.127.0`, see the [v0.127.0 nullable-field migration table](https://github.com/messagebird/bird-sdk-go/blob/v0.127.0/README.md#nullable-request-fields) for the list of fields that moved from pointers or `any` to `Nullable[T]`.
 
 ## Broadcast template updates
 
-`BroadcastsUpdateParams.Template` now accepts `Nullable[BroadcastsParameterTemplate]` instead of `Nullable[string]`. Move the replaced top-level `Language`, `Parameters`, and `ParameterOverrides` into that template. The wire body is unchanged; an explicitly supplied empty template is now expressible.
+Set `BroadcastsUpdateParams.Template` to `bird.Value(bird.BroadcastsParameterTemplate{...})` to update a broadcast's template, language, parameters, or parameter overrides, `bird.Null[bird.BroadcastsParameterTemplate]()` to clear the template on a draft broadcast (scheduled broadcasts must keep a template), or leave it unset to keep the existing template:
 
 ```go
 templateID := "emt_…"
-// Before
-params := bird.BroadcastsUpdateParams{Template: bird.Value(templateID), Language: bird.Value("en")}
-// After
 params := bird.BroadcastsUpdateParams{Template: bird.Value(bird.BroadcastsParameterTemplate{
     ID: &templateID, Language: bird.Value("en"),
 })}
@@ -90,17 +75,17 @@ empty := bird.BroadcastsUpdateParams{Template: bird.Value(bird.BroadcastsParamet
 
 ## Examples
 
-Runnable, per-method examples live in [`example_test.go`](./example_test.go) and render under each method on [pkg.go.dev](https://pkg.go.dev/github.com/messagebird/bird-sdk-go): sending (simple and rich), error handling, get, pagination, channel defaults, the webhook receiver, and the escape hatch.
+Runnable, per-method examples live in [`example_test.go`](https://github.com/messagebird/bird-sdk-go/blob/main/example_test.go) and render under each method on [pkg.go.dev](https://pkg.go.dev/github.com/messagebird/bird-sdk-go): sending (simple and rich), error handling, get, pagination, channel defaults, the webhook receiver, and the escape hatch.
 
 ## Design
 
-The wire types and a low-level client are generated from the OpenAPI spec into `internal/oapi`; this package is the hand-written idiomatic layer on top.
+The API request and response types and a low-level client are generated from the OpenAPI spec into `internal/oapi`; this package is the hand-written idiomatic layer on top.
 
 ## Apple Messages quickstart
 
-Use `client.Amb.Send` to reply to an open, customer-initiated conversation as a configured, connected business account. Set `BIRD_API_KEY` and `AMB_CONVERSATION_ID`, then run the [Apple Messages example](examples/quickstart-amb/main.go). The key needs `amb:read`, `amb:write` and `amb_management:read`.
+Use `client.Amb.Send` to reply to an open, customer-initiated conversation as a configured, connected business account. Set `BIRD_API_KEY` and `AMB_CONVERSATION_ID`, then run the [Apple Messages example](https://github.com/messagebird/bird-sdk-go/blob/main/examples/quickstart-amb/main.go). The key needs `amb:read`, `amb:write`, and `amb_management:read`.
 
-The example sends a real reply. Verify the recipient and content before running it. `accepted` means queued; `sent` means Apple gateway acceptance, not device delivery or a read receipt. Native payment, authentication and invitation requests are not part of this public channel release.
+The example sends a real reply. Verify the recipient and content before running it. `accepted` means queued; `sent` means Apple gateway acceptance, not device delivery or a read receipt. Request authentication with `client.Amb.Conversations.RequestAuthentication` and read the result with `GetAuthentication`, or request Apple Pay with `RequestPayment` and inspect outcomes with `ListPayments`. Invitation requests are not part of this public channel release.
 
 ## Client enrichment
 
@@ -110,4 +95,4 @@ Requests can include caller provenance and **configured model (self-reported)** 
 
 Browse assets, organize folders, and inspect permitted references with the media-library resources. Upload files through the [HTTP API or CLI](https://bird.com/docs/guides/media-library), then use their IDs with the SDK. Deleting a library entry leaves its public URL serving.
 
-See the [media-library example](examples/quickstart-media-library/main.go).
+See the [media-library example](https://github.com/messagebird/bird-sdk-go/blob/main/examples/quickstart-media-library/main.go).

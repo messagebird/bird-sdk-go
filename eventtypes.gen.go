@@ -15,6 +15,7 @@ const (
 	EventTypeAmbConversationClosed           = oapi.EventTypeAmbConversationClosed
 	EventTypeAmbConversationReopened         = oapi.EventTypeAmbConversationReopened
 	EventTypeAmbConversationStarted          = oapi.EventTypeAmbConversationStarted
+	EventTypeAmbPaymentUpdated               = oapi.EventTypeAmbPaymentUpdated
 	EventTypeAmbReceived                     = oapi.EventTypeAmbReceived
 	EventTypeAmbRejected                     = oapi.EventTypeAmbRejected
 	EventTypeAmbSendFailed                   = oapi.EventTypeAmbSendFailed

@@ -43,6 +43,8 @@ type AmbBusinessAccountsSubmissionsCreateParams struct {
 	UseCasesAttachmentID string
 	// Uploaded MP4 attachment demonstrating the customer experience.
 	VideoAttachmentID string
+	// The brand's public website, as an `http` or `https` URL. Bird staff enter it on Apple's review form. Unlike `business_website` on RCS and 10DLC registrations, a host alone is accepted, because that is how people write a website, and `example.com` is stored as `https://example.com`. The 2,048-character limit counts the added `https://`.
+	BusinessWebsite string
 }
 
 func (p AmbBusinessAccountsSubmissionsCreateParams) toWire() oapi.AMBBusinessAccountSubmissionCreate {
@@ -50,6 +52,7 @@ func (p AmbBusinessAccountsSubmissionsCreateParams) toWire() oapi.AMBBusinessAcc
 	body.ReadinessAttachmentId = p.ReadinessAttachmentID
 	body.UseCasesAttachmentId = p.UseCasesAttachmentID
 	body.VideoAttachmentId = p.VideoAttachmentID
+	body.BusinessWebsite = p.BusinessWebsite
 	return body
 }
 

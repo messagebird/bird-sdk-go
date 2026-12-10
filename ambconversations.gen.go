@@ -17,11 +17,30 @@ type AMBConversationRoutingChangeDecision = oapi.AMBConversationRoutingChangeDec
 
 type AMBConversationTypingEvent = oapi.AMBConversationTypingEvent
 
+type AMBPaymentBillingContactField = oapi.AMBPaymentBillingContactField
+
+type AMBPaymentContactField = oapi.AMBPaymentContactField
+
+type AMBPaymentEnvironment = oapi.AMBPaymentEnvironment
+
+type AMBPaymentLineItem = oapi.AMBPaymentLineItem
+
+type AMBPaymentShippingMethod = oapi.AMBPaymentShippingMethod
+
+type AMBPaymentTemplate = oapi.AMBPaymentTemplate
+
 type AMBConversationRoutingChangeAction = oapi.AMBConversationRoutingChangeAction
 
 const (
 	AMBConversationRoutingChangeActionApply   AMBConversationRoutingChangeAction = "apply"
 	AMBConversationRoutingChangeActionDismiss AMBConversationRoutingChangeAction = "dismiss"
+)
+
+type AMBPaymentLineItemType = oapi.AMBPaymentLineItemType
+
+const (
+	AMBPaymentLineItemTypeFinal   AMBPaymentLineItemType = "final"
+	AMBPaymentLineItemTypePending AMBPaymentLineItemType = "pending"
 )
 
 // AmbConversationsUpdateParams is the request body for update.
@@ -101,6 +120,86 @@ func (p AmbConversationsRequestAuthenticationParams) toWire() oapi.AMBAuthentica
 		body.Template = p.Template
 	}
 	return body
+}
+
+// AmbConversationsRequestPaymentParams is the request body for request_payment.
+type AmbConversationsRequestPaymentParams struct {
+	// Isolates provider test data from live merchant payments.
+	Environment AMBPaymentEnvironment
+	// Human-readable payment description shown in the Messages bubble, limited to 256 UTF-8 bytes. Optional for compatibility with existing requests. Sending it with `template`, which sets the bubble, returns `422`.
+	Description *string
+	// Your reference for the order, such as your order number. Bird refuses the request while the business already has an unresolved or successful payment for the same reference in the same environment.
+	OrderReference string
+	// Positive order amount in exact decimal units of the payment currency, before any shipping option. It must be a whole number of minor units, at most 99,999,999 minor units, and equal the sum of `line_items` when supplied. Extra trailing zeroes are allowed.
+	Amount string
+	// The payment currency as an upper-case ISO 4217 code, such as `USD` or `EUR`.
+	CurrencyCode string
+	// Label shown beside the total on the Apple Pay sheet, limited to 100 characters and 256 UTF-8 bytes. Defaults to the configured merchant display name; separate from the message description. With `template`, the sheet shows the template's `total_label`, or the merchant display name when the template has none, and sending `total_label` as well returns `422`.
+	TotalLabel *string
+	LineItems  []AMBPaymentLineItem
+	// Shipping contact details Apple Pay asks the customer to confirm, filled from their Wallet. With `template`, leaving it out uses the template's `shipping_contact_fields`, and an empty list asks for none. Once the payment succeeds, List conversation payments returns them as `shipping_contact`. The payment provider records the name, phone number and address as the payment's shipping details, and the email as its billing email. Stripe records shipping details only when both `name` and `postal_address` are asked for.
+	ShippingContactFields []AMBPaymentContactField
+	// Billing contact details Apple Pay asks the customer to confirm. With `template`, leaving it out uses the template's `billing_contact_fields`, and an empty list asks for none. Accepts only `postal_address` and `name`, the details Apple Pay returns on the billing contact. Once the payment succeeds, List conversation payments returns them as `billing_contact`, and the payment provider records them as the payment's billing details.
+	BillingContactFields []AMBPaymentBillingContactField
+	// Shipping options the customer chooses from on the Apple Pay sheet. The first is the default. With options, `amount` and `line_items` cover the order before shipping, the customer pays the line items plus the chosen option, and `line_items` holds at most 19 lines. The configuration's checkout update URL can replace the options and line items while the customer is on the sheet. Each option's total must stay within 99,999,999 minor units and be chargeable by the connection's provider. Controlled test payments can't offer options.
+	ShippingMethods []AMBPaymentShippingMethod
+	// HTTPS page Apple opens when the customer's device can't pay with Apple Pay, such as your web checkout. With `template`, leaving it out uses the template's `fallback_url`. If that link doesn't render as an HTTPS URL of at most 2,048 bytes without user information, for example because of the `order_reference`, the request returns `422` naming `apple_pay.fallback_url`; send your own `fallback_url` instead.
+	FallbackURL *string
+	// The Apple Pay message template whose bubbles, image and total label the request sends, and whose contact fields and fallback link it takes for the ones it leaves out. The template must be a published Apple Pay message. Bird renders it when it accepts the request, so a template change after Bird queues the message does not alter it. Omit it to send Bird's bubble, titled with `description` or, without one, the total label.
+	Template *AMBPaymentTemplate
+}
+
+func (p AmbConversationsRequestPaymentParams) toWire() oapi.AMBPaymentCreate {
+	body := oapi.AMBPaymentCreate{}
+	body.Environment = p.Environment
+	body.Description = p.Description
+	body.OrderReference = p.OrderReference
+	body.Amount = p.Amount
+	body.CurrencyCode = p.CurrencyCode
+	body.TotalLabel = p.TotalLabel
+	if p.LineItems != nil {
+		v := p.LineItems
+		body.LineItems = &v
+	}
+	shippingContactFields := make([]oapi.AMBPaymentContactField, len(p.ShippingContactFields))
+	for i, v := range p.ShippingContactFields {
+		shippingContactFields[i] = oapi.AMBPaymentContactField(v)
+	}
+	if p.ShippingContactFields != nil {
+		body.ShippingContactFields = &shippingContactFields
+	}
+	billingContactFields := make([]oapi.AMBPaymentBillingContactField, len(p.BillingContactFields))
+	for i, v := range p.BillingContactFields {
+		billingContactFields[i] = oapi.AMBPaymentBillingContactField(v)
+	}
+	if p.BillingContactFields != nil {
+		body.BillingContactFields = &billingContactFields
+	}
+	if p.ShippingMethods != nil {
+		v := p.ShippingMethods
+		body.ShippingMethods = &v
+	}
+	body.FallbackUrl = p.FallbackURL
+	if p.Template != nil {
+		body.Template = p.Template
+	}
+	return body
+}
+
+// AmbConversationsListPaymentsParams filters the list. Zero-value fields are omitted.
+type AmbConversationsListPaymentsParams struct {
+	// Maximum number of items to return per page.
+	Limit int
+	// Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
+	EndingBefore string
+}
+
+func (p AmbConversationsListPaymentsParams) toWire(startingAfter string) *oapi.ListAMBPaymentsParams {
+	return &oapi.ListAMBPaymentsParams{
+		Limit:         optInt(p.Limit),
+		EndingBefore:  optStr(p.EndingBefore),
+		StartingAfter: optStr(startingAfter),
+	}
 }
 
 // Get Reads a customer-initiated conversation in your workspace. Its recipient.opaque_user_id supplies the to field for replies; verify the business and open state before sending.
@@ -214,4 +313,53 @@ func (s *AmbConversationsService) GetAuthentication(ctx context.Context, convers
 		return nil, err
 	}
 	return &out, nil
+}
+
+func (s *AmbConversationsService) RequestPayment(ctx context.Context, conversationId string, params AmbConversationsRequestPaymentParams, opts ...option.RequestOption) (*AMBPayment, error) {
+	body, err := s.post(ctx, opts, func(ctx context.Context, idempotencyKey string, cfg requestConfig) (*http.Response, error) {
+		op := &oapi.CreateAMBPaymentParams{}
+		op.IdempotencyKey = idempotencyKey
+		return s.client.oapi.CreateAMBPayment(ctx, oapi.AMBConversationID(conversationId), op, params.toWire(), cfg...)
+	})
+	if err != nil {
+		return nil, err
+	}
+	var out AMBPayment
+	if err := decodeBody(body, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListPaymentsPage fetches one page of results. Pass the previous page's NextCursor as
+// startingAfter to advance; "" starts from the first page.
+func (s *AmbConversationsService) ListPaymentsPage(ctx context.Context, conversationId string, params AmbConversationsListPaymentsParams, startingAfter string, opts ...option.RequestOption) (*AMBPaymentList, error) {
+	body, err := s.get(ctx, opts, func(ctx context.Context, cfg requestConfig) (*http.Response, error) {
+		return s.client.oapi.ListAMBPayments(ctx, oapi.AMBConversationID(conversationId), params.toWire(startingAfter), cfg...)
+	})
+	if err != nil {
+		return nil, err
+	}
+	var out AMBPaymentList
+	if err := decodeBody(body, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListPayments walks every list_payments across pages, fetching lazily.
+// Range over it; the second value is non-nil only on the iteration where a
+// fetch failed.
+func (s *AmbConversationsService) ListPayments(ctx context.Context, conversationId string, params AmbConversationsListPaymentsParams, opts ...option.RequestOption) iter.Seq2[*AMBPayment, error] {
+	return paginate(func(cursor string) ([]AMBPayment, *string, error) {
+		pageParams := params
+		if cursor != "" {
+			pageParams.EndingBefore = ""
+		}
+		page, err := s.ListPaymentsPage(ctx, conversationId, pageParams, cursor, opts...)
+		if err != nil {
+			return nil, nil, err
+		}
+		return page.Data, page.NextCursor, nil
+	})
 }

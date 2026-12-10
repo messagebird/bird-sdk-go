@@ -65,7 +65,17 @@ type (
 	AMBNativeInboundPayment                                = oapi.AMBNativeInboundPayment
 	AMBNativeInboundQuickReply                             = oapi.AMBNativeInboundQuickReply
 	AMBOutboundStatsCounts                                 = oapi.AMBOutboundStatsCounts
-	AMBPaymentContactField                                 = oapi.AMBPaymentContactField
+	AMBPayment                                             = oapi.AMBPayment
+	AMBPaymentAddress                                      = oapi.AMBPaymentAddress
+	AMBPaymentCheckout                                     = oapi.AMBPaymentCheckout
+	AMBPaymentContact                                      = oapi.AMBPaymentContact
+	AMBPaymentError                                        = oapi.AMBPaymentError
+	AMBPaymentMethod                                       = oapi.AMBPaymentMethod
+	AMBPaymentProvider                                     = oapi.AMBPaymentProvider
+	AMBPaymentStatus                                       = oapi.AMBPaymentStatus
+	AMBPaymentTemplate0                                    = oapi.AMBPaymentTemplate0
+	AMBPaymentTemplate1                                    = oapi.AMBPaymentTemplate1
+	AMBPaymentUpdatedEventType                             = oapi.AMBPaymentUpdatedEventType
 	AMBReceivedEventType                                   = oapi.AMBReceivedEventType
 	AMBRejectedEventType                                   = oapi.AMBRejectedEventType
 	AMBRichLink0                                           = oapi.AMBRichLink0
@@ -331,6 +341,7 @@ type (
 	AMBAuthenticationUpdatedEvent                          = oapi.EventAMBAuthenticationUpdated
 	AMBConversationEventData                               = oapi.EventAMBConversationData
 	AMBMessageEventData                                    = oapi.EventAMBMessageData
+	AMBPaymentUpdatedEvent                                 = oapi.EventAMBPaymentUpdated
 	AMBSuppressionCreatedEvent                             = oapi.EventAMBSuppressionCreated
 	AMBSuppressionCreatedEventData                         = oapi.EventAMBSuppressionCreatedData
 	DomainFailedEventData                                  = oapi.EventDomainFailedData
@@ -895,11 +906,43 @@ const (
 )
 
 const (
+	AMBPaymentBillingContactFieldName          AMBPaymentBillingContactField = "name"
+	AMBPaymentBillingContactFieldPostalAddress AMBPaymentBillingContactField = "postal_address"
+)
+
+const (
 	AMBPaymentContactFieldEmail         AMBPaymentContactField = "email"
 	AMBPaymentContactFieldName          AMBPaymentContactField = "name"
 	AMBPaymentContactFieldPhone         AMBPaymentContactField = "phone"
 	AMBPaymentContactFieldPhoneticName  AMBPaymentContactField = "phonetic_name"
 	AMBPaymentContactFieldPostalAddress AMBPaymentContactField = "postal_address"
+)
+
+const (
+	AMBPaymentEnvironmentLive AMBPaymentEnvironment = "live"
+	AMBPaymentEnvironmentTest AMBPaymentEnvironment = "test"
+)
+
+const (
+	AMBPaymentMethodApplePay AMBPaymentMethod = "apple_pay"
+)
+
+const (
+	AMBPaymentProviderAirwallex AMBPaymentProvider = "airwallex"
+	AMBPaymentProviderStripe    AMBPaymentProvider = "stripe"
+)
+
+const (
+	AMBPaymentStatusCancelled  AMBPaymentStatus = "cancelled"
+	AMBPaymentStatusExpired    AMBPaymentStatus = "expired"
+	AMBPaymentStatusFailed     AMBPaymentStatus = "failed"
+	AMBPaymentStatusPending    AMBPaymentStatus = "pending"
+	AMBPaymentStatusProcessing AMBPaymentStatus = "processing"
+	AMBPaymentStatusSucceeded  AMBPaymentStatus = "succeeded"
+)
+
+const (
+	AMBPaymentUpdatedEventTypeAmbPaymentUpdated AMBPaymentUpdatedEventType = "amb.payment.updated"
 )
 
 const (

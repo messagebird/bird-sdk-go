@@ -8,4 +8,4 @@ labels: enhancement
 
 **Describe the solution you'd like**
 
-**Additional context** Note: this SDK is generated from Bird's OpenAPI specification; new API surface is added in Bird's monorepo and shipped here on the next release.
+**Additional context** Note: this SDK is generated from Bird's OpenAPI specification; new API surface is added upstream and shipped here on the next release.

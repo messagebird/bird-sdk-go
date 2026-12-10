@@ -813,6 +813,24 @@ func (e AMBNativeRichLinkImageMimeType) Valid() bool {
 	}
 }
 
+// Defines values for AMBPaymentBillingContactField.
+const (
+	AMBPaymentBillingContactFieldName          AMBPaymentBillingContactField = "name"
+	AMBPaymentBillingContactFieldPostalAddress AMBPaymentBillingContactField = "postal_address"
+)
+
+// Valid indicates whether the value is a known member of the AMBPaymentBillingContactField enum.
+func (e AMBPaymentBillingContactField) Valid() bool {
+	switch e {
+	case AMBPaymentBillingContactFieldName:
+		return true
+	case AMBPaymentBillingContactFieldPostalAddress:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AMBPaymentContactField.
 const (
 	AMBPaymentContactFieldEmail         AMBPaymentContactField = "email"
@@ -834,6 +852,120 @@ func (e AMBPaymentContactField) Valid() bool {
 	case AMBPaymentContactFieldPhoneticName:
 		return true
 	case AMBPaymentContactFieldPostalAddress:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AMBPaymentEnvironment.
+const (
+	AMBPaymentEnvironmentLive AMBPaymentEnvironment = "live"
+	AMBPaymentEnvironmentTest AMBPaymentEnvironment = "test"
+)
+
+// Valid indicates whether the value is a known member of the AMBPaymentEnvironment enum.
+func (e AMBPaymentEnvironment) Valid() bool {
+	switch e {
+	case AMBPaymentEnvironmentLive:
+		return true
+	case AMBPaymentEnvironmentTest:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AMBPaymentLineItemType.
+const (
+	AMBPaymentLineItemTypeFinal   AMBPaymentLineItemType = "final"
+	AMBPaymentLineItemTypePending AMBPaymentLineItemType = "pending"
+)
+
+// Valid indicates whether the value is a known member of the AMBPaymentLineItemType enum.
+func (e AMBPaymentLineItemType) Valid() bool {
+	switch e {
+	case AMBPaymentLineItemTypeFinal:
+		return true
+	case AMBPaymentLineItemTypePending:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AMBPaymentMethod.
+const (
+	AMBPaymentMethodApplePay AMBPaymentMethod = "apple_pay"
+)
+
+// Valid indicates whether the value is a known member of the AMBPaymentMethod enum.
+func (e AMBPaymentMethod) Valid() bool {
+	switch e {
+	case AMBPaymentMethodApplePay:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AMBPaymentProvider.
+const (
+	Airwallex AMBPaymentProvider = "airwallex"
+	Stripe    AMBPaymentProvider = "stripe"
+)
+
+// Valid indicates whether the value is a known member of the AMBPaymentProvider enum.
+func (e AMBPaymentProvider) Valid() bool {
+	switch e {
+	case Airwallex:
+		return true
+	case Stripe:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AMBPaymentStatus.
+const (
+	AMBPaymentStatusCancelled  AMBPaymentStatus = "cancelled"
+	AMBPaymentStatusExpired    AMBPaymentStatus = "expired"
+	AMBPaymentStatusFailed     AMBPaymentStatus = "failed"
+	AMBPaymentStatusPending    AMBPaymentStatus = "pending"
+	AMBPaymentStatusProcessing AMBPaymentStatus = "processing"
+	AMBPaymentStatusSucceeded  AMBPaymentStatus = "succeeded"
+)
+
+// Valid indicates whether the value is a known member of the AMBPaymentStatus enum.
+func (e AMBPaymentStatus) Valid() bool {
+	switch e {
+	case AMBPaymentStatusCancelled:
+		return true
+	case AMBPaymentStatusExpired:
+		return true
+	case AMBPaymentStatusFailed:
+		return true
+	case AMBPaymentStatusPending:
+		return true
+	case AMBPaymentStatusProcessing:
+		return true
+	case AMBPaymentStatusSucceeded:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AMBPaymentUpdatedEventType.
+const (
+	AmbPaymentUpdated AMBPaymentUpdatedEventType = "amb.payment.updated"
+)
+
+// Valid indicates whether the value is a known member of the AMBPaymentUpdatedEventType enum.
+func (e AMBPaymentUpdatedEventType) Valid() bool {
+	switch e {
+	case AmbPaymentUpdated:
 		return true
 	default:
 		return false
@@ -5672,16 +5804,16 @@ func (e EsimDeliveryStatus) Valid() bool {
 
 // Defines values for EsimMode.
 const (
-	Live EsimMode = "live"
-	Test EsimMode = "test"
+	EsimModeLive EsimMode = "live"
+	EsimModeTest EsimMode = "test"
 )
 
 // Valid indicates whether the value is a known member of the EsimMode enum.
 func (e EsimMode) Valid() bool {
 	switch e {
-	case Live:
+	case EsimModeLive:
 		return true
-	case Test:
+	case EsimModeTest:
 		return true
 	default:
 		return false
@@ -7304,13 +7436,13 @@ func (e MTLSState) Valid() bool {
 
 // Defines values for MailboxChannel.
 const (
-	Email MailboxChannel = "email"
+	MailboxChannelEmail MailboxChannel = "email"
 )
 
 // Valid indicates whether the value is a known member of the MailboxChannel enum.
 func (e MailboxChannel) Valid() bool {
 	switch e {
-	case Email:
+	case MailboxChannelEmail:
 		return true
 	default:
 		return false
@@ -10132,6 +10264,7 @@ const (
 	EventTypeAmbConversationClosed           WebhookEventType = "amb.conversation_closed"
 	EventTypeAmbConversationReopened         WebhookEventType = "amb.conversation_reopened"
 	EventTypeAmbConversationStarted          WebhookEventType = "amb.conversation_started"
+	EventTypeAmbPaymentUpdated               WebhookEventType = "amb.payment.updated"
 	EventTypeAmbReceived                     WebhookEventType = "amb.received"
 	EventTypeAmbRejected                     WebhookEventType = "amb.rejected"
 	EventTypeAmbSendFailed                   WebhookEventType = "amb.send_failed"
@@ -10208,6 +10341,8 @@ func (e WebhookEventType) Valid() bool {
 	case EventTypeAmbConversationReopened:
 		return true
 	case EventTypeAmbConversationStarted:
+		return true
+	case EventTypeAmbPaymentUpdated:
 		return true
 	case EventTypeAmbReceived:
 		return true
@@ -12158,25 +12293,25 @@ func (e WhatsAppTemplateParameterType) Valid() bool {
 
 // Defines values for WhatsAppTemplateParameterTypeWrite.
 const (
-	WhatsAppTemplateParameterTypeWriteDocument WhatsAppTemplateParameterTypeWrite = "document"
-	WhatsAppTemplateParameterTypeWriteGif      WhatsAppTemplateParameterTypeWrite = "gif"
-	WhatsAppTemplateParameterTypeWriteImage    WhatsAppTemplateParameterTypeWrite = "image"
-	WhatsAppTemplateParameterTypeWriteText     WhatsAppTemplateParameterTypeWrite = "text"
-	WhatsAppTemplateParameterTypeWriteVideo    WhatsAppTemplateParameterTypeWrite = "video"
+	Document WhatsAppTemplateParameterTypeWrite = "document"
+	Gif      WhatsAppTemplateParameterTypeWrite = "gif"
+	Image    WhatsAppTemplateParameterTypeWrite = "image"
+	Text     WhatsAppTemplateParameterTypeWrite = "text"
+	Video    WhatsAppTemplateParameterTypeWrite = "video"
 )
 
 // Valid indicates whether the value is a known member of the WhatsAppTemplateParameterTypeWrite enum.
 func (e WhatsAppTemplateParameterTypeWrite) Valid() bool {
 	switch e {
-	case WhatsAppTemplateParameterTypeWriteDocument:
+	case Document:
 		return true
-	case WhatsAppTemplateParameterTypeWriteGif:
+	case Gif:
 		return true
-	case WhatsAppTemplateParameterTypeWriteImage:
+	case Image:
 		return true
-	case WhatsAppTemplateParameterTypeWriteText:
+	case Text:
 		return true
-	case WhatsAppTemplateParameterTypeWriteVideo:
+	case Video:
 		return true
 	default:
 		return false
@@ -13216,7 +13351,10 @@ type AMBBusinessAccountSubmission struct {
 	// AppleBusinessId The Apple business UUID frozen when this attempt was submitted.
 	AppleBusinessId   *openapi_types.UUID `json:"apple_business_id,omitempty"`
 	BusinessAccountId *AMBBusinessID      `json:"business_account_id,omitempty"`
-	CreatedAt         *time.Time          `json:"created_at,omitempty"`
+
+	// BusinessWebsite The brand's public website sent with this attempt, as stored. Null for attempts submitted before the website was required.
+	BusinessWebsite *string    `json:"business_website,omitempty"`
+	CreatedAt       *time.Time `json:"created_at,omitempty"`
 
 	// DecidedBy Who recorded this attempt's outcome, `automated_review` when Bird's automated review rejected it or `staff`. Null while the attempt waits, and for outcomes recorded before automated reviews.
 	DecidedBy *AMBBusinessAccountSubmissionDecider `json:"decided_by,omitempty"`
@@ -13241,6 +13379,8 @@ type AMBBusinessAccountSubmission struct {
 
 // AMBBusinessAccountSubmissionCreate The submission commits three distinct attachments uploaded to this workspace. `readiness_attachment_id` identifies the PDF business readiness assessment; `use_cases_attachment_id` identifies the PDF describing proposed customer use cases; `video_attachment_id` identifies the MP4 demonstration of the customer experience. Invalid or duplicate evidence returns 422.
 type AMBBusinessAccountSubmissionCreate struct {
+	// BusinessWebsite The brand's public website, as an `http` or `https` URL. Bird staff enter it on Apple's review form. Unlike `business_website` on RCS and 10DLC registrations, a host alone is accepted, because that is how people write a website, and `example.com` is stored as `https://example.com`. The 2,048-character limit counts the added `https://`.
+	BusinessWebsite       string       `json:"business_website"`
 	ReadinessAttachmentId AttachmentID `json:"readiness_attachment_id"`
 	UseCasesAttachmentId  AttachmentID `json:"use_cases_attachment_id"`
 	VideoAttachmentId     AttachmentID `json:"video_attachment_id"`
@@ -13343,7 +13483,7 @@ type AMBChannelSettingsUpdate struct {
 // - form: A multi-page form.
 // - imessage_app: A custom iMessage app interaction on a compatible device.
 // - interactive: An opaque interactive reference whose subtype is unknown.
-// - apple_pay: An Apple Pay request, the customer's response to one, or an Apple Pay message template. Apple Pay requests are in preview.
+// - apple_pay: An Apple Pay request, the customer's response to one, or an Apple Pay message template.
 // - authenticate: A sign-in request, the customer's response to one, or a sign-in message template.
 type AMBContentKind string
 
@@ -14147,7 +14287,7 @@ type AMBInteractive struct {
 	ImessageApp *AMBIMessageApp      `json:"imessage_app,omitempty"`
 	ListPicker  *AMBNativeListPicker `json:"list_picker,omitempty"`
 
-	// Payment An Apple Pay request. Read-only. It appears on existing messages, and sends and templates do not accept it. Apple Pay requests are in preview. Contains no payment token or provider credentials.
+	// Payment An Apple Pay request. Read-only. It appears on existing messages, and sends and templates do not accept it. Create one with `POST /v1/amb/conversations/{conversation_id}/payments`. Contains no payment token or provider credentials.
 	Payment         *AMBNativePayment    `json:"payment,omitempty"`
 	QuickReply      *AMBNativeQuickReply `json:"quick_reply,omitempty"`
 	ReceivedMessage *AMBMessageBubble    `json:"received_message,omitempty"`
@@ -14328,7 +14468,7 @@ type AMBMessage struct {
 	// - form: A multi-page form.
 	// - imessage_app: A custom iMessage app interaction on a compatible device.
 	// - interactive: An opaque interactive reference whose subtype is unknown.
-	// - apple_pay: An Apple Pay request, the customer's response to one, or an Apple Pay message template. Apple Pay requests are in preview.
+	// - apple_pay: An Apple Pay request, the customer's response to one, or an Apple Pay message template.
 	// - authenticate: A sign-in request, the customer's response to one, or a sign-in message template.
 	Kind AMBContentKind `json:"kind"`
 
@@ -14514,7 +14654,7 @@ type AMBMessageKindStatsPoint struct {
 	// - form: A multi-page form.
 	// - imessage_app: A custom iMessage app interaction on a compatible device.
 	// - interactive: An opaque interactive reference whose subtype is unknown.
-	// - apple_pay: An Apple Pay request, the customer's response to one, or an Apple Pay message template. Apple Pay requests are in preview.
+	// - apple_pay: An Apple Pay request, the customer's response to one, or an Apple Pay message template.
 	// - authenticate: A sign-in request, the customer's response to one, or a sign-in message template.
 	MessageKind AMBContentKind `json:"message_kind"`
 }
@@ -14857,7 +14997,7 @@ type AMBNativeListPicker struct {
 	Sections []AMBListPickerSection `json:"sections"`
 }
 
-// AMBNativePayment An Apple Pay request. Read-only. It appears on existing messages, and sends and templates do not accept it. Apple Pay requests are in preview. Contains no payment token or provider credentials.
+// AMBNativePayment An Apple Pay request. Read-only. It appears on existing messages, and sends and templates do not accept it. Create one with `POST /v1/amb/conversations/{conversation_id}/payments`. Contains no payment token or provider credentials.
 type AMBNativePayment struct {
 	PaymentId AMBPaymentID `json:"payment_id"`
 }
@@ -14939,6 +15079,133 @@ type AMBOutboundStatsCounts struct {
 	SentRate *float32 `json:"sent_rate,omitempty"`
 }
 
+// AMBPayment defines model for AMBPayment.
+type AMBPayment struct {
+	// Amount Requested amount in exact decimal units of the payment currency, before any shipping option. It is a whole number of minor units, at most 99,999,999 minor units. Extra trailing zeroes are allowed. The customer pays `total_amount`.
+	Amount string `json:"amount"`
+
+	// BillingContact The billing contact the customer confirmed. Returned only by List conversation payments once the payment succeeds. Null in create responses, when the payment asked for none, or when Apple returned none of the requested details. Never in the `amb.payment.updated` event.
+	BillingContact *AMBPaymentContact `json:"billing_contact,omitempty"`
+
+	// BillingContactFields The billing contact details the payment asked for, from the request or its template. Omitted when none.
+	BillingContactFields *[]AMBPaymentContactField `json:"billing_contact_fields,omitempty"`
+	BusinessAccountId    AMBBusinessID             `json:"business_account_id"`
+
+	// Checkout The checkout the Apple Pay sheet shows. Version 0 is the request's line items and shipping options. Each sheet change Bird saves adds one, whether an answer from the checkout update URL or the customer's pick of a shipping option.
+	Checkout       *AMBPaymentCheckout    `json:"checkout,omitempty"`
+	ConnectionId   AMBPaymentConnectionID `json:"connection_id"`
+	ConversationId AMBConversationID      `json:"conversation_id"`
+	CreatedAt      time.Time              `json:"created_at"`
+	CurrencyCode   string                 `json:"currency_code"`
+
+	// Description Human-readable payment description shown in the Messages bubble, limited to 256 UTF-8 bytes. Optional for compatibility with existing requests.
+	Description *string `json:"description,omitempty"`
+
+	// Environment Isolates provider test data from live merchant payments.
+	Environment AMBPaymentEnvironment `json:"environment"`
+	ExpiresAt   time.Time             `json:"expires_at"`
+
+	// FallbackUrl The page Apple opens for devices without Apple Pay, the request's or its template's rendered link. Omitted when none.
+	FallbackUrl    *string            `json:"fallback_url,omitempty"`
+	Id             AMBPaymentID       `json:"id"`
+	LastError      *AMBPaymentError   `json:"last_error"`
+	MessageId      *AMBMessageID      `json:"message_id"`
+	Method         AMBPaymentMethod   `json:"method"`
+	OrderReference string             `json:"order_reference"`
+	Provider       AMBPaymentProvider `json:"provider"`
+
+	// ProviderAccountReference Provider merchant account reference recorded for this payment. Omitted when unavailable.
+	ProviderAccountReference *string `json:"provider_account_reference,omitempty"`
+
+	// ProviderReference Read-only diagnostic reference for the connected provider transaction.
+	ProviderReference *string `json:"provider_reference"`
+
+	// ShippingContact The shipping contact the customer confirmed. Returned only by List conversation payments once the payment succeeds. Null in create responses, when the payment asked for none, or when Apple returned none of the requested details. Never in the `amb.payment.updated` event.
+	ShippingContact *AMBPaymentContact `json:"shipping_contact,omitempty"`
+
+	// ShippingContactFields The shipping contact details the payment asked for, from the request or its template. Omitted when none.
+	ShippingContactFields *[]AMBPaymentContactField `json:"shipping_contact_fields,omitempty"`
+
+	// ShippingMethod The shipping option the customer paid with. Null until the payment succeeds or when the request offered none, and left out of the `amb.payment.updated` event then.
+	ShippingMethod *AMBPaymentShippingMethod `json:"shipping_method,omitempty"`
+
+	// Simulated True when the local test simulator produced this lifecycle. A simulated success is not provider or device verification.
+	Simulated bool `json:"simulated"`
+
+	// Status Payment request status:
+	//
+	// - `pending`: Awaiting a payment attempt. A retryable decline returns the
+	//   request to this status so the customer can try again before it expires.
+	// - `processing`: A payment attempt is in progress or its provider outcome is
+	//   unresolved. Wait for reconciliation before requesting another payment.
+	// - `succeeded`: The provider confirmed payment of `total_amount` in the
+	//   payment currency. Terminal.
+	// - `failed`: The request stopped because of a non-retryable payment or
+	//   dispatch failure. See `last_error` for the reason. Terminal.
+	// - `expired`: The request expired while awaiting a payment attempt. Terminal.
+	// - `cancelled`: The provider cancelled the payment, or the payment connection
+	//   was disconnected before payment could proceed. Terminal.
+	Status AMBPaymentStatus `json:"status"`
+
+	// TotalAmount What the customer pays: the checkout's line items plus the chosen shipping option. Until a payment succeeds, including one that fails, expires or is cancelled, it is the line items plus the option the customer last picked, or the first. Equals `amount` when the request offered no shipping options and no checkout update changed it. Can be absent from a replayed response or event, and then the customer pays `amount`.
+	TotalAmount *string    `json:"total_amount,omitempty"`
+	UpdatedAt   time.Time  `json:"updated_at"`
+	VerifiedAt  *time.Time `json:"verified_at"`
+	Version     int64      `json:"version"`
+}
+
+// AMBPaymentAddress defines model for AMBPaymentAddress.
+type AMBPaymentAddress struct {
+	// AdministrativeArea State, province or region.
+	AdministrativeArea *string `json:"administrative_area,omitempty"`
+
+	// CountryCode ISO 3166-1 alpha-2 country code.
+	CountryCode *string `json:"country_code,omitempty"`
+
+	// Lines Street address lines, first line first.
+	Lines *[]string `json:"lines,omitempty"`
+
+	// Locality City or town.
+	Locality   *string `json:"locality,omitempty"`
+	PostalCode *string `json:"postal_code,omitempty"`
+
+	// SubAdministrativeArea County or other subdivision, where the country uses one.
+	SubAdministrativeArea *string `json:"sub_administrative_area,omitempty"`
+
+	// SubLocality District or neighbourhood, where the country uses one.
+	SubLocality *string `json:"sub_locality,omitempty"`
+}
+
+// AMBPaymentBillingContactField A billing contact detail Apple Pay asks the customer to confirm. Apple Pay returns only these on the billing contact:
+//
+// - `postal_address`: Street address, city, region, postal code and country.
+// - `name`: Given and family name.
+type AMBPaymentBillingContactField string
+
+// AMBPaymentCheckout The checkout the Apple Pay sheet shows. Version 0 is the request's line items and shipping options. Each sheet change Bird saves adds one, whether an answer from the checkout update URL or the customer's pick of a shipping option.
+type AMBPaymentCheckout struct {
+	// LineItems The order before shipping. Empty when the request named only an `amount`.
+	LineItems []AMBPaymentLineItem `json:"line_items"`
+
+	// ShippingMethods The shipping options the customer chooses from. The first is the default. Omitted when none.
+	ShippingMethods *[]AMBPaymentShippingMethod `json:"shipping_methods,omitempty"`
+	Version         int64                       `json:"version"`
+}
+
+// AMBPaymentConnectionID defines model for AMBPaymentConnectionID.
+type AMBPaymentConnectionID = string
+
+// AMBPaymentContact Contact details the customer confirmed on the Apple Pay sheet. Holds only the fields the payment asked for that Apple returned.
+type AMBPaymentContact struct {
+	Address            *AMBPaymentAddress `json:"address,omitempty"`
+	Email              *string            `json:"email,omitempty"`
+	FamilyName         *string            `json:"family_name,omitempty"`
+	GivenName          *string            `json:"given_name,omitempty"`
+	PhoneNumber        *string            `json:"phone_number,omitempty"`
+	PhoneticFamilyName *string            `json:"phonetic_family_name,omitempty"`
+	PhoneticGivenName  *string            `json:"phonetic_given_name,omitempty"`
+}
+
 // AMBPaymentContactField A contact detail Apple Pay asks the customer to confirm:
 //
 // - `postal_address`: Street address, city, region, postal code and country.
@@ -14948,8 +15215,147 @@ type AMBOutboundStatsCounts struct {
 // - `phonetic_name`: Phonetic given and family name.
 type AMBPaymentContactField string
 
+// AMBPaymentCreate defines model for AMBPaymentCreate.
+type AMBPaymentCreate struct {
+	// Amount Positive order amount in exact decimal units of the payment currency, before any shipping option. It must be a whole number of minor units, at most 99,999,999 minor units, and equal the sum of `line_items` when supplied. Extra trailing zeroes are allowed.
+	Amount string `json:"amount"`
+
+	// BillingContactFields Billing contact details Apple Pay asks the customer to confirm. With `template`, leaving it out uses the template's `billing_contact_fields`, and an empty list asks for none. Accepts only `postal_address` and `name`, the details Apple Pay returns on the billing contact. Once the payment succeeds, List conversation payments returns them as `billing_contact`, and the payment provider records them as the payment's billing details.
+	BillingContactFields *[]AMBPaymentBillingContactField `json:"billing_contact_fields,omitempty"`
+
+	// CurrencyCode The payment currency as an upper-case ISO 4217 code, such as `USD` or `EUR`.
+	CurrencyCode string `json:"currency_code"`
+
+	// Description Human-readable payment description shown in the Messages bubble, limited to 256 UTF-8 bytes. Optional for compatibility with existing requests. Sending it with `template`, which sets the bubble, returns `422`.
+	Description *string `json:"description,omitempty"`
+
+	// Environment Isolates provider test data from live merchant payments.
+	Environment AMBPaymentEnvironment `json:"environment"`
+
+	// FallbackUrl HTTPS page Apple opens when the customer's device can't pay with Apple Pay, such as your web checkout. With `template`, leaving it out uses the template's `fallback_url`. If that link doesn't render as an HTTPS URL of at most 2,048 bytes without user information, for example because of the `order_reference`, the request returns `422` naming `apple_pay.fallback_url`; send your own `fallback_url` instead.
+	FallbackUrl *string               `json:"fallback_url,omitempty"`
+	LineItems   *[]AMBPaymentLineItem `json:"line_items,omitempty"`
+
+	// OrderReference Your reference for the order, such as your order number. Bird refuses the request while the business already has an unresolved or successful payment for the same reference in the same environment.
+	OrderReference string `json:"order_reference"`
+
+	// ShippingContactFields Shipping contact details Apple Pay asks the customer to confirm, filled from their Wallet. With `template`, leaving it out uses the template's `shipping_contact_fields`, and an empty list asks for none. Once the payment succeeds, List conversation payments returns them as `shipping_contact`. The payment provider records the name, phone number and address as the payment's shipping details, and the email as its billing email. Stripe records shipping details only when both `name` and `postal_address` are asked for.
+	ShippingContactFields *[]AMBPaymentContactField `json:"shipping_contact_fields,omitempty"`
+
+	// ShippingMethods Shipping options the customer chooses from on the Apple Pay sheet. The first is the default. With options, `amount` and `line_items` cover the order before shipping, the customer pays the line items plus the chosen option, and `line_items` holds at most 19 lines. The configuration's checkout update URL can replace the options and line items while the customer is on the sheet. Each option's total must stay within 99,999,999 minor units and be chargeable by the connection's provider. Controlled test payments can't offer options.
+	ShippingMethods *[]AMBPaymentShippingMethod `json:"shipping_methods,omitempty"`
+
+	// Template The Apple Pay message template whose bubbles, image and total label the request sends, and whose contact fields and fallback link it takes for the ones it leaves out. The template must be a published Apple Pay message. Bird renders it when it accepts the request, so a template change after Bird queues the message does not alter it. Omit it to send Bird's bubble, titled with `description` or, without one, the total label.
+	Template *AMBPaymentTemplate `json:"template,omitempty"`
+
+	// TotalLabel Label shown beside the total on the Apple Pay sheet, limited to 100 characters and 256 UTF-8 bytes. Defaults to the configured merchant display name; separate from the message description. With `template`, the sheet shows the template's `total_label`, or the merchant display name when the template has none, and sending `total_label` as well returns `422`.
+	TotalLabel *string `json:"total_label,omitempty"`
+}
+
+// AMBPaymentEnvironment Isolates provider test data from live merchant payments.
+type AMBPaymentEnvironment string
+
+// AMBPaymentError defines model for AMBPaymentError.
+type AMBPaymentError struct {
+	Code        string `json:"code"`
+	Description string `json:"description"`
+}
+
 // AMBPaymentID defines model for AMBPaymentID.
 type AMBPaymentID = string
+
+// AMBPaymentLineItem defines model for AMBPaymentLineItem.
+type AMBPaymentLineItem struct {
+	// Amount Exact decimal amount in the payment currency. Negative items are allowed, but each amount must be a whole number of minor units and within 99,999,999 minor units in magnitude. Extra trailing zeroes are allowed.
+	Amount string `json:"amount"`
+	Label  string `json:"label"`
+
+	// Type How Apple Pay shows the line. Defaults to `final`. The line counts toward the `amount` sum either way.
+	//
+	// - `final`: A settled amount.
+	// - `pending`: An estimate, such as tax before the address is known.
+	Type *AMBPaymentLineItemType `json:"type,omitempty"`
+}
+
+// AMBPaymentLineItemType How Apple Pay shows the line. Defaults to `final`. The line counts toward the `amount` sum either way.
+//
+// - `final`: A settled amount.
+// - `pending`: An estimate, such as tax before the address is known.
+type AMBPaymentLineItemType string
+
+// AMBPaymentList defines model for AMBPaymentList.
+type AMBPaymentList struct {
+	Data []AMBPayment `json:"data"`
+
+	// NextCursor Cursor for the next page. Pass back as `starting_after` to advance forward. `null` when no next page exists.
+	NextCursor *string `json:"next_cursor"`
+
+	// PrevCursor Cursor for the previous page. Pass back as `ending_before` to step backward. `null` when no previous page exists.
+	PrevCursor *string `json:"prev_cursor"`
+
+	// RefreshCursor Refresh anchor, the first row of this response. Pass back as `ending_before` to fetch what precedes it in the current sort order. On a newest-first sort those are the items that have appeared since; on any other sort they are the items that sort earlier, so refreshing such a list means re-fetching it instead. Non-`null` whenever `data` is non-empty; `null` only on an empty page. Distinct from `prev_cursor`.
+	RefreshCursor *string `json:"refresh_cursor"`
+}
+
+// AMBPaymentMethod defines model for AMBPaymentMethod.
+type AMBPaymentMethod string
+
+// AMBPaymentProvider defines model for AMBPaymentProvider.
+type AMBPaymentProvider string
+
+// AMBPaymentShippingMethod defines model for AMBPaymentShippingMethod.
+type AMBPaymentShippingMethod struct {
+	// Amount Shipping price in exact decimal units of the payment currency, in whole minor units. Zero is allowed.
+	Amount string `json:"amount"`
+
+	// Detail Detail under the label, such as `Arrives tomorrow`. At most 256 UTF-8 bytes.
+	Detail string `json:"detail"`
+
+	// Identifier Your identifier for the shipping option, unique within the request.
+	Identifier string `json:"identifier"`
+
+	// Label Name of the option on the Apple Pay sheet, such as `Express delivery`. At most 256 UTF-8 bytes.
+	Label string `json:"label"`
+}
+
+// AMBPaymentStatus Payment request status:
+//
+//   - `pending`: Awaiting a payment attempt. A retryable decline returns the
+//     request to this status so the customer can try again before it expires.
+//   - `processing`: A payment attempt is in progress or its provider outcome is
+//     unresolved. Wait for reconciliation before requesting another payment.
+//   - `succeeded`: The provider confirmed payment of `total_amount` in the
+//     payment currency. Terminal.
+//   - `failed`: The request stopped because of a non-retryable payment or
+//     dispatch failure. See `last_error` for the reason. Terminal.
+//   - `expired`: The request expired while awaiting a payment attempt. Terminal.
+//   - `cancelled`: The provider cancelled the payment, or the payment connection
+//     was disconnected before payment could proceed. Terminal.
+type AMBPaymentStatus string
+
+// AMBPaymentTemplate An Apple Pay message template reference. Identify the template by `id` or `slug`. Supply exactly one reference, optionally select a language, and pass variable values in `parameters`.
+type AMBPaymentTemplate struct {
+	Id *AMBTemplateID `json:"id,omitempty"`
+
+	// Language Which of the template's languages to send. When the template does not have the language you ask for, its `on_missing_language` setting decides whether the closest available language is sent instead or the request is rejected. Omit it to send the first of these the template has: the conversation's locale, the business's default locale, then the template's default language. A request that omits it is never rejected for its language, and `language_source_required` does not apply.
+	Language *LanguageTag `json:"language,omitempty"`
+
+	// Parameters Values for the template's variables, keyed by variable name. Read the live version to see the accepted keys and formats. Bird fills `amount`, `currency_code` and `order_reference` from the payment request, so passing any of them returns `422`. A missing required key, an undeclared key, an invalid value, or a serialized object over 16 KiB also returns `422`.
+	Parameters *map[string]interface{} `json:"parameters,omitempty"`
+
+	// Slug The workspace Apple Pay message template to send, by its immutable slug. Read the template's live version to see its variables.
+	Slug  *TemplateSlug `json:"slug,omitempty"`
+	union json.RawMessage
+}
+
+// AMBPaymentTemplate0 defines model for .
+type AMBPaymentTemplate0 = interface{}
+
+// AMBPaymentTemplate1 defines model for .
+type AMBPaymentTemplate1 = interface{}
+
+// AMBPaymentUpdatedEventType Always `amb.payment.updated` for this event.
+type AMBPaymentUpdatedEventType string
 
 // AMBQueue Queue label used for routing and filtering conversations.
 type AMBQueue = string
@@ -15620,7 +16026,7 @@ type AMBTemplate struct {
 	// - form: A multi-page form.
 	// - imessage_app: A custom iMessage app interaction on a compatible device.
 	// - interactive: An opaque interactive reference whose subtype is unknown.
-	// - apple_pay: An Apple Pay request, the customer's response to one, or an Apple Pay message template. Apple Pay requests are in preview.
+	// - apple_pay: An Apple Pay request, the customer's response to one, or an Apple Pay message template.
 	// - authenticate: A sign-in request, the customer's response to one, or a sign-in message template.
 	ContentKind AMBContentKind `json:"content_kind"`
 
@@ -15830,7 +16236,7 @@ type AMBTemplateSummary struct {
 	// - form: A multi-page form.
 	// - imessage_app: A custom iMessage app interaction on a compatible device.
 	// - interactive: An opaque interactive reference whose subtype is unknown.
-	// - apple_pay: An Apple Pay request, the customer's response to one, or an Apple Pay message template. Apple Pay requests are in preview.
+	// - apple_pay: An Apple Pay request, the customer's response to one, or an Apple Pay message template.
 	// - authenticate: A sign-in request, the customer's response to one, or a sign-in message template.
 	ContentKind AMBContentKind `json:"content_kind"`
 
@@ -16605,7 +17011,7 @@ type AttachmentUpload struct {
 	// Description A short note describing what the file shows.
 	Description *string `json:"description,omitempty"`
 
-	// File The file to attach. PNG, JPEG, or PDF, up to 10 MiB (10,485,760 bytes), or an MP4 recording up to 25,000,000 bytes. The file's contents determine its type; a declared content type is ignored.
+	// File The file to attach. PNG, JPEG, or PDF, up to 10 MiB (10,485,760 bytes), or an MP4 recording up to 50,000,000 bytes. The file's contents determine its type; a declared content type is ignored.
 	File openapi_types.File `json:"file"`
 }
 
@@ -28202,6 +28608,17 @@ type EventAMBConversationStarted struct {
 type EventAMBMessageData struct {
 	Message     AMBMessage  `json:"message"`
 	WorkspaceId WorkspaceID `json:"workspace_id"`
+}
+
+// EventAMBPaymentUpdated An Apple Messages for Business payment changed durable state. Consumers deduplicate by payment id and version and ignore older versions.
+type EventAMBPaymentUpdated struct {
+	Data AMBPayment `json:"data"`
+
+	// Timestamp When Bird committed this payment version.
+	Timestamp time.Time `json:"timestamp"`
+
+	// Type Always `amb.payment.updated` for this event.
+	Type AMBPaymentUpdatedEventType `json:"type"`
 }
 
 // EventAMBReceived Bird received an ordinary customer message from Apple. Invitation responses are excluded.
@@ -42609,6 +43026,36 @@ type ListAMBConversationMessagesParams struct {
 	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
 }
 
+// ListAMBPaymentsParams defines parameters for ListAMBPayments.
+type ListAMBPaymentsParams struct {
+	// Limit Maximum number of items to return per page.
+	Limit *PaginationLimit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// StartingAfter Cursor from the `next_cursor` field of a previous list response. Returns items immediately after the cursor position in the current sort order.
+	StartingAfter *StartingAfter `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+
+	// EndingBefore Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
+	EndingBefore *EndingBefore `form:"ending_before,omitempty" json:"ending_before,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// CreateAMBPaymentParams defines parameters for CreateAMBPayment.
+type CreateAMBPaymentParams struct {
+	// IdempotencyKey Required client-supplied deduplication key for this write. Reuse it for retries of the same intent. Successful results replay within the configured idempotency window (three hours by default); selected connected-app writes also replay uncertain-write conflicts. Use a new key only after confirming the prior result and beginning a different action.
+	IdempotencyKey RequiredIdempotencyKey `json:"Idempotency-Key"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
 // CreateAMBConversationTypingParams defines parameters for CreateAMBConversationTyping.
 type CreateAMBConversationTypingParams struct {
 	// IdempotencyKey Client-supplied key. On operations supporting request deduplication, a retained
@@ -43383,8 +43830,14 @@ type ListAMBTemplatesParams struct {
 	// Status Return templates with this lifecycle status.
 	Status *TemplateStatus `form:"status,omitempty" json:"status,omitempty"`
 
-	// ContentKind Return templates whose live or draft content is this kind.
+	// ContentKind Return templates whose `content_kind` is this kind. A workspace template reports its draft's kind, which can differ from the live version a send uses. Use `live_content_kind` to match what a send uses.
 	ContentKind *AMBContentKind `form:"content_kind,omitempty" json:"content_kind,omitempty"`
+
+	// LiveContentKind Return templates whose live version is this kind, such as `apple_pay` for a payment request's `template`. A template that has never been published matches no kind.
+	LiveContentKind *AMBContentKind `form:"live_content_kind,omitempty" json:"live_content_kind,omitempty"`
+
+	// HasRequiredVariables Filter by whether the live version declares a required variable the caller must set. Bird fills an Apple Pay template's `amount`, `currency_code` and `order_reference`, so those don't count. `false` lists templates that can be sent without `parameters`. A template that has never been published matches neither value. Omit to return both.
+	HasRequiredVariables *bool `form:"has_required_variables,omitempty" json:"has_required_variables,omitempty"`
 
 	// Language Return templates whose published content contains this language, after the tag is canonicalized. Draft-only languages do not match.
 	Language *LanguageTag `form:"language,omitempty" json:"language,omitempty"`
@@ -55241,6 +55694,9 @@ type UpdateAMBConversationJSONRequestBody = AMBConversationUpdate
 // CreateAMBAuthenticationJSONRequestBody defines body for CreateAMBAuthentication for application/json ContentType.
 type CreateAMBAuthenticationJSONRequestBody = AMBAuthenticationCreate
 
+// CreateAMBPaymentJSONRequestBody defines body for CreateAMBPayment for application/json ContentType.
+type CreateAMBPaymentJSONRequestBody = AMBPaymentCreate
+
 // CreateAMBConversationTypingJSONRequestBody defines body for CreateAMBConversationTyping for application/json ContentType.
 type CreateAMBConversationTypingJSONRequestBody = AMBConversationTypingRequest
 
@@ -56671,6 +57127,144 @@ func (t *AMBNativeAttachment) UnmarshalJSON(b []byte) error {
 		err = json.Unmarshal(raw, &t.SourceUrl)
 		if err != nil {
 			return fmt.Errorf("error reading 'source_url': %w", err)
+		}
+	}
+
+	return err
+}
+
+// AsAMBPaymentTemplate0 returns the union data inside the AMBPaymentTemplate as a AMBPaymentTemplate0
+func (t AMBPaymentTemplate) AsAMBPaymentTemplate0() (AMBPaymentTemplate0, error) {
+	var body AMBPaymentTemplate0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAMBPaymentTemplate0 overwrites any union data inside the AMBPaymentTemplate as the provided AMBPaymentTemplate0
+func (t *AMBPaymentTemplate) FromAMBPaymentTemplate0(v AMBPaymentTemplate0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAMBPaymentTemplate0 performs a merge with any union data inside the AMBPaymentTemplate, using the provided AMBPaymentTemplate0
+func (t *AMBPaymentTemplate) MergeAMBPaymentTemplate0(v AMBPaymentTemplate0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAMBPaymentTemplate1 returns the union data inside the AMBPaymentTemplate as a AMBPaymentTemplate1
+func (t AMBPaymentTemplate) AsAMBPaymentTemplate1() (AMBPaymentTemplate1, error) {
+	var body AMBPaymentTemplate1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAMBPaymentTemplate1 overwrites any union data inside the AMBPaymentTemplate as the provided AMBPaymentTemplate1
+func (t *AMBPaymentTemplate) FromAMBPaymentTemplate1(v AMBPaymentTemplate1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAMBPaymentTemplate1 performs a merge with any union data inside the AMBPaymentTemplate, using the provided AMBPaymentTemplate1
+func (t *AMBPaymentTemplate) MergeAMBPaymentTemplate1(v AMBPaymentTemplate1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t AMBPaymentTemplate) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	object := make(map[string]json.RawMessage)
+	if t.union != nil {
+		err = json.Unmarshal(b, &object)
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	if t.Id != nil {
+		object["id"], err = json.Marshal(t.Id)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'id': %w", err)
+		}
+	}
+
+	if t.Language != nil {
+		object["language"], err = json.Marshal(t.Language)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'language': %w", err)
+		}
+	}
+
+	if t.Parameters != nil {
+		object["parameters"], err = json.Marshal(t.Parameters)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'parameters': %w", err)
+		}
+	}
+
+	if t.Slug != nil {
+		object["slug"], err = json.Marshal(t.Slug)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'slug': %w", err)
+		}
+	}
+	b, err = json.Marshal(object)
+	return b, err
+}
+
+func (t *AMBPaymentTemplate) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	if err != nil {
+		return err
+	}
+	object := make(map[string]json.RawMessage)
+	err = json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["id"]; found {
+		err = json.Unmarshal(raw, &t.Id)
+		if err != nil {
+			return fmt.Errorf("error reading 'id': %w", err)
+		}
+	}
+
+	if raw, found := object["language"]; found {
+		err = json.Unmarshal(raw, &t.Language)
+		if err != nil {
+			return fmt.Errorf("error reading 'language': %w", err)
+		}
+	}
+
+	if raw, found := object["parameters"]; found {
+		err = json.Unmarshal(raw, &t.Parameters)
+		if err != nil {
+			return fmt.Errorf("error reading 'parameters': %w", err)
+		}
+	}
+
+	if raw, found := object["slug"]; found {
+		err = json.Unmarshal(raw, &t.Slug)
+		if err != nil {
+			return fmt.Errorf("error reading 'slug': %w", err)
 		}
 	}
 
@@ -60993,6 +61587,34 @@ func (t *WebhookEvent) MergeEventAMBConversationStarted(v EventAMBConversationSt
 	return err
 }
 
+// AsEventAMBPaymentUpdated returns the union data inside the WebhookEvent as a EventAMBPaymentUpdated
+func (t WebhookEvent) AsEventAMBPaymentUpdated() (EventAMBPaymentUpdated, error) {
+	var body EventAMBPaymentUpdated
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEventAMBPaymentUpdated overwrites any union data inside the WebhookEvent as the provided EventAMBPaymentUpdated
+func (t *WebhookEvent) FromEventAMBPaymentUpdated(v EventAMBPaymentUpdated) error {
+	v.Type = "amb.payment.updated"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEventAMBPaymentUpdated performs a merge with any union data inside the WebhookEvent, using the provided EventAMBPaymentUpdated
+func (t *WebhookEvent) MergeEventAMBPaymentUpdated(v EventAMBPaymentUpdated) error {
+	v.Type = "amb.payment.updated"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsEventAMBReceived returns the union data inside the WebhookEvent as a EventAMBReceived
 func (t WebhookEvent) AsEventAMBReceived() (EventAMBReceived, error) {
 	var body EventAMBReceived
@@ -62753,6 +63375,8 @@ func (t WebhookEvent) ValueByDiscriminator() (interface{}, error) {
 		return t.AsEventAMBConversationReopened()
 	case "amb.conversation_started":
 		return t.AsEventAMBConversationStarted()
+	case "amb.payment.updated":
+		return t.AsEventAMBPaymentUpdated()
 	case "amb.received":
 		return t.AsEventAMBReceived()
 	case "amb.rejected":
@@ -64025,6 +64649,14 @@ type ClientInterface interface {
 
 	// ListAMBConversationMessages request
 	ListAMBConversationMessages(ctx context.Context, conversationId AMBConversationID, params *ListAMBConversationMessagesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListAMBPayments request
+	ListAMBPayments(ctx context.Context, conversationId AMBConversationID, params *ListAMBPaymentsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateAMBPaymentWithBody request with any body
+	CreateAMBPaymentWithBody(ctx context.Context, conversationId AMBConversationID, params *CreateAMBPaymentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CreateAMBPayment(ctx context.Context, conversationId AMBConversationID, params *CreateAMBPaymentParams, body CreateAMBPaymentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateAMBConversationTypingWithBody request with any body
 	CreateAMBConversationTypingWithBody(ctx context.Context, conversationId AMBConversationID, params *CreateAMBConversationTypingParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -66073,6 +66705,42 @@ func (c *Client) GetAMBAuthentication(ctx context.Context, conversationId AMBCon
 
 func (c *Client) ListAMBConversationMessages(ctx context.Context, conversationId AMBConversationID, params *ListAMBConversationMessagesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListAMBConversationMessagesRequest(c.Server, conversationId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListAMBPayments(ctx context.Context, conversationId AMBConversationID, params *ListAMBPaymentsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListAMBPaymentsRequest(c.Server, conversationId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateAMBPaymentWithBody(ctx context.Context, conversationId AMBConversationID, params *CreateAMBPaymentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateAMBPaymentRequestWithBody(c.Server, conversationId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateAMBPayment(ctx context.Context, conversationId AMBConversationID, params *CreateAMBPaymentParams, body CreateAMBPaymentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateAMBPaymentRequest(c.Server, conversationId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -75370,6 +76038,199 @@ func NewListAMBConversationMessagesRequest(server string, conversationId AMBConv
 	return req, nil
 }
 
+// NewListAMBPaymentsRequest generates requests for ListAMBPayments
+func NewListAMBPaymentsRequest(server string, conversationId AMBConversationID, params *ListAMBPaymentsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "conversation_id", conversationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/amb/conversations/%s/payments", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StartingAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "starting_after", *params.StartingAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndingBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ending_before", *params.EndingBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewCreateAMBPaymentRequest calls the generic CreateAMBPayment builder with application/json body
+func NewCreateAMBPaymentRequest(server string, conversationId AMBConversationID, params *CreateAMBPaymentParams, body CreateAMBPaymentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateAMBPaymentRequestWithBody(server, conversationId, params, "application/json", bodyReader)
+}
+
+// NewCreateAMBPaymentRequestWithBody generates requests for CreateAMBPayment with any type of body
+func NewCreateAMBPaymentRequestWithBody(server string, conversationId AMBConversationID, params *CreateAMBPaymentParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "conversation_id", conversationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/amb/conversations/%s/payments", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		var headerParam0 string
+
+		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		if err != nil {
+			return nil, err
+		}
+
+		req.Header.Set("Idempotency-Key", headerParam0)
+
+		if params.XWorkspaceId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam1)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam2 string
+
+			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam2)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewCreateAMBConversationTypingRequest calls the generic CreateAMBConversationTyping builder with application/json body
 func NewCreateAMBConversationTypingRequest(server string, conversationId AMBConversationID, params *CreateAMBConversationTypingParams, body CreateAMBConversationTypingJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -78933,6 +79794,30 @@ func NewListAMBTemplatesRequest(server string, params *ListAMBTemplatesParams) (
 		if params.ContentKind != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "content_kind", *params.ContentKind, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.LiveContentKind != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "live_content_kind", *params.LiveContentKind, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.HasRequiredVariables != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_required_variables", *params.HasRequiredVariables, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -125443,6 +126328,14 @@ type ClientWithResponsesInterface interface {
 	// ListAMBConversationMessagesWithResponse request
 	ListAMBConversationMessagesWithResponse(ctx context.Context, conversationId AMBConversationID, params *ListAMBConversationMessagesParams, reqEditors ...RequestEditorFn) (*ListAMBConversationMessagesResponse, error)
 
+	// ListAMBPaymentsWithResponse request
+	ListAMBPaymentsWithResponse(ctx context.Context, conversationId AMBConversationID, params *ListAMBPaymentsParams, reqEditors ...RequestEditorFn) (*ListAMBPaymentsResponse, error)
+
+	// CreateAMBPaymentWithBodyWithResponse request with any body
+	CreateAMBPaymentWithBodyWithResponse(ctx context.Context, conversationId AMBConversationID, params *CreateAMBPaymentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateAMBPaymentResponse, error)
+
+	CreateAMBPaymentWithResponse(ctx context.Context, conversationId AMBConversationID, params *CreateAMBPaymentParams, body CreateAMBPaymentJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateAMBPaymentResponse, error)
+
 	// CreateAMBConversationTypingWithBodyWithResponse request with any body
 	CreateAMBConversationTypingWithBodyWithResponse(ctx context.Context, conversationId AMBConversationID, params *CreateAMBConversationTypingParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateAMBConversationTypingResponse, error)
 
@@ -127872,6 +128765,85 @@ func (r ListAMBConversationMessagesResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ListAMBConversationMessagesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListAMBPaymentsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *AMBPaymentList
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r ListAMBPaymentsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListAMBPaymentsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListAMBPaymentsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateAMBPaymentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON202      *AMBPayment
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON402      *PaymentRequired
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON409      *Conflict
+	JSON412      *PreconditionFailed
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateAMBPaymentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateAMBPaymentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateAMBPaymentResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -147414,6 +148386,32 @@ func (c *ClientWithResponses) ListAMBConversationMessagesWithResponse(ctx contex
 	return ParseListAMBConversationMessagesResponse(rsp)
 }
 
+// ListAMBPaymentsWithResponse request returning *ListAMBPaymentsResponse
+func (c *ClientWithResponses) ListAMBPaymentsWithResponse(ctx context.Context, conversationId AMBConversationID, params *ListAMBPaymentsParams, reqEditors ...RequestEditorFn) (*ListAMBPaymentsResponse, error) {
+	rsp, err := c.ListAMBPayments(ctx, conversationId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListAMBPaymentsResponse(rsp)
+}
+
+// CreateAMBPaymentWithBodyWithResponse request with arbitrary body returning *CreateAMBPaymentResponse
+func (c *ClientWithResponses) CreateAMBPaymentWithBodyWithResponse(ctx context.Context, conversationId AMBConversationID, params *CreateAMBPaymentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateAMBPaymentResponse, error) {
+	rsp, err := c.CreateAMBPaymentWithBody(ctx, conversationId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateAMBPaymentResponse(rsp)
+}
+
+func (c *ClientWithResponses) CreateAMBPaymentWithResponse(ctx context.Context, conversationId AMBConversationID, params *CreateAMBPaymentParams, body CreateAMBPaymentJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateAMBPaymentResponse, error) {
+	rsp, err := c.CreateAMBPayment(ctx, conversationId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateAMBPaymentResponse(rsp)
+}
+
 // CreateAMBConversationTypingWithBodyWithResponse request with arbitrary body returning *CreateAMBConversationTypingResponse
 func (c *ClientWithResponses) CreateAMBConversationTypingWithBodyWithResponse(ctx context.Context, conversationId AMBConversationID, params *CreateAMBConversationTypingParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateAMBConversationTypingResponse, error) {
 	rsp, err := c.CreateAMBConversationTypingWithBody(ctx, conversationId, params, contentType, body, reqEditors...)
@@ -154432,6 +155430,191 @@ func ParseListAMBConversationMessagesResponse(rsp *http.Response) (*ListAMBConve
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListAMBPaymentsResponse parses an HTTP response from a ListAMBPaymentsWithResponse call
+func ParseListAMBPaymentsResponse(rsp *http.Response) (*ListAMBPaymentsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListAMBPaymentsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AMBPaymentList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateAMBPaymentResponse parses an HTTP response from a CreateAMBPaymentWithResponse call
+func ParseCreateAMBPaymentResponse(rsp *http.Response) (*CreateAMBPaymentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateAMBPaymentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest AMBPayment
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest PaymentRequired
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Unprocessable
