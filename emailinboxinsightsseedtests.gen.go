@@ -10,6 +10,27 @@ import (
 	"github.com/messagebird/bird-sdk-go/option"
 )
 
+// EmailInboxInsightsSeedTestsPreviewParams filters the preview read.
+type EmailInboxInsightsSeedTestsPreviewParams struct {
+	// The sending domain to report on: one of the workspace's verified sending domains, exactly as it appears there. A domain that is not verified in this workspace answers not-found.
+	SendingDomain string
+	// An available seed pool from the seed-test configuration.
+	ListType EmailInboxInsightsSeedListType
+	// An available engagement profile from the seed-test configuration.
+	EngagementProfile EmailInboxInsightsSeedEngagementProfile
+	// Region names exactly as returned by the seed-test configuration, repeated once per region. Include Primary Webmail to cover Gmail and other large webmail providers.
+	Regions []string
+}
+
+func (p EmailInboxInsightsSeedTestsPreviewParams) toWire() *oapi.GetEmailInboxInsightsSeedTestCoverageParams {
+	return &oapi.GetEmailInboxInsightsSeedTestCoverageParams{
+		SendingDomain:     p.SendingDomain,
+		ListType:          p.ListType,
+		EngagementProfile: p.EngagementProfile,
+		Regions:           p.Regions,
+	}
+}
+
 // EmailInboxInsightsSeedTestsCreateParams is the request body for create.
 type EmailInboxInsightsSeedTestsCreateParams struct {
 	// The sending domain the test measures: one of the workspace's verified sending domains, exactly as it appears there.
@@ -52,7 +73,22 @@ func (p EmailInboxInsightsSeedTestsListParams) toWire() *oapi.GetEmailInboxInsig
 	}
 }
 
-// Create Register only when the intended send is ready. Read `email.inbox_insights.seed_tests.configuration.get` for supported options. CLI and MCP registration require OAuth login and browser confirmation: a signed-in person registers the test from the review page. Direct API and SDK calls register immediately. Registration spends organization-wide allowance and returns addresses; it sends no email. Use a separately authorized send to deliver the intended message to those addresses. Keep the same explicit Idempotency-Key and body after a lost response. On 409 E27008, contact support with the request ID and domain before starting another test. A new CLI or MCP invocation can create another proposal; executing it can register another batch. registration_id is for support, not a history lookup. The person reviewing a CLI or MCP proposal needs write access to the workspace.
+// Preview Count seed addresses per mailbox provider for a pool, engagement profile and regions before `email.inbox_insights.seed_tests.create` or `email.seeding.settings.update`. Spends no allowance. Regions include provider groups: Gmail is in Primary Webmail, not a country region.
+func (s *EmailInboxInsightsSeedTestsService) Preview(ctx context.Context, params EmailInboxInsightsSeedTestsPreviewParams, opts ...option.RequestOption) (*EmailInboxInsightsSeedTestCoverage, error) {
+	body, err := s.get(ctx, opts, func(ctx context.Context, cfg requestConfig) (*http.Response, error) {
+		return s.client.oapi.GetEmailInboxInsightsSeedTestCoverage(ctx, params.toWire(), cfg...)
+	})
+	if err != nil {
+		return nil, err
+	}
+	var out EmailInboxInsightsSeedTestCoverage
+	if err := decodeBody(body, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// Create Register only when the intended send is ready. Read `email.inbox_insights.seed_tests.configuration.get` for supported options, then check providers with `email.inbox_insights.seed_tests.preview`: regions include provider groups, and Gmail is in Primary Webmail. The preview spends no allowance. CLI and MCP registration require OAuth login and browser confirmation: a signed-in person registers the test from the review page. Direct API and SDK calls register immediately. Registration spends organization-wide allowance and returns addresses; it sends no email. Use a separately authorized send to deliver the intended message to those addresses. Keep the same explicit Idempotency-Key and body after a lost response. On 409 E27008, contact support with the request ID and domain before starting another test. A new CLI or MCP invocation can create another proposal; executing it can register another batch. registration_id is for support, not a history lookup. The person reviewing a CLI or MCP proposal needs write access to the workspace.
 func (s *EmailInboxInsightsSeedTestsService) Create(ctx context.Context, params EmailInboxInsightsSeedTestsCreateParams, opts ...option.RequestOption) (*EmailInboxInsightsSeedTestRegistration, error) {
 	body, err := s.post(ctx, opts, func(ctx context.Context, idempotencyKey string, cfg requestConfig) (*http.Response, error) {
 		op := &oapi.CreateEmailInboxInsightsSeedTestParams{}

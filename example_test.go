@@ -4241,6 +4241,91 @@ func ExampleEmailCompetitiveService_VolumeSeries() {
 	fmt.Println(string(encoded))
 }
 
+func ExampleEmailCompetitiveService_PricingEstimate() {
+	// Requires competitive:read permission in the target workspace.
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	estimate, err := client.Email.Competitive.PricingEstimate(context.Background(), bird.EmailCompetitivePricingEstimateParams{Operation: "watchlist"})
+	if err != nil {
+		log.Fatal(err)
+	}
+	encoded, err := json.MarshalIndent(estimate, "", "  ")
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(string(encoded))
+}
+
+func ExampleEmailCompetitiveDeclarationService_Get() {
+	// Requires competitive:read permission in the target workspace.
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	declaration, err := client.Email.Competitive.Declaration.Get(context.Background())
+	if err != nil {
+		log.Fatal(err)
+	}
+	encoded, err := json.MarshalIndent(declaration, "", "  ")
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(string(encoded))
+}
+
+func ExampleEmailCompetitiveDeclarationService_Suggestions() {
+	// Requires competitive:read permission in the target workspace.
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	found, err := client.Email.Competitive.Declaration.Suggestions(context.Background())
+	if err != nil {
+		log.Fatal(err)
+	}
+	for _, company := range found.Suggestions {
+		fmt.Println(company.CompanyId, company.CompanyName, company.AnchorDomains)
+	}
+}
+
+func ExampleEmailCompetitiveDeclarationService_Set() {
+	// Requires competitive:write permission in the target workspace.
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	ctx := context.Background()
+	found, err := client.Email.Competitive.Declaration.Suggestions(ctx)
+	if err != nil {
+		log.Fatal(err)
+	}
+	var companyID, anchor string
+	for _, company := range found.Suggestions {
+		if company.CompanyName == "Acme Group" && len(company.AnchorDomains) > 0 {
+			companyID, anchor = company.CompanyId, company.AnchorDomains[0]
+			break
+		}
+	}
+	if companyID == "" {
+		log.Fatal("Acme Group is not among the suggestions")
+	}
+	declaration, err := client.Email.Competitive.Declaration.Set(ctx, bird.EmailCompetitiveDeclarationSetParams{
+		Status:       bird.EmailCompetitiveDeclarationUpdateStatusInPanel,
+		CompanyID:    &companyID,
+		AnchorDomain: &anchor,
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	encoded, err := json.MarshalIndent(declaration, "", "  ")
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(string(encoded))
+}
+
 func ExampleEmailCompetitiveWatchlistBrandsCampaignsService_List() {
 	// Requires competitive:read permission in the target workspace.
 	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
@@ -4310,7 +4395,7 @@ func ExampleEmailCompetitiveWatchlistBrandsCampaignsService_Get() {
 	if campaignID == "" {
 		log.Fatal("No captured campaigns")
 	}
-	report, err := client.Email.Competitive.Watchlist.Brands.Campaigns.Get(ctx, watchlistBrandID, campaignID)
+	report, err := client.Email.Competitive.Watchlist.Brands.Campaigns.Get(ctx, watchlistBrandID, campaignID, bird.EmailCompetitiveWatchlistBrandsCampaignsGetParams{})
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -5913,6 +5998,54 @@ func ExampleAmbSuppressionsService_Add() {
 	fmt.Println(result)
 }
 
+func ExampleAmbInvitationsService_List() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	ctx := context.Background()
+	for item, err := range client.Amb.Invitations.List(ctx, bird.AmbInvitationsListParams{BusinessAccountID: "abz_01krdgeqcxet5s7t44vh8rt9mg", Limit: 2}) {
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Println(item)
+	}
+}
+
+func ExampleAmbInvitationsService_Get() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	ctx := context.Background()
+	result, err := client.Amb.Invitations.Get(ctx, "ain_01krdgeqcxet5s7t44vh8rt9mg")
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
+}
+
+func ExampleAmbInvitationsService_Send() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	ctx := context.Background()
+	result, err := client.Amb.Invitations.Send(ctx, bird.AmbInvitationsSendParams{
+		From: "b52d6267-2b62-4f8a-8842-0533d0f1dc07",
+		To:   "+14155550100",
+		Notification: bird.AMBInvitationNotification{
+			TemplateId:  "binaryChoice.engage.withImage",
+			ReferenceId: "case-1009273616",
+			Parameters:  map[string]any{"brandName": "Acme Retail", "brandLogo": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="},
+		},
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
+}
+
 func ExampleNumbersService_Update() {
 	ctx := context.Background()
 	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
@@ -6190,6 +6323,26 @@ func ExampleEmailInboxInsightsSeedTestsConfigurationService_Get() {
 		log.Fatal(err)
 	}
 	fmt.Println(report)
+}
+
+func ExampleEmailInboxInsightsSeedTestsService_Preview() {
+	// Requires inbox_insights:read permission in the target workspace. Spends no allowance.
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	preview, err := client.Email.InboxInsights.SeedTests.Preview(context.Background(), bird.EmailInboxInsightsSeedTestsPreviewParams{
+		SendingDomain:     "mail.example.com",
+		ListType:          bird.EmailInboxInsightsSeedListType("private"),
+		EngagementProfile: bird.EmailInboxInsightsSeedEngagementProfile("all"),
+		Regions:           []string{"Primary Webmail", "Europe - UK"},
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	for _, provider := range preview.Providers {
+		fmt.Println(provider.MailboxProvider, provider.SeedCount)
+	}
 }
 
 func ExampleEmailInboxInsightsSeedTestsService_List() {

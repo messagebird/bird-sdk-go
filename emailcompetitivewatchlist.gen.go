@@ -11,29 +11,35 @@ import (
 
 // EmailCompetitiveWatchlistGetParams filters the get read.
 type EmailCompetitiveWatchlistGetParams struct {
+	// Whether to read the panel again rather than return the answer this workspace got for the same request in the last 24 hours. A returned answer is free. A fresh one uses one of each covered brand's monthly included requests, and is charged for brands that have none left. Repeating `refresh=true` after a lost response can buy another answer. To recover a saved answer, repeat the same request without `refresh=true`; simultaneous requests can still both buy. Dashboard views always read fresh and are never charged. The Go SDK sends this only when true; false is the same as leaving it out.
+	Refresh bool
 	// How many days back the response covers, counting from now. One of three fixed trend windows rather than an open date range, matching how a competitive-intelligence chart is read. Defaults to 30.
 	Range int
 }
 
 func (p EmailCompetitiveWatchlistGetParams) toWire() *oapi.GetEmailCompetitiveWatchlistParams {
 	return &oapi.GetEmailCompetitiveWatchlistParams{
-		Range: optInt(oapi.GetEmailCompetitiveWatchlistParamsRange(p.Range)),
+		Refresh: optBool(p.Refresh),
+		Range:   optInt(oapi.GetEmailCompetitiveWatchlistParamsRange(p.Range)),
 	}
 }
 
 // EmailCompetitiveWatchlistNotableParams filters the notable read.
 type EmailCompetitiveWatchlistNotableParams struct {
+	// Whether to read the panel again rather than return the answer this workspace got for the same request in the last 24 hours. A returned answer is free. A fresh one uses one of each covered brand's monthly included requests, and is charged for brands that have none left. Repeating `refresh=true` after a lost response can buy another answer. To recover a saved answer, repeat the same request without `refresh=true`; simultaneous requests can still both buy. Dashboard views always read fresh and are never charged. The Go SDK sends this only when true; false is the same as leaving it out.
+	Refresh bool
 	// How many days back the response covers, counting from now. One of three fixed trend windows rather than an open date range, matching how a competitive-intelligence chart is read. Defaults to 30.
 	Range int
 }
 
 func (p EmailCompetitiveWatchlistNotableParams) toWire() *oapi.GetEmailCompetitiveNotableCampaignsParams {
 	return &oapi.GetEmailCompetitiveNotableCampaignsParams{
-		Range: optInt(oapi.GetEmailCompetitiveNotableCampaignsParamsRange(p.Range)),
+		Refresh: optBool(p.Refresh),
+		Range:   optInt(oapi.GetEmailCompetitiveNotableCampaignsParamsRange(p.Range)),
 	}
 }
 
-// Get Compare volume, campaigns per week, placement, reading and audience overlap across the existing watchlist in one read; no setup or per-brand reads are needed for these headline metrics. Each brand covers its tracked sending domains, not necessarily its whole program. `watchlist_brand_id` identifies a saved entry; `email.competitive.watchlist.brands.get` adds provider detail. Rate fields are fractions (0.2 means 20%); fields ending in percent already use percentages. Your measured sends and cadence cover the workspace; your panel rates and overlap describe its highest-volume sending domain. Overlap uses that domain's panel-observed audience as denominator. `provenance` identifies each metric's source. Panel read rate is not your open rate; placement rates cannot establish counts of your delivered messages in spam. Campaign cadence is not per-subscriber frequency. Interpret nulls by field: rates can be unavailable, while last_campaign can mean none was observed and overlap can mean no overlap was returned. Do not replace nulls with zeros.
+// Get Compare volume, campaigns per week, placement, reading and audience overlap across the existing watchlist in one read; no setup or per-brand reads are needed for these headline metrics. Each brand covers its tracked sending domains, not necessarily its whole program. `watchlist_brand_id` identifies a saved entry; `email.competitive.watchlist.brands.get` adds provider detail. Rate fields are fractions (0.2 means 20%); fields ending in percent already use percentages, and fields ending in points are percentage points. Your measured sends and cadence cover the workspace; your panel rates and overlap describe its highest-volume sending domain. Overlap uses that domain's panel-observed audience as denominator. `provenance` identifies each metric's source. Panel read rate is not your open rate; placement rates cannot establish counts of your delivered messages in spam. Campaign cadence is not per-subscriber frequency. Interpret nulls by field: rates can be unavailable, while last_campaign can mean none was observed and overlap can mean no overlap was returned. Do not replace nulls with zeros. Charged per covered brand once its monthly included requests run out, even when the answer holds no data; answers a panel failure cut short are free. A repeat within 24 hours replays free (`replayed`); only pass `refresh=true` when newer figures are needed. `cost` reports each request's charge. Brands that now send from the workspace's own domains are listed in `own_brands` without figures or charge; reads naming them fail with `E24010`. `402` means the wallet cannot pay, or `E24007` that the caller's monthly spend cap would be passed. Price a read with `email.competitive.pricing_estimate` first, and ask the person before spending more than 1 in the wallet's own currency (USD 1 or EUR 1).
 func (s *EmailCompetitiveWatchlistService) Get(ctx context.Context, params EmailCompetitiveWatchlistGetParams, opts ...option.RequestOption) (*EmailCompetitiveWatchlist, error) {
 	body, err := s.get(ctx, opts, func(ctx context.Context, cfg requestConfig) (*http.Response, error) {
 		return s.client.oapi.GetEmailCompetitiveWatchlist(ctx, params.toWire(), cfg...)
@@ -48,7 +54,7 @@ func (s *EmailCompetitiveWatchlistService) Get(ctx context.Context, params Email
 	return &out, nil
 }
 
-// Notable Returns up to 100 findings across watched brands for the requested range. A campaign can appear for multiple signals, each with its own evidence. truncated reports omitted eligible findings; this report has no cursor pages. Each finding carries the watched-brand and campaign IDs for `email.competitive.watchlist.brands.campaigns.get`.
+// Notable Returns up to 100 findings across watched brands for the requested range. A campaign can appear for multiple signals, each with its own evidence. truncated reports omitted eligible findings; this report has no cursor pages. Each finding carries the watched-brand and campaign IDs for `email.competitive.watchlist.brands.campaigns.get`. Charged per covered brand once its monthly included requests run out, even when the answer holds no data; answers a panel failure cut short are free. A repeat within 24 hours replays free (`replayed`); only pass `refresh=true` when newer figures are needed. `cost` reports each request's charge. `402` means the wallet cannot pay, or `E24007` that the caller's monthly spend cap would be passed.
 func (s *EmailCompetitiveWatchlistService) Notable(ctx context.Context, params EmailCompetitiveWatchlistNotableParams, opts ...option.RequestOption) (*EmailCompetitiveNotableFeed, error) {
 	body, err := s.get(ctx, opts, func(ctx context.Context, cfg requestConfig) (*http.Response, error) {
 		return s.client.oapi.GetEmailCompetitiveNotableCampaigns(ctx, params.toWire(), cfg...)

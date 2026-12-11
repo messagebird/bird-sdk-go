@@ -11,6 +11,8 @@ import (
 
 // EmailCompetitiveVolumeSeriesParams filters the volume_series read.
 type EmailCompetitiveVolumeSeriesParams struct {
+	// Whether to read the panel again rather than return the answer this workspace got for the same request in the last 24 hours. A returned answer is free. A fresh one uses one of each covered brand's monthly included requests, and is charged for brands that have none left. Repeating `refresh=true` after a lost response can buy another answer. To recover a saved answer, repeat the same request without `refresh=true`; simultaneous requests can still both buy. Dashboard views always read fresh and are never charged. The Go SDK sends this only when true; false is the same as leaving it out.
+	Refresh bool
 	// How many days back the response covers, counting from now. One of three fixed trend windows rather than an open date range, matching how a competitive-intelligence chart is read. Defaults to 30.
 	Range int
 	// Which watched brands to plot, in the order you want the lines. Omit to get only your own line. An id your workspace does not watch is rejected rather than skipped, so a chart cannot quietly lose a line.
@@ -19,12 +21,28 @@ type EmailCompetitiveVolumeSeriesParams struct {
 
 func (p EmailCompetitiveVolumeSeriesParams) toWire() *oapi.GetEmailCompetitiveVolumeSeriesParams {
 	return &oapi.GetEmailCompetitiveVolumeSeriesParams{
+		Refresh:  optBool(p.Refresh),
 		Range:    optInt(oapi.GetEmailCompetitiveVolumeSeriesParamsRange(p.Range)),
 		BrandIds: optSlice(p.BrandIDs),
 	}
 }
 
-// VolumeSeries Accepts up to 20 distinct watchlist entry IDs from `email.competitive.watchlist.get`. Omitting brand_ids requests the workspace's own line. Competitor lines retain the requested order after the workspace line, when present. Each line's source distinguishes estimated panel volume from the workspace's accepted sends. Returns daily series without pagination.
+// EmailCompetitivePricingEstimateParams filters the pricing_estimate read.
+type EmailCompetitivePricingEstimateParams struct {
+	// The read to estimate.
+	Operation EmailCompetitiveReadOperation
+	// The watched brands the read covers: the brands to plot for `volume_series`, or the one brand for `brand_profile`, `brand_campaigns`, `brand_campaign` and `brand_send_time`. Omit for `watchlist` and `notable_campaigns`, which cover every watched brand. An id your workspace does not watch is rejected.
+	WatchlistBrandIDs []CompetitiveWatchlistBrandID
+}
+
+func (p EmailCompetitivePricingEstimateParams) toWire() *oapi.GetEmailCompetitivePricingEstimateParams {
+	return &oapi.GetEmailCompetitivePricingEstimateParams{
+		Operation:         p.Operation,
+		WatchlistBrandIds: optSlice(p.WatchlistBrandIDs),
+	}
+}
+
+// VolumeSeries Accepts up to 20 distinct watchlist entry IDs from `email.competitive.watchlist.get`. Omitting brand_ids requests the workspace's own line. Competitor lines retain the requested order after the workspace line, when present. Each line's source distinguishes estimated panel volume from the workspace's accepted sends. Returns daily series without pagination. Charged per covered brand once its monthly included requests run out, even when the answer holds no data; answers a panel failure cut short are free. A repeat within 24 hours replays free (`replayed`); only pass `refresh=true` when newer figures are needed. `cost` reports each request's charge. `402` means the wallet cannot pay, or `E24007` that the caller's monthly spend cap would be passed.
 func (s *EmailCompetitiveService) VolumeSeries(ctx context.Context, params EmailCompetitiveVolumeSeriesParams, opts ...option.RequestOption) (*EmailCompetitiveVolumeSeries, error) {
 	body, err := s.get(ctx, opts, func(ctx context.Context, cfg requestConfig) (*http.Response, error) {
 		return s.client.oapi.GetEmailCompetitiveVolumeSeries(ctx, params.toWire(), cfg...)
@@ -33,6 +51,21 @@ func (s *EmailCompetitiveService) VolumeSeries(ctx context.Context, params Email
 		return nil, err
 	}
 	var out EmailCompetitiveVolumeSeries
+	if err := decodeBody(body, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PricingEstimate Call before a read that may be charged, such as a brand profile or a whole watchlist, when a person should agree to the cost first. `operation` names the read; pass `watchlist_brand_ids` for `volume_series` (the ids to plot) and for single-brand reads (exactly one). Use ids you already have, such as the one `email.competitive.watchlist.brands.create` returned; otherwise estimate `watchlist`, which takes no ids, and read it with the person's agreement to find them. `status` is `covered` when the read would be free, `priced` with `price.gross_amount` as the expected wallet debit, or `no_price`. Ask the person before reads costing more than 1 in the wallet's own currency (USD 1 or EUR 1) in total.
+func (s *EmailCompetitiveService) PricingEstimate(ctx context.Context, params EmailCompetitivePricingEstimateParams, opts ...option.RequestOption) (*EmailCompetitivePricingEstimate, error) {
+	body, err := s.get(ctx, opts, func(ctx context.Context, cfg requestConfig) (*http.Response, error) {
+		return s.client.oapi.GetEmailCompetitivePricingEstimate(ctx, params.toWire(), cfg...)
+	})
+	if err != nil {
+		return nil, err
+	}
+	var out EmailCompetitivePricingEstimate
 	if err := decodeBody(body, &out); err != nil {
 		return nil, err
 	}

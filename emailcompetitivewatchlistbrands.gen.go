@@ -23,29 +23,35 @@ func (p EmailCompetitiveWatchlistBrandsCreateParams) toWire() oapi.EmailCompetit
 
 // EmailCompetitiveWatchlistBrandsGetParams filters the get read.
 type EmailCompetitiveWatchlistBrandsGetParams struct {
+	// Whether to read the panel again rather than return the answer this workspace got for the same request in the last 24 hours. A returned answer is free. A fresh one uses one of each covered brand's monthly included requests, and is charged for brands that have none left. Repeating `refresh=true` after a lost response can buy another answer. To recover a saved answer, repeat the same request without `refresh=true`; simultaneous requests can still both buy. Dashboard views always read fresh and are never charged. The Go SDK sends this only when true; false is the same as leaving it out.
+	Refresh bool
 	// How many days back the response covers, counting from now. One of three fixed trend windows rather than an open date range, matching how a competitive-intelligence chart is read. Defaults to 30.
 	Range int
 }
 
 func (p EmailCompetitiveWatchlistBrandsGetParams) toWire() *oapi.GetEmailCompetitiveBrandParams {
 	return &oapi.GetEmailCompetitiveBrandParams{
-		Range: optInt(oapi.GetEmailCompetitiveBrandParamsRange(p.Range)),
+		Refresh: optBool(p.Refresh),
+		Range:   optInt(oapi.GetEmailCompetitiveBrandParamsRange(p.Range)),
 	}
 }
 
 // EmailCompetitiveWatchlistBrandsSendTimeParams filters the send_time read.
 type EmailCompetitiveWatchlistBrandsSendTimeParams struct {
+	// Whether to read the panel again rather than return the answer this workspace got for the same request in the last 24 hours. A returned answer is free. A fresh one uses one of each covered brand's monthly included requests, and is charged for brands that have none left. Repeating `refresh=true` after a lost response can buy another answer. To recover a saved answer, repeat the same request without `refresh=true`; simultaneous requests can still both buy. Dashboard views always read fresh and are never charged. The Go SDK sends this only when true; false is the same as leaving it out.
+	Refresh bool
 	// IANA timezone identifier to report send times in; defaults to UTC. The grid is folded into this zone before it is summed, so a send lands on the weekday and hour it happened at locally rather than the one it happened at in UTC. A zone this API does not know returns 422 rather than falling back to UTC, so an axis is never labelled with a zone the figures were not folded into.
 	Timezone string
 }
 
 func (p EmailCompetitiveWatchlistBrandsSendTimeParams) toWire() *oapi.GetEmailCompetitiveBrandSendTimeParams {
 	return &oapi.GetEmailCompetitiveBrandSendTimeParams{
+		Refresh:  optBool(p.Refresh),
 		Timezone: optZero(p.Timezone),
 	}
 }
 
-// Create Add a brand using the panel brand_id returned by brand search. The response id identifies the new workspace watchlist entry for reads and removal. Each entry uses one place in the organization-wide allowance and tracks the brand's highest-volume sending domain. Reuse an idempotency key when retrying the same addition.
+// Create Add a brand using the panel brand_id returned by brand search. Watching a brand is a monthly rental charged to the organization's wallet unless the plan includes it, so a person confirms the addition before it runs. The response id identifies the watchlist entry for reads and removal. Adding a removed (held) brand again before its paid month ends keeps it at no charge; adding a paused brand again buys it, charging the wallet. A `held` response means a declaration made the brand the workspace's own during the addition: the month stays charged and the brand will not renew. Reuse an idempotency key when retrying the same addition.
 func (s *EmailCompetitiveWatchlistBrandsService) Create(ctx context.Context, params EmailCompetitiveWatchlistBrandsCreateParams, opts ...option.RequestOption) (*EmailCompetitiveWatchlistBrand, error) {
 	body, err := s.post(ctx, opts, func(ctx context.Context, idempotencyKey string, cfg requestConfig) (*http.Response, error) {
 		op := &oapi.CreateEmailCompetitiveWatchlistBrandParams{}
@@ -64,7 +70,7 @@ func (s *EmailCompetitiveWatchlistBrandsService) Create(ctx context.Context, par
 	return &out, nil
 }
 
-// Delete Remove the workspace watchlist entry using its cwb_ ID. This frees one place in the organization-wide allowance. Adding the brand again creates a new entry; removal does not delete campaign data from eDataSource.
+// Delete Remove the workspace watchlist entry using its cwb_ ID; repeating the call is safe. An active brand stops renewing, with no refund, and stays on the watchlist as held, still using its slot, until its paid month ends. Removing a held brand again changes nothing, and adding it again before its paid month ends keeps it at no charge. A paused brand is removed at once.
 func (s *EmailCompetitiveWatchlistBrandsService) Delete(ctx context.Context, watchlistBrandId string, opts ...option.RequestOption) error {
 	_, err := s.post(ctx, opts, func(ctx context.Context, idempotencyKey string, cfg requestConfig) (*http.Response, error) {
 		op := &oapi.DeleteEmailCompetitiveWatchlistBrandParams{}
@@ -76,7 +82,7 @@ func (s *EmailCompetitiveWatchlistBrandsService) Delete(ctx context.Context, wat
 	return err
 }
 
-// Get Read one watched brand using the `watchlist_brand_id` from `email.competitive.watchlist.get`; the panel `brand_id` returned by `email.competitive.brands.search` is not accepted. The response includes headline figures and a mailbox-provider breakdown, plus ESP and estimated list size. The watchlist already supplies headline comparisons. Rates are fractions. Interpret nulls by field: unavailable rates, no observed last campaign, or no overlap returned by the panel. Panel read rate differs from open rate. Tracked domains can cover only part of a brand's program.
+// Get Read one watched brand using the `watchlist_brand_id` from `email.competitive.watchlist.get`; the panel `brand_id` returned by `email.competitive.brands.search` is not accepted. The response includes headline figures and a mailbox-provider breakdown, plus ESP and estimated list size. The watchlist already supplies headline comparisons. Rates are fractions. Interpret nulls by field: unavailable rates, no observed last campaign, or no overlap returned by the panel. Panel read rate differs from open rate. Tracked domains can cover only part of a brand's program. A paused brand returns 404 until it is bought again. Charged per covered brand once its monthly included requests run out, even when the answer holds no data; answers a panel failure cut short are free. A repeat within 24 hours replays free (`replayed`); only pass `refresh=true` when newer figures are needed. `cost` reports each request's charge. `402` means the wallet cannot pay, or `E24007` that the caller's monthly spend cap would be passed.
 func (s *EmailCompetitiveWatchlistBrandsService) Get(ctx context.Context, watchlistBrandId string, params EmailCompetitiveWatchlistBrandsGetParams, opts ...option.RequestOption) (*EmailCompetitiveBrandProfile, error) {
 	body, err := s.get(ctx, opts, func(ctx context.Context, cfg requestConfig) (*http.Response, error) {
 		return s.client.oapi.GetEmailCompetitiveBrand(ctx, oapi.CompetitiveWatchlistBrandID(watchlistBrandId), params.toWire(), cfg...)
@@ -91,7 +97,7 @@ func (s *EmailCompetitiveWatchlistBrandsService) Get(ctx context.Context, watchl
 	return &out, nil
 }
 
-// SendTime Takes a watchlist_brand_id from `email.competitive.watchlist.get` and an optional IANA timezone. Covers the last 90 days, with no range parameter. Cells describe observed sending activity, not arrival, reading or subscriber availability. The returned period and timezone label the grid; the panel caches it for a day, so it can lag other reports. sample_days counts days available for observation, not campaigns or independent recipients. peak_send_window can be null when no sending was observed. This describes a competitor's schedule, not a best time for your audience; timing hypotheses need your own controlled test and engagement evidence.
+// SendTime Takes a watchlist_brand_id from `email.competitive.watchlist.get` and an optional IANA timezone. Covers the last 90 days, with no range parameter. Cells describe observed sending activity, not arrival, reading or subscriber availability. The returned period and timezone label the grid; the panel caches it for a day, so it can lag other reports. sample_days counts days available for observation, not campaigns or independent recipients. peak_send_window can be null when no sending was observed. This describes a competitor's schedule, not a best time for your audience; timing hypotheses need your own controlled test and engagement evidence. Charged per covered brand once its monthly included requests run out, even when the answer holds no data; answers a panel failure cut short are free. A repeat within 24 hours replays free (`replayed`); only pass `refresh=true` when newer figures are needed. `cost` reports each request's charge. `402` means the wallet cannot pay, or `E24007` that the caller's monthly spend cap would be passed.
 func (s *EmailCompetitiveWatchlistBrandsService) SendTime(ctx context.Context, watchlistBrandId string, params EmailCompetitiveWatchlistBrandsSendTimeParams, opts ...option.RequestOption) (*EmailCompetitiveSendTimeGrid, error) {
 	body, err := s.get(ctx, opts, func(ctx context.Context, cfg requestConfig) (*http.Response, error) {
 		return s.client.oapi.GetEmailCompetitiveBrandSendTime(ctx, oapi.CompetitiveWatchlistBrandID(watchlistBrandId), params.toWire(), cfg...)

@@ -14,6 +14,7 @@ type AmbService struct {
 	resource
 	BusinessAccounts *AmbBusinessAccountsService
 	Conversations    *AmbConversationsService
+	Invitations      *AmbInvitationsService
 	RoutingRules     *AmbRoutingRulesService
 	Stats            *AmbStatsService
 	Suppressions     *AmbSuppressionsService
@@ -50,6 +51,10 @@ type AmbBusinessAccountsService struct {
 }
 
 type AmbConversationsService struct {
+	resource
+}
+
+type AmbInvitationsService struct {
 	resource
 }
 

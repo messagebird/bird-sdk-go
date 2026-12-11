@@ -9,7 +9,7 @@ import (
 	"github.com/messagebird/bird-sdk-go/option"
 )
 
-// List Read wallet balances for the organization authorized by your delegated user OAuth token. Requires org:billing:read; workspace and master API keys cannot read organization wallets.
+// List Read wallet balances for the organization authorized by your organization master API key or delegated user OAuth token. Requires org:billing:read; workspace API keys cannot read organization wallets.
 func (s *BillingWalletsService) List(ctx context.Context, opts ...option.RequestOption) (*BillingWalletList, error) {
 	body, err := s.get(ctx, opts, func(ctx context.Context, cfg requestConfig) (*http.Response, error) {
 		return s.client.oapi.ListBillingWallets(ctx, &oapi.ListBillingWalletsParams{}, cfg...)

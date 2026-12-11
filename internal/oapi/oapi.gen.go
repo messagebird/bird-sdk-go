@@ -660,6 +660,144 @@ func (e AMBFormTextContentType) Valid() bool {
 	}
 }
 
+// Defines values for AMBInvitationAcceptedEventType.
+const (
+	AmbInvitationAccepted AMBInvitationAcceptedEventType = "amb.invitation.accepted"
+)
+
+// Valid indicates whether the value is a known member of the AMBInvitationAcceptedEventType enum.
+func (e AMBInvitationAcceptedEventType) Valid() bool {
+	switch e {
+	case AmbInvitationAccepted:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AMBInvitationDeclinedEventType.
+const (
+	AmbInvitationDeclined AMBInvitationDeclinedEventType = "amb.invitation.declined"
+)
+
+// Valid indicates whether the value is a known member of the AMBInvitationDeclinedEventType enum.
+func (e AMBInvitationDeclinedEventType) Valid() bool {
+	switch e {
+	case AmbInvitationDeclined:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AMBInvitationRejectedEventType.
+const (
+	AmbInvitationRejected AMBInvitationRejectedEventType = "amb.invitation.rejected"
+)
+
+// Valid indicates whether the value is a known member of the AMBInvitationRejectedEventType enum.
+func (e AMBInvitationRejectedEventType) Valid() bool {
+	switch e {
+	case AmbInvitationRejected:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AMBInvitationResponseStatus.
+const (
+	AMBInvitationResponseStatusAccepted AMBInvitationResponseStatus = "accepted"
+	AMBInvitationResponseStatusDeclined AMBInvitationResponseStatus = "declined"
+)
+
+// Valid indicates whether the value is a known member of the AMBInvitationResponseStatus enum.
+func (e AMBInvitationResponseStatus) Valid() bool {
+	switch e {
+	case AMBInvitationResponseStatusAccepted:
+		return true
+	case AMBInvitationResponseStatusDeclined:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AMBInvitationSendEventStatus.
+const (
+	AMBInvitationSendEventStatusRejected   AMBInvitationSendEventStatus = "rejected"
+	AMBInvitationSendEventStatusSendFailed AMBInvitationSendEventStatus = "send_failed"
+	AMBInvitationSendEventStatusSent       AMBInvitationSendEventStatus = "sent"
+)
+
+// Valid indicates whether the value is a known member of the AMBInvitationSendEventStatus enum.
+func (e AMBInvitationSendEventStatus) Valid() bool {
+	switch e {
+	case AMBInvitationSendEventStatusRejected:
+		return true
+	case AMBInvitationSendEventStatusSendFailed:
+		return true
+	case AMBInvitationSendEventStatusSent:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AMBInvitationSendFailedEventType.
+const (
+	AmbInvitationSendFailed AMBInvitationSendFailedEventType = "amb.invitation.send_failed"
+)
+
+// Valid indicates whether the value is a known member of the AMBInvitationSendFailedEventType enum.
+func (e AMBInvitationSendFailedEventType) Valid() bool {
+	switch e {
+	case AmbInvitationSendFailed:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AMBInvitationSentEventType.
+const (
+	AmbInvitationSent AMBInvitationSentEventType = "amb.invitation.sent"
+)
+
+// Valid indicates whether the value is a known member of the AMBInvitationSentEventType enum.
+func (e AMBInvitationSentEventType) Valid() bool {
+	switch e {
+	case AmbInvitationSent:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AMBInvitationStatus.
+const (
+	AMBInvitationStatusAccepted   AMBInvitationStatus = "accepted"
+	AMBInvitationStatusRejected   AMBInvitationStatus = "rejected"
+	AMBInvitationStatusSendFailed AMBInvitationStatus = "send_failed"
+	AMBInvitationStatusSent       AMBInvitationStatus = "sent"
+)
+
+// Valid indicates whether the value is a known member of the AMBInvitationStatus enum.
+func (e AMBInvitationStatus) Valid() bool {
+	switch e {
+	case AMBInvitationStatusAccepted:
+		return true
+	case AMBInvitationStatusRejected:
+		return true
+	case AMBInvitationStatusSendFailed:
+		return true
+	case AMBInvitationStatusSent:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AMBMessageBubbleStyle.
 const (
 	AMBMessageBubbleStyleIcon  AMBMessageBubbleStyle = "icon"
@@ -3702,6 +3840,84 @@ func (e EmailCompetitiveCampaignSort) Valid() bool {
 	}
 }
 
+// Defines values for EmailCompetitiveDeclarationRefreshIssue.
+const (
+	EmailCompetitiveDeclarationRefreshIssueAnchorNotInPanel EmailCompetitiveDeclarationRefreshIssue = "anchor_not_in_panel"
+	EmailCompetitiveDeclarationRefreshIssueAnchorUnverified EmailCompetitiveDeclarationRefreshIssue = "anchor_unverified"
+	EmailCompetitiveDeclarationRefreshIssueCompanyChanged   EmailCompetitiveDeclarationRefreshIssue = "company_changed"
+)
+
+// Valid indicates whether the value is a known member of the EmailCompetitiveDeclarationRefreshIssue enum.
+func (e EmailCompetitiveDeclarationRefreshIssue) Valid() bool {
+	switch e {
+	case EmailCompetitiveDeclarationRefreshIssueAnchorNotInPanel:
+		return true
+	case EmailCompetitiveDeclarationRefreshIssueAnchorUnverified:
+		return true
+	case EmailCompetitiveDeclarationRefreshIssueCompanyChanged:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EmailCompetitiveDeclarationStatus.
+const (
+	EmailCompetitiveDeclarationStatusInPanel    EmailCompetitiveDeclarationStatus = "in_panel"
+	EmailCompetitiveDeclarationStatusNotInPanel EmailCompetitiveDeclarationStatus = "not_in_panel"
+	EmailCompetitiveDeclarationStatusUndeclared EmailCompetitiveDeclarationStatus = "undeclared"
+)
+
+// Valid indicates whether the value is a known member of the EmailCompetitiveDeclarationStatus enum.
+func (e EmailCompetitiveDeclarationStatus) Valid() bool {
+	switch e {
+	case EmailCompetitiveDeclarationStatusInPanel:
+		return true
+	case EmailCompetitiveDeclarationStatusNotInPanel:
+		return true
+	case EmailCompetitiveDeclarationStatusUndeclared:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EmailCompetitiveDeclarationUpdateStatus.
+const (
+	EmailCompetitiveDeclarationUpdateStatusInPanel    EmailCompetitiveDeclarationUpdateStatus = "in_panel"
+	EmailCompetitiveDeclarationUpdateStatusNotInPanel EmailCompetitiveDeclarationUpdateStatus = "not_in_panel"
+)
+
+// Valid indicates whether the value is a known member of the EmailCompetitiveDeclarationUpdateStatus enum.
+func (e EmailCompetitiveDeclarationUpdateStatus) Valid() bool {
+	switch e {
+	case EmailCompetitiveDeclarationUpdateStatusInPanel:
+		return true
+	case EmailCompetitiveDeclarationUpdateStatusNotInPanel:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EmailCompetitiveExcludedDomainSource.
+const (
+	EmailCompetitiveExcludedDomainSourceDeclaredCompany EmailCompetitiveExcludedDomainSource = "declared_company"
+	EmailCompetitiveExcludedDomainSourceDedicatedIp     EmailCompetitiveExcludedDomainSource = "dedicated_ip"
+)
+
+// Valid indicates whether the value is a known member of the EmailCompetitiveExcludedDomainSource enum.
+func (e EmailCompetitiveExcludedDomainSource) Valid() bool {
+	switch e {
+	case EmailCompetitiveExcludedDomainSourceDeclaredCompany:
+		return true
+	case EmailCompetitiveExcludedDomainSourceDedicatedIp:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EmailCompetitiveFieldSource.
 const (
 	EmailCompetitiveFieldSourceMeasured EmailCompetitiveFieldSource = "measured"
@@ -3741,6 +3957,81 @@ func (e EmailCompetitivePanelStatus) Valid() bool {
 	case EmailCompetitivePanelStatusOk:
 		return true
 	case EmailCompetitivePanelStatusUnavailable:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EmailCompetitivePricingEstimateStatus.
+const (
+	Covered EmailCompetitivePricingEstimateStatus = "covered"
+	NoPrice EmailCompetitivePricingEstimateStatus = "no_price"
+	Priced  EmailCompetitivePricingEstimateStatus = "priced"
+)
+
+// Valid indicates whether the value is a known member of the EmailCompetitivePricingEstimateStatus enum.
+func (e EmailCompetitivePricingEstimateStatus) Valid() bool {
+	switch e {
+	case Covered:
+		return true
+	case NoPrice:
+		return true
+	case Priced:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EmailCompetitiveReadOperation.
+const (
+	BrandCampaign    EmailCompetitiveReadOperation = "brand_campaign"
+	BrandCampaigns   EmailCompetitiveReadOperation = "brand_campaigns"
+	BrandProfile     EmailCompetitiveReadOperation = "brand_profile"
+	BrandSendTime    EmailCompetitiveReadOperation = "brand_send_time"
+	NotableCampaigns EmailCompetitiveReadOperation = "notable_campaigns"
+	VolumeSeries     EmailCompetitiveReadOperation = "volume_series"
+	Watchlist        EmailCompetitiveReadOperation = "watchlist"
+)
+
+// Valid indicates whether the value is a known member of the EmailCompetitiveReadOperation enum.
+func (e EmailCompetitiveReadOperation) Valid() bool {
+	switch e {
+	case BrandCampaign:
+		return true
+	case BrandCampaigns:
+		return true
+	case BrandProfile:
+		return true
+	case BrandSendTime:
+		return true
+	case NotableCampaigns:
+		return true
+	case VolumeSeries:
+		return true
+	case Watchlist:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EmailCompetitiveRentalState.
+const (
+	EmailCompetitiveRentalStateActive EmailCompetitiveRentalState = "active"
+	EmailCompetitiveRentalStateHeld   EmailCompetitiveRentalState = "held"
+	EmailCompetitiveRentalStatePaused EmailCompetitiveRentalState = "paused"
+)
+
+// Valid indicates whether the value is a known member of the EmailCompetitiveRentalState enum.
+func (e EmailCompetitiveRentalState) Valid() bool {
+	switch e {
+	case EmailCompetitiveRentalStateActive:
+		return true
+	case EmailCompetitiveRentalStateHeld:
+		return true
+	case EmailCompetitiveRentalStatePaused:
 		return true
 	default:
 		return false
@@ -7221,6 +7512,102 @@ func (e InboundRouteUpdateMatchType) Valid() bool {
 	}
 }
 
+// Defines values for ItemizedExportFormat.
+const (
+	Csv     ItemizedExportFormat = "csv"
+	Parquet ItemizedExportFormat = "parquet"
+)
+
+// Valid indicates whether the value is a known member of the ItemizedExportFormat enum.
+func (e ItemizedExportFormat) Valid() bool {
+	switch e {
+	case Csv:
+		return true
+	case Parquet:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ItemizedExportReconciliationStatus.
+const (
+	ItemizedExportReconciliationStatusComplete ItemizedExportReconciliationStatus = "complete"
+	ItemizedExportReconciliationStatusPartial  ItemizedExportReconciliationStatus = "partial"
+)
+
+// Valid indicates whether the value is a known member of the ItemizedExportReconciliationStatus enum.
+func (e ItemizedExportReconciliationStatus) Valid() bool {
+	switch e {
+	case ItemizedExportReconciliationStatusComplete:
+		return true
+	case ItemizedExportReconciliationStatusPartial:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ItemizedExportStatus.
+const (
+	ItemizedExportStatusCompleted ItemizedExportStatus = "completed"
+	ItemizedExportStatusExpired   ItemizedExportStatus = "expired"
+	ItemizedExportStatusFailed    ItemizedExportStatus = "failed"
+	ItemizedExportStatusQueued    ItemizedExportStatus = "queued"
+	ItemizedExportStatusRunning   ItemizedExportStatus = "running"
+)
+
+// Valid indicates whether the value is a known member of the ItemizedExportStatus enum.
+func (e ItemizedExportStatus) Valid() bool {
+	switch e {
+	case ItemizedExportStatusCompleted:
+		return true
+	case ItemizedExportStatusExpired:
+		return true
+	case ItemizedExportStatusFailed:
+		return true
+	case ItemizedExportStatusQueued:
+		return true
+	case ItemizedExportStatusRunning:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ItemizedExportType.
+const (
+	VoiceCdr ItemizedExportType = "voice_cdr"
+)
+
+// Valid indicates whether the value is a known member of the ItemizedExportType enum.
+func (e ItemizedExportType) Valid() bool {
+	switch e {
+	case VoiceCdr:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ItemizedExportVoiceCoverageStatus.
+const (
+	ItemizedExportVoiceCoverageStatusComplete    ItemizedExportVoiceCoverageStatus = "complete"
+	ItemizedExportVoiceCoverageStatusProvisional ItemizedExportVoiceCoverageStatus = "provisional"
+)
+
+// Valid indicates whether the value is a known member of the ItemizedExportVoiceCoverageStatus enum.
+func (e ItemizedExportVoiceCoverageStatus) Valid() bool {
+	switch e {
+	case ItemizedExportVoiceCoverageStatusComplete:
+		return true
+	case ItemizedExportVoiceCoverageStatusProvisional:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for LookupClassificationValue.
 const (
 	LookupClassificationValueCallingCards      LookupClassificationValue = "calling_cards"
@@ -10300,6 +10687,11 @@ const (
 	EventTypeAmbConversationClosed           WebhookEventType = "amb.conversation_closed"
 	EventTypeAmbConversationReopened         WebhookEventType = "amb.conversation_reopened"
 	EventTypeAmbConversationStarted          WebhookEventType = "amb.conversation_started"
+	EventTypeAmbInvitationAccepted           WebhookEventType = "amb.invitation.accepted"
+	EventTypeAmbInvitationDeclined           WebhookEventType = "amb.invitation.declined"
+	EventTypeAmbInvitationRejected           WebhookEventType = "amb.invitation.rejected"
+	EventTypeAmbInvitationSendFailed         WebhookEventType = "amb.invitation.send_failed"
+	EventTypeAmbInvitationSent               WebhookEventType = "amb.invitation.sent"
 	EventTypeAmbPaymentUpdated               WebhookEventType = "amb.payment.updated"
 	EventTypeAmbReceived                     WebhookEventType = "amb.received"
 	EventTypeAmbRejected                     WebhookEventType = "amb.rejected"
@@ -10377,6 +10769,16 @@ func (e WebhookEventType) Valid() bool {
 	case EventTypeAmbConversationReopened:
 		return true
 	case EventTypeAmbConversationStarted:
+		return true
+	case EventTypeAmbInvitationAccepted:
+		return true
+	case EventTypeAmbInvitationDeclined:
+		return true
+	case EventTypeAmbInvitationRejected:
+		return true
+	case EventTypeAmbInvitationSendFailed:
+		return true
+	case EventTypeAmbInvitationSent:
 		return true
 	case EventTypeAmbPaymentUpdated:
 		return true
@@ -11912,22 +12314,22 @@ func (e WhatsAppReactedEventType) Valid() bool {
 
 // Defines values for WhatsAppReactionEventStatus.
 const (
-	WhatsAppReactionEventStatusFailed   WhatsAppReactionEventStatus = "failed"
-	WhatsAppReactionEventStatusReceived WhatsAppReactionEventStatus = "received"
-	WhatsAppReactionEventStatusRejected WhatsAppReactionEventStatus = "rejected"
-	WhatsAppReactionEventStatusSent     WhatsAppReactionEventStatus = "sent"
+	Failed   WhatsAppReactionEventStatus = "failed"
+	Received WhatsAppReactionEventStatus = "received"
+	Rejected WhatsAppReactionEventStatus = "rejected"
+	Sent     WhatsAppReactionEventStatus = "sent"
 )
 
 // Valid indicates whether the value is a known member of the WhatsAppReactionEventStatus enum.
 func (e WhatsAppReactionEventStatus) Valid() bool {
 	switch e {
-	case WhatsAppReactionEventStatusFailed:
+	case Failed:
 		return true
-	case WhatsAppReactionEventStatusReceived:
+	case Received:
 		return true
-	case WhatsAppReactionEventStatusRejected:
+	case Rejected:
 		return true
-	case WhatsAppReactionEventStatusSent:
+	case Sent:
 		return true
 	default:
 		return false
@@ -14435,6 +14837,158 @@ type AMBInteractiveReply struct {
 	// SessionIdentifier Apple interaction session identifier.
 	SessionIdentifier *string `json:"session_identifier,omitempty"`
 }
+
+// AMBInvitation defines model for AMBInvitation.
+type AMBInvitation struct {
+	BusinessAccountId AMBBusinessID      `json:"business_account_id"`
+	ConversationId    *AMBConversationID `json:"conversation_id,omitempty"`
+	Cost              *Money             `json:"cost,omitempty"`
+	CreatedAt         *time.Time         `json:"created_at,omitempty"`
+
+	// From Apple business identifier used to send the invitation.
+	From string `json:"from"`
+
+	// Group Department identifier for this invitation, when supplied.
+	Group *string         `json:"group,omitempty"`
+	Id    AMBInvitationID `json:"id"`
+
+	// Intent Purpose of the conversation, when supplied.
+	Intent *string `json:"intent,omitempty"`
+
+	// LastError Failure detail for a message or invitation that could not be sent or was rejected.
+	LastError *AMBError `json:"last_error,omitempty"`
+
+	// Notification The Apple-managed template and values used to render an invitation.
+	Notification AMBInvitationNotification `json:"notification" pii:"true"`
+
+	// RequestIdentifier Correlation identifier supplied in the request or generated by us.
+	RequestIdentifier string `json:"request_identifier"`
+
+	// RespondedAt When we received the invitation response. Absent while no response is recorded.
+	RespondedAt *time.Time `json:"responded_at,omitempty"`
+
+	// ResponseStatus The customer's response to the invitation, separate from its send status.
+	ResponseStatus *AMBInvitationResponseStatus `json:"response_status,omitempty"`
+
+	// SentAt When Apple's gateway accepted the invitation.
+	SentAt *time.Time `json:"sent_at,omitempty"`
+
+	// Status Send status:
+	//
+	// - `accepted`: We accepted the invitation and queued it for sending.
+	// - `sent`: Apple's gateway accepted the invitation. This does not indicate a
+	//   customer response or delivery to a device.
+	// - `rejected`: We refused the invitation before submitting it to Apple because
+	//   billing could not accept the charge, including missing prices or insufficient
+	//   funds. The invitation was not charged.
+	// - `send_failed`: Sending stopped after queueing because Apple refused the
+	//   invitation, eligibility changed or retry attempts were exhausted. The charge
+	//   may stand. An earlier attempt may have reached Apple.
+	//   See `last_error` for details.
+	Status AMBInvitationStatus `json:"status"`
+
+	// To Customer phone number in canonical E.164 format.
+	To        string     `json:"to"`
+	UpdatedAt *time.Time `json:"updated_at,omitempty"`
+}
+
+// AMBInvitationAcceptedEventType Always `amb.invitation.accepted` for this event.
+type AMBInvitationAcceptedEventType string
+
+// AMBInvitationCreate An Apple Messages for Business invitation to send to a customer.
+type AMBInvitationCreate struct {
+	// From Apple business identifier of the brand sending the invitation. Read it from the business's `apple_business_id`.
+	From string `json:"from"`
+
+	// Group Department identifier for this invitation.
+	Group *string `json:"group,omitempty"`
+
+	// Intent Purpose of the conversation this invitation starts or continues.
+	Intent *string `json:"intent,omitempty"`
+
+	// Notification The Apple-managed template and values used to render an invitation.
+	Notification AMBInvitationNotification `json:"notification" pii:"true"`
+
+	// RequestIdentifier Unique correlation identifier for this invitation. Omit it to let Bird generate a fresh value; do not reuse a request identifier across distinct invitations or resends (use `notification.reference_id` for reusable case or order labels).
+	RequestIdentifier *string `json:"request_identifier,omitempty"`
+
+	// To Customer phone number in E.164 format, including the leading plus sign and country code. The customer must have opted in to invitations from this business before you call this endpoint.
+	To string `json:"to"`
+}
+
+// AMBInvitationDeclinedEventType Always `amb.invitation.declined` for this event.
+type AMBInvitationDeclinedEventType string
+
+// AMBInvitationEventError Failure detail for an invitation Bird rejected or could not send.
+type AMBInvitationEventError struct {
+	// Code Machine-readable reason a send failed, in one of two namespaces: `bird:` for a reason Bird's own pipeline assigned (for example `bird:business_not_registered`), or `apple:` followed by the HTTP status Apple's API returned for the send attempt (for example `apple:404`). This is an open, growing set in both namespaces; accept unrecognized values.
+	Code AMBStatsErrorCode `json:"code"`
+
+	// Description The failure in words. Free-form, so branch on `code` and show this to a human.
+	Description string `json:"description"`
+}
+
+// AMBInvitationID defines model for AMBInvitationID.
+type AMBInvitationID = string
+
+// AMBInvitationList defines model for AMBInvitationList.
+type AMBInvitationList struct {
+	// Data Invitations in the workspace, newest first.
+	Data []AMBInvitation `json:"data"`
+
+	// NextCursor Cursor for the next page. Pass back as `starting_after` to advance forward. `null` when no next page exists.
+	NextCursor *string `json:"next_cursor"`
+
+	// PrevCursor Cursor for the previous page. Pass back as `ending_before` to step backward. `null` when no previous page exists.
+	PrevCursor *string `json:"prev_cursor"`
+
+	// RefreshCursor Refresh anchor, the first row of this response. Pass back as `ending_before` to fetch what precedes it in the current sort order. On a newest-first sort those are the items that have appeared since; on any other sort they are the items that sort earlier, so refreshing such a list means re-fetching it instead. Non-`null` whenever `data` is non-empty; `null` only on an empty page. Distinct from `prev_cursor`.
+	RefreshCursor *string `json:"refresh_cursor"`
+}
+
+// AMBInvitationNotification The Apple-managed template and values used to render an invitation.
+type AMBInvitationNotification struct {
+	// Locale Locale Apple uses to render the template. Omit it to use the template's default language.
+	Locale *string `json:"locale,omitempty"`
+
+	// Parameters Values for the selected Apple template. For `binaryChoice.engage.withImage`, pass `brandName` (string) and `brandLogo` (PNG image as a base64 string, at most 90 KB). Supply the parameter names and JSON value shapes required by your approved template.
+	Parameters map[string]interface{} `json:"parameters"`
+
+	// ReferenceId Your reference for the invitation, such as an order number or case ID. Quotation marks and apostrophes are not accepted.
+	ReferenceId string `json:"reference_id"`
+
+	// TemplateId Apple template identifier approved for this business, such as `binaryChoice.engage.withImage`.
+	TemplateId string `json:"template_id"`
+}
+
+// AMBInvitationRejectedEventType Always `amb.invitation.rejected` for this event.
+type AMBInvitationRejectedEventType string
+
+// AMBInvitationResponseStatus The customer's response to the invitation, separate from its send status.
+type AMBInvitationResponseStatus string
+
+// AMBInvitationSendEventStatus Terminal send status reported by an invitation send-outcome webhook event.
+type AMBInvitationSendEventStatus string
+
+// AMBInvitationSendFailedEventType Always `amb.invitation.send_failed` for this event.
+type AMBInvitationSendFailedEventType string
+
+// AMBInvitationSentEventType Always `amb.invitation.sent` for this event.
+type AMBInvitationSentEventType string
+
+// AMBInvitationStatus Send status:
+//
+//   - `accepted`: We accepted the invitation and queued it for sending.
+//   - `sent`: Apple's gateway accepted the invitation. This does not indicate a
+//     customer response or delivery to a device.
+//   - `rejected`: We refused the invitation before submitting it to Apple because
+//     billing could not accept the charge, including missing prices or insufficient
+//     funds. The invitation was not charged.
+//   - `send_failed`: Sending stopped after queueing because Apple refused the
+//     invitation, eligibility changed or retry attempts were exhausted. The charge
+//     may stand. An earlier attempt may have reached Apple.
+//     See `last_error` for details.
+type AMBInvitationStatus string
 
 // AMBLinkPreviews How the links in `body` of a message you send are previewed. Each `https://`, `http://` or `www.` link is sent as its own rich link, built from the linked page's title and image. Punctuation that ends a link's sentence is dropped, so it does not arrive on its own after the card.
 //
@@ -17563,7 +18117,7 @@ type AutomaticSeedingSettingsUpdate struct {
 	// ListType Which pool of seed addresses a test uses. Which pools an account can use depends on what has been provisioned for it, so read the usable set from the seed-test options rather than assuming these are the only values.
 	ListType *EmailInboxInsightsSeedListType `json:"list_type,omitempty"`
 
-	// Regions Regions to place seeds in. Use `regions[].value` exactly as returned by `GET /v1/email/inbox-insights/seed-tests/configuration` for the sending domain your examples come from. Whitespace-only names are rejected, but names are not checked against that list when saved; a name it does not offer makes a later run end with `selection_unavailable`.
+	// Regions Regions to place seeds in. Use `regions[].value` exactly as returned by `GET /v1/email/inbox-insights/seed-tests/configuration` for the sending domain your examples come from. Whitespace-only names are rejected, but names are not checked against that list when saved; a name it does not offer makes a later run end with `selection_unavailable`. Regions include mailbox-provider groups such as Primary Webmail, which holds Gmail; check which providers a selection covers with `GET /v1/email/inbox-insights/seed-tests/coverage` before saving. Runs created after saving use these regions, while existing runs keep the ones they captured.
 	Regions *[]string `json:"regions,omitempty"`
 }
 
@@ -17827,6 +18381,96 @@ type BillingEmailRateUnit string
 
 // BillingInterval The recurring interval one subscription charge covers.
 type BillingInterval string
+
+// BillingItemizedExport defines model for BillingItemizedExport.
+type BillingItemizedExport struct {
+	CompletedAt *time.Time                  `json:"completed_at,omitempty"`
+	CreatedAt   time.Time                   `json:"created_at"`
+	Currency    *CurrencyCode               `json:"currency,omitempty"`
+	Error       *BillingItemizedExportError `json:"error,omitempty"`
+	ExpiresAt   *time.Time                  `json:"expires_at,omitempty"`
+
+	// Format Output file format. Defaults to `csv` (gzipped CSV `.csv.gz`). Use `parquet` for Zstd-compressed Apache Parquet (`.parquet`).
+	Format         ItemizedExportFormat                 `json:"format"`
+	Id             ItemizedExportID                     `json:"id"`
+	Reconciliation *BillingItemizedExportReconciliation `json:"reconciliation,omitempty"`
+	RowCount       *int64                               `json:"row_count,omitempty"`
+	Selection      BillingItemizedExportSelection       `json:"selection"`
+	Sha256         *string                              `json:"sha256,omitempty"`
+
+	// Status Execution lifecycle state of the itemized export job.
+	Status ItemizedExportStatus `json:"status"`
+
+	// Type Itemized export type. Determines the item column set in the exported file.
+	Type          ItemizedExportType                  `json:"type"`
+	VoiceCoverage *BillingItemizedExportVoiceCoverage `json:"voice_coverage,omitempty"`
+}
+
+// BillingItemizedExportDownloadResponse defines model for BillingItemizedExportDownloadResponse.
+type BillingItemizedExportDownloadResponse struct {
+	Bytes       int64  `json:"bytes"`
+	ContentType string `json:"content_type"`
+
+	// ExpiresAt Effective expiry timestamp of the presigned URL.
+	ExpiresAt      time.Time                            `json:"expires_at"`
+	Filename       string                               `json:"filename"`
+	Reconciliation *BillingItemizedExportReconciliation `json:"reconciliation,omitempty"`
+	Sha256         string                               `json:"sha256"`
+
+	// Url Short-lived presigned URL to download the export file directly.
+	Url           string                              `json:"url"`
+	VoiceCoverage *BillingItemizedExportVoiceCoverage `json:"voice_coverage,omitempty"`
+}
+
+// BillingItemizedExportError defines model for BillingItemizedExportError.
+type BillingItemizedExportError struct {
+	Code    string `json:"code"`
+	Message string `json:"message"`
+}
+
+// BillingItemizedExportListResponse defines model for BillingItemizedExportListResponse.
+type BillingItemizedExportListResponse struct {
+	Data []BillingItemizedExport `json:"data"`
+
+	// NextCursor Cursor for the next page. Pass back as `starting_after` to advance forward. `null` when no next page exists.
+	NextCursor *string `json:"next_cursor"`
+
+	// PrevCursor Cursor for the previous page. Pass back as `ending_before` to step backward. `null` when no previous page exists.
+	PrevCursor *string `json:"prev_cursor"`
+
+	// RefreshCursor Refresh anchor, the first row of this response. Pass back as `ending_before` to fetch what precedes it in the current sort order. On a newest-first sort those are the items that have appeared since; on any other sort they are the items that sort earlier, so refreshing such a list means re-fetching it instead. Non-`null` whenever `data` is non-empty; `null` only on an empty page. Distinct from `prev_cursor`.
+	RefreshCursor *string `json:"refresh_cursor"`
+}
+
+// BillingItemizedExportReconciliation defines model for BillingItemizedExportReconciliation.
+type BillingItemizedExportReconciliation struct {
+	AffectedInvoiceLineIds []string `json:"affected_invoice_line_ids"`
+	GrossAmount            string   `json:"gross_amount"`
+	GrossDelta             string   `json:"gross_delta"`
+	NetAmount              string   `json:"net_amount"`
+	NetDelta               string   `json:"net_delta"`
+
+	// Status Financial reconciliation status comparing exported Billing events against ledger lines.
+	Status    ItemizedExportReconciliationStatus `json:"status"`
+	TaxAmount string                             `json:"tax_amount"`
+	TaxDelta  string                             `json:"tax_delta"`
+}
+
+// BillingItemizedExportSelection defines model for BillingItemizedExportSelection.
+type BillingItemizedExportSelection struct {
+	From        *time.Time   `json:"from,omitempty"`
+	InvoiceId   *InvoiceID   `json:"invoice_id,omitempty"`
+	To          *time.Time   `json:"to,omitempty"`
+	WorkspaceId *WorkspaceID `json:"workspace_id,omitempty"`
+}
+
+// BillingItemizedExportVoiceCoverage defines model for BillingItemizedExportVoiceCoverage.
+type BillingItemizedExportVoiceCoverage struct {
+	AsOf time.Time `json:"as_of"`
+
+	// Status Recency indicator for Voice CDR activity at `as_of`. `provisional` means a date-range selection overlaps the 1-hour settlement window before `as_of` (`from < as_of` and `to > as_of - 1h`). `complete` means the selection lies outside that window, including invoice exports and older or future-only date ranges. Financial reconciliation is reported separately in `reconciliation`. Create a new export to pick up any call records that arrive after `as_of`.
+	Status ItemizedExportVoiceCoverageStatus `json:"status"`
+}
 
 // BillingLookupEmailRate What your organization pays for one answered email lookup, at the pay-as-you-go price charged to your wallet. Lookups made under a Lookup plan follow that plan's allowance and overage terms, which are not quoted here.
 type BillingLookupEmailRate struct {
@@ -18416,6 +19060,9 @@ type BillingWallet struct {
 
 	// Provisional When `true`, the wallet currency has not yet been committed and can be changed once. When `false`, the currency is permanent.
 	Provisional bool `json:"provisional"`
+
+	// PurchaseBalance Balance available for purchases, in currency units, after deducting funds reserved for usage and renewals. Add `credit_limit` when checking purchase capacity. Unspent funds reserved for sending remain excluded until released. The balance can change before a purchase is accepted.
+	PurchaseBalance *string `json:"purchase_balance,omitempty"`
 
 	// RenewalRequired Total amount required for prepared subscription renewals and scheduled plan changes, including tax, in currency units.
 	RenewalRequired string `json:"renewal_required"`
@@ -19373,6 +20020,26 @@ type ConversationLabels = []string
 
 // CountryCode ISO 3166-1 alpha-2 country code.
 type CountryCode = string
+
+// CreateBillingItemizedExportRequest defines model for CreateBillingItemizedExportRequest.
+type CreateBillingItemizedExportRequest struct {
+	// Currency ISO 4217 three-letter currency code.
+	Currency *CurrencyCode `json:"currency,omitempty"`
+
+	// Format Output file format. Defaults to `csv` (gzipped CSV `.csv.gz`). Use `parquet` for Zstd-compressed Apache Parquet (`.parquet`).
+	Format *ItemizedExportFormat `json:"format,omitempty"`
+
+	// From Start of the UTC export window (inclusive). Must be paired with `to`, at most 93 days long, and mutually exclusive with `invoice_id`.
+	From      *time.Time `json:"from,omitempty"`
+	InvoiceId *InvoiceID `json:"invoice_id,omitempty"`
+
+	// To End of the UTC export window (exclusive). Must be paired with `from`.
+	To *time.Time `json:"to,omitempty"`
+
+	// Type Itemized export type. Determines the item column set in the exported file.
+	Type        ItemizedExportType `json:"type"`
+	WorkspaceId *WorkspaceID       `json:"workspace_id,omitempty"`
+}
 
 // CreateVoiceCallRequest defines model for CreateVoiceCallRequest.
 type CreateVoiceCallRequest struct {
@@ -21601,6 +22268,18 @@ type EmailCompatibilityRuleID string
 // Neither one refuses a save, a submit, or a send.
 type EmailCompatibilitySeverity string
 
+// EmailCompetitiveAnswerReceipt When a competitive answer was read from the panel, whether it is one returned again, and what the request cost.
+type EmailCompetitiveAnswerReceipt struct {
+	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or viewed in the dashboard. An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
+	Cost *EmailCompetitiveCost `json:"cost"`
+
+	// FetchedAt When Bird read this answer from the panel. On a returned answer this is the original read, up to 24 hours ago.
+	FetchedAt *time.Time `json:"fetched_at,omitempty"`
+
+	// Replayed Whether this is the answer the workspace got for the same request in the last 24 hours, returned again for free. Pass `refresh=true` to read the panel again.
+	Replayed *bool `json:"replayed,omitempty"`
+}
+
 // EmailCompetitiveBrandID Identifier of the brand in the panel's catalog, used to add it to the watchlist. It is a string for the same reason a campaign id is: the values are wide enough that a client storing every number as a floating point value would round them, and a rounded identifier matches no brand at all.
 type EmailCompetitiveBrandID = string
 
@@ -21632,6 +22311,12 @@ type EmailCompetitiveBrandProfile struct {
 	// reports.
 	Brand EmailCompetitiveWatchlistRow `json:"brand"`
 
+	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or viewed in the dashboard. An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
+	Cost *EmailCompetitiveCost `json:"cost"`
+
+	// FetchedAt When Bird read this answer from the panel. On a returned answer this is the original read, up to 24 hours ago.
+	FetchedAt *time.Time `json:"fetched_at,omitempty"`
+
 	// Period The period the response describes. Most reports resolve a rolling window when
 	// requested; send-time and notable reports can carry the panel's own window.
 	// These bounds describe coverage, not a guarantee of measurement freshness.
@@ -21639,12 +22324,18 @@ type EmailCompetitiveBrandProfile struct {
 
 	// Providers Placement per mailbox provider, in the order the panel returned them. Empty when the panel published no breakdown for the brand's domains.
 	Providers *[]EmailCompetitiveProviderPlacement `json:"providers,omitempty"`
+
+	// Replayed Whether this is the answer the workspace got for the same request in the last 24 hours, returned again for free. Pass `refresh=true` to read the panel again.
+	Replayed *bool `json:"replayed,omitempty"`
 }
 
 // EmailCompetitiveBrandSearchResults Brands matching the search. Ranked by how well they match, best first, and capped at 8 results because this backs a type-ahead. The panel's own answer is often shorter than the cap, in which case the cap was never the reason the list is short.
 type EmailCompetitiveBrandSearchResults struct {
 	// Data Watchable matches returned for this query. A capped search or an unresolved sending domain can omit a brand; an empty result does not establish that the panel has never observed it.
 	Data *[]EmailCompetitiveBrandMatch `json:"data,omitempty"`
+
+	// OwnResultsExcluded Whether brands that send from the workspace's own domains were left out, or the query was one of those domains. Own sending is outside Competitive Insights; Inbox Insights covers the workspace's verified sending domains.
+	OwnResultsExcluded *bool `json:"own_results_excluded,omitempty"`
 }
 
 // EmailCompetitiveBrandSeries One line on the volume chart: a watched brand's sending over time, or your own.
@@ -21720,13 +22411,66 @@ type EmailCompetitiveCampaign struct {
 	Subject *string `json:"subject,omitempty"`
 }
 
+// EmailCompetitiveCampaignDetail defines model for EmailCompetitiveCampaignDetail.
+type EmailCompetitiveCampaignDetail struct {
+	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or viewed in the dashboard. An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
+	Cost *EmailCompetitiveCost `json:"cost"`
+
+	// DiscountPercent The first recognized percentage-discount offer in the subject, null when none is recognized. Does not detect dollar discounts, free shipping or offers revealed only inside the email.
+	DiscountPercent *float32 `json:"discount_percent,omitempty"`
+
+	// FetchedAt When Bird read this answer from the panel. On a returned answer this is the original read, up to 24 hours ago.
+	FetchedAt *time.Time `json:"fetched_at,omitempty"`
+
+	// HasCreative Whether the panel captured the rendered email for this campaign.
+	HasCreative *bool `json:"has_creative,omitempty"`
+
+	// Id The identifier for this campaign. Use it to fetch this one campaign on its own.
+	//
+	// It is a string, and it needs to stay one. The values are long enough that
+	// JavaScript, and any other language that stores every number as a floating point
+	// value, will round them, and a rounded identifier matches no campaign at all.
+	// Compare it and pass it back as text.
+	Id *string `json:"id,omitempty"`
+
+	// ImageUrl Where the panel's capture of the rendered email can be fetched, null when it captured none. Panels image only some of what they observe, so an absent creative is an ordinary outcome rather than a failed one. The image is served from the panel's own host rather than from ours, so a page embedding it has to allow that host.
+	ImageUrl *string `json:"image_url,omitempty"`
+
+	// InboxRate Share of this campaign that reached an inbox, null when the panel observed it without recording where it landed. It describes this send rather than the brand's domain, so a single bad campaign is visible against a brand whose overall placement still looks healthy.
+	InboxRate *float32 `json:"inbox_rate,omitempty"`
+
+	// Reach Estimated recipients this campaign reached, null when the panel observed the campaign but published no estimate for it.
+	Reach *int64 `json:"reach,omitempty"`
+
+	// ReadRate Estimated share of recipients who read this campaign, null when the panel published no rate for it. Panel read rates count dwell time, so they do not move with the automatic opens that inflate a sender's own open rate.
+	ReadRate *float32 `json:"read_rate,omitempty"`
+
+	// Replayed Whether this is the answer the workspace got for the same request in the last 24 hours, returned again for free. Pass `refresh=true` to read the panel again.
+	Replayed *bool `json:"replayed,omitempty"`
+
+	// SentAt When the panel first saw this campaign arrive.
+	SentAt *time.Time `json:"sent_at,omitempty"`
+
+	// SpamRate Share of this campaign that was filed as spam, null on the same terms.
+	SpamRate *float32 `json:"spam_rate,omitempty"`
+
+	// Subject The subject line the panel saw on this campaign.
+	Subject *string `json:"subject,omitempty"`
+}
+
 // EmailCompetitiveCampaignFeed defines model for EmailCompetitiveCampaignFeed.
 type EmailCompetitiveCampaignFeed struct {
 	// Captured Number of eligible campaigns in the first 100 newest panel rows for each tracked domain. This sampled value is independent of the returned page.
 	Captured *int `json:"captured,omitempty"`
 
+	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or viewed in the dashboard. An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
+	Cost *EmailCompetitiveCost `json:"cost"`
+
 	// Data Campaigns in this page, in the requested order.
 	Data *[]EmailCompetitiveCampaign `json:"data,omitempty"`
+
+	// FetchedAt When Bird read this answer from the panel. On a returned answer this is the original read, up to 24 hours ago.
+	FetchedAt *time.Time `json:"fetched_at,omitempty"`
 
 	// NextCursor Cursor for the next page. Pass back as `starting_after` to advance forward. `null` when no next page exists.
 	NextCursor *string `json:"next_cursor"`
@@ -21754,8 +22498,32 @@ type EmailCompetitiveCampaignFeed struct {
 	// RefreshCursor Refresh anchor, the first row of this response. Pass back as `ending_before` to fetch what precedes it in the current sort order. On a newest-first sort those are the items that have appeared since; on any other sort they are the items that sort earlier, so refreshing such a list means re-fetching it instead. Non-`null` whenever `data` is non-empty; `null` only on an empty page. Distinct from `prev_cursor`.
 	RefreshCursor *string `json:"refresh_cursor"`
 
+	// Replayed Whether this is the answer the workspace got for the same request in the last 24 hours, returned again for free. Pass `refresh=true` to read the panel again.
+	Replayed *bool `json:"replayed,omitempty"`
+
 	// Truncated Whether the sampled statistics or returned page omit part of the requested collection. Use next_cursor to determine whether another page is available.
 	Truncated *bool `json:"truncated,omitempty"`
+}
+
+// EmailCompetitiveCampaignFigures What the panel estimated about one campaign it observed.
+type EmailCompetitiveCampaignFigures struct {
+	// DiscountPercent The first recognized percentage-discount offer in the subject, null when none is recognized. Does not detect dollar discounts, free shipping or offers revealed only inside the email.
+	DiscountPercent *float32 `json:"discount_percent,omitempty"`
+
+	// HasCreative Whether the panel captured the rendered email for this campaign.
+	HasCreative *bool `json:"has_creative,omitempty"`
+
+	// InboxRate Share of this campaign that reached an inbox, null when the panel observed it without recording where it landed. It describes this send rather than the brand's domain, so a single bad campaign is visible against a brand whose overall placement still looks healthy.
+	InboxRate *float32 `json:"inbox_rate,omitempty"`
+
+	// Reach Estimated recipients this campaign reached, null when the panel observed the campaign but published no estimate for it.
+	Reach *int64 `json:"reach,omitempty"`
+
+	// ReadRate Estimated share of recipients who read this campaign, null when the panel published no rate for it. Panel read rates count dwell time, so they do not move with the automatic opens that inflate a sender's own open rate.
+	ReadRate *float32 `json:"read_rate,omitempty"`
+
+	// SpamRate Share of this campaign that was filed as spam, null on the same terms.
+	SpamRate *float32 `json:"spam_rate,omitempty"`
 }
 
 // EmailCompetitiveCampaignSignal Why this campaign was surfaced. The set is open and grows as new signals are added.
@@ -21792,6 +22560,149 @@ type EmailCompetitiveCampaignSummary struct {
 	// Subject The subject line the panel saw on this campaign.
 	Subject *string `json:"subject,omitempty"`
 }
+
+// EmailCompetitiveCompanyBrand One of a panel company's brands and the domains it sends from.
+type EmailCompetitiveCompanyBrand struct {
+	// BrandId Identifier of the brand in the panel's catalog, used to add it to the watchlist. It is a string for the same reason a campaign id is: the values are wide enough that a client storing every number as a floating point value would round them, and a rounded identifier matches no brand at all.
+	BrandId EmailCompetitiveBrandID `json:"brand_id"`
+
+	// Name The brand's name.
+	Name string `json:"name"`
+
+	// SendingDomains The domains the panel sees this brand send from.
+	SendingDomains []string `json:"sending_domains"`
+}
+
+// EmailCompetitiveCompanyID Identifier of a company in the panel's catalog. It is a string for the same reason a brand id is: the values are wide enough that a client storing every number as a floating point value would round them.
+type EmailCompetitiveCompanyID = string
+
+// EmailCompetitiveCost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or viewed in the dashboard. An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
+type EmailCompetitiveCost struct {
+	// Amount Amount charged, as a decimal string. Net of tax, which applies to your wallet balance rather than to an individual charge.
+	Amount *string `json:"amount,omitempty"`
+
+	// CurrencyCode ISO 4217 three-letter currency code.
+	CurrencyCode CurrencyCode `json:"currency_code"`
+}
+
+// EmailCompetitiveDeclaration The panel company the workspace has declared itself to be, and the domains reported for that company or observed on its dedicated IPs. Its verified sending domains count as its own too and are listed with its domains.
+type EmailCompetitiveDeclaration struct {
+	// AnchorDomain The verified sending domain the company was found through, or `null` unless `status` is `in_panel`.
+	AnchorDomain *string `json:"anchor_domain"`
+
+	// Brands The declared company's brands as the panel listed them when the declaration was saved. Returned only by the update.
+	Brands *[]EmailCompetitiveCompanyBrand `json:"brands,omitempty"`
+
+	// CompanyId The declared company, or `null` unless `status` is `in_panel`.
+	CompanyId *EmailCompetitiveCompanyID `json:"company_id"`
+
+	// CompanyName The declared company's name in the panel, or `null` unless `status` is `in_panel`.
+	CompanyName *string `json:"company_name"`
+
+	// DeclaredAt When the declaration was made, or `null` while `undeclared`.
+	DeclaredAt *time.Time `json:"declared_at"`
+
+	// ExcludedDomains Domains reported for the declared company or observed on dedicated IPs. Public and private suffixes, such as `co.uk` and `myshopify.com`, are listed but ignored when matching own domains. Other entries and their subdomains count as the workspace's own, so brands sending from them cannot be watched.
+	ExcludedDomains []EmailCompetitiveExcludedDomain `json:"excluded_domains"`
+
+	// RefreshIssue Why the daily refresh kept the declared company's domains instead of updating them, or `null` when the last refresh updated them or none has run. Declare again to resolve it.
+	RefreshIssue *EmailCompetitiveDeclarationRefreshIssue `json:"refresh_issue"`
+
+	// RefreshedAt When the declared company's domains were last applied, or `null` unless `status` is `in_panel`.
+	RefreshedAt *time.Time `json:"refreshed_at"`
+
+	// Status What the workspace has declared about itself. `undeclared` means nothing is
+	// declared yet. `in_panel` names the panel company the workspace is, whose
+	// brands' sending domains then count as the workspace's own. `not_in_panel`
+	// declares that the panel does not list the workspace's company.
+	Status EmailCompetitiveDeclarationStatus `json:"status"`
+}
+
+// EmailCompetitiveDeclarationRefreshIssue Why the daily refresh kept the declared company's domains as they were instead
+// of updating them. The declaration still excludes those domains; declare again
+// to resolve it.
+//
+//   - `company_changed`: the panel now ties the anchor domain to another company.
+//     Read the suggestions and declare the company the workspace is now.
+//   - `anchor_not_in_panel`: the panel no longer ties the anchor domain to any
+//     company. Declare through another verified sending domain, or declare
+//     `not_in_panel`.
+//   - `anchor_unverified`: the anchor is no longer one of the workspace's verified
+//     sending domains. Verify it again, or declare through another verified domain.
+type EmailCompetitiveDeclarationRefreshIssue string
+
+// EmailCompetitiveDeclarationStatus What the workspace has declared about itself. `undeclared` means nothing is
+// declared yet. `in_panel` names the panel company the workspace is, whose
+// brands' sending domains then count as the workspace's own. `not_in_panel`
+// declares that the panel does not list the workspace's company.
+type EmailCompetitiveDeclarationStatus string
+
+// EmailCompetitiveDeclarationSuggestion A panel company that sends from one or more of the workspace's verified sending domains.
+type EmailCompetitiveDeclarationSuggestion struct {
+	// AnchorDomains The workspace's verified sending domains the panel ties to this company. Declare the company with any one of them as `anchor_domain`.
+	AnchorDomains []string `json:"anchor_domains"`
+
+	// Brands The company's brands and the domains each sends from.
+	Brands []EmailCompetitiveCompanyBrand `json:"brands"`
+
+	// CompanyId Identifier of a company in the panel's catalog. It is a string for the same reason a brand id is: the values are wide enough that a client storing every number as a floating point value would round them.
+	CompanyId EmailCompetitiveCompanyID `json:"company_id"`
+
+	// CompanyName The company's name in the panel.
+	CompanyName string `json:"company_name"`
+}
+
+// EmailCompetitiveDeclarationSuggestions Panel companies found behind the workspace's verified sending domains.
+type EmailCompetitiveDeclarationSuggestions struct {
+	// Complete `false` when a lookup failed, so a company may be missing. Ask again shortly before concluding the workspace is not in the panel.
+	Complete bool `json:"complete"`
+
+	// Suggestions Each company found, with the verified domains that led to it.
+	Suggestions []EmailCompetitiveDeclarationSuggestion `json:"suggestions"`
+
+	// Truncated `true` when some verified sending domains were not looked up. One request looks up eight names, and a subdomain and its registered domain count as two.
+	Truncated bool `json:"truncated"`
+
+	// UnmatchedDomains Verified sending domains looked up that no panel company sends from.
+	UnmatchedDomains []string `json:"unmatched_domains"`
+}
+
+// EmailCompetitiveDeclarationUpdate The workspace's declaration. Declare `in_panel` with a `company_id` and the verified sending domain it was found through, as a suggestion returns them, or `not_in_panel` with neither.
+type EmailCompetitiveDeclarationUpdate struct {
+	// AnchorDomain One of the workspace's verified sending domains that the company sends from. Required for `in_panel`.
+	AnchorDomain *string `json:"anchor_domain,omitempty"`
+
+	// CompanyId The panel company to declare. Required for `in_panel`.
+	CompanyId *EmailCompetitiveCompanyID `json:"company_id,omitempty"`
+
+	// Status `in_panel` declares the panel company found through one of the workspace's
+	// verified sending domains, and needs `company_id` and `anchor_domain`.
+	// `not_in_panel` declares that the panel does not list the workspace's company,
+	// and takes neither.
+	Status EmailCompetitiveDeclarationUpdateStatus `json:"status"`
+}
+
+// EmailCompetitiveDeclarationUpdateStatus `in_panel` declares the panel company found through one of the workspace's
+// verified sending domains, and needs `company_id` and `anchor_domain`.
+// `not_in_panel` declares that the panel does not list the workspace's company,
+// and takes neither.
+type EmailCompetitiveDeclarationUpdateStatus string
+
+// EmailCompetitiveExcludedDomain A domain reported for the declared company or observed on a dedicated IP.
+type EmailCompetitiveExcludedDomain struct {
+	// Domain The domain reported by the panel.
+	Domain string `json:"domain"`
+
+	// Source Why the domain is listed. `declared_company` is a sending
+	// domain of a brand of the declared company. `dedicated_ip` is a domain the
+	// panel saw sending from one of the workspace's dedicated IPs.
+	Source EmailCompetitiveExcludedDomainSource `json:"source"`
+}
+
+// EmailCompetitiveExcludedDomainSource Why the domain is listed. `declared_company` is a sending
+// domain of a brand of the declared company. `dedicated_ip` is a domain the
+// panel saw sending from one of the workspace's dedicated IPs.
+type EmailCompetitiveExcludedDomainSource string
 
 // EmailCompetitiveFieldSource Where a figure came from. `measured` means it is counted from your own
 // sending. `panel` means it is an estimate from an email panel, which observes a
@@ -21857,6 +22768,9 @@ type EmailCompetitiveNotableEvidence struct {
 
 // EmailCompetitiveNotableFeed Campaigns worth a second look across the brands a workspace watches.
 type EmailCompetitiveNotableFeed struct {
+	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or viewed in the dashboard. An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
+	Cost *EmailCompetitiveCost `json:"cost"`
+
 	// Data Up to 100 campaigns selected across watched brands. Selection takes turns across
 	// brands in watchlist order until the response is full, prioritizing spam placement,
 	// biggest sends, then read-rate standouts within each brand. Within one signal, rows
@@ -21869,6 +22783,9 @@ type EmailCompetitiveNotableFeed struct {
 	// Empty when nothing qualified; check `panel_status` to distinguish that from an
 	// unavailable panel.
 	Data *[]EmailCompetitiveNotableCampaign `json:"data,omitempty"`
+
+	// FetchedAt When Bird read this answer from the panel. On a returned answer this is the original read, up to 24 hours ago.
+	FetchedAt *time.Time `json:"fetched_at,omitempty"`
 
 	// PanelStatus Whether panel figures are available for a row, and when they are not, why.
 	//
@@ -21883,6 +22800,9 @@ type EmailCompetitiveNotableFeed struct {
 	// requested; send-time and notable reports can carry the panel's own window.
 	// These bounds describe coverage, not a guarantee of measurement freshness.
 	Period EmailCompetitivePeriod `json:"period"`
+
+	// Replayed Whether this is the answer the workspace got for the same request in the last 24 hours, returned again for free. Pass `refresh=true` to read the panel again.
+	Replayed *bool `json:"replayed,omitempty"`
 
 	// Truncated Whether Bird omitted eligible panel findings to keep this response to 100 rows. False does not promise that the panel observed every qualifying campaign in the period.
 	Truncated *bool `json:"truncated,omitempty"`
@@ -21923,6 +22843,43 @@ type EmailCompetitivePeriod struct {
 	To *time.Time `json:"to,omitempty"`
 }
 
+// EmailCompetitivePricingEstimate Advisory cost of one fresh Competitive Insights read, using this month's included requests and current prices. It reserves nothing and does not authorize the read: the read takes included requests as it runs, so concurrent reads can change the outcome. Repeating a read within 24 hours returns the saved answer for free, which this estimate does not consider.
+type EmailCompetitivePricingEstimate struct {
+	// AsOf When the estimate was calculated. Included requests, prices and tax can change before the read.
+	AsOf *time.Time `json:"as_of,omitempty"`
+
+	// Brands Watched brands the read covers.
+	Brands *int `json:"brands,omitempty"`
+
+	// ChargedBrands Covered brands with no included requests left this month, which the read would be charged for.
+	ChargedBrands *int `json:"charged_brands,omitempty"`
+
+	// Operation A paid Competitive Insights read: `watchlist`, `volume_series`, `notable_campaigns`, `brand_profile` (a single brand's figures), `brand_campaigns` (one page of a brand's campaigns), `brand_campaign` (opening one campaign) or `brand_send_time`.
+	Operation EmailCompetitiveReadOperation `json:"operation"`
+
+	// Price Estimated charge in the organization's wallet currency, priced as the read's own charge would be, with tax calculated separately.
+	Price *EmailCompetitivePricingEstimatePrice `json:"price,omitempty"`
+
+	// Status `covered` means the read would be free: every brand it covers has included requests left this month, or is not charged. `priced` includes the estimated charge. `no_price` means the read has no published price for your account; contact sales.
+	Status EmailCompetitivePricingEstimateStatus `json:"status"`
+}
+
+// EmailCompetitivePricingEstimatePrice Estimated charge in the organization's wallet currency, priced as the read's own charge would be, with tax calculated separately.
+type EmailCompetitivePricingEstimatePrice struct {
+	// BillableUnits Units the read would be charged for, such as six Measures for each brand profile beyond its included requests.
+	BillableUnits *int64 `json:"billable_units,omitempty"`
+	GrossAmount   Money  `json:"gross_amount"`
+	NetAmount     Money  `json:"net_amount"`
+	TaxAmount     Money  `json:"tax_amount"`
+
+	// TaxRate Applicable tax fraction expressed as a decimal string, such as 0.21 for 21 percent.
+	TaxRate   *string `json:"tax_rate,omitempty"`
+	UnitPrice Money   `json:"unit_price"`
+}
+
+// EmailCompetitivePricingEstimateStatus `covered` means the read would be free: every brand it covers has included requests left this month, or is not charged. `priced` includes the estimated charge. `no_price` means the read has no published price for your account; contact sales.
+type EmailCompetitivePricingEstimateStatus string
+
 // EmailCompetitiveProviderPlacement How one mailbox provider treated a brand's mail, beside your own.
 type EmailCompetitiveProviderPlacement struct {
 	// InboxRate Share of the brand's mail this provider put in the inbox. Recomputed from what the panel observed across every domain the brand sends from, so a small subdomain cannot move it as much as the brand's main one.
@@ -21946,6 +22903,31 @@ type EmailCompetitiveProviderPlacement struct {
 	// WorkspaceInboxRate Your own inbox rate at this provider, null when you have not sent or the panel has no breakdown for your sending domain. It is the panel's view of your sending rather than from our own measurement of it, because a measured rate and a rate the panel estimated are not comparable, and this figure exists to be compared with the brand's.
 	WorkspaceInboxRate *float32 `json:"workspace_inbox_rate,omitempty"`
 }
+
+// EmailCompetitiveReadOperation A paid Competitive Insights read: `watchlist`, `volume_series`, `notable_campaigns`, `brand_profile` (a single brand's figures), `brand_campaigns` (one page of a brand's campaigns), `brand_campaign` (opening one campaign) or `brand_send_time`.
+type EmailCompetitiveReadOperation string
+
+// EmailCompetitiveRental The watched brand's monthly rental, paid from the organization's wallet unless
+// it is one of the brands your plan includes. A paid month starts on the day the
+// brand was bought, or bought again after a pause.
+type EmailCompetitiveRental struct {
+	// EndsAt When a held brand's paid month ends and it leaves the watchlist. Null for a brand that is not held, and for a held brand whose date could not be read this time.
+	EndsAt *time.Time `json:"ends_at,omitempty"`
+
+	// State Where a watched brand's monthly rental stands. `active` renews each month.
+	// `held` was removed, or now sends from one of the workspace's own domains, and
+	// stays until the month already paid for ends, with its figures unless it is
+	// own. `paused` could not pay a renewal, from the wallet or a saved card, has no
+	// figures, and is bought again automatically once the wallet can pay.
+	State EmailCompetitiveRentalState `json:"state"`
+}
+
+// EmailCompetitiveRentalState Where a watched brand's monthly rental stands. `active` renews each month.
+// `held` was removed, or now sends from one of the workspace's own domains, and
+// stays until the month already paid for ends, with its figures unless it is
+// own. `paused` could not pay a renewal, from the wallet or a saved card, has no
+// figures, and is bought again automatically once the wallet can pay.
+type EmailCompetitiveRentalState string
 
 // EmailCompetitiveSendTimeCell One weekday and hour of a brand's sending week.
 type EmailCompetitiveSendTimeCell struct {
@@ -21978,6 +22960,12 @@ type EmailCompetitiveSendTimeGrid struct {
 	// Cells Every weekday and hour of the week, Monday first and hour ascending: 168 in all, whether or not the brand sent in them, so the grid needs no filling in. Empty when there was nothing to read, which `panel_status` explains.
 	Cells *[]EmailCompetitiveSendTimeCell `json:"cells,omitempty"`
 
+	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or viewed in the dashboard. An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
+	Cost *EmailCompetitiveCost `json:"cost"`
+
+	// FetchedAt When Bird read this answer from the panel. On a returned answer this is the original read, up to 24 hours ago.
+	FetchedAt *time.Time `json:"fetched_at,omitempty"`
+
 	// PanelStatus Whether panel figures are available for a row, and when they are not, why.
 	//
 	// `ok` means the panel reported figures for the requested period. `not_in_panel`
@@ -21994,6 +22982,9 @@ type EmailCompetitiveSendTimeGrid struct {
 	// requested; send-time and notable reports can carry the panel's own window.
 	// These bounds describe coverage, not a guarantee of measurement freshness.
 	Period EmailCompetitivePeriod `json:"period"`
+
+	// Replayed Whether this is the answer the workspace got for the same request in the last 24 hours, returned again for free. Pass `refresh=true` to read the panel again.
+	Replayed *bool `json:"replayed,omitempty"`
 
 	// Timezone IANA timezone identifier, such as `America/New_York`, `Europe/Amsterdam`, or `UTC`.
 	Timezone Timezone `json:"timezone"`
@@ -22034,13 +23025,22 @@ type EmailCompetitiveVolumePoint struct {
 
 // EmailCompetitiveVolumeSeries Volume over time for the requested watched brands, plus your own sending, on one shared daily axis.
 type EmailCompetitiveVolumeSeries struct {
+	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or viewed in the dashboard. An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
+	Cost *EmailCompetitiveCost `json:"cost"`
+
 	// Data Your own line first, then the requested brands in the order they were asked for. Your line is present once your workspace has sent email. Every line carries the same days in the same order, so they can be plotted against one axis without aligning them first.
 	Data *[]EmailCompetitiveBrandSeries `json:"data,omitempty"`
+
+	// FetchedAt When Bird read this answer from the panel. On a returned answer this is the original read, up to 24 hours ago.
+	FetchedAt *time.Time `json:"fetched_at,omitempty"`
 
 	// Period The period the response describes. Most reports resolve a rolling window when
 	// requested; send-time and notable reports can carry the panel's own window.
 	// These bounds describe coverage, not a guarantee of measurement freshness.
 	Period EmailCompetitivePeriod `json:"period"`
+
+	// Replayed Whether this is the answer the workspace got for the same request in the last 24 hours, returned again for free. Pass `refresh=true` to read the panel again.
+	Replayed *bool `json:"replayed,omitempty"`
 }
 
 // EmailCompetitiveWatchlist The workspace's competitor watchlist with its figures for the requested period.
@@ -22048,13 +23048,28 @@ type EmailCompetitiveVolumeSeries struct {
 // The list is capped by the organization's competitor limit and is returned whole,
 // so it is not paginated. Your own row is included and is always first.
 type EmailCompetitiveWatchlist struct {
+	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or viewed in the dashboard. An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
+	Cost *EmailCompetitiveCost `json:"cost"`
+
 	// Data Your own row first, then each watched brand in the order it was added. Your row is present once your workspace has sent email, since before that there is no sending of yours to compare against. Empty for a workspace that has neither sent nor added a brand.
 	Data *[]EmailCompetitiveWatchlistRow `json:"data,omitempty"`
+
+	// FetchedAt When Bird read this answer from the panel. On a returned answer this is the original read, up to 24 hours ago.
+	FetchedAt *time.Time `json:"fetched_at,omitempty"`
+
+	// OwnBrands Watched brands that now send from one of the workspace's own domains. Competitive Insights returns no figures for them and charges nothing for them, and the brand, campaign, send-time and volume reads refuse them. A brand like this stops renewing, and leaves the watchlist when its paid month ends; until then it still counts toward the organization's limit. Own sending is outside Competitive Insights; Inbox Insights covers the workspace's verified sending domains.
+	OwnBrands *[]EmailCompetitiveWatchlistBrand `json:"own_brands,omitempty"`
+
+	// PausedBrands Watched brands whose rental could not pay its last renewal. They have no figures until the wallet can pay and they are bought again, which happens automatically, and they still count toward the organization's limit. The brand, campaign, and send-time reads return `404` for a paused brand's `id` until it is bought again. Adding the brand again buys it at once, and removing it takes it off the watchlist.
+	PausedBrands *[]EmailCompetitiveWatchlistBrand `json:"paused_brands,omitempty"`
 
 	// Period The period the response describes. Most reports resolve a rolling window when
 	// requested; send-time and notable reports can carry the panel's own window.
 	// These bounds describe coverage, not a guarantee of measurement freshness.
 	Period EmailCompetitivePeriod `json:"period"`
+
+	// Replayed Whether this is the answer the workspace got for the same request in the last 24 hours, returned again for free. Pass `refresh=true` to read the panel again.
+	Replayed *bool `json:"replayed,omitempty"`
 
 	// Summary Where your sending sits against the brands you watch, over the same period as the
 	// rows.
@@ -22077,6 +23092,11 @@ type EmailCompetitiveWatchlistBrand struct {
 
 	// Name The brand's name when it was added. It is kept as it was so the row still reads correctly if the brand is later renamed or stops being tracked.
 	Name *string `json:"name,omitempty"`
+
+	// Rental The watched brand's monthly rental, paid from the organization's wallet unless
+	// it is one of the brands your plan includes. A paid month starts on the day the
+	// brand was bought, or bought again after a pause.
+	Rental EmailCompetitiveRental `json:"rental"`
 
 	// SendingDomains The domains this brand's figures describe. Always one domain today, chosen as the one the panel sees the most of its mail from.
 	SendingDomains *[]string  `json:"sending_domains,omitempty"`
@@ -22105,6 +23125,9 @@ type EmailCompetitiveWatchlistBrandCreate struct {
 type EmailCompetitiveWatchlistRow struct {
 	// AudienceOverlapRate Share of the panel-observed audience of your workspace's highest-volume sending domain that also receives this brand's mail. Null on your own row or when the panel returns no overlap for a competitor. An absent panel result does not establish that the audiences are disjoint.
 	AudienceOverlapRate *float32 `json:"audience_overlap_rate,omitempty"`
+
+	// BrandId The brand's panel ID, as brand search returns it. Adding it again keeps a removed brand before its paid month ends. Absent on your own row.
+	BrandId *EmailCompetitiveBrandID `json:"brand_id,omitempty"`
 
 	// CadencePerWeek Average campaigns sent per week over the period.
 	CadencePerWeek *float32 `json:"cadence_per_week,omitempty"`
@@ -22153,6 +23176,9 @@ type EmailCompetitiveWatchlistRow struct {
 
 	// ReadRate Share of delivered mail that was read.
 	ReadRate *float32 `json:"read_rate,omitempty"`
+
+	// Rental The brand's monthly rental: whether it renews or is held until its paid month ends after being removed. Null on your own row, which is not rented.
+	Rental *EmailCompetitiveRental `json:"rental,omitempty"`
 
 	// SendingDomains The domains the brand's figures describe. Always one domain today: a brand is tracked by the single one the panel sees the most of its mail from, so a brand that splits its mail across several domains reports less than its full volume. On your own row this domain scopes panel measurements, while measured sends and cadence cover the workspace.
 	SendingDomains *[]string `json:"sending_domains,omitempty"`
@@ -22250,6 +23276,15 @@ type EmailCompetitiveWatchlistSummary struct {
 
 	// CompetitorSendsChangePercent Change in that volume against the period immediately before.
 	CompetitorSendsChangePercent *float32 `json:"competitor_sends_change_percent,omitempty"`
+
+	// InboxPlacementGapPoints Your inbox placement minus the peer median, in percentage points and not rounded. A placement of 0.921 against a median of 0.892 is 2.9. `null` when either figure is.
+	InboxPlacementGapPoints *float32 `json:"inbox_placement_gap_points,omitempty"`
+
+	// InboxPlacementRank Where your inbox placement ranks among the brands in that median and your own sending, 1 being the highest. Brands whose placements round to the same tenth of a percent, halves rounding up, share a rank. `null` when you have no placement figure or no watched brand has one.
+	InboxPlacementRank *int `json:"inbox_placement_rank,omitempty"`
+
+	// InboxPlacementRankedBrands How many placements that rank is out of, your own included. `null` exactly when the rank is.
+	InboxPlacementRankedBrands *int `json:"inbox_placement_ranked_brands,omitempty"`
 
 	// PeerCadenceMedianPerWeek Median campaigns per week across the brands you watch, per sending domain. Your own row is excluded, since it is the figure being held against this one.
 	PeerCadenceMedianPerWeek *float32 `json:"peer_cadence_median_per_week,omitempty"`
@@ -23638,9 +24673,17 @@ type EmailInboxInsightsSeedListTypeOption struct {
 	Value EmailInboxInsightsSeedListType `json:"value"`
 }
 
+// EmailInboxInsightsSeedProviderCoverage Seed addresses available at one mailbox provider for the selected options.
+type EmailInboxInsightsSeedProviderCoverage struct {
+	MailboxProvider EmailInboxInsightsMailboxProvider `json:"mailbox_provider"`
+
+	// SeedCount Addresses at this provider matching all selected options.
+	SeedCount int `json:"seed_count"`
+}
+
 // EmailInboxInsightsSeedRegionOption One region seeds can be placed in.
 type EmailInboxInsightsSeedRegionOption struct {
-	// Value The value to send when registering a test against this region. Free text rather than an enumeration: the set belongs to the measurement and is wider than the continents it looks like, so send one of these back verbatim rather than composing your own.
+	// Value The value to send when registering a test against this region. Free text rather than an enumeration: the set belongs to the measurement and is wider than the continents it looks like, so send one of these back verbatim rather than composing your own. Some values are mailbox-provider groups rather than places: Gmail belongs to Primary Webmail, not to North America - US.
 	Value *string `json:"value,omitempty"`
 }
 
@@ -23695,6 +24738,21 @@ type EmailInboxInsightsSeedTestConfiguration struct {
 
 	// Resource Which resource this response is, echoed for self-description.
 	Resource *string `json:"resource,omitempty"`
+}
+
+// EmailInboxInsightsSeedTestCoverage Current address counts for the selected seed-test options, before registration.
+type EmailInboxInsightsSeedTestCoverage struct {
+	// Domain The sending domain the test would measure.
+	Domain string `json:"domain"`
+
+	// Providers Providers with matching addresses, ordered by provider name. An absent provider has no matching addresses.
+	Providers []EmailInboxInsightsSeedProviderCoverage `json:"providers"`
+
+	// Resource The resource represented by this response.
+	Resource string `json:"resource"`
+
+	// SeedCount Total seed addresses matching all selected options.
+	SeedCount int `json:"seed_count"`
 }
 
 // EmailInboxInsightsSeedTestCreate How to configure a seed test. The choices available for a domain come from the seed-test configuration.
@@ -25101,7 +26159,7 @@ type EmailSmtpConfigUpdateCategory string
 
 // EmailStatsBrandPeriod The window this Brand breakdown was actually computed against. Bounds are either inclusive calendar days (YYYY-MM-DD in the requested `timezone`, UTC when omitted) or RFC 3339 UTC instants marking the starts of the first and last included 15-minute quarters (aligned to local quarter-hour boundaries when `timezone` is set).
 type EmailStatsBrandPeriod struct {
-	// DataAsOf Always `null` for Brand breakdowns because they read retained reporting events directly rather than asynchronous rollups.
+	// DataAsOf The best-effort refresh time of the statistics in this response; when they come from several rollups, it is the oldest of their latest refreshes. Events recorded before roughly this time are usually reflected, while more recent events may not be yet. Statistics are served from rolling aggregations that usually refresh within a minute, so a response can trail the latest events by a minute or more. Use this field to label data freshness (for example "as of 14:03") rather than assuming the numbers are up to the second. Null when the freshness boundary is not being reported.
 	DataAsOf *time.Time `json:"data_as_of,omitempty"`
 
 	// From Inclusive start of the window the response covers. A calendar day (`YYYY-MM-DD`, in the requested `timezone`) for day windows, or an RFC 3339 UTC instant marking the start of the first included 15-minute quarter (aligned to a local quarter-hour boundary when `timezone` is set).
@@ -28740,6 +29798,96 @@ type EventAMBConversationStarted struct {
 	Type AMBConversationStartedEventType `json:"type"`
 }
 
+// EventAMBInvitationAccepted The customer accepted an invitation. When Bird linked a conversation at acceptance, `data.conversation_id` names it; presence does not prove the conversation is still open, because a newer close can leave it closed and sending may still return `422`.
+type EventAMBInvitationAccepted struct {
+	// Data Customer response outcome frozen when Bird recorded the invitation response. The envelope `timestamp` is when Bird received the response. Fetch the invitation with `GET /v1/amb/invitations/{invitation_id}` for template details, billing, or later conversation linkage. Because reads can lag behind event publication, an immediate `GET` can briefly return `404` or an older state; the webhook event is authoritative for this transition, so retry briefly.
+	Data EventAMBInvitationResponseData `json:"data"`
+
+	// Timestamp When Bird received the customer's acceptance, independent of webhook delivery time.
+	Timestamp time.Time `json:"timestamp"`
+
+	// Type Always `amb.invitation.accepted` for this event.
+	Type AMBInvitationAcceptedEventType `json:"type"`
+}
+
+// EventAMBInvitationDeclined The customer declined an invitation. Declining does not open, close, or suppress a conversation.
+type EventAMBInvitationDeclined struct {
+	// Data Customer response outcome frozen when Bird recorded the invitation response. The envelope `timestamp` is when Bird received the response. Fetch the invitation with `GET /v1/amb/invitations/{invitation_id}` for template details, billing, or later conversation linkage. Because reads can lag behind event publication, an immediate `GET` can briefly return `404` or an older state; the webhook event is authoritative for this transition, so retry briefly.
+	Data EventAMBInvitationResponseData `json:"data"`
+
+	// Timestamp When Bird received the customer's decline, independent of webhook delivery time.
+	Timestamp time.Time `json:"timestamp"`
+
+	// Type Always `amb.invitation.declined` for this event.
+	Type AMBInvitationDeclinedEventType `json:"type"`
+}
+
+// EventAMBInvitationRejected Bird refused an invitation before submitting it to Apple because billing could not accept the charge, such as a missing price or insufficient balance. The invitation was not charged.
+type EventAMBInvitationRejected struct {
+	// Data Invitation send outcome frozen when Bird recorded the send transition. The envelope `timestamp` is when the transition happened. Fetch the invitation with `GET /v1/amb/invitations/{invitation_id}` for template details, billing, or response state. Because reads can lag behind event publication, an immediate `GET` can briefly return `404` or an older state; the webhook event is authoritative for this transition, so retry briefly.
+	Data EventAMBInvitationSendData `json:"data"`
+
+	// Timestamp When Bird refused the invitation, independent of webhook delivery time.
+	Timestamp time.Time `json:"timestamp"`
+
+	// Type Always `amb.invitation.rejected` for this event.
+	Type AMBInvitationRejectedEventType `json:"type"`
+}
+
+// EventAMBInvitationResponseData Customer response outcome frozen when Bird recorded the invitation response. The envelope `timestamp` is when Bird received the response. Fetch the invitation with `GET /v1/amb/invitations/{invitation_id}` for template details, billing, or later conversation linkage. Because reads can lag behind event publication, an immediate `GET` can briefly return `404` or an older state; the webhook event is authoritative for this transition, so retry briefly.
+type EventAMBInvitationResponseData struct {
+	BusinessAccountId AMBBusinessID      `json:"business_account_id"`
+	ConversationId    *AMBConversationID `json:"conversation_id,omitempty"`
+	InvitationId      AMBInvitationID    `json:"invitation_id"`
+
+	// Response The customer's response to the invitation, separate from its send status.
+	Response AMBInvitationResponseStatus `json:"response"`
+
+	// To Customer phone number in canonical E.164 format.
+	To          string      `json:"to"`
+	WorkspaceId WorkspaceID `json:"workspace_id"`
+}
+
+// EventAMBInvitationSendData Invitation send outcome frozen when Bird recorded the send transition. The envelope `timestamp` is when the transition happened. Fetch the invitation with `GET /v1/amb/invitations/{invitation_id}` for template details, billing, or response state. Because reads can lag behind event publication, an immediate `GET` can briefly return `404` or an older state; the webhook event is authoritative for this transition, so retry briefly.
+type EventAMBInvitationSendData struct {
+	BusinessAccountId AMBBusinessID `json:"business_account_id"`
+
+	// Error Failure detail for an invitation Bird rejected or could not send.
+	Error        *AMBInvitationEventError `json:"error,omitempty"`
+	InvitationId AMBInvitationID          `json:"invitation_id"`
+
+	// Status Terminal send status reported by an invitation send-outcome webhook event.
+	Status AMBInvitationSendEventStatus `json:"status"`
+
+	// To Customer phone number in canonical E.164 format.
+	To          string      `json:"to"`
+	WorkspaceId WorkspaceID `json:"workspace_id"`
+}
+
+// EventAMBInvitationSendFailed Sending stopped for an invitation after queueing because the workspace was suspended, eligibility or the sending business changed, Apple refused the invitation, or retry attempts were exhausted. The payload carries the failure detail in `data.error`.
+type EventAMBInvitationSendFailed struct {
+	// Data Invitation send outcome frozen when Bird recorded the send transition. The envelope `timestamp` is when the transition happened. Fetch the invitation with `GET /v1/amb/invitations/{invitation_id}` for template details, billing, or response state. Because reads can lag behind event publication, an immediate `GET` can briefly return `404` or an older state; the webhook event is authoritative for this transition, so retry briefly.
+	Data EventAMBInvitationSendData `json:"data"`
+
+	// Timestamp When Bird stopped attempting to send the invitation, independent of webhook delivery time.
+	Timestamp time.Time `json:"timestamp"`
+
+	// Type Always `amb.invitation.send_failed` for this event.
+	Type AMBInvitationSendFailedEventType `json:"type"`
+}
+
+// EventAMBInvitationSent Apple's gateway accepted an outbound invitation from Bird. This does not establish delivery to a device or a customer response.
+type EventAMBInvitationSent struct {
+	// Data Invitation send outcome frozen when Bird recorded the send transition. The envelope `timestamp` is when the transition happened. Fetch the invitation with `GET /v1/amb/invitations/{invitation_id}` for template details, billing, or response state. Because reads can lag behind event publication, an immediate `GET` can briefly return `404` or an older state; the webhook event is authoritative for this transition, so retry briefly.
+	Data EventAMBInvitationSendData `json:"data"`
+
+	// Timestamp When Apple's gateway accepted the invitation, independent of webhook delivery time.
+	Timestamp time.Time `json:"timestamp"`
+
+	// Type Always `amb.invitation.sent` for this event.
+	Type AMBInvitationSentEventType `json:"type"`
+}
+
 // EventAMBMessageData The workspace and message snapshot at the time of the lifecycle event.
 type EventAMBMessageData struct {
 	Message     AMBMessage  `json:"message"`
@@ -31561,6 +32709,27 @@ type InboundRouteUpdateAction string
 
 // InboundRouteUpdateMatchType How the route matches recipients.
 type InboundRouteUpdateMatchType string
+
+// InvoiceID defines model for InvoiceID.
+type InvoiceID = string
+
+// ItemizedExportFormat Output file format. Defaults to `csv` (gzipped CSV `.csv.gz`). Use `parquet` for Zstd-compressed Apache Parquet (`.parquet`).
+type ItemizedExportFormat string
+
+// ItemizedExportID defines model for ItemizedExportID.
+type ItemizedExportID = string
+
+// ItemizedExportReconciliationStatus Financial reconciliation status comparing exported Billing events against ledger lines.
+type ItemizedExportReconciliationStatus string
+
+// ItemizedExportStatus Execution lifecycle state of the itemized export job.
+type ItemizedExportStatus string
+
+// ItemizedExportType Itemized export type. Determines the item column set in the exported file.
+type ItemizedExportType string
+
+// ItemizedExportVoiceCoverageStatus Recency indicator for Voice CDR activity at `as_of`. `provisional` means a date-range selection overlaps the 1-hour settlement window before `as_of` (`from < as_of` and `to > as_of - 1h`). `complete` means the selection lies outside that window, including invoice exports and older or future-only date ranges. Financial reconciliation is reported separately in `reconciliation`. Create a new export to pick up any call records that arrive after `as_of`.
+type ItemizedExportVoiceCoverageStatus string
 
 // Label defines model for Label.
 type Label struct {
@@ -42823,6 +43992,9 @@ type EmailBroadcastStatusFilter = []EmailBroadcastStatus
 // EmailCompetitiveRange defines model for EmailCompetitiveRange.
 type EmailCompetitiveRange int
 
+// EmailCompetitiveRefresh defines model for EmailCompetitiveRefresh.
+type EmailCompetitiveRefresh = bool
+
 // EmailCompetitiveTimezone IANA timezone identifier, such as `America/New_York`, `Europe/Amsterdam`, or `UTC`.
 type EmailCompetitiveTimezone = Timezone
 
@@ -43434,6 +44606,82 @@ type CreateAMBConversationTypingParams struct {
 	// Recommended key format is `<event-type>/<entity-id>` (for example `welcome-user/usr_abc123`).
 	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// ListAMBInvitationsParams defines parameters for ListAMBInvitations.
+type ListAMBInvitationsParams struct {
+	// BusinessAccountId Return only invitations sent by this business.
+	BusinessAccountId *AMBBusinessID `form:"business_account_id,omitempty" json:"business_account_id,omitempty"`
+
+	// ConversationId Return only invitations linked to this conversation.
+	ConversationId *AMBConversationID `form:"conversation_id,omitempty" json:"conversation_id,omitempty"`
+
+	// Search Case-insensitive partial match on the recipient phone number or the notification reference.
+	Search *string `form:"search,omitempty" json:"search,omitempty"`
+
+	// Status Return only invitations with this send status (`accepted` means queued by Bird, not customer acceptance; customer answers are in `response_status`).
+	Status *AMBInvitationStatus `form:"status,omitempty" json:"status,omitempty"`
+
+	// CreatedAfter Limits the response to resources created at or after this timestamp. Combine it with `created_before` to select a time window. Use an RFC 3339 timestamp with a timezone offset.
+	CreatedAfter *CreatedAfter `form:"created_after,omitempty" json:"created_after,omitempty"`
+
+	// CreatedBefore Limits the response to resources created before this timestamp. Combine it with `created_after` to select a time window. Use an RFC 3339 timestamp with a timezone offset.
+	CreatedBefore *CreatedBefore `form:"created_before,omitempty" json:"created_before,omitempty"`
+
+	// Limit Maximum number of items to return per page.
+	Limit *PaginationLimit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// StartingAfter Cursor from the `next_cursor` field of a previous list response. Returns items immediately after the cursor position in the current sort order.
+	StartingAfter *StartingAfter `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+
+	// EndingBefore Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
+	EndingBefore *EndingBefore `form:"ending_before,omitempty" json:"ending_before,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// CreateAMBInvitationParams defines parameters for CreateAMBInvitation.
+type CreateAMBInvitationParams struct {
+	// IdempotencyKey Client-supplied key. On operations supporting request deduplication, a retained
+	// response is replayed for duplicate requests with the same key within the
+	// idempotency window (3 hours by default). This protection requires a workspace,
+	// organization, or staff-account scope. User-only and unscoped unauthenticated operations,
+	// streams, and operations with a separate replay contract do not use this
+	// response replay.
+	//
+	// On a supported operation, if idempotency protection is unavailable before execution, the API returns
+	// `503 IdempotencyUnavailable` (E01033) without executing this attempt. Retry with
+	// backoff using the same key and request. An operation that takes effect before
+	// its response is retained can still execute again on retry.
+	//
+	// Two distinct 409 errors signal misuse:
+	//
+	// - `request_in_progress` (E01004): The same key is currently being
+	//   processed by a concurrent request. Wait briefly and retry. The lock expires within 30 seconds.
+	// - `idempotency_key_reuse` (E01005): The same key has already completed
+	//   against a different request body or method. Generate a new key.
+	//
+	// Recommended key format is `<event-type>/<entity-id>` (for example `welcome-user/usr_abc123`).
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// GetAMBInvitationParams defines parameters for GetAMBInvitation.
+type GetAMBInvitationParams struct {
 	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
 	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
 
@@ -46975,8 +48223,75 @@ type SearchEmailCompetitiveBrandsParams struct {
 	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
 }
 
+// GetEmailCompetitiveDeclarationParams defines parameters for GetEmailCompetitiveDeclaration.
+type GetEmailCompetitiveDeclarationParams struct {
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// UpdateEmailCompetitiveDeclarationParams defines parameters for UpdateEmailCompetitiveDeclaration.
+type UpdateEmailCompetitiveDeclarationParams struct {
+	// IdempotencyKey Client-supplied key. On operations supporting request deduplication, a retained
+	// response is replayed for duplicate requests with the same key within the
+	// idempotency window (3 hours by default). This protection requires a workspace,
+	// organization, or staff-account scope. User-only and unscoped unauthenticated operations,
+	// streams, and operations with a separate replay contract do not use this
+	// response replay.
+	//
+	// On a supported operation, if idempotency protection is unavailable before execution, the API returns
+	// `503 IdempotencyUnavailable` (E01033) without executing this attempt. Retry with
+	// backoff using the same key and request. An operation that takes effect before
+	// its response is retained can still execute again on retry.
+	//
+	// Two distinct 409 errors signal misuse:
+	//
+	// - `request_in_progress` (E01004): The same key is currently being
+	//   processed by a concurrent request. Wait briefly and retry. The lock expires within 30 seconds.
+	// - `idempotency_key_reuse` (E01005): The same key has already completed
+	//   against a different request body or method. Generate a new key.
+	//
+	// Recommended key format is `<event-type>/<entity-id>` (for example `welcome-user/usr_abc123`).
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// GetEmailCompetitiveDeclarationSuggestionsParams defines parameters for GetEmailCompetitiveDeclarationSuggestions.
+type GetEmailCompetitiveDeclarationSuggestionsParams struct {
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// GetEmailCompetitivePricingEstimateParams defines parameters for GetEmailCompetitivePricingEstimate.
+type GetEmailCompetitivePricingEstimateParams struct {
+	// Operation The read to estimate.
+	Operation EmailCompetitiveReadOperation `form:"operation" json:"operation"`
+
+	// WatchlistBrandIds The watched brands the read covers: the brands to plot for `volume_series`, or the one brand for `brand_profile`, `brand_campaigns`, `brand_campaign` and `brand_send_time`. Omit for `watchlist` and `notable_campaigns`, which cover every watched brand. An id your workspace does not watch is rejected.
+	WatchlistBrandIds *[]CompetitiveWatchlistBrandID `form:"watchlist_brand_ids,omitempty" json:"watchlist_brand_ids,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
 // GetEmailCompetitiveVolumeSeriesParams defines parameters for GetEmailCompetitiveVolumeSeries.
 type GetEmailCompetitiveVolumeSeriesParams struct {
+	// Refresh Whether to read the panel again rather than return the answer this workspace got for the same request in the last 24 hours. A returned answer is free. A fresh one uses one of each covered brand's monthly included requests, and is charged for brands that have none left. Repeating `refresh=true` after a lost response can buy another answer. To recover a saved answer, repeat the same request without `refresh=true`; simultaneous requests can still both buy. Dashboard views always read fresh and are never charged.
+	Refresh *EmailCompetitiveRefresh `form:"refresh,omitempty" json:"refresh,omitempty"`
+
 	// Range How many days back the response covers, counting from now. One of three fixed trend windows rather than an open date range, matching how a competitive-intelligence chart is read. Defaults to 30.
 	Range *GetEmailCompetitiveVolumeSeriesParamsRange `form:"range,omitempty" json:"range,omitempty"`
 
@@ -46995,6 +48310,9 @@ type GetEmailCompetitiveVolumeSeriesParamsRange int
 
 // GetEmailCompetitiveWatchlistParams defines parameters for GetEmailCompetitiveWatchlist.
 type GetEmailCompetitiveWatchlistParams struct {
+	// Refresh Whether to read the panel again rather than return the answer this workspace got for the same request in the last 24 hours. A returned answer is free. A fresh one uses one of each covered brand's monthly included requests, and is charged for brands that have none left. Repeating `refresh=true` after a lost response can buy another answer. To recover a saved answer, repeat the same request without `refresh=true`; simultaneous requests can still both buy. Dashboard views always read fresh and are never charged.
+	Refresh *EmailCompetitiveRefresh `form:"refresh,omitempty" json:"refresh,omitempty"`
+
 	// Range How many days back the response covers, counting from now. One of three fixed trend windows rather than an open date range, matching how a competitive-intelligence chart is read. Defaults to 30.
 	Range *GetEmailCompetitiveWatchlistParamsRange `form:"range,omitempty" json:"range,omitempty"`
 
@@ -47072,6 +48390,9 @@ type DeleteEmailCompetitiveWatchlistBrandParams struct {
 
 // GetEmailCompetitiveBrandParams defines parameters for GetEmailCompetitiveBrand.
 type GetEmailCompetitiveBrandParams struct {
+	// Refresh Whether to read the panel again rather than return the answer this workspace got for the same request in the last 24 hours. A returned answer is free. A fresh one uses one of each covered brand's monthly included requests, and is charged for brands that have none left. Repeating `refresh=true` after a lost response can buy another answer. To recover a saved answer, repeat the same request without `refresh=true`; simultaneous requests can still both buy. Dashboard views always read fresh and are never charged.
+	Refresh *EmailCompetitiveRefresh `form:"refresh,omitempty" json:"refresh,omitempty"`
+
 	// Range How many days back the response covers, counting from now. One of three fixed trend windows rather than an open date range, matching how a competitive-intelligence chart is read. Defaults to 30.
 	Range *GetEmailCompetitiveBrandParamsRange `form:"range,omitempty" json:"range,omitempty"`
 
@@ -47087,6 +48408,9 @@ type GetEmailCompetitiveBrandParamsRange int
 
 // GetEmailCompetitiveBrandCampaignsParams defines parameters for GetEmailCompetitiveBrandCampaigns.
 type GetEmailCompetitiveBrandCampaignsParams struct {
+	// Refresh Whether to read the panel again rather than return the answer this workspace got for the same request in the last 24 hours. A returned answer is free. A fresh one uses one of each covered brand's monthly included requests, and is charged for brands that have none left. Repeating `refresh=true` after a lost response can buy another answer. To recover a saved answer, repeat the same request without `refresh=true`; simultaneous requests can still both buy. Dashboard views always read fresh and are never charged.
+	Refresh *EmailCompetitiveRefresh `form:"refresh,omitempty" json:"refresh,omitempty"`
+
 	// Range How many days back the response covers, counting from now. One of three fixed trend windows rather than an open date range, matching how a competitive-intelligence chart is read. Defaults to 30.
 	Range *GetEmailCompetitiveBrandCampaignsParamsRange `form:"range,omitempty" json:"range,omitempty"`
 
@@ -47117,6 +48441,9 @@ type GetEmailCompetitiveBrandCampaignsParamsRange int
 
 // GetEmailCompetitiveBrandCampaignParams defines parameters for GetEmailCompetitiveBrandCampaign.
 type GetEmailCompetitiveBrandCampaignParams struct {
+	// Refresh Whether to read the panel again rather than return the answer this workspace got for the same request in the last 24 hours. A returned answer is free. A fresh one uses one of each covered brand's monthly included requests, and is charged for brands that have none left. Repeating `refresh=true` after a lost response can buy another answer. To recover a saved answer, repeat the same request without `refresh=true`; simultaneous requests can still both buy. Dashboard views always read fresh and are never charged.
+	Refresh *EmailCompetitiveRefresh `form:"refresh,omitempty" json:"refresh,omitempty"`
+
 	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
 	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
 
@@ -47126,6 +48453,9 @@ type GetEmailCompetitiveBrandCampaignParams struct {
 
 // GetEmailCompetitiveBrandSendTimeParams defines parameters for GetEmailCompetitiveBrandSendTime.
 type GetEmailCompetitiveBrandSendTimeParams struct {
+	// Refresh Whether to read the panel again rather than return the answer this workspace got for the same request in the last 24 hours. A returned answer is free. A fresh one uses one of each covered brand's monthly included requests, and is charged for brands that have none left. Repeating `refresh=true` after a lost response can buy another answer. To recover a saved answer, repeat the same request without `refresh=true`; simultaneous requests can still both buy. Dashboard views always read fresh and are never charged.
+	Refresh *EmailCompetitiveRefresh `form:"refresh,omitempty" json:"refresh,omitempty"`
+
 	// Timezone IANA timezone identifier to report send times in; defaults to UTC. The grid is folded into this zone before it is summed, so a send lands on the weekday and hour it happened at locally rather than the one it happened at in UTC. A zone this API does not know returns 422 rather than falling back to UTC, so an axis is never labelled with a zone the figures were not folded into.
 	Timezone *EmailCompetitiveTimezone `form:"timezone,omitempty" json:"timezone,omitempty"`
 
@@ -47138,6 +48468,9 @@ type GetEmailCompetitiveBrandSendTimeParams struct {
 
 // GetEmailCompetitiveNotableCampaignsParams defines parameters for GetEmailCompetitiveNotableCampaigns.
 type GetEmailCompetitiveNotableCampaignsParams struct {
+	// Refresh Whether to read the panel again rather than return the answer this workspace got for the same request in the last 24 hours. A returned answer is free. A fresh one uses one of each covered brand's monthly included requests, and is charged for brands that have none left. Repeating `refresh=true` after a lost response can buy another answer. To recover a saved answer, repeat the same request without `refresh=true`; simultaneous requests can still both buy. Dashboard views always read fresh and are never charged.
+	Refresh *EmailCompetitiveRefresh `form:"refresh,omitempty" json:"refresh,omitempty"`
+
 	// Range How many days back the response covers, counting from now. One of three fixed trend windows rather than an open date range, matching how a competitive-intelligence chart is read. Defaults to 30.
 	Range *GetEmailCompetitiveNotableCampaignsParamsRange `form:"range,omitempty" json:"range,omitempty"`
 
@@ -47810,6 +49143,27 @@ type CreateEmailInboxInsightsSeedTestParams struct {
 type GetEmailInboxInsightsSeedTestConfigurationParams struct {
 	// SendingDomain The sending domain a test would be registered for: one of the workspace's verified sending domains, exactly as it appears there. A domain that is not verified in this workspace answers not-found.
 	SendingDomain string `form:"sending_domain" json:"sending_domain"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// GetEmailInboxInsightsSeedTestCoverageParams defines parameters for GetEmailInboxInsightsSeedTestCoverage.
+type GetEmailInboxInsightsSeedTestCoverageParams struct {
+	// SendingDomain The sending domain to report on: one of the workspace's verified sending domains, exactly as it appears there. A domain that is not verified in this workspace answers not-found.
+	SendingDomain string `form:"sending_domain" json:"sending_domain"`
+
+	// ListType An available seed pool from the seed-test configuration.
+	ListType EmailInboxInsightsSeedListType `form:"list_type" json:"list_type"`
+
+	// EngagementProfile An available engagement profile from the seed-test configuration.
+	EngagementProfile EmailInboxInsightsSeedEngagementProfile `form:"engagement_profile" json:"engagement_profile"`
+
+	// Regions Region names exactly as returned by the seed-test configuration, repeated once per region. Include Primary Webmail to cover Gmail and other large webmail providers.
+	Regions []string `form:"regions" json:"regions"`
 
 	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
 	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
@@ -56345,6 +57699,9 @@ type CreateAMBPaymentJSONRequestBody = AMBPaymentCreate
 // CreateAMBConversationTypingJSONRequestBody defines body for CreateAMBConversationTyping for application/json ContentType.
 type CreateAMBConversationTypingJSONRequestBody = AMBConversationTypingRequest
 
+// CreateAMBInvitationJSONRequestBody defines body for CreateAMBInvitation for application/json ContentType.
+type CreateAMBInvitationJSONRequestBody = AMBInvitationCreate
+
 // CreateAMBMessageJSONRequestBody defines body for CreateAMBMessage for application/json ContentType.
 type CreateAMBMessageJSONRequestBody = AMBMessageSendRequest
 
@@ -56452,6 +57809,9 @@ type SendEmailBroadcastTestJSONRequestBody = EmailBroadcastTestRequest
 
 // ValidateEmailBroadcastJSONRequestBody defines body for ValidateEmailBroadcast for application/json ContentType.
 type ValidateEmailBroadcastJSONRequestBody = EmailBroadcastValidationRequest
+
+// UpdateEmailCompetitiveDeclarationJSONRequestBody defines body for UpdateEmailCompetitiveDeclaration for application/json ContentType.
+type UpdateEmailCompetitiveDeclarationJSONRequestBody = EmailCompetitiveDeclarationUpdate
 
 // CreateEmailCompetitiveWatchlistBrandJSONRequestBody defines body for CreateEmailCompetitiveWatchlistBrand for application/json ContentType.
 type CreateEmailCompetitiveWatchlistBrandJSONRequestBody = EmailCompetitiveWatchlistBrandCreate
@@ -62241,6 +63601,146 @@ func (t *WebhookEvent) MergeEventAMBConversationStarted(v EventAMBConversationSt
 	return err
 }
 
+// AsEventAMBInvitationAccepted returns the union data inside the WebhookEvent as a EventAMBInvitationAccepted
+func (t WebhookEvent) AsEventAMBInvitationAccepted() (EventAMBInvitationAccepted, error) {
+	var body EventAMBInvitationAccepted
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEventAMBInvitationAccepted overwrites any union data inside the WebhookEvent as the provided EventAMBInvitationAccepted
+func (t *WebhookEvent) FromEventAMBInvitationAccepted(v EventAMBInvitationAccepted) error {
+	v.Type = "amb.invitation.accepted"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEventAMBInvitationAccepted performs a merge with any union data inside the WebhookEvent, using the provided EventAMBInvitationAccepted
+func (t *WebhookEvent) MergeEventAMBInvitationAccepted(v EventAMBInvitationAccepted) error {
+	v.Type = "amb.invitation.accepted"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEventAMBInvitationDeclined returns the union data inside the WebhookEvent as a EventAMBInvitationDeclined
+func (t WebhookEvent) AsEventAMBInvitationDeclined() (EventAMBInvitationDeclined, error) {
+	var body EventAMBInvitationDeclined
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEventAMBInvitationDeclined overwrites any union data inside the WebhookEvent as the provided EventAMBInvitationDeclined
+func (t *WebhookEvent) FromEventAMBInvitationDeclined(v EventAMBInvitationDeclined) error {
+	v.Type = "amb.invitation.declined"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEventAMBInvitationDeclined performs a merge with any union data inside the WebhookEvent, using the provided EventAMBInvitationDeclined
+func (t *WebhookEvent) MergeEventAMBInvitationDeclined(v EventAMBInvitationDeclined) error {
+	v.Type = "amb.invitation.declined"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEventAMBInvitationRejected returns the union data inside the WebhookEvent as a EventAMBInvitationRejected
+func (t WebhookEvent) AsEventAMBInvitationRejected() (EventAMBInvitationRejected, error) {
+	var body EventAMBInvitationRejected
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEventAMBInvitationRejected overwrites any union data inside the WebhookEvent as the provided EventAMBInvitationRejected
+func (t *WebhookEvent) FromEventAMBInvitationRejected(v EventAMBInvitationRejected) error {
+	v.Type = "amb.invitation.rejected"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEventAMBInvitationRejected performs a merge with any union data inside the WebhookEvent, using the provided EventAMBInvitationRejected
+func (t *WebhookEvent) MergeEventAMBInvitationRejected(v EventAMBInvitationRejected) error {
+	v.Type = "amb.invitation.rejected"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEventAMBInvitationSendFailed returns the union data inside the WebhookEvent as a EventAMBInvitationSendFailed
+func (t WebhookEvent) AsEventAMBInvitationSendFailed() (EventAMBInvitationSendFailed, error) {
+	var body EventAMBInvitationSendFailed
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEventAMBInvitationSendFailed overwrites any union data inside the WebhookEvent as the provided EventAMBInvitationSendFailed
+func (t *WebhookEvent) FromEventAMBInvitationSendFailed(v EventAMBInvitationSendFailed) error {
+	v.Type = "amb.invitation.send_failed"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEventAMBInvitationSendFailed performs a merge with any union data inside the WebhookEvent, using the provided EventAMBInvitationSendFailed
+func (t *WebhookEvent) MergeEventAMBInvitationSendFailed(v EventAMBInvitationSendFailed) error {
+	v.Type = "amb.invitation.send_failed"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEventAMBInvitationSent returns the union data inside the WebhookEvent as a EventAMBInvitationSent
+func (t WebhookEvent) AsEventAMBInvitationSent() (EventAMBInvitationSent, error) {
+	var body EventAMBInvitationSent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEventAMBInvitationSent overwrites any union data inside the WebhookEvent as the provided EventAMBInvitationSent
+func (t *WebhookEvent) FromEventAMBInvitationSent(v EventAMBInvitationSent) error {
+	v.Type = "amb.invitation.sent"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEventAMBInvitationSent performs a merge with any union data inside the WebhookEvent, using the provided EventAMBInvitationSent
+func (t *WebhookEvent) MergeEventAMBInvitationSent(v EventAMBInvitationSent) error {
+	v.Type = "amb.invitation.sent"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsEventAMBPaymentUpdated returns the union data inside the WebhookEvent as a EventAMBPaymentUpdated
 func (t WebhookEvent) AsEventAMBPaymentUpdated() (EventAMBPaymentUpdated, error) {
 	var body EventAMBPaymentUpdated
@@ -64029,6 +65529,16 @@ func (t WebhookEvent) ValueByDiscriminator() (interface{}, error) {
 		return t.AsEventAMBConversationReopened()
 	case "amb.conversation_started":
 		return t.AsEventAMBConversationStarted()
+	case "amb.invitation.accepted":
+		return t.AsEventAMBInvitationAccepted()
+	case "amb.invitation.declined":
+		return t.AsEventAMBInvitationDeclined()
+	case "amb.invitation.rejected":
+		return t.AsEventAMBInvitationRejected()
+	case "amb.invitation.send_failed":
+		return t.AsEventAMBInvitationSendFailed()
+	case "amb.invitation.sent":
+		return t.AsEventAMBInvitationSent()
 	case "amb.payment.updated":
 		return t.AsEventAMBPaymentUpdated()
 	case "amb.received":
@@ -65317,6 +66827,17 @@ type ClientInterface interface {
 
 	CreateAMBConversationTyping(ctx context.Context, conversationId AMBConversationID, params *CreateAMBConversationTypingParams, body CreateAMBConversationTypingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListAMBInvitations request
+	ListAMBInvitations(ctx context.Context, params *ListAMBInvitationsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateAMBInvitationWithBody request with any body
+	CreateAMBInvitationWithBody(ctx context.Context, params *CreateAMBInvitationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CreateAMBInvitation(ctx context.Context, params *CreateAMBInvitationParams, body CreateAMBInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetAMBInvitation request
+	GetAMBInvitation(ctx context.Context, invitationId AMBInvitationID, params *GetAMBInvitationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListAMBMessages request
 	ListAMBMessages(ctx context.Context, params *ListAMBMessagesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -65810,6 +67331,20 @@ type ClientInterface interface {
 	// SearchEmailCompetitiveBrands request
 	SearchEmailCompetitiveBrands(ctx context.Context, params *SearchEmailCompetitiveBrandsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetEmailCompetitiveDeclaration request
+	GetEmailCompetitiveDeclaration(ctx context.Context, params *GetEmailCompetitiveDeclarationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateEmailCompetitiveDeclarationWithBody request with any body
+	UpdateEmailCompetitiveDeclarationWithBody(ctx context.Context, params *UpdateEmailCompetitiveDeclarationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	UpdateEmailCompetitiveDeclaration(ctx context.Context, params *UpdateEmailCompetitiveDeclarationParams, body UpdateEmailCompetitiveDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetEmailCompetitiveDeclarationSuggestions request
+	GetEmailCompetitiveDeclarationSuggestions(ctx context.Context, params *GetEmailCompetitiveDeclarationSuggestionsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetEmailCompetitivePricingEstimate request
+	GetEmailCompetitivePricingEstimate(ctx context.Context, params *GetEmailCompetitivePricingEstimateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetEmailCompetitiveVolumeSeries request
 	GetEmailCompetitiveVolumeSeries(ctx context.Context, params *GetEmailCompetitiveVolumeSeriesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -65925,6 +67460,9 @@ type ClientInterface interface {
 
 	// GetEmailInboxInsightsSeedTestConfiguration request
 	GetEmailInboxInsightsSeedTestConfiguration(ctx context.Context, params *GetEmailInboxInsightsSeedTestConfigurationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetEmailInboxInsightsSeedTestCoverage request
+	GetEmailInboxInsightsSeedTestCoverage(ctx context.Context, params *GetEmailInboxInsightsSeedTestCoverageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetEmailInboxInsightsSpamTraps request
 	GetEmailInboxInsightsSpamTraps(ctx context.Context, params *GetEmailInboxInsightsSpamTrapsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -67458,6 +68996,54 @@ func (c *Client) CreateAMBConversationTypingWithBody(ctx context.Context, conver
 
 func (c *Client) CreateAMBConversationTyping(ctx context.Context, conversationId AMBConversationID, params *CreateAMBConversationTypingParams, body CreateAMBConversationTypingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateAMBConversationTypingRequest(c.Server, conversationId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListAMBInvitations(ctx context.Context, params *ListAMBInvitationsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListAMBInvitationsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateAMBInvitationWithBody(ctx context.Context, params *CreateAMBInvitationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateAMBInvitationRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateAMBInvitation(ctx context.Context, params *CreateAMBInvitationParams, body CreateAMBInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateAMBInvitationRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetAMBInvitation(ctx context.Context, invitationId AMBInvitationID, params *GetAMBInvitationParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetAMBInvitationRequest(c.Server, invitationId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -69580,6 +71166,66 @@ func (c *Client) SearchEmailCompetitiveBrands(ctx context.Context, params *Searc
 	return c.Client.Do(req)
 }
 
+func (c *Client) GetEmailCompetitiveDeclaration(ctx context.Context, params *GetEmailCompetitiveDeclarationParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetEmailCompetitiveDeclarationRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateEmailCompetitiveDeclarationWithBody(ctx context.Context, params *UpdateEmailCompetitiveDeclarationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateEmailCompetitiveDeclarationRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateEmailCompetitiveDeclaration(ctx context.Context, params *UpdateEmailCompetitiveDeclarationParams, body UpdateEmailCompetitiveDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateEmailCompetitiveDeclarationRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetEmailCompetitiveDeclarationSuggestions(ctx context.Context, params *GetEmailCompetitiveDeclarationSuggestionsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetEmailCompetitiveDeclarationSuggestionsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetEmailCompetitivePricingEstimate(ctx context.Context, params *GetEmailCompetitivePricingEstimateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetEmailCompetitivePricingEstimateRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) GetEmailCompetitiveVolumeSeries(ctx context.Context, params *GetEmailCompetitiveVolumeSeriesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetEmailCompetitiveVolumeSeriesRequest(c.Server, params)
 	if err != nil {
@@ -70062,6 +71708,18 @@ func (c *Client) CreateEmailInboxInsightsSeedTest(ctx context.Context, params *C
 
 func (c *Client) GetEmailInboxInsightsSeedTestConfiguration(ctx context.Context, params *GetEmailInboxInsightsSeedTestConfigurationParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetEmailInboxInsightsSeedTestConfigurationRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetEmailInboxInsightsSeedTestCoverage(ctx context.Context, params *GetEmailInboxInsightsSeedTestCoverageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetEmailInboxInsightsSeedTestCoverageRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -77169,6 +78827,319 @@ func NewCreateAMBConversationTypingRequestWithBody(server string, conversationId
 			}
 
 			req.Header.Set("X-Organization-Id", headerParam2)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListAMBInvitationsRequest generates requests for ListAMBInvitations
+func NewListAMBInvitationsRequest(server string, params *ListAMBInvitationsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/amb/invitations")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.BusinessAccountId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "business_account_id", *params.BusinessAccountId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ConversationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "conversation_id", *params.ConversationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Search != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CreatedAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_after", *params.CreatedAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CreatedBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_before", *params.CreatedBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StartingAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "starting_after", *params.StartingAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndingBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ending_before", *params.EndingBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewCreateAMBInvitationRequest calls the generic CreateAMBInvitation builder with application/json body
+func NewCreateAMBInvitationRequest(server string, params *CreateAMBInvitationParams, body CreateAMBInvitationJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateAMBInvitationRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewCreateAMBInvitationRequestWithBody generates requests for CreateAMBInvitation with any type of body
+func NewCreateAMBInvitationRequestWithBody(server string, params *CreateAMBInvitationParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/amb/invitations")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.XWorkspaceId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam1)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam2 string
+
+			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam2)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetAMBInvitationRequest generates requests for GetAMBInvitation
+func NewGetAMBInvitationRequest(server string, invitationId AMBInvitationID, params *GetAMBInvitationParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "invitation_id", invitationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/amb/invitations/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
 		}
 
 	}
@@ -91401,6 +93372,277 @@ func NewSearchEmailCompetitiveBrandsRequest(server string, params *SearchEmailCo
 	return req, nil
 }
 
+// NewGetEmailCompetitiveDeclarationRequest generates requests for GetEmailCompetitiveDeclaration
+func NewGetEmailCompetitiveDeclarationRequest(server string, params *GetEmailCompetitiveDeclarationParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/email/competitive/declaration")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewUpdateEmailCompetitiveDeclarationRequest calls the generic UpdateEmailCompetitiveDeclaration builder with application/json body
+func NewUpdateEmailCompetitiveDeclarationRequest(server string, params *UpdateEmailCompetitiveDeclarationParams, body UpdateEmailCompetitiveDeclarationJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateEmailCompetitiveDeclarationRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewUpdateEmailCompetitiveDeclarationRequestWithBody generates requests for UpdateEmailCompetitiveDeclaration with any type of body
+func NewUpdateEmailCompetitiveDeclarationRequestWithBody(server string, params *UpdateEmailCompetitiveDeclarationParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/email/competitive/declaration")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.XWorkspaceId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam1)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam2 string
+
+			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam2)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetEmailCompetitiveDeclarationSuggestionsRequest generates requests for GetEmailCompetitiveDeclarationSuggestions
+func NewGetEmailCompetitiveDeclarationSuggestionsRequest(server string, params *GetEmailCompetitiveDeclarationSuggestionsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/email/competitive/declaration/suggestions")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetEmailCompetitivePricingEstimateRequest generates requests for GetEmailCompetitivePricingEstimate
+func NewGetEmailCompetitivePricingEstimateRequest(server string, params *GetEmailCompetitivePricingEstimateParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/email/competitive/pricing-estimate")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "operation", params.Operation, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.WatchlistBrandIds != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "watchlist_brand_ids", *params.WatchlistBrandIds, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewGetEmailCompetitiveVolumeSeriesRequest generates requests for GetEmailCompetitiveVolumeSeries
 func NewGetEmailCompetitiveVolumeSeriesRequest(server string, params *GetEmailCompetitiveVolumeSeriesParams) (*http.Request, error) {
 	var err error
@@ -91428,6 +93670,18 @@ func NewGetEmailCompetitiveVolumeSeriesRequest(server string, params *GetEmailCo
 		// styled parameters, preserving literal commas as delimiters
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
+
+		if params.Refresh != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "refresh", *params.Refresh, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
 
 		if params.Range != nil {
 
@@ -91520,6 +93774,18 @@ func NewGetEmailCompetitiveWatchlistRequest(server string, params *GetEmailCompe
 		// styled parameters, preserving literal commas as delimiters
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
+
+		if params.Refresh != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "refresh", *params.Refresh, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
 
 		if params.Range != nil {
 
@@ -91756,6 +94022,18 @@ func NewGetEmailCompetitiveBrandRequest(server string, watchlistBrandId Competit
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
+		if params.Refresh != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "refresh", *params.Refresh, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Range != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "range", *params.Range, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
@@ -91842,6 +94120,18 @@ func NewGetEmailCompetitiveBrandCampaignsRequest(server string, watchlistBrandId
 		// styled parameters, preserving literal commas as delimiters
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
+
+		if params.Refresh != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "refresh", *params.Refresh, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
 
 		if params.Range != nil {
 
@@ -91988,6 +94278,33 @@ func NewGetEmailCompetitiveBrandCampaignRequest(server string, watchlistBrandId 
 		return nil, err
 	}
 
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Refresh != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "refresh", *params.Refresh, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
@@ -92056,6 +94373,18 @@ func NewGetEmailCompetitiveBrandSendTimeRequest(server string, watchlistBrandId 
 		// styled parameters, preserving literal commas as delimiters
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
+
+		if params.Refresh != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "refresh", *params.Refresh, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
 
 		if params.Timezone != nil {
 
@@ -92136,6 +94465,18 @@ func NewGetEmailCompetitiveNotableCampaignsRequest(server string, params *GetEma
 		// styled parameters, preserving literal commas as delimiters
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
+
+		if params.Refresh != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "refresh", *params.Refresh, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
 
 		if params.Range != nil {
 
@@ -94617,6 +96958,110 @@ func NewGetEmailInboxInsightsSeedTestConfigurationRequest(server string, params 
 			for _, qp := range strings.Split(queryFrag, "&") {
 				rawQueryFragments = append(rawQueryFragments, qp)
 			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetEmailInboxInsightsSeedTestCoverageRequest generates requests for GetEmailInboxInsightsSeedTestCoverage
+func NewGetEmailInboxInsightsSeedTestCoverageRequest(server string, params *GetEmailInboxInsightsSeedTestCoverageParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/email/inbox-insights/seed-tests/coverage")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sending_domain", params.SendingDomain, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "list_type", params.ListType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "engagement_profile", params.EngagementProfile, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.Regions != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "regions", params.Regions, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
 		}
 
 		if encoded := queryValues.Encode(); encoded != "" {
@@ -128217,6 +130662,17 @@ type ClientWithResponsesInterface interface {
 
 	CreateAMBConversationTypingWithResponse(ctx context.Context, conversationId AMBConversationID, params *CreateAMBConversationTypingParams, body CreateAMBConversationTypingJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateAMBConversationTypingResponse, error)
 
+	// ListAMBInvitationsWithResponse request
+	ListAMBInvitationsWithResponse(ctx context.Context, params *ListAMBInvitationsParams, reqEditors ...RequestEditorFn) (*ListAMBInvitationsResponse, error)
+
+	// CreateAMBInvitationWithBodyWithResponse request with any body
+	CreateAMBInvitationWithBodyWithResponse(ctx context.Context, params *CreateAMBInvitationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateAMBInvitationResponse, error)
+
+	CreateAMBInvitationWithResponse(ctx context.Context, params *CreateAMBInvitationParams, body CreateAMBInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateAMBInvitationResponse, error)
+
+	// GetAMBInvitationWithResponse request
+	GetAMBInvitationWithResponse(ctx context.Context, invitationId AMBInvitationID, params *GetAMBInvitationParams, reqEditors ...RequestEditorFn) (*GetAMBInvitationResponse, error)
+
 	// ListAMBMessagesWithResponse request
 	ListAMBMessagesWithResponse(ctx context.Context, params *ListAMBMessagesParams, reqEditors ...RequestEditorFn) (*ListAMBMessagesResponse, error)
 
@@ -128710,6 +131166,20 @@ type ClientWithResponsesInterface interface {
 	// SearchEmailCompetitiveBrandsWithResponse request
 	SearchEmailCompetitiveBrandsWithResponse(ctx context.Context, params *SearchEmailCompetitiveBrandsParams, reqEditors ...RequestEditorFn) (*SearchEmailCompetitiveBrandsResponse, error)
 
+	// GetEmailCompetitiveDeclarationWithResponse request
+	GetEmailCompetitiveDeclarationWithResponse(ctx context.Context, params *GetEmailCompetitiveDeclarationParams, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveDeclarationResponse, error)
+
+	// UpdateEmailCompetitiveDeclarationWithBodyWithResponse request with any body
+	UpdateEmailCompetitiveDeclarationWithBodyWithResponse(ctx context.Context, params *UpdateEmailCompetitiveDeclarationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateEmailCompetitiveDeclarationResponse, error)
+
+	UpdateEmailCompetitiveDeclarationWithResponse(ctx context.Context, params *UpdateEmailCompetitiveDeclarationParams, body UpdateEmailCompetitiveDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateEmailCompetitiveDeclarationResponse, error)
+
+	// GetEmailCompetitiveDeclarationSuggestionsWithResponse request
+	GetEmailCompetitiveDeclarationSuggestionsWithResponse(ctx context.Context, params *GetEmailCompetitiveDeclarationSuggestionsParams, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveDeclarationSuggestionsResponse, error)
+
+	// GetEmailCompetitivePricingEstimateWithResponse request
+	GetEmailCompetitivePricingEstimateWithResponse(ctx context.Context, params *GetEmailCompetitivePricingEstimateParams, reqEditors ...RequestEditorFn) (*GetEmailCompetitivePricingEstimateResponse, error)
+
 	// GetEmailCompetitiveVolumeSeriesWithResponse request
 	GetEmailCompetitiveVolumeSeriesWithResponse(ctx context.Context, params *GetEmailCompetitiveVolumeSeriesParams, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveVolumeSeriesResponse, error)
 
@@ -128825,6 +131295,9 @@ type ClientWithResponsesInterface interface {
 
 	// GetEmailInboxInsightsSeedTestConfigurationWithResponse request
 	GetEmailInboxInsightsSeedTestConfigurationWithResponse(ctx context.Context, params *GetEmailInboxInsightsSeedTestConfigurationParams, reqEditors ...RequestEditorFn) (*GetEmailInboxInsightsSeedTestConfigurationResponse, error)
+
+	// GetEmailInboxInsightsSeedTestCoverageWithResponse request
+	GetEmailInboxInsightsSeedTestCoverageWithResponse(ctx context.Context, params *GetEmailInboxInsightsSeedTestCoverageParams, reqEditors ...RequestEditorFn) (*GetEmailInboxInsightsSeedTestCoverageResponse, error)
 
 	// GetEmailInboxInsightsSpamTrapsWithResponse request
 	GetEmailInboxInsightsSpamTrapsWithResponse(ctx context.Context, params *GetEmailInboxInsightsSpamTrapsParams, reqEditors ...RequestEditorFn) (*GetEmailInboxInsightsSpamTrapsResponse, error)
@@ -130797,6 +133270,121 @@ func (r CreateAMBConversationTypingResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CreateAMBConversationTypingResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListAMBInvitationsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *AMBInvitationList
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r ListAMBInvitationsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListAMBInvitationsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListAMBInvitationsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateAMBInvitationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON202      *AMBInvitation
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON409      *Conflict
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateAMBInvitationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateAMBInvitationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateAMBInvitationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetAMBInvitationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *AMBInvitation
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r GetAMBInvitationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetAMBInvitationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetAMBInvitationResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -136215,12 +138803,166 @@ func (r SearchEmailCompetitiveBrandsResponse) ContentType() string {
 	return ""
 }
 
+type GetEmailCompetitiveDeclarationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *EmailCompetitiveDeclaration
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r GetEmailCompetitiveDeclarationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetEmailCompetitiveDeclarationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetEmailCompetitiveDeclarationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateEmailCompetitiveDeclarationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *EmailCompetitiveDeclaration
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON409      *Conflict
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateEmailCompetitiveDeclarationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateEmailCompetitiveDeclarationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateEmailCompetitiveDeclarationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetEmailCompetitiveDeclarationSuggestionsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *EmailCompetitiveDeclarationSuggestions
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r GetEmailCompetitiveDeclarationSuggestionsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetEmailCompetitiveDeclarationSuggestionsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetEmailCompetitiveDeclarationSuggestionsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetEmailCompetitivePricingEstimateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *EmailCompetitivePricingEstimate
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r GetEmailCompetitivePricingEstimateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetEmailCompetitivePricingEstimateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetEmailCompetitivePricingEstimateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetEmailCompetitiveVolumeSeriesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *EmailCompetitiveVolumeSeries
 	JSON400      *BadRequest
 	JSON401      *Unauthorized
+	JSON402      *PaymentRequired
 	JSON403      *Forbidden
 	JSON404      *NotFound
 	JSON422      *Unprocessable
@@ -136259,6 +139001,7 @@ type GetEmailCompetitiveWatchlistResponse struct {
 	JSON200      *EmailCompetitiveWatchlist
 	JSON400      *BadRequest
 	JSON401      *Unauthorized
+	JSON402      *PaymentRequired
 	JSON403      *Forbidden
 	JSON404      *NotFound
 	JSON422      *Unprocessable
@@ -136297,6 +139040,7 @@ type CreateEmailCompetitiveWatchlistBrandResponse struct {
 	JSON201      *EmailCompetitiveWatchlistBrand
 	JSON400      *BadRequest
 	JSON401      *Unauthorized
+	JSON402      *PaymentRequired
 	JSON403      *Forbidden
 	JSON404      *NotFound
 	JSON409      *Conflict
@@ -136373,6 +139117,7 @@ type GetEmailCompetitiveBrandResponse struct {
 	JSON200      *EmailCompetitiveBrandProfile
 	JSON400      *BadRequest
 	JSON401      *Unauthorized
+	JSON402      *PaymentRequired
 	JSON403      *Forbidden
 	JSON404      *NotFound
 	JSON422      *Unprocessable
@@ -136411,6 +139156,7 @@ type GetEmailCompetitiveBrandCampaignsResponse struct {
 	JSON200      *EmailCompetitiveCampaignFeed
 	JSON400      *BadRequest
 	JSON401      *Unauthorized
+	JSON402      *PaymentRequired
 	JSON403      *Forbidden
 	JSON404      *NotFound
 	JSON422      *Unprocessable
@@ -136446,9 +139192,10 @@ func (r GetEmailCompetitiveBrandCampaignsResponse) ContentType() string {
 type GetEmailCompetitiveBrandCampaignResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	JSON200      *EmailCompetitiveCampaign
+	JSON200      *EmailCompetitiveCampaignDetail
 	JSON400      *BadRequest
 	JSON401      *Unauthorized
+	JSON402      *PaymentRequired
 	JSON403      *Forbidden
 	JSON404      *NotFound
 	JSON422      *Unprocessable
@@ -136487,6 +139234,7 @@ type GetEmailCompetitiveBrandSendTimeResponse struct {
 	JSON200      *EmailCompetitiveSendTimeGrid
 	JSON400      *BadRequest
 	JSON401      *Unauthorized
+	JSON402      *PaymentRequired
 	JSON403      *Forbidden
 	JSON404      *NotFound
 	JSON422      *Unprocessable
@@ -136525,6 +139273,7 @@ type GetEmailCompetitiveNotableCampaignsResponse struct {
 	JSON200      *EmailCompetitiveNotableFeed
 	JSON400      *BadRequest
 	JSON401      *Unauthorized
+	JSON402      *PaymentRequired
 	JSON403      *Forbidden
 	JSON404      *NotFound
 	JSON422      *Unprocessable
@@ -137516,6 +140265,45 @@ func (r GetEmailInboxInsightsSeedTestConfigurationResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetEmailInboxInsightsSeedTestConfigurationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetEmailInboxInsightsSeedTestCoverageResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *EmailInboxInsightsSeedTestCoverage
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON412      *PreconditionFailed
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r GetEmailInboxInsightsSeedTestCoverageResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetEmailInboxInsightsSeedTestCoverageResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetEmailInboxInsightsSeedTestCoverageResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -150761,6 +153549,41 @@ func (c *ClientWithResponses) CreateAMBConversationTypingWithResponse(ctx contex
 	return ParseCreateAMBConversationTypingResponse(rsp)
 }
 
+// ListAMBInvitationsWithResponse request returning *ListAMBInvitationsResponse
+func (c *ClientWithResponses) ListAMBInvitationsWithResponse(ctx context.Context, params *ListAMBInvitationsParams, reqEditors ...RequestEditorFn) (*ListAMBInvitationsResponse, error) {
+	rsp, err := c.ListAMBInvitations(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListAMBInvitationsResponse(rsp)
+}
+
+// CreateAMBInvitationWithBodyWithResponse request with arbitrary body returning *CreateAMBInvitationResponse
+func (c *ClientWithResponses) CreateAMBInvitationWithBodyWithResponse(ctx context.Context, params *CreateAMBInvitationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateAMBInvitationResponse, error) {
+	rsp, err := c.CreateAMBInvitationWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateAMBInvitationResponse(rsp)
+}
+
+func (c *ClientWithResponses) CreateAMBInvitationWithResponse(ctx context.Context, params *CreateAMBInvitationParams, body CreateAMBInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateAMBInvitationResponse, error) {
+	rsp, err := c.CreateAMBInvitation(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateAMBInvitationResponse(rsp)
+}
+
+// GetAMBInvitationWithResponse request returning *GetAMBInvitationResponse
+func (c *ClientWithResponses) GetAMBInvitationWithResponse(ctx context.Context, invitationId AMBInvitationID, params *GetAMBInvitationParams, reqEditors ...RequestEditorFn) (*GetAMBInvitationResponse, error) {
+	rsp, err := c.GetAMBInvitation(ctx, invitationId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetAMBInvitationResponse(rsp)
+}
+
 // ListAMBMessagesWithResponse request returning *ListAMBMessagesResponse
 func (c *ClientWithResponses) ListAMBMessagesWithResponse(ctx context.Context, params *ListAMBMessagesParams, reqEditors ...RequestEditorFn) (*ListAMBMessagesResponse, error) {
 	rsp, err := c.ListAMBMessages(ctx, params, reqEditors...)
@@ -152310,6 +155133,50 @@ func (c *ClientWithResponses) SearchEmailCompetitiveBrandsWithResponse(ctx conte
 	return ParseSearchEmailCompetitiveBrandsResponse(rsp)
 }
 
+// GetEmailCompetitiveDeclarationWithResponse request returning *GetEmailCompetitiveDeclarationResponse
+func (c *ClientWithResponses) GetEmailCompetitiveDeclarationWithResponse(ctx context.Context, params *GetEmailCompetitiveDeclarationParams, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveDeclarationResponse, error) {
+	rsp, err := c.GetEmailCompetitiveDeclaration(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetEmailCompetitiveDeclarationResponse(rsp)
+}
+
+// UpdateEmailCompetitiveDeclarationWithBodyWithResponse request with arbitrary body returning *UpdateEmailCompetitiveDeclarationResponse
+func (c *ClientWithResponses) UpdateEmailCompetitiveDeclarationWithBodyWithResponse(ctx context.Context, params *UpdateEmailCompetitiveDeclarationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateEmailCompetitiveDeclarationResponse, error) {
+	rsp, err := c.UpdateEmailCompetitiveDeclarationWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateEmailCompetitiveDeclarationResponse(rsp)
+}
+
+func (c *ClientWithResponses) UpdateEmailCompetitiveDeclarationWithResponse(ctx context.Context, params *UpdateEmailCompetitiveDeclarationParams, body UpdateEmailCompetitiveDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateEmailCompetitiveDeclarationResponse, error) {
+	rsp, err := c.UpdateEmailCompetitiveDeclaration(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateEmailCompetitiveDeclarationResponse(rsp)
+}
+
+// GetEmailCompetitiveDeclarationSuggestionsWithResponse request returning *GetEmailCompetitiveDeclarationSuggestionsResponse
+func (c *ClientWithResponses) GetEmailCompetitiveDeclarationSuggestionsWithResponse(ctx context.Context, params *GetEmailCompetitiveDeclarationSuggestionsParams, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveDeclarationSuggestionsResponse, error) {
+	rsp, err := c.GetEmailCompetitiveDeclarationSuggestions(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetEmailCompetitiveDeclarationSuggestionsResponse(rsp)
+}
+
+// GetEmailCompetitivePricingEstimateWithResponse request returning *GetEmailCompetitivePricingEstimateResponse
+func (c *ClientWithResponses) GetEmailCompetitivePricingEstimateWithResponse(ctx context.Context, params *GetEmailCompetitivePricingEstimateParams, reqEditors ...RequestEditorFn) (*GetEmailCompetitivePricingEstimateResponse, error) {
+	rsp, err := c.GetEmailCompetitivePricingEstimate(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetEmailCompetitivePricingEstimateResponse(rsp)
+}
+
 // GetEmailCompetitiveVolumeSeriesWithResponse request returning *GetEmailCompetitiveVolumeSeriesResponse
 func (c *ClientWithResponses) GetEmailCompetitiveVolumeSeriesWithResponse(ctx context.Context, params *GetEmailCompetitiveVolumeSeriesParams, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveVolumeSeriesResponse, error) {
 	rsp, err := c.GetEmailCompetitiveVolumeSeries(ctx, params, reqEditors...)
@@ -152670,6 +155537,15 @@ func (c *ClientWithResponses) GetEmailInboxInsightsSeedTestConfigurationWithResp
 		return nil, err
 	}
 	return ParseGetEmailInboxInsightsSeedTestConfigurationResponse(rsp)
+}
+
+// GetEmailInboxInsightsSeedTestCoverageWithResponse request returning *GetEmailInboxInsightsSeedTestCoverageResponse
+func (c *ClientWithResponses) GetEmailInboxInsightsSeedTestCoverageWithResponse(ctx context.Context, params *GetEmailInboxInsightsSeedTestCoverageParams, reqEditors ...RequestEditorFn) (*GetEmailInboxInsightsSeedTestCoverageResponse, error) {
+	rsp, err := c.GetEmailInboxInsightsSeedTestCoverage(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetEmailInboxInsightsSeedTestCoverageResponse(rsp)
 }
 
 // GetEmailInboxInsightsSpamTrapsWithResponse request returning *GetEmailInboxInsightsSpamTrapsResponse
@@ -158152,6 +161028,259 @@ func ParseCreateAMBConversationTypingResponse(rsp *http.Response) (*CreateAMBCon
 			return nil, err
 		}
 		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListAMBInvitationsResponse parses an HTTP response from a ListAMBInvitationsWithResponse call
+func ParseListAMBInvitationsResponse(rsp *http.Response) (*ListAMBInvitationsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListAMBInvitationsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AMBInvitationList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateAMBInvitationResponse parses an HTTP response from a CreateAMBInvitationWithResponse call
+func ParseCreateAMBInvitationResponse(rsp *http.Response) (*CreateAMBInvitationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateAMBInvitationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest AMBInvitation
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetAMBInvitationResponse parses an HTTP response from a GetAMBInvitationWithResponse call
+func ParseGetAMBInvitationResponse(rsp *http.Response) (*GetAMBInvitationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetAMBInvitationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AMBInvitation
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Unprocessable
@@ -170126,6 +173255,341 @@ func ParseSearchEmailCompetitiveBrandsResponse(rsp *http.Response) (*SearchEmail
 	return response, nil
 }
 
+// ParseGetEmailCompetitiveDeclarationResponse parses an HTTP response from a GetEmailCompetitiveDeclarationWithResponse call
+func ParseGetEmailCompetitiveDeclarationResponse(rsp *http.Response) (*GetEmailCompetitiveDeclarationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetEmailCompetitiveDeclarationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EmailCompetitiveDeclaration
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateEmailCompetitiveDeclarationResponse parses an HTTP response from a UpdateEmailCompetitiveDeclarationWithResponse call
+func ParseUpdateEmailCompetitiveDeclarationResponse(rsp *http.Response) (*UpdateEmailCompetitiveDeclarationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateEmailCompetitiveDeclarationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EmailCompetitiveDeclaration
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetEmailCompetitiveDeclarationSuggestionsResponse parses an HTTP response from a GetEmailCompetitiveDeclarationSuggestionsWithResponse call
+func ParseGetEmailCompetitiveDeclarationSuggestionsResponse(rsp *http.Response) (*GetEmailCompetitiveDeclarationSuggestionsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetEmailCompetitiveDeclarationSuggestionsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EmailCompetitiveDeclarationSuggestions
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetEmailCompetitivePricingEstimateResponse parses an HTTP response from a GetEmailCompetitivePricingEstimateWithResponse call
+func ParseGetEmailCompetitivePricingEstimateResponse(rsp *http.Response) (*GetEmailCompetitivePricingEstimateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetEmailCompetitivePricingEstimateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EmailCompetitivePricingEstimate
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetEmailCompetitiveVolumeSeriesResponse parses an HTTP response from a GetEmailCompetitiveVolumeSeriesWithResponse call
 func ParseGetEmailCompetitiveVolumeSeriesResponse(rsp *http.Response) (*GetEmailCompetitiveVolumeSeriesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -170160,6 +173624,13 @@ func ParseGetEmailCompetitiveVolumeSeriesResponse(rsp *http.Response) (*GetEmail
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest PaymentRequired
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest Forbidden
@@ -170243,6 +173714,13 @@ func ParseGetEmailCompetitiveWatchlistResponse(rsp *http.Response) (*GetEmailCom
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest PaymentRequired
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest Forbidden
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -170324,6 +173802,13 @@ func ParseCreateEmailCompetitiveWatchlistBrandResponse(rsp *http.Response) (*Cre
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest PaymentRequired
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest Forbidden
@@ -170489,6 +173974,13 @@ func ParseGetEmailCompetitiveBrandResponse(rsp *http.Response) (*GetEmailCompeti
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest PaymentRequired
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest Forbidden
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -170571,6 +174063,13 @@ func ParseGetEmailCompetitiveBrandCampaignsResponse(rsp *http.Response) (*GetEma
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest PaymentRequired
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest Forbidden
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -170633,7 +174132,7 @@ func ParseGetEmailCompetitiveBrandCampaignResponse(rsp *http.Response) (*GetEmai
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest EmailCompetitiveCampaign
+		var dest EmailCompetitiveCampaignDetail
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -170652,6 +174151,13 @@ func ParseGetEmailCompetitiveBrandCampaignResponse(rsp *http.Response) (*GetEmai
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest PaymentRequired
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest Forbidden
@@ -170735,6 +174241,13 @@ func ParseGetEmailCompetitiveBrandSendTimeResponse(rsp *http.Response) (*GetEmai
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest PaymentRequired
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest Forbidden
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -170816,6 +174329,13 @@ func ParseGetEmailCompetitiveNotableCampaignsResponse(rsp *http.Response) (*GetE
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest PaymentRequired
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest Forbidden
@@ -172946,6 +176466,95 @@ func ParseGetEmailInboxInsightsSeedTestConfigurationResponse(rsp *http.Response)
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest EmailInboxInsightsSeedTestConfiguration
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetEmailInboxInsightsSeedTestCoverageResponse parses an HTTP response from a GetEmailInboxInsightsSeedTestCoverageWithResponse call
+func ParseGetEmailInboxInsightsSeedTestCoverageResponse(rsp *http.Response) (*GetEmailInboxInsightsSeedTestCoverageResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetEmailInboxInsightsSeedTestCoverageResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EmailInboxInsightsSeedTestCoverage
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

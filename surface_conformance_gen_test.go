@@ -51,6 +51,10 @@ func TestSurfaceConformance(t *testing.T) {
 	_ = c.Email.Competitive.Watchlist.Notable
 	_ = c.Email.Competitive.Watchlist.Brands.SendTime
 	_ = c.Email.Competitive.VolumeSeries
+	_ = c.Email.Competitive.PricingEstimate
+	_ = c.Email.Competitive.Declaration.Get
+	_ = c.Email.Competitive.Declaration.Suggestions
+	_ = c.Email.Competitive.Declaration.Set
 	_ = c.Email.InboxInsights.Domains.List
 	_ = c.Email.InboxInsights.Placement
 	_ = c.Email.InboxInsights.Authentication
@@ -61,6 +65,7 @@ func TestSurfaceConformance(t *testing.T) {
 	_ = c.Email.InboxInsights.Domains.Update
 	_ = c.Email.InboxInsights.DomainMonitoring.Upsert
 	_ = c.Email.InboxInsights.SeedTests.Configuration.Get
+	_ = c.Email.InboxInsights.SeedTests.Preview
 	_ = c.Email.InboxInsights.SeedTests.Create
 	_ = c.Email.InboxInsights.SeedTests.List
 	_ = c.Email.Seeding.Settings.Get
@@ -463,6 +468,9 @@ func TestSurfaceConformance(t *testing.T) {
 	_ = c.Amb.Get
 	_ = c.Amb.List
 	_ = c.Amb.Send
+	_ = c.Amb.Invitations.List
+	_ = c.Amb.Invitations.Get
+	_ = c.Amb.Invitations.Send
 	_ = c.Amb.RoutingRules.Get
 	_ = c.Amb.RoutingRules.Update
 	_ = c.Amb.RoutingRules.Delete

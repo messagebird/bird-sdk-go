@@ -1220,9 +1220,14 @@ type (
 	EmailCompetitiveBrandProfile             = oapi.EmailCompetitiveBrandProfile
 	EmailCompetitiveBrandSearchResults       = oapi.EmailCompetitiveBrandSearchResults
 	EmailCompetitiveCampaign                 = oapi.EmailCompetitiveCampaign
+	EmailCompetitiveCampaignDetail           = oapi.EmailCompetitiveCampaignDetail
 	EmailCompetitiveCampaignFeed             = oapi.EmailCompetitiveCampaignFeed
 	EmailCompetitiveCampaignSort             = oapi.EmailCompetitiveCampaignSort
+	EmailCompetitiveDeclaration              = oapi.EmailCompetitiveDeclaration
+	EmailCompetitiveDeclarationSuggestions   = oapi.EmailCompetitiveDeclarationSuggestions
 	EmailCompetitiveNotableFeed              = oapi.EmailCompetitiveNotableFeed
+	EmailCompetitivePricingEstimate          = oapi.EmailCompetitivePricingEstimate
+	EmailCompetitiveReadOperation            = oapi.EmailCompetitiveReadOperation
 	EmailCompetitiveSendTimeGrid             = oapi.EmailCompetitiveSendTimeGrid
 	EmailCompetitiveVolumeSeries             = oapi.EmailCompetitiveVolumeSeries
 	EmailCompetitiveWatchlist                = oapi.EmailCompetitiveWatchlist
@@ -1240,6 +1245,8 @@ type (
 	EmailInboxInsightsPlacement              = oapi.EmailInboxInsightsPlacement
 	EmailInboxInsightsSpamTraps              = oapi.EmailInboxInsightsSpamTraps
 	EmailInboxInsightsSeedTestConfiguration  = oapi.EmailInboxInsightsSeedTestConfiguration
+	EmailInboxInsightsSeedTestCoverage       = oapi.EmailInboxInsightsSeedTestCoverage
+	EmailInboxInsightsSeedProviderCoverage   = oapi.EmailInboxInsightsSeedProviderCoverage
 	EmailInboxInsightsSeedTestRegistration   = oapi.EmailInboxInsightsSeedTestRegistration
 	EmailInboxInsightsSeedTests              = oapi.EmailInboxInsightsSeedTests
 
@@ -1283,6 +1290,7 @@ type AMBInboundStatsByBusinessResponse = oapi.AMBInboundStatsByBusinessResponse
 type AMBInboundStatsByIntentResponse = oapi.AMBInboundStatsByIntentResponse
 type AMBInboundStatsResponse = oapi.AMBInboundStatsResponse
 type AMBInboundStatsSummary = oapi.AMBInboundStatsSummary
+type AMBInvitationList = oapi.AMBInvitationList
 type AMBMessage = oapi.AMBMessage
 type AMBMessageDirection = oapi.AMBMessageDirection
 type AMBMessageEventList = oapi.AMBMessageEventList

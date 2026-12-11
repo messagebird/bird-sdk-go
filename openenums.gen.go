@@ -489,6 +489,27 @@ const (
 	EmailCompetitiveCampaignSignalReadRateStandout = oapi.EmailCompetitiveCampaignSignalReadRateStandout
 )
 
+// EmailCompetitiveDeclarationRefreshIssue is an open string on the wire: a value added by a newer server
+// deserializes unchanged, so compare against the EmailCompetitiveDeclarationRefreshIssue* constants with a
+// default branch rather than treating the set as closed.
+type EmailCompetitiveDeclarationRefreshIssue = oapi.EmailCompetitiveDeclarationRefreshIssue
+
+const (
+	EmailCompetitiveDeclarationRefreshIssueAnchorNotInPanel = oapi.EmailCompetitiveDeclarationRefreshIssueAnchorNotInPanel
+	EmailCompetitiveDeclarationRefreshIssueAnchorUnverified = oapi.EmailCompetitiveDeclarationRefreshIssueAnchorUnverified
+	EmailCompetitiveDeclarationRefreshIssueCompanyChanged   = oapi.EmailCompetitiveDeclarationRefreshIssueCompanyChanged
+)
+
+// EmailCompetitiveExcludedDomainSource is an open string on the wire: a value added by a newer server
+// deserializes unchanged, so compare against the EmailCompetitiveExcludedDomainSource* constants with a
+// default branch rather than treating the set as closed.
+type EmailCompetitiveExcludedDomainSource = oapi.EmailCompetitiveExcludedDomainSource
+
+const (
+	EmailCompetitiveExcludedDomainSourceDeclaredCompany = oapi.EmailCompetitiveExcludedDomainSourceDeclaredCompany
+	EmailCompetitiveExcludedDomainSourceDedicatedIp     = oapi.EmailCompetitiveExcludedDomainSourceDedicatedIp
+)
+
 // EmailEventType is an open string on the wire: a value added by a newer server
 // deserializes unchanged, so compare against the EmailEventType* constants with a
 // default branch rather than treating the set as closed.

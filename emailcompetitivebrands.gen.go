@@ -21,7 +21,7 @@ func (p EmailCompetitiveBrandsSearchParams) toWire() *oapi.SearchEmailCompetitiv
 	}
 }
 
-// Search Find a competitor by brand name or sending domain without adding it. For existing competitors, `email.competitive.watchlist.get` already returns names, tracked domains and watchlist IDs. Search returns at most eight matches, each with its highest-volume sending domain, not every domain a brand uses. Resolve ambiguous names against the intended domain before any authorized addition. An empty or limited result describes this search, not exhaustive panel coverage. The returned panel `brand_id` differs from a saved `watchlist_brand_id`.
+// Search Find a competitor by brand name or sending domain without adding it. For existing competitors, `email.competitive.watchlist.get` already returns names, tracked domains and watchlist IDs. Search returns at most eight matches, each with its highest-volume sending domain, not every domain a brand uses. Resolve ambiguous names against the intended domain before any authorized addition. An empty or limited result describes this search, not exhaustive panel coverage. The returned panel `brand_id` differs from a saved `watchlist_brand_id`. Brands sending from the workspace's own domains are left out and `own_results_excluded` is true. Own sending is outside Competitive Insights; Inbox Insights covers the workspace's verified sending domains.
 func (s *EmailCompetitiveBrandsService) Search(ctx context.Context, params EmailCompetitiveBrandsSearchParams, opts ...option.RequestOption) (*EmailCompetitiveBrandSearchResults, error) {
 	body, err := s.get(ctx, opts, func(ctx context.Context, cfg requestConfig) (*http.Response, error) {
 		return s.client.oapi.SearchEmailCompetitiveBrands(ctx, params.toWire(), cfg...)

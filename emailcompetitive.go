@@ -2,8 +2,13 @@ package bird
 
 type EmailCompetitiveService struct {
 	resource
-	Brands    *EmailCompetitiveBrandsService
-	Watchlist *EmailCompetitiveWatchlistService
+	Brands      *EmailCompetitiveBrandsService
+	Declaration *EmailCompetitiveDeclarationService
+	Watchlist   *EmailCompetitiveWatchlistService
+}
+
+type EmailCompetitiveDeclarationService struct {
+	resource
 }
 
 type EmailCompetitiveBrandsService struct {

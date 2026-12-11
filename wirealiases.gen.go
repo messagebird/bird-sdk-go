@@ -51,6 +51,16 @@ type (
 	AMBInteractive5                                        = oapi.AMBInteractive5
 	AMBInteractive6                                        = oapi.AMBInteractive6
 	AMBInteractiveReply                                    = oapi.AMBInteractiveReply
+	AMBInvitation                                          = oapi.AMBInvitation
+	AMBInvitationAcceptedEventType                         = oapi.AMBInvitationAcceptedEventType
+	AMBInvitationDeclinedEventType                         = oapi.AMBInvitationDeclinedEventType
+	AMBInvitationEventError                                = oapi.AMBInvitationEventError
+	AMBInvitationRejectedEventType                         = oapi.AMBInvitationRejectedEventType
+	AMBInvitationResponseStatus                            = oapi.AMBInvitationResponseStatus
+	AMBInvitationSendEventStatus                           = oapi.AMBInvitationSendEventStatus
+	AMBInvitationSendFailedEventType                       = oapi.AMBInvitationSendFailedEventType
+	AMBInvitationSentEventType                             = oapi.AMBInvitationSentEventType
+	AMBInvitationStatus                                    = oapi.AMBInvitationStatus
 	AMBMessageEvent                                        = oapi.AMBMessageEvent
 	AMBMessageKindStatsPoint                               = oapi.AMBMessageKindStatsPoint
 	AMBNativeAttachment0                                   = oapi.AMBNativeAttachment0
@@ -192,13 +202,22 @@ type (
 	EmailCompetitiveBrandMatch                             = oapi.EmailCompetitiveBrandMatch
 	EmailCompetitiveBrandSeries                            = oapi.EmailCompetitiveBrandSeries
 	EmailCompetitiveCampaignSummary                        = oapi.EmailCompetitiveCampaignSummary
+	EmailCompetitiveCompanyBrand                           = oapi.EmailCompetitiveCompanyBrand
+	EmailCompetitiveCost                                   = oapi.EmailCompetitiveCost
+	EmailCompetitiveDeclarationStatus                      = oapi.EmailCompetitiveDeclarationStatus
+	EmailCompetitiveDeclarationSuggestion                  = oapi.EmailCompetitiveDeclarationSuggestion
+	EmailCompetitiveExcludedDomain                         = oapi.EmailCompetitiveExcludedDomain
 	EmailCompetitiveFieldSource                            = oapi.EmailCompetitiveFieldSource
 	EmailCompetitiveNotableCampaign                        = oapi.EmailCompetitiveNotableCampaign
 	EmailCompetitiveNotableClaim                           = oapi.EmailCompetitiveNotableClaim
 	EmailCompetitiveNotableEvidence                        = oapi.EmailCompetitiveNotableEvidence
 	EmailCompetitivePanelStatus                            = oapi.EmailCompetitivePanelStatus
 	EmailCompetitivePeriod                                 = oapi.EmailCompetitivePeriod
+	EmailCompetitivePricingEstimatePrice                   = oapi.EmailCompetitivePricingEstimatePrice
+	EmailCompetitivePricingEstimateStatus                  = oapi.EmailCompetitivePricingEstimateStatus
 	EmailCompetitiveProviderPlacement                      = oapi.EmailCompetitiveProviderPlacement
+	EmailCompetitiveRental                                 = oapi.EmailCompetitiveRental
+	EmailCompetitiveRentalState                            = oapi.EmailCompetitiveRentalState
 	EmailCompetitiveSendTimeCell                           = oapi.EmailCompetitiveSendTimeCell
 	EmailCompetitiveSendTimePeak                           = oapi.EmailCompetitiveSendTimePeak
 	EmailCompetitiveVolumePoint                            = oapi.EmailCompetitiveVolumePoint
@@ -342,6 +361,13 @@ type (
 	AMBAuthenticationEventData                             = oapi.EventAMBAuthenticationData
 	AMBAuthenticationUpdatedEvent                          = oapi.EventAMBAuthenticationUpdated
 	AMBConversationEventData                               = oapi.EventAMBConversationData
+	AMBInvitationAcceptedEvent                             = oapi.EventAMBInvitationAccepted
+	AMBInvitationDeclinedEvent                             = oapi.EventAMBInvitationDeclined
+	AMBInvitationRejectedEvent                             = oapi.EventAMBInvitationRejected
+	AMBInvitationResponseEventData                         = oapi.EventAMBInvitationResponseData
+	AMBInvitationSendEventData                             = oapi.EventAMBInvitationSendData
+	AMBInvitationSendFailedEvent                           = oapi.EventAMBInvitationSendFailed
+	AMBInvitationSentEvent                                 = oapi.EventAMBInvitationSent
 	AMBMessageEventData                                    = oapi.EventAMBMessageData
 	AMBPaymentUpdatedEvent                                 = oapi.EventAMBPaymentUpdated
 	AMBSuppressionCreatedEvent                             = oapi.EventAMBSuppressionCreated
@@ -881,6 +907,44 @@ const (
 )
 
 const (
+	AMBInvitationAcceptedEventTypeAmbInvitationAccepted AMBInvitationAcceptedEventType = "amb.invitation.accepted"
+)
+
+const (
+	AMBInvitationDeclinedEventTypeAmbInvitationDeclined AMBInvitationDeclinedEventType = "amb.invitation.declined"
+)
+
+const (
+	AMBInvitationRejectedEventTypeAmbInvitationRejected AMBInvitationRejectedEventType = "amb.invitation.rejected"
+)
+
+const (
+	AMBInvitationResponseStatusAccepted AMBInvitationResponseStatus = "accepted"
+	AMBInvitationResponseStatusDeclined AMBInvitationResponseStatus = "declined"
+)
+
+const (
+	AMBInvitationSendEventStatusRejected   AMBInvitationSendEventStatus = "rejected"
+	AMBInvitationSendEventStatusSendFailed AMBInvitationSendEventStatus = "send_failed"
+	AMBInvitationSendEventStatusSent       AMBInvitationSendEventStatus = "sent"
+)
+
+const (
+	AMBInvitationSendFailedEventTypeAmbInvitationSendFailed AMBInvitationSendFailedEventType = "amb.invitation.send_failed"
+)
+
+const (
+	AMBInvitationSentEventTypeAmbInvitationSent AMBInvitationSentEventType = "amb.invitation.sent"
+)
+
+const (
+	AMBInvitationStatusAccepted   AMBInvitationStatus = "accepted"
+	AMBInvitationStatusRejected   AMBInvitationStatus = "rejected"
+	AMBInvitationStatusSendFailed AMBInvitationStatus = "send_failed"
+	AMBInvitationStatusSent       AMBInvitationStatus = "sent"
+)
+
+const (
 	AMBMessageBubbleStyleIcon  AMBMessageBubbleStyle = "icon"
 	AMBMessageBubbleStyleLarge AMBMessageBubbleStyle = "large"
 	AMBMessageBubbleStyleSmall AMBMessageBubbleStyle = "small"
@@ -1417,6 +1481,17 @@ const (
 )
 
 const (
+	EmailCompetitiveDeclarationStatusInPanel    EmailCompetitiveDeclarationStatus = "in_panel"
+	EmailCompetitiveDeclarationStatusNotInPanel EmailCompetitiveDeclarationStatus = "not_in_panel"
+	EmailCompetitiveDeclarationStatusUndeclared EmailCompetitiveDeclarationStatus = "undeclared"
+)
+
+const (
+	EmailCompetitiveDeclarationUpdateStatusInPanel    EmailCompetitiveDeclarationUpdateStatus = "in_panel"
+	EmailCompetitiveDeclarationUpdateStatusNotInPanel EmailCompetitiveDeclarationUpdateStatus = "not_in_panel"
+)
+
+const (
 	EmailCompetitiveFieldSourceMeasured EmailCompetitiveFieldSource = "measured"
 	EmailCompetitiveFieldSourceNone     EmailCompetitiveFieldSource = "none"
 	EmailCompetitiveFieldSourcePanel    EmailCompetitiveFieldSource = "panel"
@@ -1427,6 +1502,28 @@ const (
 	EmailCompetitivePanelStatusNotInPanel  EmailCompetitivePanelStatus = "not_in_panel"
 	EmailCompetitivePanelStatusOk          EmailCompetitivePanelStatus = "ok"
 	EmailCompetitivePanelStatusUnavailable EmailCompetitivePanelStatus = "unavailable"
+)
+
+const (
+	EmailCompetitivePricingEstimateStatusCovered EmailCompetitivePricingEstimateStatus = "covered"
+	EmailCompetitivePricingEstimateStatusNoPrice EmailCompetitivePricingEstimateStatus = "no_price"
+	EmailCompetitivePricingEstimateStatusPriced  EmailCompetitivePricingEstimateStatus = "priced"
+)
+
+const (
+	EmailCompetitiveReadOperationBrandCampaign    EmailCompetitiveReadOperation = "brand_campaign"
+	EmailCompetitiveReadOperationBrandCampaigns   EmailCompetitiveReadOperation = "brand_campaigns"
+	EmailCompetitiveReadOperationBrandProfile     EmailCompetitiveReadOperation = "brand_profile"
+	EmailCompetitiveReadOperationBrandSendTime    EmailCompetitiveReadOperation = "brand_send_time"
+	EmailCompetitiveReadOperationNotableCampaigns EmailCompetitiveReadOperation = "notable_campaigns"
+	EmailCompetitiveReadOperationVolumeSeries     EmailCompetitiveReadOperation = "volume_series"
+	EmailCompetitiveReadOperationWatchlist        EmailCompetitiveReadOperation = "watchlist"
+)
+
+const (
+	EmailCompetitiveRentalStateActive EmailCompetitiveRentalState = "active"
+	EmailCompetitiveRentalStateHeld   EmailCompetitiveRentalState = "held"
+	EmailCompetitiveRentalStatePaused EmailCompetitiveRentalState = "paused"
 )
 
 const (

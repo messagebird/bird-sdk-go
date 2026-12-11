@@ -37,7 +37,7 @@ import (
 )
 
 const (
-	version = "0.172.0"
+	version = "0.173.0"
 	// userAgent is human-readable only; the API attributes the SDK from the
 	// Bird-* headers set in callEditors, not the UA.
 	userAgent = "bird-sdk-go/" + version
@@ -181,6 +181,7 @@ func NewClient(opts ...option.RequestOption) (*Client, error) {
 	c.Email.Stats = &EmailStatsService{resource{client: c}}
 	c.Email.Competitive = &EmailCompetitiveService{resource: resource{client: c}}
 	c.Email.Competitive.Brands = &EmailCompetitiveBrandsService{resource: resource{client: c}}
+	c.Email.Competitive.Declaration = &EmailCompetitiveDeclarationService{resource: resource{client: c}}
 	c.Email.Competitive.Watchlist = &EmailCompetitiveWatchlistService{resource: resource{client: c}}
 	c.Email.Competitive.Watchlist.Brands = &EmailCompetitiveWatchlistBrandsService{resource: resource{client: c}}
 	c.Email.Competitive.Watchlist.Brands.Campaigns = &EmailCompetitiveWatchlistBrandsCampaignsService{resource: resource{client: c}}
@@ -211,6 +212,7 @@ func NewClient(opts ...option.RequestOption) (*Client, error) {
 	c.Amb.BusinessAccounts = &AmbBusinessAccountsService{resource: resource{client: c}}
 	c.Amb.BusinessAccounts.Events = &AmbBusinessAccountsEventsService{resource: resource{client: c}}
 	c.Amb.Conversations = &AmbConversationsService{resource: resource{client: c}}
+	c.Amb.Invitations = &AmbInvitationsService{resource: resource{client: c}}
 	c.Amb.RoutingRules = &AmbRoutingRulesService{resource: resource{client: c}}
 	c.Amb.Stats = &AmbStatsService{resource: resource{client: c}}
 	c.Amb.Suppressions = &AmbSuppressionsService{resource: resource{client: c}}
