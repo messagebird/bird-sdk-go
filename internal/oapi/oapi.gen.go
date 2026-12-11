@@ -3210,6 +3210,24 @@ func (e EmailBroadcastFundingHoldResolutionAction) Valid() bool {
 	}
 }
 
+// Defines values for EmailBroadcastLimitResolutionAction.
+const (
+	EmailBroadcastLimitResolutionActionContactSales EmailBroadcastLimitResolutionAction = "contact_sales"
+	EmailBroadcastLimitResolutionActionUpgradePlan  EmailBroadcastLimitResolutionAction = "upgrade_plan"
+)
+
+// Valid indicates whether the value is a known member of the EmailBroadcastLimitResolutionAction enum.
+func (e EmailBroadcastLimitResolutionAction) Valid() bool {
+	switch e {
+	case EmailBroadcastLimitResolutionActionContactSales:
+		return true
+	case EmailBroadcastLimitResolutionActionUpgradePlan:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EmailBroadcastParameterProblemCode.
 const (
 	EmailBroadcastParameterProblemCodeAudienceUnavailable        EmailBroadcastParameterProblemCode = "audience_unavailable"
@@ -10149,6 +10167,24 @@ func (e WebhookAttemptStatus) Valid() bool {
 	}
 }
 
+// Defines values for WebhookCallbackOAuthHostSortField.
+const (
+	WebhookCallbackOAuthHostSortFieldCreatedAt WebhookCallbackOAuthHostSortField = "created_at"
+	WebhookCallbackOAuthHostSortFieldHost      WebhookCallbackOAuthHostSortField = "host"
+)
+
+// Valid indicates whether the value is a known member of the WebhookCallbackOAuthHostSortField enum.
+func (e WebhookCallbackOAuthHostSortField) Valid() bool {
+	switch e {
+	case WebhookCallbackOAuthHostSortFieldCreatedAt:
+		return true
+	case WebhookCallbackOAuthHostSortFieldHost:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for WebhookConnectorDestinationType.
 const (
 	WebhookConnectorDestinationTypeConnector WebhookConnectorDestinationType = "connector"
@@ -10467,6 +10503,60 @@ func (e WebhookEventType) Valid() bool {
 	case EventTypeWhatsappSent:
 		return true
 	case EventTypeWhatsappSuppressionCreated:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for WebhookOAuthAuthMethod.
+const (
+	ClientSecretBasic WebhookOAuthAuthMethod = "client_secret_basic"
+	ClientSecretPost  WebhookOAuthAuthMethod = "client_secret_post"
+)
+
+// Valid indicates whether the value is a known member of the WebhookOAuthAuthMethod enum.
+func (e WebhookOAuthAuthMethod) Valid() bool {
+	switch e {
+	case ClientSecretBasic:
+		return true
+	case ClientSecretPost:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for WebhookOAuthProfileSortField.
+const (
+	WebhookOAuthProfileSortFieldCreatedAt WebhookOAuthProfileSortField = "created_at"
+	WebhookOAuthProfileSortFieldName      WebhookOAuthProfileSortField = "name"
+)
+
+// Valid indicates whether the value is a known member of the WebhookOAuthProfileSortField enum.
+func (e WebhookOAuthProfileSortField) Valid() bool {
+	switch e {
+	case WebhookOAuthProfileSortFieldCreatedAt:
+		return true
+	case WebhookOAuthProfileSortFieldName:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for WebhookOAuthProfileTestStatus.
+const (
+	WebhookOAuthProfileTestStatusFailed    WebhookOAuthProfileTestStatus = "failed"
+	WebhookOAuthProfileTestStatusSucceeded WebhookOAuthProfileTestStatus = "succeeded"
+)
+
+// Valid indicates whether the value is a known member of the WebhookOAuthProfileTestStatus enum.
+func (e WebhookOAuthProfileTestStatus) Valid() bool {
+	switch e {
+	case WebhookOAuthProfileTestStatusFailed:
+		return true
+	case WebhookOAuthProfileTestStatusSucceeded:
 		return true
 	default:
 		return false
@@ -11822,22 +11912,22 @@ func (e WhatsAppReactedEventType) Valid() bool {
 
 // Defines values for WhatsAppReactionEventStatus.
 const (
-	Failed   WhatsAppReactionEventStatus = "failed"
-	Received WhatsAppReactionEventStatus = "received"
-	Rejected WhatsAppReactionEventStatus = "rejected"
-	Sent     WhatsAppReactionEventStatus = "sent"
+	WhatsAppReactionEventStatusFailed   WhatsAppReactionEventStatus = "failed"
+	WhatsAppReactionEventStatusReceived WhatsAppReactionEventStatus = "received"
+	WhatsAppReactionEventStatusRejected WhatsAppReactionEventStatus = "rejected"
+	WhatsAppReactionEventStatusSent     WhatsAppReactionEventStatus = "sent"
 )
 
 // Valid indicates whether the value is a known member of the WhatsAppReactionEventStatus enum.
 func (e WhatsAppReactionEventStatus) Valid() bool {
 	switch e {
-	case Failed:
+	case WhatsAppReactionEventStatusFailed:
 		return true
-	case Received:
+	case WhatsAppReactionEventStatusReceived:
 		return true
-	case Rejected:
+	case WhatsAppReactionEventStatusRejected:
 		return true
-	case Sent:
+	case WhatsAppReactionEventStatusSent:
 		return true
 	default:
 		return false
@@ -20520,18 +20610,39 @@ type EmailBroadcastClickedLinkList struct {
 	Total *int `json:"total,omitempty"`
 }
 
-// EmailBroadcastCountAllowance The organization's broadcast count allowance for the current window. This counts broadcasts rather than emails. The window is the billing period, or the UTC day when no current billing period is available.
+// EmailBroadcastConcurrencyAllowance How many broadcasts can be in progress at once, and how many are in progress now. A broadcast's send quota leaves that broadcast out of the count. A broadcast is in progress from when it's accepted to send until it finishes, is canceled or pauses. That includes time spent waiting for funds or for an email sending limit. A scheduled broadcast isn't in progress until its send time.
 //
-// Sending or scheduling a draft uses one broadcast from the window current when you submit the request. The scheduled send time does not determine the window. Sending an already scheduled broadcast again uses no additional broadcast allowance. `send_at` on the send-quota request does not change this allowance.
-type EmailBroadcastCountAllowance struct {
-	// Limit Maximum number of broadcasts the organization can send in this window.
+// When `active` reaches `limit`, sending a broadcast now returns `E10011`. A scheduled broadcast checks again at its send time and waits while the limit is reached. A `limit` of 0 means no broadcast can start until the limit is raised.
+type EmailBroadcastConcurrencyAllowance struct {
+	// Active Number of broadcasts in progress now: accepted to send, sending, or waiting for funds. On a broadcast's send quota, that broadcast isn't counted.
+	Active int64 `json:"active"`
+
+	// Limit Maximum number of broadcasts that can be in progress at once.
 	Limit int64 `json:"limit"`
 
-	// Remaining Number of broadcasts remaining in this window. At 0, you cannot send or schedule a draft.
+	// Resolution A suggestion for raising this limit, based on your current plan and our published plans. A custom limit that holds your organization's limit regardless of plan gets `contact_sales`, because a plan change won't raise it. The limit is checked again when you send.
+	//
+	// Included once you reach the limit, if you can read billing. It can be missing while billing data is unavailable. Try again later to get it.
+	Resolution *EmailBroadcastLimitResolution `json:"resolution,omitempty"`
+}
+
+// EmailBroadcastCountAllowance How many broadcasts you can send in the current period, and how many you have left. Each broadcast counts as one, however many emails it sends. The period is your billing period, or the current UTC day when you don't have a current billing period.
+//
+// Sending or scheduling a broadcast for the first time, including creating it with `send`, uses one broadcast from the period you're in when you make the request, whatever its scheduled send time. Sending a broadcast that's already scheduled doesn't use another. `send_at` on the send-quota request doesn't change these numbers.
+type EmailBroadcastCountAllowance struct {
+	// Limit Maximum number of broadcasts you can send in this period.
+	Limit int64 `json:"limit"`
+
+	// Remaining Number of broadcasts you have left in this period. At 0, you can't send or schedule a new broadcast until `resets_at`. A `limit` of 0 doesn't reset, so it has to be raised first.
 	Remaining int64 `json:"remaining"`
 
-	// ResetsAt When the window ends and broadcast usage resets to 0. This is the end of the billing period, or the end of the UTC day when no current billing period is available.
+	// ResetsAt When this period ends and your broadcast count starts again from 0. This is the end of your billing period, or the end of the UTC day when you don't have a current billing period.
 	ResetsAt time.Time `json:"resets_at"`
+
+	// Resolution A suggestion for raising this limit, based on your current plan and our published plans. A custom limit that holds your organization's limit regardless of plan gets `contact_sales`, because a plan change won't raise it. The limit is checked again when you send.
+	//
+	// Included once you reach the limit, if you can read billing. It can be missing while billing data is unavailable. Try again later to get it.
+	Resolution *EmailBroadcastLimitResolution `json:"resolution,omitempty"`
 }
 
 // EmailBroadcastCounts How many people a broadcast would reach right now, narrowing from everyone in the audience down to the ones it could actually be sent to.
@@ -20790,6 +20901,26 @@ type EmailBroadcastInputOverrides struct {
 	Template nullable.Nullable[EmailBroadcastTemplateUpdate] `json:"template,omitempty"`
 }
 
+// EmailBroadcastLimitResolution A suggestion for raising this limit, based on your current plan and our published plans. A custom limit that holds your organization's limit regardless of plan gets `contact_sales`, because a plan change won't raise it. The limit is checked again when you send.
+//
+// Included once you reach the limit, if you can read billing. It can be missing while billing data is unavailable. Try again later to get it.
+type EmailBroadcastLimitResolution struct {
+	// Action How you can raise the limit. More actions can be added later, so treat a value you don't recognize as no suggestion.
+	//
+	// - `upgrade_plan`: move to the plan in `plan_id`, which has a higher limit.
+	// - `contact_sales`: no published plan has a higher limit, or your organization has a custom limit that a plan change won't raise. Contact support to raise it.
+	Action EmailBroadcastLimitResolutionAction `json:"action"`
+
+	// PlanId The plan to move to. Included only for `upgrade_plan`.
+	PlanId *ProductID `json:"plan_id,omitempty"`
+}
+
+// EmailBroadcastLimitResolutionAction How you can raise the limit. More actions can be added later, so treat a value you don't recognize as no suggestion.
+//
+// - `upgrade_plan`: move to the plan in `plan_id`, which has a higher limit.
+// - `contact_sales`: no published plan has a higher limit, or your organization has a custom limit that a plan change won't raise. Contact support to raise it.
+type EmailBroadcastLimitResolutionAction string
+
 // EmailBroadcastList defines model for EmailBroadcastList.
 type EmailBroadcastList struct {
 	// Data Page of broadcast objects.
@@ -21043,7 +21174,7 @@ type EmailBroadcastSendNowRequest struct {
 //
 // Use `can_start` to check whether the email limits let this broadcast start. If the balance runs out during sending, the broadcast waits up to 20 minutes and can continue automatically if enough funds become available during that wait. Otherwise it pauses until you resume it. It checks for funds once a minute. This does not enable automatic top-up or initiate a payment.
 //
-// `limit_reason` is present only when `limited_by` is `monthly` and you have `org:billing` read access. The reason can reveal the organization's payment state. `broadcasts` is present only for a draft when the organization has a broadcast count limit.
+// `limit_reason` is present only when `limited_by` is `monthly` and you have `org:billing` read access. The reason can reveal the organization's payment state. `broadcasts` is present only for a draft when the organization has a broadcast count limit. `concurrent` is present when a limit on broadcasts in progress at once applies.
 type EmailBroadcastSendQuota struct {
 	// Allowed Number of recipients covered by the organization's email send allowance at `send_at`, or now if you omit it. Equals `recipients` when no email limit restricts the send. It is lower when the remaining allowance cannot cover the audience.
 	//
@@ -21052,15 +21183,20 @@ type EmailBroadcastSendQuota struct {
 	// A broadcast whose audience is larger than this sends what the allowance covers, then waits or pauses at the limit. A value of 0 means no recipients are currently covered. This happens if a temporary funding restriction blocks sending or the remaining allowance cannot cover a batch. Use `can_start` to decide whether a broadcast with insufficient funds can start and wait for funds.
 	Allowed *int64 `json:"allowed,omitempty"`
 
-	// Broadcasts The organization's broadcast count allowance for the current window. This counts broadcasts rather than emails. The window is the billing period, or the UTC day when no current billing period is available.
+	// Broadcasts How many broadcasts you can send in the current period, and how many you have left. Each broadcast counts as one, however many emails it sends. The period is your billing period, or the current UTC day when you don't have a current billing period.
 	//
-	// Sending or scheduling a draft uses one broadcast from the window current when you submit the request. The scheduled send time does not determine the window. Sending an already scheduled broadcast again uses no additional broadcast allowance. `send_at` on the send-quota request does not change this allowance.
+	// Sending or scheduling a broadcast for the first time, including creating it with `send`, uses one broadcast from the period you're in when you make the request, whatever its scheduled send time. Sending a broadcast that's already scheduled doesn't use another. `send_at` on the send-quota request doesn't change these numbers.
 	Broadcasts *EmailBroadcastCountAllowance `json:"broadcasts,omitempty"`
 
 	// CanStart Whether the organization's email limits let this broadcast start at `send_at`, or now if you omit it. This ignores a temporary funding restriction, including exhausted included volume when paid overage is available. It still checks daily limits and the monthly limit that applies after funding is restored.
 	//
 	// It is `false` when no recipient fits the daily or funded monthly limits because usage has exhausted either limit. An audience larger than a limit can start: the broadcast sends what fits, then waits or pauses at the limit. The response field `remaining` can instead reflect the temporary funding restriction: with `limit_reason: unfunded`, `remaining: 0` can accompany `can_start: true` if those daily and funded monthly limits allow sending. The broadcast can then start and wait for funds. A `true` value does not reserve allowance or promise that every recipient is sent. Other checks still apply when you send.
 	CanStart *bool `json:"can_start,omitempty"`
+
+	// Concurrent How many broadcasts can be in progress at once, and how many are in progress now. A broadcast's send quota leaves that broadcast out of the count. A broadcast is in progress from when it's accepted to send until it finishes, is canceled or pauses. That includes time spent waiting for funds or for an email sending limit. A scheduled broadcast isn't in progress until its send time.
+	//
+	// When `active` reaches `limit`, sending a broadcast now returns `E10011`. A scheduled broadcast checks again at its send time and waits while the limit is reached. A `limit` of 0 means no broadcast can start until the limit is raised.
+	Concurrent *EmailBroadcastConcurrencyAllowance `json:"concurrent,omitempty"`
 
 	// Limit The email limit identified by `limited_by`, in emails. Omitted when no email limit restricts the send.
 	Limit *int64 `json:"limit,omitempty"`
@@ -22158,7 +22294,7 @@ type EmailDeliveryLatencyStats struct {
 //
 // These counts are successive lifecycle stages, so a recipient can appear in more than one:
 //
-// - `rejected`: Happens before any send attempt, from suppression, policy, or a generation failure.
+// - `rejected`: Sending stopped because of suppression, policy, or a generation failure.
 // - `deferred`: A temporary in-flight delay that is still being retried.
 // - `bounced`: A delivery failure, with its own hard, soft, admin, block, and undetermined sub-types.
 // - `complained`: Post-delivery spam feedback.
@@ -22205,7 +22341,7 @@ type EmailDeliveryStats struct {
 	// Processed Distinct recipients whose message was processed and handed off for delivery.
 	Processed *int `json:"processed,omitempty"`
 
-	// Rejected Distinct recipients rejected before any delivery attempt. Includes recipients on the workspace suppression list, transmissions that could not be completed, message-generation failures, and recipients refused by sending policy. The per-recipient `rejection_reason` field on `GET /v1/email/messages/{message_id}/recipients` surfaces the specific cause.
+	// Rejected Distinct recipients whose email was stopped. Includes recipients on the workspace suppression list, transmissions that could not be completed, message-generation failures, and recipients refused by sending policy. The per-recipient `rejection_reason` field on `GET /v1/email/messages/{message_id}/recipients` surfaces the specific cause.
 	Rejected *int `json:"rejected,omitempty"`
 }
 
@@ -22318,13 +22454,13 @@ type EmailEvent struct {
 	// RejectionReason Specific cause of rejection. Present on `email.rejected` events only.
 	//
 	// - `recipient_suppressed`: The recipient is on the workspace suppression list.
-	// - `transmission_failed`: The message could not be transmitted for delivery.
+	// - `transmission_failed`: Transmission to the email provider failed or was never confirmed.
 	// - `generation_failure`: The message could not be built for delivery, because of a template or content issue.
 	// - `policy_rejection`: The message was refused by sending policy.
 	// - `domain_unverified`: The sending domain was not verified.
 	// - `quota_exceeded`: The organization's send quota was reached.
 	// - `recipient_not_allowed`: This recipient was not allowed for this send. For a send from the shared onboarding domain, every recipient has to be a verified member of the workspace.
-	// - `workspace_suspended`: The workspace is suspended, so this mail was not sent and will not be sent after reactivation. Contact Bird support to reactivate the workspace.
+	// - `workspace_suspended`: The workspace is suspended, so sending this mail was stopped and it will not be sent after reactivation. Contact Bird support to reactivate the workspace.
 	RejectionReason *EmailEventRejectionReason `json:"rejection_reason,omitempty"`
 
 	// SendingIp The IP address used to send this message. Useful for spotting a deliverability problem that is tied to one specific sending IP rather than affecting all of them. Present on `email.delivered`, `email.bounced`, `email.out_of_band_bounce`, and `email.deferred` events.
@@ -22339,7 +22475,7 @@ type EmailEvent struct {
 	// - `email.delivered`: The recipient's mail server accepted the message.
 	// - `email.bounced`: Delivery permanently failed at the recipient's mail server.
 	// - `email.out_of_band_bounce`: A bounce notification arrived after the message had already been accepted for delivery.
-	// - `email.rejected`: We rejected the message before attempting delivery, for example because the recipient is suppressed.
+	// - `email.rejected`: We stopped sending the message, for example because the recipient is suppressed.
 	// - `email.canceled`: A scheduled send was canceled before it fired. Fires once for each message regardless of its recipient count.
 	// - `email.opened`: The recipient opened the message. Can fire more than once per recipient.
 	// - `email.clicked`: The recipient clicked a tracked link in the message. Can fire more than once per recipient.
@@ -22370,13 +22506,13 @@ type EmailEventBounceType string
 // EmailEventRejectionReason Specific cause of rejection. Present on `email.rejected` events only.
 //
 // - `recipient_suppressed`: The recipient is on the workspace suppression list.
-// - `transmission_failed`: The message could not be transmitted for delivery.
+// - `transmission_failed`: Transmission to the email provider failed or was never confirmed.
 // - `generation_failure`: The message could not be built for delivery, because of a template or content issue.
 // - `policy_rejection`: The message was refused by sending policy.
 // - `domain_unverified`: The sending domain was not verified.
 // - `quota_exceeded`: The organization's send quota was reached.
 // - `recipient_not_allowed`: This recipient was not allowed for this send. For a send from the shared onboarding domain, every recipient has to be a verified member of the workspace.
-// - `workspace_suspended`: The workspace is suspended, so this mail was not sent and will not be sent after reactivation. Contact Bird support to reactivate the workspace.
+// - `workspace_suspended`: The workspace is suspended, so sending this mail was stopped and it will not be sent after reactivation. Contact Bird support to reactivate the workspace.
 type EmailEventRejectionReason string
 
 // EmailEventList defines model for EmailEventList.
@@ -22408,7 +22544,7 @@ type EmailEventList struct {
 // - `email.delivered`: The recipient's mail server accepted the message.
 // - `email.bounced`: Delivery permanently failed at the recipient's mail server.
 // - `email.out_of_band_bounce`: A bounce notification arrived after the message had already been accepted for delivery.
-// - `email.rejected`: We rejected the message before attempting delivery, for example because the recipient is suppressed.
+// - `email.rejected`: We stopped sending the message, for example because the recipient is suppressed.
 // - `email.canceled`: A scheduled send was canceled before it fired. Fires once for each message regardless of its recipient count.
 // - `email.opened`: The recipient opened the message. Can fire more than once per recipient.
 // - `email.clicked`: The recipient clicked a tracked link in the message. Can fire more than once per recipient.
@@ -24403,7 +24539,7 @@ type EmailMessage struct {
 	// Reference The `reference` from the send request. Absent when the send set none.
 	Reference *MessageReference `json:"reference,omitempty"`
 
-	// RejectedCount Number of recipients rejected before delivery. Read the per-recipient `rejection_reason` field on `GET /v1/email/messages/{message_id}/recipients` for the specific cause.
+	// RejectedCount Number of recipients whose email was stopped. Read the per-recipient `rejection_reason` field on `GET /v1/email/messages/{message_id}/recipients` for the specific cause.
 	RejectedCount *int `json:"rejected_count,omitempty"`
 
 	// ReplyTo Reply-To addresses, if set on the send. Empty/null when no Reply-To was provided.
@@ -24613,7 +24749,7 @@ type EmailMessageSendRequest struct {
 //
 // - `delivered`: Every recipient's mail server accepted the message.
 // - `bounced`: Every recipient permanently failed (bounced or was rejected).
-// - `rejected`: Every recipient was rejected before a delivery attempt (for example, all recipients were suppressed).
+// - `rejected`: Sending to every recipient was stopped (for example, all recipients were suppressed).
 // - `partial_failure`: Some recipients permanently failed while others were delivered or are still in flight.
 // - `canceled`: A scheduled message was canceled before it was sent.
 //
@@ -24670,7 +24806,7 @@ type EmailRecipient struct {
 	//
 	// - `recipient_suppressed`: The recipient is on the workspace suppression list, so
 	//   delivery was never attempted.
-	// - `transmission_failed`: The message could not be transmitted for delivery.
+	// - `transmission_failed`: Transmission to the email provider failed or was never confirmed.
 	// - `generation_failure`: The message could not be built for delivery (template or
 	//   content issue).
 	// - `policy_rejection`: The message was refused by sending policy.
@@ -24678,7 +24814,7 @@ type EmailRecipient struct {
 	// - `quota_exceeded`: The organization's send quota was reached.
 	// - `recipient_not_allowed`: A recipient was not permitted for this send (for shared
 	//   onboarding-domain sends, recipients must be verified workspace members).
-	// - `workspace_suspended`: The workspace is suspended, so this mail was not sent and will not be sent after reactivation. Contact Bird support to reactivate the workspace.
+	// - `workspace_suspended`: The workspace is suspended, so sending this mail was stopped and it will not be sent after reactivation. Contact Bird support to reactivate the workspace.
 	RejectionReason *EmailRecipientRejectionReason `json:"rejection_reason,omitempty"`
 
 	// Role Envelope position of a recipient on an outbound email event.
@@ -24692,7 +24828,7 @@ type EmailRecipient struct {
 	// - `delivered`: The recipient's mail server accepted the message.
 	// - `bounced`: Delivery permanently failed (see `bounce_type` for hard vs soft).
 	// - `complained`: The recipient reported the message as spam.
-	// - `rejected`: Delivery was never attempted. Check `rejection_reason`, or the message status for a schedule canceled before delivery.
+	// - `rejected`: Sending to this recipient was stopped. Check `rejection_reason`, or the message status for a schedule canceled before delivery.
 	Status *EmailRecipientStatus `json:"status,omitempty"`
 
 	// Subject Resolved subject accepted for this recipient, available independently of body storage. Legacy messages report their message-wide subject. Omitted if a retained recipient snapshot is unavailable.
@@ -24716,7 +24852,7 @@ type EmailRecipientBounceType string
 //
 //   - `recipient_suppressed`: The recipient is on the workspace suppression list, so
 //     delivery was never attempted.
-//   - `transmission_failed`: The message could not be transmitted for delivery.
+//   - `transmission_failed`: Transmission to the email provider failed or was never confirmed.
 //   - `generation_failure`: The message could not be built for delivery (template or
 //     content issue).
 //   - `policy_rejection`: The message was refused by sending policy.
@@ -24724,7 +24860,7 @@ type EmailRecipientBounceType string
 //   - `quota_exceeded`: The organization's send quota was reached.
 //   - `recipient_not_allowed`: A recipient was not permitted for this send (for shared
 //     onboarding-domain sends, recipients must be verified workspace members).
-//   - `workspace_suspended`: The workspace is suspended, so this mail was not sent and will not be sent after reactivation. Contact Bird support to reactivate the workspace.
+//   - `workspace_suspended`: The workspace is suspended, so sending this mail was stopped and it will not be sent after reactivation. Contact Bird support to reactivate the workspace.
 type EmailRecipientRejectionReason string
 
 // EmailRecipientStatus Delivery status for this recipient:
@@ -24735,7 +24871,7 @@ type EmailRecipientRejectionReason string
 // - `delivered`: The recipient's mail server accepted the message.
 // - `bounced`: Delivery permanently failed (see `bounce_type` for hard vs soft).
 // - `complained`: The recipient reported the message as spam.
-// - `rejected`: Delivery was never attempted. Check `rejection_reason`, or the message status for a schedule canceled before delivery.
+// - `rejected`: Sending to this recipient was stopped. Check `rejection_reason`, or the message status for a schedule canceled before delivery.
 type EmailRecipientStatus string
 
 // EmailRecipientAddress Email address without a display name.
@@ -24774,11 +24910,11 @@ type EmailRecipientList struct {
 	RefreshCursor *string `json:"refresh_cursor"`
 }
 
-// EmailRejectionReason Why an email was rejected before delivery.
+// EmailRejectionReason Why sending an email was stopped.
 //
 //   - `recipient_suppressed`: The recipient is on the workspace suppression list, so
 //     delivery was never attempted.
-//   - `transmission_failed`: The message could not be transmitted for delivery.
+//   - `transmission_failed`: Transmission to the email provider failed or was never confirmed.
 //   - `generation_failure`: The message could not be built for delivery (template or
 //     content issue).
 //   - `policy_rejection`: The message was refused by sending policy.
@@ -24786,7 +24922,7 @@ type EmailRecipientList struct {
 //   - `quota_exceeded`: The organization's send quota was reached.
 //   - `recipient_not_allowed`: A recipient was not permitted for this send (for shared
 //     onboarding-domain sends, recipients must be verified workspace members).
-//   - `workspace_suspended`: The workspace is suspended, so this mail was not sent and will not be sent after reactivation. Contact Bird support to reactivate the workspace.
+//   - `workspace_suspended`: The workspace is suspended, so sending this mail was stopped and it will not be sent after reactivation. Contact Bird support to reactivate the workspace.
 type EmailRejectionReason string
 
 // EmailSendAllowanceLimitReason What sets the monthly email limit and how to raise it.
@@ -25589,7 +25725,7 @@ type EmailStatsQueryMetrics struct {
 	// ProcessingP99Ms Processing latency at the 99th percentile, in integer milliseconds from Bird acceptance. One sample per logical event; null when no eligible sample exists.
 	ProcessingP99Ms *int64 `json:"processing_p99_ms,omitempty"`
 
-	// Rejected Distinct message recipients rejected before provider delivery.
+	// Rejected Distinct message recipients with a rejection event.
 	Rejected *int64 `json:"rejected,omitempty"`
 
 	// SendsAccepted Distinct sends accepted by Bird, counted by email identity.
@@ -29481,7 +29617,7 @@ type EventEmailReceivedData struct {
 // This follows `dmarc_pass` and does not verify a particular person. The receiving provider currently supplies no DMARC result, so received messages report `unknown`.
 type EventEmailReceivedDataAuthentication string
 
-// EventEmailRejected The API rejected the email before delivery because of suppression, transmission failure, content, or policy. Fires once per recipient.
+// EventEmailRejected The API stopped sending the email because of suppression, a transmission failure, or sending policy. Fires once per recipient.
 type EventEmailRejected struct {
 	// Data Payload of the email.rejected event.
 	Data EventEmailRejectedData `json:"data"`
@@ -29518,11 +29654,11 @@ type EventEmailRejectedData struct {
 	// Reference The `reference` from the send request, echoed on the message's events. Absent when the send set none, and on `email.unsubscribed` and `email.list_unsubscribed` events Bird records from its own unsubscribe links, which carry no send fields.
 	Reference *MessageReference `json:"reference,omitempty"`
 
-	// RejectionReason Why an email was rejected before delivery.
+	// RejectionReason Why sending an email was stopped.
 	//
 	// - `recipient_suppressed`: The recipient is on the workspace suppression list, so
 	//   delivery was never attempted.
-	// - `transmission_failed`: The message could not be transmitted for delivery.
+	// - `transmission_failed`: Transmission to the email provider failed or was never confirmed.
 	// - `generation_failure`: The message could not be built for delivery (template or
 	//   content issue).
 	// - `policy_rejection`: The message was refused by sending policy.
@@ -29530,7 +29666,7 @@ type EventEmailRejectedData struct {
 	// - `quota_exceeded`: The organization's send quota was reached.
 	// - `recipient_not_allowed`: A recipient was not permitted for this send (for shared
 	//   onboarding-domain sends, recipients must be verified workspace members).
-	// - `workspace_suspended`: The workspace is suspended, so this mail was not sent and will not be sent after reactivation. Contact Bird support to reactivate the workspace.
+	// - `workspace_suspended`: The workspace is suspended, so sending this mail was stopped and it will not be sent after reactivation. Contact Bird support to reactivate the workspace.
 	RejectionReason EmailRejectionReason `json:"rejection_reason"`
 
 	// Tags Tags from the send request when available. Null when no tags were supplied. On email.unsubscribed and email.list_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Correlate using workspace_id and email_id even when tags are null.
@@ -33508,7 +33644,7 @@ type SMSKeywordRule struct {
 
 // SMSKeywordRuleCreate defines model for SMSKeywordRuleCreate.
 type SMSKeywordRuleCreate struct {
-	// ConfirmedSelfManaged Set this with `reply: null` to confirm you send this reply from your own system, which switches Bird's auto-reply off for the rule. Required to send no reply, and rejected when a reply is given, so the two can never disagree.
+	// ConfirmedSelfManaged Set this with `reply: null` to confirm you send this reply from your own system, which switches Bird's auto-reply off for the rule while keeping suppression tracking active. For `stop` rules, the fresh `keyword_stop` suppression does not itself block a `transactional` reply from the number the subscriber texted for 60 seconds after `last_asserted_at`, so your application can send its own opt-out confirmation without `options.ignore_suppression` (other suppressions such as `manual` or `carrier_opted_out`, revoked preferences, and normal send checks still apply). Required to send no reply, and rejected when a reply is given, so the two can never disagree.
 	ConfirmedSelfManaged *bool `json:"confirmed_self_managed,omitempty"`
 
 	// Country The country this rule applies in, as an ISO 3166-1 alpha-2 code. It matches a message two ways: one received on any of your numbers in this country, and one sent by a subscriber whose own number is in it, wherever they text you. Rules for the country a message arrives in always outrank rules for the country its sender is in; within each, your rule wins over Bird's keywords for that country. To confine a rule to one of your numbers, set `number` instead. Required for `stop`, `start` and `help`, because those replace what Bird ships for one country and a worldwide rule would replace every country's. Omit it only for `custom`, which then applies everywhere you send. Derived from `number` when you supply an E.164 number and leave this out; a short code carries no country, so a rule for one must name it.
@@ -33559,7 +33695,7 @@ type SMSKeywordRuleScope string
 
 // SMSKeywordRuleUpdate Changes the reply and the added keywords. What a rule applies to (its operation, country, language and number) is fixed once created: those decide which inbound messages reach it, so changing one would make it a different rule. Delete it and create the one you want.
 type SMSKeywordRuleUpdate struct {
-	// ConfirmedSelfManaged Set this with `reply: null` to confirm you send this reply from your own system. Required to switch the auto-reply off, and rejected when a reply is given.
+	// ConfirmedSelfManaged Set this with `reply: null` to confirm you send this reply from your own system, switching Bird's auto-reply off while keeping suppression tracking active. For `stop` rules, the fresh `keyword_stop` suppression does not itself block a `transactional` reply from the number the subscriber texted for 60 seconds after `last_asserted_at`, so your application can send its own opt-out confirmation without `options.ignore_suppression` (other suppressions such as `manual` or `carrier_opted_out`, revoked preferences, and normal send checks still apply). Required to switch the auto-reply off, and rejected when a reply is given.
 	ConfirmedSelfManaged *bool `json:"confirmed_self_managed,omitempty"`
 
 	// Keywords Replaces the extra keywords this rule matches, on top of the ones Bird ships. Send an empty array to keep Bird's keywords only. Omit to leave the current ones unchanged.
@@ -34009,7 +34145,7 @@ type SMSMessagingProfileOptions struct {
 	// CallbackUrl The HTTPS URL that receives this profile's message events instead of your webhook endpoints. Null when none is set. Messages that do not set `callback_url` use it, and so do replies on the profile's numbers that have no `inbound.callback_url`. Each event is a signed POST, signed with your workspace callback signing secret, which `rotateWebhookCallbackSigningSecret` creates and returns once. While a URL applies, a message's events skip your plain webhook endpoints. MCP Events subscriptions and connector endpoints still receive them.
 	CallbackUrl *string `json:"callback_url"`
 
-	// IgnoreSuppression Whether messages are sent even if the recipient is suppressed for the sender, including after replying STOP. Messages that do not set `ignore_suppression` use this value. Only `authentication` and `transactional` messages can skip suppressions. It cannot be `true` while `default_category` is `marketing` or `service`. Bird must enable it for your workspace; until then, messages that use it are refused.
+	// IgnoreSuppression Whether messages are sent even if the recipient is suppressed for the sender, including after replying STOP. Messages that do not set `ignore_suppression` use this value. Only `authentication` and `transactional` messages can skip suppressions. It cannot be `true` while `default_category` is `marketing` or `service`. Available only to Enterprise workspaces under a signed agreement accepting full compliance and legal responsibility for messages sent to opted-out recipients; until Bird enables it for your workspace, any message whose effective `ignore_suppression` is `true` (including inherited from this profile unless overridden with `false`) is refused with `422`. Self-managed STOP confirmations do not need this option: keep it `false` (or override an inherited `true` with `false`), because a fresh `keyword_stop` suppression does not itself block a `transactional` reply from the number the subscriber texted for 60 seconds after `last_asserted_at` (other suppressions, revoked preferences, and normal send checks still apply).
 	IgnoreSuppression bool `json:"ignore_suppression"`
 
 	// SmartEncoding Whether text is converted to the GSM-7 character set where possible, to fit more characters in a segment.
@@ -34021,7 +34157,7 @@ type SMSMessagingProfileOptionsCreate struct {
 	// CallbackUrl The HTTPS URL that receives this profile's message events instead of your webhook endpoints. Messages that do not set `callback_url` use it, and so do replies on the profile's numbers that have no `inbound.callback_url`. Each event is a signed POST, signed with your workspace callback signing secret, which `rotateWebhookCallbackSigningSecret` creates and returns once. While a URL applies, a message's events skip your plain webhook endpoints. MCP Events subscriptions and connector endpoints still receive them. It must be an absolute HTTPS URL of at most 2048 characters with a public host: an HTTP URL, a malformed one, or a private, loopback or link-local host returns `422`.
 	CallbackUrl *string `json:"callback_url,omitempty"`
 
-	// IgnoreSuppression Whether messages are sent even if the recipient is suppressed for the sender, including after replying STOP. Messages that do not set `ignore_suppression` use this value. Only `authentication` and `transactional` messages can skip suppressions. It cannot be `true` when `default_category` is `marketing` or `service`. Bird must enable it for your workspace; until then, messages that use it are refused.
+	// IgnoreSuppression Whether messages are sent even if the recipient is suppressed for the sender, including after replying STOP. Messages that do not set `ignore_suppression` use this value. Only `authentication` and `transactional` messages can skip suppressions. It cannot be `true` when `default_category` is `marketing` or `service`. Available only to Enterprise workspaces under a signed agreement accepting full compliance and legal responsibility for messages sent to opted-out recipients; until Bird enables it for your workspace, any message whose effective `ignore_suppression` is `true` (including inherited from this profile unless overridden with `false`) is refused with `422`. Self-managed STOP confirmations do not need this option: keep it `false` (or override an inherited `true` with `false`), because a fresh `keyword_stop` suppression does not itself block a `transactional` reply from the number the subscriber texted for 60 seconds after `last_asserted_at` (other suppressions, revoked preferences, and normal send checks still apply).
 	IgnoreSuppression *bool `json:"ignore_suppression,omitempty"`
 
 	// SmartEncoding Whether text is converted to the GSM-7 character set where possible.
@@ -34033,7 +34169,7 @@ type SMSMessagingProfileOptionsUpdate struct {
 	// CallbackUrl The HTTPS URL that receives this profile's message events instead of your webhook endpoints. Send `null` to clear it. Messages that do not set `callback_url` use it, and so do replies on the profile's numbers that have no `inbound.callback_url`. Each event is a signed POST, signed with your workspace callback signing secret, which `rotateWebhookCallbackSigningSecret` creates and returns once. While a URL applies, a message's events skip your plain webhook endpoints. MCP Events subscriptions and connector endpoints still receive them. It must be an absolute HTTPS URL of at most 2048 characters with a public host: an HTTP URL, a malformed one, or a private, loopback or link-local host returns `422`.
 	CallbackUrl nullable.Nullable[string] `json:"callback_url,omitempty"`
 
-	// IgnoreSuppression Whether messages are sent even if the recipient is suppressed for the sender, including after replying STOP. Messages that do not set `ignore_suppression` use this value. Only `authentication` and `transactional` messages can skip suppressions. It cannot be `true` when `default_category` is `marketing` or `service`. Bird must enable it for your workspace; until then, messages that use it are refused.
+	// IgnoreSuppression Whether messages are sent even if the recipient is suppressed for the sender, including after replying STOP. Messages that do not set `ignore_suppression` use this value. Only `authentication` and `transactional` messages can skip suppressions. It cannot be `true` when `default_category` is `marketing` or `service`. Available only to Enterprise workspaces under a signed agreement accepting full compliance and legal responsibility for messages sent to opted-out recipients; until Bird enables it for your workspace, any message whose effective `ignore_suppression` is `true` (including inherited from this profile unless overridden with `false`) is refused with `422`. Self-managed STOP confirmations do not need this option: keep it `false` (or override an inherited `true` with `false`), because a fresh `keyword_stop` suppression does not itself block a `transactional` reply from the number the subscriber texted for 60 seconds after `last_asserted_at` (other suppressions, revoked preferences, and normal send checks still apply).
 	IgnoreSuppression *bool `json:"ignore_suppression,omitempty"`
 
 	// SmartEncoding Whether text is converted to the GSM-7 character set where possible.
@@ -34192,7 +34328,7 @@ type SMSSendOptions struct {
 	// CallbackUrl An HTTPS URL that receives this message's events instead of your webhook endpoints; a private, loopback or link-local host returns `422`. The URL is fixed when Bird accepts the message, so later profile changes do not reroute it. Each event is a POST, retried on failure and signed with your workspace callback signing secret, which `rotateWebhookCallbackSigningSecret` creates and returns once. While the URL applies, the message's events skip your plain webhook endpoints, with no fallback when the callback fails; MCP Events subscriptions and connector endpoints still receive them. The `callback_events` of the profile in `messaging_profile_id` choose which events go to the URL. Omit it to use that profile's callback URL, or send `null` to send the events to your webhook subscriptions.
 	CallbackUrl nullable.Nullable[string] `json:"callback_url,omitempty"`
 
-	// IgnoreSuppression Send even if the recipient is suppressed for the sender, including after replying STOP: Bird skips every suppression reason and records the flag on the message, while communication preferences the recipient revoked still apply. Only `authentication` and `transactional` messages take it; `true` on a `marketing` or `service` message returns `422`, as does any use before Bird enables it for your workspace. Omit it to use the setting of the profile in `messaging_profile_id`.
+	// IgnoreSuppression Send even if the recipient is suppressed for the sender, including after replying STOP: Bird skips every suppression reason and records the flag on the message, while communication preferences the recipient revoked still apply. Only `authentication` and `transactional` messages take it; an effective `true` on a `marketing` or `service` message returns `422`. Available only to Enterprise workspaces under a signed agreement accepting full compliance and legal responsibility for messages sent to opted-out recipients; any send whose effective `ignore_suppression` is `true` (set on the request or inherited from `messaging_profile_id`) returns `422` without that workspace grant. Self-managed STOP confirmations do not need this option: leave it unset or `false` (or set `false` explicitly to override a profile's `true`), because a fresh `keyword_stop` suppression does not itself block a `transactional` reply from the number the subscriber texted for 60 seconds after `last_asserted_at` (other suppressions, revoked preferences, and normal send checks still apply). Omit it to use the setting of the profile in `messaging_profile_id`.
 	IgnoreSuppression *bool `json:"ignore_suppression,omitempty"`
 
 	// MaxPricePerSegment Preview feature: per-segment price ceiling. Currently unavailable; supplying this field returns `422 SMSUnsupportedFeature`.
@@ -37395,6 +37531,43 @@ type WebhookAttemptList struct {
 	RefreshCursor *string `json:"refresh_cursor"`
 }
 
+// WebhookCallbackOAuthHost defines model for WebhookCallbackOAuthHost.
+type WebhookCallbackOAuthHost struct {
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+
+	// Host Canonical lowercase ASCII hostname matching HTTPS port 443 direct callbacks.
+	Host           string                `json:"host"`
+	OauthProfileId WebhookOAuthProfileID `json:"oauth_profile_id"`
+	UpdatedAt      *time.Time            `json:"updated_at,omitempty"`
+}
+
+// WebhookCallbackOAuthHostList defines model for WebhookCallbackOAuthHostList.
+type WebhookCallbackOAuthHostList struct {
+	Data []WebhookCallbackOAuthHost `json:"data"`
+
+	// NextCursor Cursor for the next page. Pass back as `starting_after` to advance forward. `null` when no next page exists.
+	NextCursor *string `json:"next_cursor"`
+
+	// PrevCursor Cursor for the previous page. Pass back as `ending_before` to step backward. `null` when no previous page exists.
+	PrevCursor *string `json:"prev_cursor"`
+
+	// RefreshCursor Refresh anchor, the first row of this response. Pass back as `ending_before` to fetch what precedes it in the current sort order. On a newest-first sort those are the items that have appeared since; on any other sort they are the items that sort earlier, so refreshing such a list means re-fetching it instead. Non-`null` whenever `data` is non-empty; `null` only on an empty page. Distinct from `prev_cursor`.
+	RefreshCursor *string `json:"refresh_cursor"`
+
+	// Total Total number of items matching the request's filters across all pages. Present only when `include_total=true` was passed, and omitted otherwise.
+	Total *int64 `json:"total,omitempty"`
+}
+
+// WebhookCallbackOAuthHostSortField Field to sort direct-callback OAuth host rules by.
+type WebhookCallbackOAuthHostSortField string
+
+// WebhookCallbackOAuthHostUpsert defines model for WebhookCallbackOAuthHostUpsert.
+type WebhookCallbackOAuthHostUpsert struct {
+	// Host Public DNS hostname to allowlist for OAuth Bearer tokens on direct callbacks (HTTPS port 443 only; normalized to lowercase ASCII). Authorizes sending the bound profile's Bearer token to every HTTPS/443 path on this hostname; only allowlist a dedicated hostname you control, never a shared webhook catch-all host. Must not include scheme, port, path, credentials, wildcards, or IP literals.
+	Host           string                `json:"host"`
+	OauthProfileId WebhookOAuthProfileID `json:"oauth_profile_id"`
+}
+
 // WebhookClientCertificate The client certificate that we present on webhook deliveries of your workspace. With `disabled`, we present no certificate. With `evaluating`, we present the certificate when the receiver asks for one. If the receiver does not ask, we deliver and report it. If the receiver rejects the certificate, we retry without it and report it. A failed check of the receiver's own certificate fails the attempt without a retry. With `enforced`, we present the certificate and fail the delivery attempt when the receiver does not ask for one or rejects it. `crl_check` applies to the server certificate chain of the receiver and is `disabled` by default. A failed CRL check fails the delivery attempt. When webhook mTLS is not enabled for this workspace, `state` and `crl_check` read `disabled` and deliveries obey them. Neither applies to `realtime.*` events, which Realtime delivers without the certificate, to connector endpoints, which call third-party APIs, or to MCP Events subscriptions, whose callback URL an OAuth authorization chooses.
 type WebhookClientCertificate struct {
 	// Certificate The certificate in use. `null` until you upload one.
@@ -37565,6 +37738,9 @@ type WebhookEndpoint struct {
 	// Next What to do next with this endpoint. The responses that create or update a connector endpoint suggest testing it, which checks its fields with the connected platform. Other responses that return one endpoint return an empty list, and lists omit it.
 	Next *[]NextAction `json:"next,omitempty"`
 
+	// OauthProfileId Linked workspace OAuth profile ID (`wop_` prefix), or null when unlinked.
+	OauthProfileId *WebhookOAuthProfileID `json:"oauth_profile_id,omitempty"`
+
 	// Status Delivery state of the endpoint.
 	//
 	// - `active`: The initial state; events are being delivered normally.
@@ -37614,6 +37790,9 @@ type WebhookEndpointCreate struct {
 	// Filter Exact match on `mailbox_id`, for `email_mailbox.*` events only; the mailbox must belong to this workspace. Cannot be combined with Realtime app scope. Omit on create for all resources; on update omit to keep, send `null` to clear.
 	Filter *WebhookFilter `json:"filter,omitempty"`
 
+	// OauthProfileId Optional workspace OAuth profile ID (`wop_` prefix) for plain webhook destinations.
+	OauthProfileId *WebhookOAuthProfileID `json:"oauth_profile_id,omitempty"`
+
 	// Url HTTPS URL to deliver events to, at most 2048 characters. The host must be publicly reachable: URLs on private, loopback, or link-local addresses are rejected with a `422`. Required unless `destination` is a connector, whose URL comes from the connector and its `config`; a URL given with one must equal it.
 	Url *string `json:"url,omitempty"`
 }
@@ -37637,6 +37816,9 @@ type WebhookEndpointCreated struct {
 
 	// Next What to do next with this endpoint. The responses that create or update a connector endpoint suggest testing it, which checks its fields with the connected platform. Other responses that return one endpoint return an empty list, and lists omit it.
 	Next *[]NextAction `json:"next,omitempty"`
+
+	// OauthProfileId Linked workspace OAuth profile ID (`wop_` prefix), or null when unlinked.
+	OauthProfileId *WebhookOAuthProfileID `json:"oauth_profile_id,omitempty"`
 
 	// Secret Signing secret for this endpoint (`whsec_` prefix), used to verify every delivery signature. Present in this response only: store it immediately, it cannot be retrieved again. If you lose it, mint a new one with [Rotate webhook signing secret](/docs/api/reference/rotate-webhook-secret).
 	Secret string `json:"secret" pii:"true"`
@@ -37710,6 +37892,9 @@ type WebhookEndpointUpdate struct {
 	// Filter Replace the mailbox scope. Omit to keep it, or send null to include all resources. Scoped endpoints accept only email_mailbox events.
 	Filter nullable.Nullable[WebhookFilter] `json:"filter,omitempty"`
 
+	// OauthProfileId Replace the linked workspace OAuth profile ID (`wop_` prefix). Omit to keep unchanged, or send null to unlink.
+	OauthProfileId nullable.Nullable[WebhookOAuthProfileID] `json:"oauth_profile_id,omitempty"`
+
 	// Status `paused` stops all deliveries; `active` re-enables a paused endpoint. Omit to leave the status unchanged. Events that fire while paused are not delivered and a replay cannot recover them, because they were never attempted; after re-enabling, [Replay failed deliveries](/docs/api/reference/create-webhook-replay) reaches only the deliveries that failed before the pause. A `degraded` endpoint cannot be reset through this field: it returns to `active` automatically once deliveries succeed again.
 	Status *WebhookEndpointUpdateStatus `json:"status,omitempty"`
 
@@ -37735,6 +37920,119 @@ type WebhookEventType string
 type WebhookFilter struct {
 	// MailboxId Mailbox to receive events for. Must belong to this workspace; a mailbox outside it returns `422`.
 	MailboxId MailboxID `json:"mailbox_id"`
+}
+
+// WebhookOAuthAuthMethod How the client credentials are sent to the OAuth token endpoint.
+type WebhookOAuthAuthMethod string
+
+// WebhookOAuthProfile defines model for WebhookOAuthProfile.
+type WebhookOAuthProfile struct {
+	// AuthMethod How `client_id` and `client_secret` are sent to `token_url`.
+	AuthMethod WebhookOAuthAuthMethod `json:"auth_method"`
+
+	// ClientId OAuth 2.0 client identifier sent during `client_credentials` token requests.
+	ClientId  string                `json:"client_id"`
+	CreatedAt *time.Time            `json:"created_at,omitempty"`
+	Id        WebhookOAuthProfileID `json:"id"`
+
+	// Name Human-readable label for the OAuth profile.
+	Name string `json:"name"`
+
+	// Next Suggested next actions after creating or updating this OAuth profile.
+	Next *[]NextAction `json:"next,omitempty"`
+
+	// Scopes OAuth scopes requested on token fetches (space-joined into `scope`).
+	Scopes []string `json:"scopes"`
+
+	// TokenUrl HTTPS OAuth 2.0 token endpoint URL (no userinfo, query parameters, or fragments).
+	TokenUrl  string     `json:"token_url"`
+	UpdatedAt *time.Time `json:"updated_at,omitempty"`
+}
+
+// WebhookOAuthProfileCreate defines model for WebhookOAuthProfileCreate.
+type WebhookOAuthProfileCreate struct {
+	// AuthMethod How `client_id` and `client_secret` are sent to `token_url` (default `client_secret_basic`).
+	AuthMethod *WebhookOAuthAuthMethod `json:"auth_method,omitempty"`
+
+	// ClientId OAuth 2.0 client identifier, up to 512 characters.
+	ClientId string `json:"client_id"`
+
+	// ClientSecret OAuth 2.0 client secret stored encrypted at rest and never returned on reads.
+	ClientSecret string `json:"client_secret" pii:"true"`
+
+	// Name Human-readable label for the OAuth profile, up to 128 characters.
+	Name string `json:"name"`
+
+	// Scopes Optional OAuth scopes (RFC 6749 printable ASCII tokens without spaces, up to 50 items).
+	Scopes *[]string `json:"scopes,omitempty"`
+
+	// TokenUrl Public HTTPS OAuth 2.0 token endpoint URL, at most 2048 characters. Must not contain userinfo, query parameters, fragments, or private/loopback/link-local addresses.
+	TokenUrl string `json:"token_url"`
+}
+
+// WebhookOAuthProfileID defines model for WebhookOAuthProfileID.
+type WebhookOAuthProfileID = string
+
+// WebhookOAuthProfileList defines model for WebhookOAuthProfileList.
+type WebhookOAuthProfileList struct {
+	Data []WebhookOAuthProfile `json:"data"`
+
+	// NextCursor Cursor for the next page. Pass back as `starting_after` to advance forward. `null` when no next page exists.
+	NextCursor *string `json:"next_cursor"`
+
+	// PrevCursor Cursor for the previous page. Pass back as `ending_before` to step backward. `null` when no previous page exists.
+	PrevCursor *string `json:"prev_cursor"`
+
+	// RefreshCursor Refresh anchor, the first row of this response. Pass back as `ending_before` to fetch what precedes it in the current sort order. On a newest-first sort those are the items that have appeared since; on any other sort they are the items that sort earlier, so refreshing such a list means re-fetching it instead. Non-`null` whenever `data` is non-empty; `null` only on an empty page. Distinct from `prev_cursor`.
+	RefreshCursor *string `json:"refresh_cursor"`
+
+	// Total Total number of items matching the request's filters across all pages. Present only when `include_total=true` was passed, and omitted otherwise.
+	Total *int64 `json:"total,omitempty"`
+}
+
+// WebhookOAuthProfileSortField Field to sort webhook OAuth profiles by.
+type WebhookOAuthProfileSortField string
+
+// WebhookOAuthProfileTestResponse defines model for WebhookOAuthProfileTestResponse.
+type WebhookOAuthProfileTestResponse struct {
+	// Error Safe Bird-owned error message when `status` is `failed`.
+	Error *string `json:"error,omitempty"`
+
+	// ExpiresIn Clamped token lifetime in seconds when `status` is `succeeded`.
+	ExpiresIn *int `json:"expires_in,omitempty"`
+
+	// ResponseDurationMs Round-trip duration of the token request in milliseconds.
+	ResponseDurationMs int `json:"response_duration_ms"`
+
+	// ResponseStatusCode HTTP status code returned by the token endpoint, or null when no HTTP response was received.
+	ResponseStatusCode *int `json:"response_status_code"`
+
+	// Status Whether the OAuth token endpoint returned a valid Bearer access token.
+	Status WebhookOAuthProfileTestStatus `json:"status"`
+}
+
+// WebhookOAuthProfileTestStatus Outcome of a live webhook OAuth profile test token exchange.
+type WebhookOAuthProfileTestStatus string
+
+// WebhookOAuthProfileUpdate defines model for WebhookOAuthProfileUpdate.
+type WebhookOAuthProfileUpdate struct {
+	// AuthMethod Replacement client authentication method. Omit to keep the current method.
+	AuthMethod *WebhookOAuthAuthMethod `json:"auth_method,omitempty"`
+
+	// ClientId Replacement OAuth 2.0 client identifier. Omit to keep the current value.
+	ClientId *string `json:"client_id,omitempty"`
+
+	// ClientSecret Replacement OAuth 2.0 client secret. Required whenever `token_url` changes.
+	ClientSecret *string `json:"client_secret,omitempty" pii:"true"`
+
+	// Name Replacement label for the OAuth profile. Omit to keep the current name.
+	Name *string `json:"name,omitempty"`
+
+	// Scopes Replacement OAuth scopes list. Omit to keep the current scopes.
+	Scopes *[]string `json:"scopes,omitempty"`
+
+	// TokenUrl Replacement public HTTPS OAuth 2.0 token endpoint URL. Changing `token_url` requires supplying `client_secret` in the same request.
+	TokenUrl *string `json:"token_url,omitempty"`
 }
 
 // WebhookRawDestination Posts the signed event to the endpoint's `url` unchanged.
@@ -38082,6 +38380,62 @@ type WhatsAppBusinessVerificationStatus string
 
 // WhatsAppBusinessVertical The industry WhatsApp shows on the business profile. WhatsApp adds categories over time, so a value outside this list can be returned.
 type WhatsAppBusinessVertical string
+
+// WhatsAppCallingPermission defines model for WhatsAppCallingPermission.
+type WhatsAppCallingPermission struct {
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+
+	// ExpiresAt When a temporary permission ends. Null when the permission is permanent.
+	ExpiresAt *time.Time `json:"expires_at"`
+
+	// From Your WhatsApp business phone number the permission lets you call from, in E.164 format. It stays the same when you remove the number.
+	From string                      `json:"from"`
+	Id   WhatsAppCallingPermissionID `json:"id"`
+
+	// IsPermanent Whether the permission lasts until the contact withdraws it. A temporary permission ends at `expires_at`.
+	IsPermanent    bool              `json:"is_permanent"`
+	ReplyMessageId WhatsAppMessageID `json:"reply_message_id"`
+
+	// RequestMessageId Your most recent call permission request that the contact accepted. Null when WhatsApp granted the permission because the contact called you.
+	RequestMessageId *WhatsAppMessageID `json:"request_message_id"`
+
+	// To The contact you may call.
+	To        WhatsAppCallingPermissionRecipient `json:"to"`
+	UpdatedAt *time.Time                         `json:"updated_at,omitempty"`
+}
+
+// WhatsAppCallingPermissionID defines model for WhatsAppCallingPermissionID.
+type WhatsAppCallingPermissionID = string
+
+// WhatsAppCallingPermissionList defines model for WhatsAppCallingPermissionList.
+type WhatsAppCallingPermissionList struct {
+	// Data A page of live calling permissions, newest first.
+	Data []WhatsAppCallingPermission `json:"data"`
+
+	// NextCursor Cursor for the next page. Pass back as `starting_after` to advance forward. `null` when no next page exists.
+	NextCursor *string `json:"next_cursor"`
+
+	// PrevCursor Cursor for the previous page. Pass back as `ending_before` to step backward. `null` when no previous page exists.
+	PrevCursor *string `json:"prev_cursor"`
+
+	// RefreshCursor Refresh anchor, the first row of this response. Pass back as `ending_before` to fetch what precedes it in the current sort order. On a newest-first sort those are the items that have appeared since; on any other sort they are the items that sort earlier, so refreshing such a list means re-fetching it instead. Non-`null` whenever `data` is non-empty; `null` only on an empty page. Distinct from `prev_cursor`.
+	RefreshCursor *string `json:"refresh_cursor"`
+}
+
+// WhatsAppCallingPermissionRecipient The contact who granted the permission. At least one of `phone_number` and `bsuid` is set.
+type WhatsAppCallingPermissionRecipient struct {
+	// Bsuid Meta's business-scoped user ID for the contact, or null when unknown.
+	Bsuid *string `json:"bsuid"`
+
+	// DisplayName Display name from the contact's WhatsApp profile, as last recorded from a call permission reply, or null when none has been recorded.
+	DisplayName *string `json:"display_name"`
+
+	// PhoneNumber Contact phone number in E.164 format, or null when unknown.
+	PhoneNumber *string `json:"phone_number"`
+
+	// Username Contact's WhatsApp username without a leading `@`, as last recorded from a call permission reply, or null when none has been recorded. Calls cannot be placed by username.
+	Username *string `json:"username"`
+}
 
 // WhatsAppContactAddress One postal address on a shared contact card.
 type WhatsAppContactAddress struct {
@@ -53394,6 +53748,258 @@ type VerifyVoiceVerifiedNumberParams struct {
 	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
 }
 
+// ListWebhookCallbackOAuthHostsParams defines parameters for ListWebhookCallbackOAuthHosts.
+type ListWebhookCallbackOAuthHostsParams struct {
+	// Sort Field to sort direct-callback OAuth host rules by (`created_at` or `host`).
+	Sort *WebhookCallbackOAuthHostSortField `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Order Sort direction. Defaults to `desc`, which sorts from newest to oldest or largest to smallest, depending on the selected sort field.
+	Order *OrderDesc `form:"order,omitempty" json:"order,omitempty"`
+
+	// Limit Maximum number of items to return per page.
+	Limit *PaginationLimit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// StartingAfter Cursor from the `next_cursor` field of a previous list response. Returns items immediately after the cursor position in the current sort order.
+	StartingAfter *StartingAfter `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+
+	// EndingBefore Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
+	EndingBefore *EndingBefore `form:"ending_before,omitempty" json:"ending_before,omitempty"`
+
+	// IncludeTotal When true, the response includes a `total` field with the total number of items matching the request's filters across all pages.
+	IncludeTotal *IncludeTotal `form:"include_total,omitempty" json:"include_total,omitempty"`
+
+	// OauthProfileId Filter allowlist rules to those referencing this OAuth profile ID.
+	OauthProfileId *WebhookOAuthProfileID `form:"oauth_profile_id,omitempty" json:"oauth_profile_id,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// UpsertWebhookCallbackOAuthHostParams defines parameters for UpsertWebhookCallbackOAuthHost.
+type UpsertWebhookCallbackOAuthHostParams struct {
+	// IdempotencyKey Client-supplied key. On operations supporting request deduplication, a retained
+	// response is replayed for duplicate requests with the same key within the
+	// idempotency window (3 hours by default). This protection requires a workspace,
+	// organization, or staff-account scope. User-only and unscoped unauthenticated operations,
+	// streams, and operations with a separate replay contract do not use this
+	// response replay.
+	//
+	// On a supported operation, if idempotency protection is unavailable before execution, the API returns
+	// `503 IdempotencyUnavailable` (E01033) without executing this attempt. Retry with
+	// backoff using the same key and request. An operation that takes effect before
+	// its response is retained can still execute again on retry.
+	//
+	// Two distinct 409 errors signal misuse:
+	//
+	// - `request_in_progress` (E01004): The same key is currently being
+	//   processed by a concurrent request. Wait briefly and retry. The lock expires within 30 seconds.
+	// - `idempotency_key_reuse` (E01005): The same key has already completed
+	//   against a different request body or method. Generate a new key.
+	//
+	// Recommended key format is `<event-type>/<entity-id>` (for example `welcome-user/usr_abc123`).
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// DeleteWebhookCallbackOAuthHostParams defines parameters for DeleteWebhookCallbackOAuthHost.
+type DeleteWebhookCallbackOAuthHostParams struct {
+	// IdempotencyKey Client-supplied key. On operations supporting request deduplication, a retained
+	// response is replayed for duplicate requests with the same key within the
+	// idempotency window (3 hours by default). This protection requires a workspace,
+	// organization, or staff-account scope. User-only and unscoped unauthenticated operations,
+	// streams, and operations with a separate replay contract do not use this
+	// response replay.
+	//
+	// On a supported operation, if idempotency protection is unavailable before execution, the API returns
+	// `503 IdempotencyUnavailable` (E01033) without executing this attempt. Retry with
+	// backoff using the same key and request. An operation that takes effect before
+	// its response is retained can still execute again on retry.
+	//
+	// Two distinct 409 errors signal misuse:
+	//
+	// - `request_in_progress` (E01004): The same key is currently being
+	//   processed by a concurrent request. Wait briefly and retry. The lock expires within 30 seconds.
+	// - `idempotency_key_reuse` (E01005): The same key has already completed
+	//   against a different request body or method. Generate a new key.
+	//
+	// Recommended key format is `<event-type>/<entity-id>` (for example `welcome-user/usr_abc123`).
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// ListWebhookOAuthProfilesParams defines parameters for ListWebhookOAuthProfiles.
+type ListWebhookOAuthProfilesParams struct {
+	// Sort Field to sort webhook OAuth profiles by (`created_at` or `name`).
+	Sort *WebhookOAuthProfileSortField `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Order Sort direction. Defaults to `desc`, which sorts from newest to oldest or largest to smallest, depending on the selected sort field.
+	Order *OrderDesc `form:"order,omitempty" json:"order,omitempty"`
+
+	// Limit Maximum number of items to return per page.
+	Limit *PaginationLimit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// StartingAfter Cursor from the `next_cursor` field of a previous list response. Returns items immediately after the cursor position in the current sort order.
+	StartingAfter *StartingAfter `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+
+	// EndingBefore Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
+	EndingBefore *EndingBefore `form:"ending_before,omitempty" json:"ending_before,omitempty"`
+
+	// IncludeTotal When true, the response includes a `total` field with the total number of items matching the request's filters across all pages.
+	IncludeTotal *IncludeTotal `form:"include_total,omitempty" json:"include_total,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// CreateWebhookOAuthProfileParams defines parameters for CreateWebhookOAuthProfile.
+type CreateWebhookOAuthProfileParams struct {
+	// IdempotencyKey Client-supplied key. On operations supporting request deduplication, a retained
+	// response is replayed for duplicate requests with the same key within the
+	// idempotency window (3 hours by default). This protection requires a workspace,
+	// organization, or staff-account scope. User-only and unscoped unauthenticated operations,
+	// streams, and operations with a separate replay contract do not use this
+	// response replay.
+	//
+	// On a supported operation, if idempotency protection is unavailable before execution, the API returns
+	// `503 IdempotencyUnavailable` (E01033) without executing this attempt. Retry with
+	// backoff using the same key and request. An operation that takes effect before
+	// its response is retained can still execute again on retry.
+	//
+	// Two distinct 409 errors signal misuse:
+	//
+	// - `request_in_progress` (E01004): The same key is currently being
+	//   processed by a concurrent request. Wait briefly and retry. The lock expires within 30 seconds.
+	// - `idempotency_key_reuse` (E01005): The same key has already completed
+	//   against a different request body or method. Generate a new key.
+	//
+	// Recommended key format is `<event-type>/<entity-id>` (for example `welcome-user/usr_abc123`).
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// DeleteWebhookOAuthProfileParams defines parameters for DeleteWebhookOAuthProfile.
+type DeleteWebhookOAuthProfileParams struct {
+	// IdempotencyKey Client-supplied key. On operations supporting request deduplication, a retained
+	// response is replayed for duplicate requests with the same key within the
+	// idempotency window (3 hours by default). This protection requires a workspace,
+	// organization, or staff-account scope. User-only and unscoped unauthenticated operations,
+	// streams, and operations with a separate replay contract do not use this
+	// response replay.
+	//
+	// On a supported operation, if idempotency protection is unavailable before execution, the API returns
+	// `503 IdempotencyUnavailable` (E01033) without executing this attempt. Retry with
+	// backoff using the same key and request. An operation that takes effect before
+	// its response is retained can still execute again on retry.
+	//
+	// Two distinct 409 errors signal misuse:
+	//
+	// - `request_in_progress` (E01004): The same key is currently being
+	//   processed by a concurrent request. Wait briefly and retry. The lock expires within 30 seconds.
+	// - `idempotency_key_reuse` (E01005): The same key has already completed
+	//   against a different request body or method. Generate a new key.
+	//
+	// Recommended key format is `<event-type>/<entity-id>` (for example `welcome-user/usr_abc123`).
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// GetWebhookOAuthProfileParams defines parameters for GetWebhookOAuthProfile.
+type GetWebhookOAuthProfileParams struct {
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// UpdateWebhookOAuthProfileParams defines parameters for UpdateWebhookOAuthProfile.
+type UpdateWebhookOAuthProfileParams struct {
+	// IdempotencyKey Client-supplied key. On operations supporting request deduplication, a retained
+	// response is replayed for duplicate requests with the same key within the
+	// idempotency window (3 hours by default). This protection requires a workspace,
+	// organization, or staff-account scope. User-only and unscoped unauthenticated operations,
+	// streams, and operations with a separate replay contract do not use this
+	// response replay.
+	//
+	// On a supported operation, if idempotency protection is unavailable before execution, the API returns
+	// `503 IdempotencyUnavailable` (E01033) without executing this attempt. Retry with
+	// backoff using the same key and request. An operation that takes effect before
+	// its response is retained can still execute again on retry.
+	//
+	// Two distinct 409 errors signal misuse:
+	//
+	// - `request_in_progress` (E01004): The same key is currently being
+	//   processed by a concurrent request. Wait briefly and retry. The lock expires within 30 seconds.
+	// - `idempotency_key_reuse` (E01005): The same key has already completed
+	//   against a different request body or method. Generate a new key.
+	//
+	// Recommended key format is `<event-type>/<entity-id>` (for example `welcome-user/usr_abc123`).
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// TestWebhookOAuthProfileParams defines parameters for TestWebhookOAuthProfile.
+type TestWebhookOAuthProfileParams struct {
+	// IdempotencyKey Client-supplied key. On operations supporting request deduplication, a retained
+	// response is replayed for duplicate requests with the same key within the
+	// idempotency window (3 hours by default). This protection requires a workspace,
+	// organization, or staff-account scope. User-only and unscoped unauthenticated operations,
+	// streams, and operations with a separate replay contract do not use this
+	// response replay.
+	//
+	// On a supported operation, if idempotency protection is unavailable before execution, the API returns
+	// `503 IdempotencyUnavailable` (E01033) without executing this attempt. Retry with
+	// backoff using the same key and request. An operation that takes effect before
+	// its response is retained can still execute again on retry.
+	//
+	// Two distinct 409 errors signal misuse:
+	//
+	// - `request_in_progress` (E01004): The same key is currently being
+	//   processed by a concurrent request. Wait briefly and retry. The lock expires within 30 seconds.
+	// - `idempotency_key_reuse` (E01005): The same key has already completed
+	//   against a different request body or method. Generate a new key.
+	//
+	// Recommended key format is `<event-type>/<entity-id>` (for example `welcome-user/usr_abc123`).
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
 // ListWebhooksParams defines parameters for ListWebhooks.
 type ListWebhooksParams struct {
 	// Sort Field to sort webhook endpoints by: `created_at` (the default; newest first with the default `order`) or the endpoint URL.
@@ -53416,6 +54022,9 @@ type ListWebhooksParams struct {
 
 	// Url Only endpoints delivering to exactly this URL. Several endpoints can share a URL, so this finds matches for a setup to reuse; it does not prevent a duplicate.
 	Url *string `form:"url,omitempty" json:"url,omitempty"`
+
+	// OauthProfileId Only endpoints linked to this workspace OAuth profile ID (including paused endpoints). Cannot be combined with `mcp_owner`.
+	OauthProfileId *WebhookOAuthProfileID `form:"oauth_profile_id,omitempty" json:"oauth_profile_id,omitempty"`
 
 	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
 	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
@@ -53736,6 +54345,42 @@ type ListWhatsAppBusinessAccountsParams struct {
 
 // GetWhatsAppBusinessAccountParams defines parameters for GetWhatsAppBusinessAccount.
 type GetWhatsAppBusinessAccountParams struct {
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// ListWhatsAppCallingPermissionsParams defines parameters for ListWhatsAppCallingPermissions.
+type ListWhatsAppCallingPermissionsParams struct {
+	// From Return only permissions for this WhatsApp business phone number, in E.164 format. Omit to cover every number in the workspace.
+	From *string `form:"from,omitempty" json:"from,omitempty"`
+
+	// To Return only permissions granted by this contact, given as a phone number in E.164 format or a business-scoped user ID (BSUID).
+	To *string `form:"to,omitempty" json:"to,omitempty"`
+
+	// RequestMessageId Return only the permission whose most recent accepted call permission request is this message. An earlier request that a later one replaced no longer matches.
+	RequestMessageId *WhatsAppMessageID `form:"request_message_id,omitempty" json:"request_message_id,omitempty"`
+
+	// Limit Maximum number of items to return per page.
+	Limit *PaginationLimit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// StartingAfter Cursor from the `next_cursor` field of a previous list response. Returns items immediately after the cursor position in the current sort order.
+	StartingAfter *StartingAfter `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+
+	// EndingBefore Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
+	EndingBefore *EndingBefore `form:"ending_before,omitempty" json:"ending_before,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// GetWhatsAppCallingPermissionParams defines parameters for GetWhatsAppCallingPermission.
+type GetWhatsAppCallingPermissionParams struct {
 	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
 	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
 
@@ -56017,6 +56662,15 @@ type UpdateVoiceVerifiedNumberJSONRequestBody = VoiceVerifiedNumberUpdate
 
 // VerifyVoiceVerifiedNumberJSONRequestBody defines body for VerifyVoiceVerifiedNumber for application/json ContentType.
 type VerifyVoiceVerifiedNumberJSONRequestBody = VoiceVerifiedNumberVerifyRequest
+
+// UpsertWebhookCallbackOAuthHostJSONRequestBody defines body for UpsertWebhookCallbackOAuthHost for application/json ContentType.
+type UpsertWebhookCallbackOAuthHostJSONRequestBody = WebhookCallbackOAuthHostUpsert
+
+// CreateWebhookOAuthProfileJSONRequestBody defines body for CreateWebhookOAuthProfile for application/json ContentType.
+type CreateWebhookOAuthProfileJSONRequestBody = WebhookOAuthProfileCreate
+
+// UpdateWebhookOAuthProfileJSONRequestBody defines body for UpdateWebhookOAuthProfile for application/json ContentType.
+type UpdateWebhookOAuthProfileJSONRequestBody = WebhookOAuthProfileUpdate
 
 // CreateWebhookJSONRequestBody defines body for CreateWebhook for application/json ContentType.
 type CreateWebhookJSONRequestBody = WebhookEndpointCreate
@@ -66103,6 +66757,39 @@ type ClientInterface interface {
 
 	VerifyVoiceVerifiedNumber(ctx context.Context, verifiedNumberId VoiceVerifiedNumberID, params *VerifyVoiceVerifiedNumberParams, body VerifyVoiceVerifiedNumberJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListWebhookCallbackOAuthHosts request
+	ListWebhookCallbackOAuthHosts(ctx context.Context, params *ListWebhookCallbackOAuthHostsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpsertWebhookCallbackOAuthHostWithBody request with any body
+	UpsertWebhookCallbackOAuthHostWithBody(ctx context.Context, params *UpsertWebhookCallbackOAuthHostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	UpsertWebhookCallbackOAuthHost(ctx context.Context, params *UpsertWebhookCallbackOAuthHostParams, body UpsertWebhookCallbackOAuthHostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteWebhookCallbackOAuthHost request
+	DeleteWebhookCallbackOAuthHost(ctx context.Context, host string, params *DeleteWebhookCallbackOAuthHostParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListWebhookOAuthProfiles request
+	ListWebhookOAuthProfiles(ctx context.Context, params *ListWebhookOAuthProfilesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateWebhookOAuthProfileWithBody request with any body
+	CreateWebhookOAuthProfileWithBody(ctx context.Context, params *CreateWebhookOAuthProfileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CreateWebhookOAuthProfile(ctx context.Context, params *CreateWebhookOAuthProfileParams, body CreateWebhookOAuthProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteWebhookOAuthProfile request
+	DeleteWebhookOAuthProfile(ctx context.Context, oauthProfileId WebhookOAuthProfileID, params *DeleteWebhookOAuthProfileParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetWebhookOAuthProfile request
+	GetWebhookOAuthProfile(ctx context.Context, oauthProfileId WebhookOAuthProfileID, params *GetWebhookOAuthProfileParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateWebhookOAuthProfileWithBody request with any body
+	UpdateWebhookOAuthProfileWithBody(ctx context.Context, oauthProfileId WebhookOAuthProfileID, params *UpdateWebhookOAuthProfileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	UpdateWebhookOAuthProfile(ctx context.Context, oauthProfileId WebhookOAuthProfileID, params *UpdateWebhookOAuthProfileParams, body UpdateWebhookOAuthProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TestWebhookOAuthProfile request
+	TestWebhookOAuthProfile(ctx context.Context, oauthProfileId WebhookOAuthProfileID, params *TestWebhookOAuthProfileParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListWebhooks request
 	ListWebhooks(ctx context.Context, params *ListWebhooksParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -66154,6 +66841,12 @@ type ClientInterface interface {
 
 	// GetWhatsAppBusinessAccount request
 	GetWhatsAppBusinessAccount(ctx context.Context, businessAccountRef WhatsAppBusinessAccountRef, params *GetWhatsAppBusinessAccountParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListWhatsAppCallingPermissions request
+	ListWhatsAppCallingPermissions(ctx context.Context, params *ListWhatsAppCallingPermissionsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetWhatsAppCallingPermission request
+	GetWhatsAppCallingPermission(ctx context.Context, callingPermissionId WhatsAppCallingPermissionID, params *GetWhatsAppCallingPermissionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListWhatsAppConversations request
 	ListWhatsAppConversations(ctx context.Context, params *ListWhatsAppConversationsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -72955,6 +73648,150 @@ func (c *Client) VerifyVoiceVerifiedNumber(ctx context.Context, verifiedNumberId
 	return c.Client.Do(req)
 }
 
+func (c *Client) ListWebhookCallbackOAuthHosts(ctx context.Context, params *ListWebhookCallbackOAuthHostsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListWebhookCallbackOAuthHostsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpsertWebhookCallbackOAuthHostWithBody(ctx context.Context, params *UpsertWebhookCallbackOAuthHostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpsertWebhookCallbackOAuthHostRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpsertWebhookCallbackOAuthHost(ctx context.Context, params *UpsertWebhookCallbackOAuthHostParams, body UpsertWebhookCallbackOAuthHostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpsertWebhookCallbackOAuthHostRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) DeleteWebhookCallbackOAuthHost(ctx context.Context, host string, params *DeleteWebhookCallbackOAuthHostParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteWebhookCallbackOAuthHostRequest(c.Server, host, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListWebhookOAuthProfiles(ctx context.Context, params *ListWebhookOAuthProfilesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListWebhookOAuthProfilesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateWebhookOAuthProfileWithBody(ctx context.Context, params *CreateWebhookOAuthProfileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateWebhookOAuthProfileRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateWebhookOAuthProfile(ctx context.Context, params *CreateWebhookOAuthProfileParams, body CreateWebhookOAuthProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateWebhookOAuthProfileRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) DeleteWebhookOAuthProfile(ctx context.Context, oauthProfileId WebhookOAuthProfileID, params *DeleteWebhookOAuthProfileParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteWebhookOAuthProfileRequest(c.Server, oauthProfileId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetWebhookOAuthProfile(ctx context.Context, oauthProfileId WebhookOAuthProfileID, params *GetWebhookOAuthProfileParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetWebhookOAuthProfileRequest(c.Server, oauthProfileId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateWebhookOAuthProfileWithBody(ctx context.Context, oauthProfileId WebhookOAuthProfileID, params *UpdateWebhookOAuthProfileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateWebhookOAuthProfileRequestWithBody(c.Server, oauthProfileId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateWebhookOAuthProfile(ctx context.Context, oauthProfileId WebhookOAuthProfileID, params *UpdateWebhookOAuthProfileParams, body UpdateWebhookOAuthProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateWebhookOAuthProfileRequest(c.Server, oauthProfileId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) TestWebhookOAuthProfile(ctx context.Context, oauthProfileId WebhookOAuthProfileID, params *TestWebhookOAuthProfileParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTestWebhookOAuthProfileRequest(c.Server, oauthProfileId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) ListWebhooks(ctx context.Context, params *ListWebhooksParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListWebhooksRequest(c.Server, params)
 	if err != nil {
@@ -73173,6 +74010,30 @@ func (c *Client) ListWhatsAppBusinessAccounts(ctx context.Context, params *ListW
 
 func (c *Client) GetWhatsAppBusinessAccount(ctx context.Context, businessAccountRef WhatsAppBusinessAccountRef, params *GetWhatsAppBusinessAccountParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetWhatsAppBusinessAccountRequest(c.Server, businessAccountRef, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListWhatsAppCallingPermissions(ctx context.Context, params *ListWhatsAppCallingPermissionsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListWhatsAppCallingPermissionsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetWhatsAppCallingPermission(ctx context.Context, callingPermissionId WhatsAppCallingPermissionID, params *GetWhatsAppCallingPermissionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetWhatsAppCallingPermissionRequest(c.Server, callingPermissionId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -117138,6 +117999,809 @@ func NewVerifyVoiceVerifiedNumberRequestWithBody(server string, verifiedNumberId
 	return req, nil
 }
 
+// NewListWebhookCallbackOAuthHostsRequest generates requests for ListWebhookCallbackOAuthHosts
+func NewListWebhookCallbackOAuthHostsRequest(server string, params *ListWebhookCallbackOAuthHostsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/webhook-callbacks/oauth-hosts")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Order != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "order", *params.Order, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StartingAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "starting_after", *params.StartingAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndingBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ending_before", *params.EndingBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IncludeTotal != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "include_total", *params.IncludeTotal, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.OauthProfileId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "oauth_profile_id", *params.OauthProfileId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewUpsertWebhookCallbackOAuthHostRequest calls the generic UpsertWebhookCallbackOAuthHost builder with application/json body
+func NewUpsertWebhookCallbackOAuthHostRequest(server string, params *UpsertWebhookCallbackOAuthHostParams, body UpsertWebhookCallbackOAuthHostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpsertWebhookCallbackOAuthHostRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewUpsertWebhookCallbackOAuthHostRequestWithBody generates requests for UpsertWebhookCallbackOAuthHost with any type of body
+func NewUpsertWebhookCallbackOAuthHostRequestWithBody(server string, params *UpsertWebhookCallbackOAuthHostParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/webhook-callbacks/oauth-hosts")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.XWorkspaceId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam1)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam2 string
+
+			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam2)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDeleteWebhookCallbackOAuthHostRequest generates requests for DeleteWebhookCallbackOAuthHost
+func NewDeleteWebhookCallbackOAuthHostRequest(server string, host string, params *DeleteWebhookCallbackOAuthHostParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "host", host, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/webhook-callbacks/oauth-hosts/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.XWorkspaceId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam1)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam2 string
+
+			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam2)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListWebhookOAuthProfilesRequest generates requests for ListWebhookOAuthProfiles
+func NewListWebhookOAuthProfilesRequest(server string, params *ListWebhookOAuthProfilesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/webhook-oauth-profiles")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Order != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "order", *params.Order, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StartingAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "starting_after", *params.StartingAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndingBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ending_before", *params.EndingBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IncludeTotal != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "include_total", *params.IncludeTotal, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewCreateWebhookOAuthProfileRequest calls the generic CreateWebhookOAuthProfile builder with application/json body
+func NewCreateWebhookOAuthProfileRequest(server string, params *CreateWebhookOAuthProfileParams, body CreateWebhookOAuthProfileJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateWebhookOAuthProfileRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewCreateWebhookOAuthProfileRequestWithBody generates requests for CreateWebhookOAuthProfile with any type of body
+func NewCreateWebhookOAuthProfileRequestWithBody(server string, params *CreateWebhookOAuthProfileParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/webhook-oauth-profiles")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.XWorkspaceId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam1)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam2 string
+
+			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam2)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDeleteWebhookOAuthProfileRequest generates requests for DeleteWebhookOAuthProfile
+func NewDeleteWebhookOAuthProfileRequest(server string, oauthProfileId WebhookOAuthProfileID, params *DeleteWebhookOAuthProfileParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "oauth_profile_id", oauthProfileId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/webhook-oauth-profiles/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.XWorkspaceId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam1)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam2 string
+
+			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam2)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetWebhookOAuthProfileRequest generates requests for GetWebhookOAuthProfile
+func NewGetWebhookOAuthProfileRequest(server string, oauthProfileId WebhookOAuthProfileID, params *GetWebhookOAuthProfileParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "oauth_profile_id", oauthProfileId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/webhook-oauth-profiles/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewUpdateWebhookOAuthProfileRequest calls the generic UpdateWebhookOAuthProfile builder with application/json body
+func NewUpdateWebhookOAuthProfileRequest(server string, oauthProfileId WebhookOAuthProfileID, params *UpdateWebhookOAuthProfileParams, body UpdateWebhookOAuthProfileJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateWebhookOAuthProfileRequestWithBody(server, oauthProfileId, params, "application/json", bodyReader)
+}
+
+// NewUpdateWebhookOAuthProfileRequestWithBody generates requests for UpdateWebhookOAuthProfile with any type of body
+func NewUpdateWebhookOAuthProfileRequestWithBody(server string, oauthProfileId WebhookOAuthProfileID, params *UpdateWebhookOAuthProfileParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "oauth_profile_id", oauthProfileId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/webhook-oauth-profiles/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.XWorkspaceId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam1)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam2 string
+
+			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam2)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewTestWebhookOAuthProfileRequest generates requests for TestWebhookOAuthProfile
+func NewTestWebhookOAuthProfileRequest(server string, oauthProfileId WebhookOAuthProfileID, params *TestWebhookOAuthProfileParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "oauth_profile_id", oauthProfileId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/webhook-oauth-profiles/%s/test", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.XWorkspaceId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam1)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam2 string
+
+			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam2)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewListWebhooksRequest generates requests for ListWebhooks
 func NewListWebhooksRequest(server string, params *ListWebhooksParams) (*http.Request, error) {
 	var err error
@@ -117241,6 +118905,18 @@ func NewListWebhooksRequest(server string, params *ListWebhooksParams) (*http.Re
 		if params.Url != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "url", *params.Url, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.OauthProfileId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "oauth_profile_id", *params.OauthProfileId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -118378,6 +120054,206 @@ func NewGetWhatsAppBusinessAccountRequest(server string, businessAccountRef What
 	}
 
 	operationPath := fmt.Sprintf("/v1/whatsapp/business-accounts/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListWhatsAppCallingPermissionsRequest generates requests for ListWhatsAppCallingPermissions
+func NewListWhatsAppCallingPermissionsRequest(server string, params *ListWhatsAppCallingPermissionsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/whatsapp/calling-permissions")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.From != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from", *params.From, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.To != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "to", *params.To, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RequestMessageId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "request_message_id", *params.RequestMessageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StartingAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "starting_after", *params.StartingAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndingBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ending_before", *params.EndingBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetWhatsAppCallingPermissionRequest generates requests for GetWhatsAppCallingPermission
+func NewGetWhatsAppCallingPermissionRequest(server string, callingPermissionId WhatsAppCallingPermissionID, params *GetWhatsAppCallingPermissionParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "calling_permission_id", callingPermissionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/whatsapp/calling-permissions/%s", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -127781,6 +129657,39 @@ type ClientWithResponsesInterface interface {
 
 	VerifyVoiceVerifiedNumberWithResponse(ctx context.Context, verifiedNumberId VoiceVerifiedNumberID, params *VerifyVoiceVerifiedNumberParams, body VerifyVoiceVerifiedNumberJSONRequestBody, reqEditors ...RequestEditorFn) (*VerifyVoiceVerifiedNumberResponse, error)
 
+	// ListWebhookCallbackOAuthHostsWithResponse request
+	ListWebhookCallbackOAuthHostsWithResponse(ctx context.Context, params *ListWebhookCallbackOAuthHostsParams, reqEditors ...RequestEditorFn) (*ListWebhookCallbackOAuthHostsResponse, error)
+
+	// UpsertWebhookCallbackOAuthHostWithBodyWithResponse request with any body
+	UpsertWebhookCallbackOAuthHostWithBodyWithResponse(ctx context.Context, params *UpsertWebhookCallbackOAuthHostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpsertWebhookCallbackOAuthHostResponse, error)
+
+	UpsertWebhookCallbackOAuthHostWithResponse(ctx context.Context, params *UpsertWebhookCallbackOAuthHostParams, body UpsertWebhookCallbackOAuthHostJSONRequestBody, reqEditors ...RequestEditorFn) (*UpsertWebhookCallbackOAuthHostResponse, error)
+
+	// DeleteWebhookCallbackOAuthHostWithResponse request
+	DeleteWebhookCallbackOAuthHostWithResponse(ctx context.Context, host string, params *DeleteWebhookCallbackOAuthHostParams, reqEditors ...RequestEditorFn) (*DeleteWebhookCallbackOAuthHostResponse, error)
+
+	// ListWebhookOAuthProfilesWithResponse request
+	ListWebhookOAuthProfilesWithResponse(ctx context.Context, params *ListWebhookOAuthProfilesParams, reqEditors ...RequestEditorFn) (*ListWebhookOAuthProfilesResponse, error)
+
+	// CreateWebhookOAuthProfileWithBodyWithResponse request with any body
+	CreateWebhookOAuthProfileWithBodyWithResponse(ctx context.Context, params *CreateWebhookOAuthProfileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateWebhookOAuthProfileResponse, error)
+
+	CreateWebhookOAuthProfileWithResponse(ctx context.Context, params *CreateWebhookOAuthProfileParams, body CreateWebhookOAuthProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateWebhookOAuthProfileResponse, error)
+
+	// DeleteWebhookOAuthProfileWithResponse request
+	DeleteWebhookOAuthProfileWithResponse(ctx context.Context, oauthProfileId WebhookOAuthProfileID, params *DeleteWebhookOAuthProfileParams, reqEditors ...RequestEditorFn) (*DeleteWebhookOAuthProfileResponse, error)
+
+	// GetWebhookOAuthProfileWithResponse request
+	GetWebhookOAuthProfileWithResponse(ctx context.Context, oauthProfileId WebhookOAuthProfileID, params *GetWebhookOAuthProfileParams, reqEditors ...RequestEditorFn) (*GetWebhookOAuthProfileResponse, error)
+
+	// UpdateWebhookOAuthProfileWithBodyWithResponse request with any body
+	UpdateWebhookOAuthProfileWithBodyWithResponse(ctx context.Context, oauthProfileId WebhookOAuthProfileID, params *UpdateWebhookOAuthProfileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateWebhookOAuthProfileResponse, error)
+
+	UpdateWebhookOAuthProfileWithResponse(ctx context.Context, oauthProfileId WebhookOAuthProfileID, params *UpdateWebhookOAuthProfileParams, body UpdateWebhookOAuthProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateWebhookOAuthProfileResponse, error)
+
+	// TestWebhookOAuthProfileWithResponse request
+	TestWebhookOAuthProfileWithResponse(ctx context.Context, oauthProfileId WebhookOAuthProfileID, params *TestWebhookOAuthProfileParams, reqEditors ...RequestEditorFn) (*TestWebhookOAuthProfileResponse, error)
+
 	// ListWebhooksWithResponse request
 	ListWebhooksWithResponse(ctx context.Context, params *ListWebhooksParams, reqEditors ...RequestEditorFn) (*ListWebhooksResponse, error)
 
@@ -127832,6 +129741,12 @@ type ClientWithResponsesInterface interface {
 
 	// GetWhatsAppBusinessAccountWithResponse request
 	GetWhatsAppBusinessAccountWithResponse(ctx context.Context, businessAccountRef WhatsAppBusinessAccountRef, params *GetWhatsAppBusinessAccountParams, reqEditors ...RequestEditorFn) (*GetWhatsAppBusinessAccountResponse, error)
+
+	// ListWhatsAppCallingPermissionsWithResponse request
+	ListWhatsAppCallingPermissionsWithResponse(ctx context.Context, params *ListWhatsAppCallingPermissionsParams, reqEditors ...RequestEditorFn) (*ListWhatsAppCallingPermissionsResponse, error)
+
+	// GetWhatsAppCallingPermissionWithResponse request
+	GetWhatsAppCallingPermissionWithResponse(ctx context.Context, callingPermissionId WhatsAppCallingPermissionID, params *GetWhatsAppCallingPermissionParams, reqEditors ...RequestEditorFn) (*GetWhatsAppCallingPermissionResponse, error)
 
 	// ListWhatsAppConversationsWithResponse request
 	ListWhatsAppConversationsWithResponse(ctx context.Context, params *ListWhatsAppConversationsParams, reqEditors ...RequestEditorFn) (*ListWhatsAppConversationsResponse, error)
@@ -144573,6 +146488,349 @@ func (r VerifyVoiceVerifiedNumberResponse) ContentType() string {
 	return ""
 }
 
+type ListWebhookCallbackOAuthHostsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *WebhookCallbackOAuthHostList
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+}
+
+// Status returns HTTPResponse.Status
+func (r ListWebhookCallbackOAuthHostsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListWebhookCallbackOAuthHostsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListWebhookCallbackOAuthHostsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpsertWebhookCallbackOAuthHostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *WebhookCallbackOAuthHost
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON409      *Conflict
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r UpsertWebhookCallbackOAuthHostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpsertWebhookCallbackOAuthHostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpsertWebhookCallbackOAuthHostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteWebhookCallbackOAuthHostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON409      *Conflict
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteWebhookCallbackOAuthHostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteWebhookCallbackOAuthHostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteWebhookCallbackOAuthHostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListWebhookOAuthProfilesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *WebhookOAuthProfileList
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+}
+
+// Status returns HTTPResponse.Status
+func (r ListWebhookOAuthProfilesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListWebhookOAuthProfilesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListWebhookOAuthProfilesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateWebhookOAuthProfileResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *WebhookOAuthProfile
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON409      *Conflict
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateWebhookOAuthProfileResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateWebhookOAuthProfileResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateWebhookOAuthProfileResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteWebhookOAuthProfileResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON409      *Conflict
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteWebhookOAuthProfileResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteWebhookOAuthProfileResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteWebhookOAuthProfileResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetWebhookOAuthProfileResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *WebhookOAuthProfile
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+}
+
+// Status returns HTTPResponse.Status
+func (r GetWebhookOAuthProfileResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetWebhookOAuthProfileResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetWebhookOAuthProfileResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateWebhookOAuthProfileResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *WebhookOAuthProfile
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON409      *Conflict
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateWebhookOAuthProfileResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateWebhookOAuthProfileResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateWebhookOAuthProfileResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type TestWebhookOAuthProfileResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *WebhookOAuthProfileTestResponse
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON409      *Conflict
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r TestWebhookOAuthProfileResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TestWebhookOAuthProfileResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TestWebhookOAuthProfileResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListWebhooksResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -145092,6 +147350,80 @@ func (r GetWhatsAppBusinessAccountResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetWhatsAppBusinessAccountResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListWhatsAppCallingPermissionsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *WhatsAppCallingPermissionList
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+}
+
+// Status returns HTTPResponse.Status
+func (r ListWhatsAppCallingPermissionsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListWhatsAppCallingPermissionsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListWhatsAppCallingPermissionsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetWhatsAppCallingPermissionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *WhatsAppCallingPermission
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+}
+
+// Status returns HTTPResponse.Status
+func (r GetWhatsAppCallingPermissionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetWhatsAppCallingPermissionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetWhatsAppCallingPermissionResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -152959,6 +155291,111 @@ func (c *ClientWithResponses) VerifyVoiceVerifiedNumberWithResponse(ctx context.
 	return ParseVerifyVoiceVerifiedNumberResponse(rsp)
 }
 
+// ListWebhookCallbackOAuthHostsWithResponse request returning *ListWebhookCallbackOAuthHostsResponse
+func (c *ClientWithResponses) ListWebhookCallbackOAuthHostsWithResponse(ctx context.Context, params *ListWebhookCallbackOAuthHostsParams, reqEditors ...RequestEditorFn) (*ListWebhookCallbackOAuthHostsResponse, error) {
+	rsp, err := c.ListWebhookCallbackOAuthHosts(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListWebhookCallbackOAuthHostsResponse(rsp)
+}
+
+// UpsertWebhookCallbackOAuthHostWithBodyWithResponse request with arbitrary body returning *UpsertWebhookCallbackOAuthHostResponse
+func (c *ClientWithResponses) UpsertWebhookCallbackOAuthHostWithBodyWithResponse(ctx context.Context, params *UpsertWebhookCallbackOAuthHostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpsertWebhookCallbackOAuthHostResponse, error) {
+	rsp, err := c.UpsertWebhookCallbackOAuthHostWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpsertWebhookCallbackOAuthHostResponse(rsp)
+}
+
+func (c *ClientWithResponses) UpsertWebhookCallbackOAuthHostWithResponse(ctx context.Context, params *UpsertWebhookCallbackOAuthHostParams, body UpsertWebhookCallbackOAuthHostJSONRequestBody, reqEditors ...RequestEditorFn) (*UpsertWebhookCallbackOAuthHostResponse, error) {
+	rsp, err := c.UpsertWebhookCallbackOAuthHost(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpsertWebhookCallbackOAuthHostResponse(rsp)
+}
+
+// DeleteWebhookCallbackOAuthHostWithResponse request returning *DeleteWebhookCallbackOAuthHostResponse
+func (c *ClientWithResponses) DeleteWebhookCallbackOAuthHostWithResponse(ctx context.Context, host string, params *DeleteWebhookCallbackOAuthHostParams, reqEditors ...RequestEditorFn) (*DeleteWebhookCallbackOAuthHostResponse, error) {
+	rsp, err := c.DeleteWebhookCallbackOAuthHost(ctx, host, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteWebhookCallbackOAuthHostResponse(rsp)
+}
+
+// ListWebhookOAuthProfilesWithResponse request returning *ListWebhookOAuthProfilesResponse
+func (c *ClientWithResponses) ListWebhookOAuthProfilesWithResponse(ctx context.Context, params *ListWebhookOAuthProfilesParams, reqEditors ...RequestEditorFn) (*ListWebhookOAuthProfilesResponse, error) {
+	rsp, err := c.ListWebhookOAuthProfiles(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListWebhookOAuthProfilesResponse(rsp)
+}
+
+// CreateWebhookOAuthProfileWithBodyWithResponse request with arbitrary body returning *CreateWebhookOAuthProfileResponse
+func (c *ClientWithResponses) CreateWebhookOAuthProfileWithBodyWithResponse(ctx context.Context, params *CreateWebhookOAuthProfileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateWebhookOAuthProfileResponse, error) {
+	rsp, err := c.CreateWebhookOAuthProfileWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateWebhookOAuthProfileResponse(rsp)
+}
+
+func (c *ClientWithResponses) CreateWebhookOAuthProfileWithResponse(ctx context.Context, params *CreateWebhookOAuthProfileParams, body CreateWebhookOAuthProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateWebhookOAuthProfileResponse, error) {
+	rsp, err := c.CreateWebhookOAuthProfile(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateWebhookOAuthProfileResponse(rsp)
+}
+
+// DeleteWebhookOAuthProfileWithResponse request returning *DeleteWebhookOAuthProfileResponse
+func (c *ClientWithResponses) DeleteWebhookOAuthProfileWithResponse(ctx context.Context, oauthProfileId WebhookOAuthProfileID, params *DeleteWebhookOAuthProfileParams, reqEditors ...RequestEditorFn) (*DeleteWebhookOAuthProfileResponse, error) {
+	rsp, err := c.DeleteWebhookOAuthProfile(ctx, oauthProfileId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteWebhookOAuthProfileResponse(rsp)
+}
+
+// GetWebhookOAuthProfileWithResponse request returning *GetWebhookOAuthProfileResponse
+func (c *ClientWithResponses) GetWebhookOAuthProfileWithResponse(ctx context.Context, oauthProfileId WebhookOAuthProfileID, params *GetWebhookOAuthProfileParams, reqEditors ...RequestEditorFn) (*GetWebhookOAuthProfileResponse, error) {
+	rsp, err := c.GetWebhookOAuthProfile(ctx, oauthProfileId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetWebhookOAuthProfileResponse(rsp)
+}
+
+// UpdateWebhookOAuthProfileWithBodyWithResponse request with arbitrary body returning *UpdateWebhookOAuthProfileResponse
+func (c *ClientWithResponses) UpdateWebhookOAuthProfileWithBodyWithResponse(ctx context.Context, oauthProfileId WebhookOAuthProfileID, params *UpdateWebhookOAuthProfileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateWebhookOAuthProfileResponse, error) {
+	rsp, err := c.UpdateWebhookOAuthProfileWithBody(ctx, oauthProfileId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateWebhookOAuthProfileResponse(rsp)
+}
+
+func (c *ClientWithResponses) UpdateWebhookOAuthProfileWithResponse(ctx context.Context, oauthProfileId WebhookOAuthProfileID, params *UpdateWebhookOAuthProfileParams, body UpdateWebhookOAuthProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateWebhookOAuthProfileResponse, error) {
+	rsp, err := c.UpdateWebhookOAuthProfile(ctx, oauthProfileId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateWebhookOAuthProfileResponse(rsp)
+}
+
+// TestWebhookOAuthProfileWithResponse request returning *TestWebhookOAuthProfileResponse
+func (c *ClientWithResponses) TestWebhookOAuthProfileWithResponse(ctx context.Context, oauthProfileId WebhookOAuthProfileID, params *TestWebhookOAuthProfileParams, reqEditors ...RequestEditorFn) (*TestWebhookOAuthProfileResponse, error) {
+	rsp, err := c.TestWebhookOAuthProfile(ctx, oauthProfileId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTestWebhookOAuthProfileResponse(rsp)
+}
+
 // ListWebhooksWithResponse request returning *ListWebhooksResponse
 func (c *ClientWithResponses) ListWebhooksWithResponse(ctx context.Context, params *ListWebhooksParams, reqEditors ...RequestEditorFn) (*ListWebhooksResponse, error) {
 	rsp, err := c.ListWebhooks(ctx, params, reqEditors...)
@@ -153123,6 +155560,24 @@ func (c *ClientWithResponses) GetWhatsAppBusinessAccountWithResponse(ctx context
 		return nil, err
 	}
 	return ParseGetWhatsAppBusinessAccountResponse(rsp)
+}
+
+// ListWhatsAppCallingPermissionsWithResponse request returning *ListWhatsAppCallingPermissionsResponse
+func (c *ClientWithResponses) ListWhatsAppCallingPermissionsWithResponse(ctx context.Context, params *ListWhatsAppCallingPermissionsParams, reqEditors ...RequestEditorFn) (*ListWhatsAppCallingPermissionsResponse, error) {
+	rsp, err := c.ListWhatsAppCallingPermissions(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListWhatsAppCallingPermissionsResponse(rsp)
+}
+
+// GetWhatsAppCallingPermissionWithResponse request returning *GetWhatsAppCallingPermissionResponse
+func (c *ClientWithResponses) GetWhatsAppCallingPermissionWithResponse(ctx context.Context, callingPermissionId WhatsAppCallingPermissionID, params *GetWhatsAppCallingPermissionParams, reqEditors ...RequestEditorFn) (*GetWhatsAppCallingPermissionResponse, error) {
+	rsp, err := c.GetWhatsAppCallingPermission(ctx, callingPermissionId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetWhatsAppCallingPermissionResponse(rsp)
 }
 
 // ListWhatsAppConversationsWithResponse request returning *ListWhatsAppConversationsResponse
@@ -190086,6 +192541,751 @@ func ParseVerifyVoiceVerifiedNumberResponse(rsp *http.Response) (*VerifyVoiceVer
 	return response, nil
 }
 
+// ParseListWebhookCallbackOAuthHostsResponse parses an HTTP response from a ListWebhookCallbackOAuthHostsWithResponse call
+func ParseListWebhookCallbackOAuthHostsResponse(rsp *http.Response) (*ListWebhookCallbackOAuthHostsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListWebhookCallbackOAuthHostsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WebhookCallbackOAuthHostList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpsertWebhookCallbackOAuthHostResponse parses an HTTP response from a UpsertWebhookCallbackOAuthHostWithResponse call
+func ParseUpsertWebhookCallbackOAuthHostResponse(rsp *http.Response) (*UpsertWebhookCallbackOAuthHostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpsertWebhookCallbackOAuthHostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WebhookCallbackOAuthHost
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteWebhookCallbackOAuthHostResponse parses an HTTP response from a DeleteWebhookCallbackOAuthHostWithResponse call
+func ParseDeleteWebhookCallbackOAuthHostResponse(rsp *http.Response) (*DeleteWebhookCallbackOAuthHostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteWebhookCallbackOAuthHostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListWebhookOAuthProfilesResponse parses an HTTP response from a ListWebhookOAuthProfilesWithResponse call
+func ParseListWebhookOAuthProfilesResponse(rsp *http.Response) (*ListWebhookOAuthProfilesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListWebhookOAuthProfilesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WebhookOAuthProfileList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateWebhookOAuthProfileResponse parses an HTTP response from a CreateWebhookOAuthProfileWithResponse call
+func ParseCreateWebhookOAuthProfileResponse(rsp *http.Response) (*CreateWebhookOAuthProfileResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateWebhookOAuthProfileResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest WebhookOAuthProfile
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteWebhookOAuthProfileResponse parses an HTTP response from a DeleteWebhookOAuthProfileWithResponse call
+func ParseDeleteWebhookOAuthProfileResponse(rsp *http.Response) (*DeleteWebhookOAuthProfileResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteWebhookOAuthProfileResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetWebhookOAuthProfileResponse parses an HTTP response from a GetWebhookOAuthProfileWithResponse call
+func ParseGetWebhookOAuthProfileResponse(rsp *http.Response) (*GetWebhookOAuthProfileResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetWebhookOAuthProfileResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WebhookOAuthProfile
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateWebhookOAuthProfileResponse parses an HTTP response from a UpdateWebhookOAuthProfileWithResponse call
+func ParseUpdateWebhookOAuthProfileResponse(rsp *http.Response) (*UpdateWebhookOAuthProfileResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateWebhookOAuthProfileResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WebhookOAuthProfile
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseTestWebhookOAuthProfileResponse parses an HTTP response from a TestWebhookOAuthProfileWithResponse call
+func ParseTestWebhookOAuthProfileResponse(rsp *http.Response) (*TestWebhookOAuthProfileResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TestWebhookOAuthProfileResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WebhookOAuthProfileTestResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListWebhooksResponse parses an HTTP response from a ListWebhooksWithResponse call
 func ParseListWebhooksResponse(rsp *http.Response) (*ListWebhooksResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -191126,6 +194326,156 @@ func ParseGetWhatsAppBusinessAccountResponse(rsp *http.Response) (*GetWhatsAppBu
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest WhatsAppBusinessAccount
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListWhatsAppCallingPermissionsResponse parses an HTTP response from a ListWhatsAppCallingPermissionsWithResponse call
+func ParseListWhatsAppCallingPermissionsResponse(rsp *http.Response) (*ListWhatsAppCallingPermissionsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListWhatsAppCallingPermissionsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WhatsAppCallingPermissionList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetWhatsAppCallingPermissionResponse parses an HTTP response from a GetWhatsAppCallingPermissionWithResponse call
+func ParseGetWhatsAppCallingPermissionResponse(rsp *http.Response) (*GetWhatsAppCallingPermissionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetWhatsAppCallingPermissionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WhatsAppCallingPermission
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

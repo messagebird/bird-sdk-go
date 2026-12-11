@@ -4780,6 +4780,37 @@ func ExampleWhatsappSuppressionsService_Get() {
 	fmt.Println(suppression.Reason, suppression.EndedAt)
 }
 
+// Checks whether one contact agreed to calls from one of your numbers. An empty
+// list only means none matches this identifier: try the contact's other one
+// (phone number or BSUID) before asking again.
+func ExampleWhatsappCallingPermissionsService_List() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	for permission, err := range client.Whatsapp.CallingPermissions.List(context.Background(), bird.WhatsappCallingPermissionsListParams{
+		From: "+15550001234", // your WhatsApp number
+		To:   "+15550001111", // the contact's phone number or BSUID
+	}) {
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Println(permission.Id, permission.IsPermanent, permission.ExpiresAt)
+	}
+}
+
+func ExampleWhatsappCallingPermissionsService_Get() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	permission, err := client.Whatsapp.CallingPermissions.Get(context.Background(), "wacp_01kc3m9z7ffqsv5d0c4cwg8xhn")
+	if err != nil {
+		log.Fatal(err) // a rejected, withdrawn or expired permission is a not-found error
+	}
+	fmt.Println(permission.From, permission.IsPermanent, permission.ExpiresAt)
+}
+
 func ExampleWhatsappSuppressionsService_Add() {
 	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
 	if err != nil {

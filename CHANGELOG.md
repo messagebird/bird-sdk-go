@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.172.0
+
+- Add webhook OAuth 2.0 profile and direct-callback host allowlist methods.
+- The email broadcast send quota now includes `concurrent` when a limit on broadcasts in progress at once applies, with that limit and how many other broadcasts are in progress. If you can read billing, a reached limit may include a `resolution` suggesting how to raise it.
+- Add list and get methods for WhatsApp calling permissions on the `whatsapp` resource, to read which contacts currently let your WhatsApp numbers call them.
+- The email rejection descriptions (the `rejected` status, the `email.rejected` event and the rejection reasons) now say sending was stopped rather than promising no delivery was attempted, and `transmission_failed` now covers a transmission the email provider never confirmed.
+
 ## 0.171.0
 
 - Add the `amb.payment.updated` webhook event type for Apple Pay requests in Apple Messages conversations. Each event has the payment's new status and version, so you can learn whether the customer paid.

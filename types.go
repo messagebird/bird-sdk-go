@@ -135,9 +135,9 @@ type (
 	// EmailRecipientBounceType is how a receiving server refused this recipient's
 	// copy. Distinct from EmailEventBounceType: a recipient carries its own.
 	EmailRecipientBounceType = oapi.EmailRecipientBounceType
-	// EmailEventRejectionReason is why we refused an event's send before trying.
+	// EmailEventRejectionReason is why we stopped an event's send.
 	EmailEventRejectionReason = oapi.EmailEventRejectionReason
-	// EmailRecipientRejectionReason is why we refused this recipient before trying.
+	// EmailRecipientRejectionReason is why we stopped sending to this recipient.
 	EmailRecipientRejectionReason = oapi.EmailRecipientRejectionReason
 	// RecipientRole is which address field a recipient was named in.
 	RecipientRole = oapi.RecipientRole
@@ -703,6 +703,14 @@ type (
 	WhatsAppSuppressionList = oapi.WhatsAppSuppressionList
 )
 
+// WhatsAppCallingPermission is one contact's live permission for one of your
+// numbers to call them; WhatsAppCallingPermissionList is a page of them.
+// Neither the list nor Get returns a rejected, withdrawn or expired one.
+type (
+	WhatsAppCallingPermission     = oapi.WhatsAppCallingPermission
+	WhatsAppCallingPermissionList = oapi.WhatsAppCallingPermissionList
+)
+
 // WhatsAppAgentNotification is one notification sent to a number's agent, with
 // what came of it; WhatsAppAgentNotificationList is a page of them, newest first.
 type (
@@ -1183,18 +1191,29 @@ type (
 	ConnectionConfig                  = oapi.ConnectionConfig
 	ConnectionCredentials             = oapi.ConnectionCredentials
 
-	WebhookAttempt              = oapi.WebhookAttempt
-	WebhookAttemptList          = oapi.WebhookAttemptList
-	WebhookEndpoint             = oapi.WebhookEndpoint
-	WebhookEndpointCreate       = oapi.WebhookEndpointCreate
-	WebhookEndpointCreated      = oapi.WebhookEndpointCreated
-	WebhookEndpointID           = oapi.WebhookEndpointID
-	WebhookEndpointList         = oapi.WebhookEndpointList
-	WebhookEndpointUpdate       = oapi.WebhookEndpointUpdate
-	WebhookRotateSecretResponse = oapi.WebhookRotateSecretResponse
-	WebhookSortField            = oapi.WebhookSortField
-	WebhookTestRequest          = oapi.WebhookTestRequest
-	WebhookTestResponse         = oapi.WebhookTestResponse
+	WebhookAttempt                    = oapi.WebhookAttempt
+	WebhookAttemptList                = oapi.WebhookAttemptList
+	WebhookCallbackOAuthHost          = oapi.WebhookCallbackOAuthHost
+	WebhookCallbackOAuthHostList      = oapi.WebhookCallbackOAuthHostList
+	WebhookCallbackOAuthHostSortField = oapi.WebhookCallbackOAuthHostSortField
+	WebhookCallbackOAuthHostUpsert    = oapi.WebhookCallbackOAuthHostUpsert
+	WebhookEndpoint                   = oapi.WebhookEndpoint
+	WebhookEndpointCreate             = oapi.WebhookEndpointCreate
+	WebhookEndpointCreated            = oapi.WebhookEndpointCreated
+	WebhookEndpointID                 = oapi.WebhookEndpointID
+	WebhookEndpointList               = oapi.WebhookEndpointList
+	WebhookEndpointUpdate             = oapi.WebhookEndpointUpdate
+	WebhookOAuthProfile               = oapi.WebhookOAuthProfile
+	WebhookOAuthProfileCreate         = oapi.WebhookOAuthProfileCreate
+	WebhookOAuthProfileID             = oapi.WebhookOAuthProfileID
+	WebhookOAuthProfileList           = oapi.WebhookOAuthProfileList
+	WebhookOAuthProfileSortField      = oapi.WebhookOAuthProfileSortField
+	WebhookOAuthProfileTestResponse   = oapi.WebhookOAuthProfileTestResponse
+	WebhookOAuthProfileUpdate         = oapi.WebhookOAuthProfileUpdate
+	WebhookRotateSecretResponse       = oapi.WebhookRotateSecretResponse
+	WebhookSortField                  = oapi.WebhookSortField
+	WebhookTestRequest                = oapi.WebhookTestRequest
+	WebhookTestResponse               = oapi.WebhookTestResponse
 )
 
 type (

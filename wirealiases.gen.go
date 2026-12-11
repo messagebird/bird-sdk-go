@@ -173,11 +173,13 @@ type (
 	EmailBounceStatsWithRates                              = oapi.EmailBounceStatsWithRates
 	EmailBounceType                                        = oapi.EmailBounceType
 	EmailBroadcastAutomaticSeeding                         = oapi.EmailBroadcastAutomaticSeeding
+	EmailBroadcastConcurrencyAllowance                     = oapi.EmailBroadcastConcurrencyAllowance
 	EmailBroadcastFailureParameters                        = oapi.EmailBroadcastFailureParameters
 	EmailBroadcastFundingHoldLimit                         = oapi.EmailBroadcastFundingHoldLimit
 	EmailBroadcastFundingHoldLimitKey                      = oapi.EmailBroadcastFundingHoldLimitKey
 	EmailBroadcastFundingHoldResolution                    = oapi.EmailBroadcastFundingHoldResolution
 	EmailBroadcastFundingHoldResolutionAction              = oapi.EmailBroadcastFundingHoldResolutionAction
+	EmailBroadcastLimitResolution                          = oapi.EmailBroadcastLimitResolution
 	EmailBroadcastParameterOverrides                       = oapi.EmailBroadcastParameterOverrides
 	EmailBroadcastParameterProblem                         = oapi.EmailBroadcastParameterProblem
 	EmailBroadcastResolution                               = oapi.EmailBroadcastResolution
@@ -637,6 +639,7 @@ type (
 	WebhookEndpointCreatedStatus                           = oapi.WebhookEndpointCreatedStatus
 	WebhookEndpointStatus                                  = oapi.WebhookEndpointStatus
 	WebhookEvent                                           = oapi.WebhookEvent
+	WebhookOAuthProfileTestStatus                          = oapi.WebhookOAuthProfileTestStatus
 	WebhookRawDestinationType                              = oapi.WebhookRawDestinationType
 	WebhookTestClientCertificate                           = oapi.WebhookTestClientCertificate
 	WebhookTestKind                                        = oapi.WebhookTestKind
@@ -646,6 +649,7 @@ type (
 	WhatsAppBusinessAccountBan                             = oapi.WhatsAppBusinessAccountBan
 	WhatsAppBusinessAccountBanState                        = oapi.WhatsAppBusinessAccountBanState
 	WhatsAppBusinessPortfolio                              = oapi.WhatsAppBusinessPortfolio
+	WhatsAppCallingPermissionRecipient                     = oapi.WhatsAppCallingPermissionRecipient
 	WhatsAppContactAddress                                 = oapi.WhatsAppContactAddress
 	WhatsAppContactCard                                    = oapi.WhatsAppContactCard
 	WhatsAppContactEmail                                   = oapi.WhatsAppContactEmail
@@ -2632,6 +2636,11 @@ const (
 )
 
 const (
+	WebhookCallbackOAuthHostSortFieldCreatedAt WebhookCallbackOAuthHostSortField = "created_at"
+	WebhookCallbackOAuthHostSortFieldHost      WebhookCallbackOAuthHostSortField = "host"
+)
+
+const (
 	WebhookConnectorDestinationCreateTypeConnector WebhookConnectorDestinationCreateType = "connector"
 )
 
@@ -2654,6 +2663,21 @@ const (
 const (
 	WebhookEndpointUpdateStatusActive WebhookEndpointUpdateStatus = "active"
 	WebhookEndpointUpdateStatusPaused WebhookEndpointUpdateStatus = "paused"
+)
+
+const (
+	WebhookOAuthAuthMethodClientSecretBasic WebhookOAuthAuthMethod = "client_secret_basic"
+	WebhookOAuthAuthMethodClientSecretPost  WebhookOAuthAuthMethod = "client_secret_post"
+)
+
+const (
+	WebhookOAuthProfileSortFieldCreatedAt WebhookOAuthProfileSortField = "created_at"
+	WebhookOAuthProfileSortFieldName      WebhookOAuthProfileSortField = "name"
+)
+
+const (
+	WebhookOAuthProfileTestStatusFailed    WebhookOAuthProfileTestStatus = "failed"
+	WebhookOAuthProfileTestStatusSucceeded WebhookOAuthProfileTestStatus = "succeeded"
 )
 
 const (

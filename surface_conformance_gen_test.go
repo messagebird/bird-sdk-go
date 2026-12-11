@@ -234,6 +234,8 @@ func TestSurfaceConformance(t *testing.T) {
 	_ = c.Whatsapp.Suppressions.Get
 	_ = c.Whatsapp.Suppressions.Add
 	_ = c.Whatsapp.Suppressions.Remove
+	_ = c.Whatsapp.CallingPermissions.List
+	_ = c.Whatsapp.CallingPermissions.Get
 	_ = c.Whatsapp.Conversations.List
 	_ = c.Whatsapp.Conversations.Get
 	_ = c.Whatsapp.Conversations.Update
@@ -332,6 +334,15 @@ func TestSurfaceConformance(t *testing.T) {
 	_ = c.Webhooks.Replay
 	_ = c.Webhooks.RotateSecret
 	_ = c.Webhooks.Update
+	_ = c.Webhooks.Oauth.List
+	_ = c.Webhooks.Oauth.Get
+	_ = c.Webhooks.Oauth.Create
+	_ = c.Webhooks.Oauth.Update
+	_ = c.Webhooks.Oauth.Delete
+	_ = c.Webhooks.Oauth.Test
+	_ = c.WebhookCallbacks.OauthHosts.List
+	_ = c.WebhookCallbacks.OauthHosts.Upsert
+	_ = c.WebhookCallbacks.OauthHosts.Delete
 	_ = c.Workspace.Get
 	_ = c.Workspace.RateLimits.List
 	_ = c.Workspace.Quotas.List

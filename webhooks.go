@@ -23,7 +23,24 @@ const webhookTolerance = 5 * time.Minute
 // Reach it via Client.Webhooks. Unwrap is pure crypto and needs only the signing
 // secret, set with option.WithWebhookSecret on the client (or per call); Create
 // calls the API, so it needs the client's API key like any other request.
-type WebhooksService struct{ resource }
+type WebhooksService struct {
+	resource
+	Oauth *WebhooksOauthService
+}
+
+// WebhooksOauthService manages reusable OAuth 2.0 client_credentials profiles.
+// Reach it via Client.Webhooks.Oauth.
+type WebhooksOauthService struct{ resource }
+
+// WebhookCallbacksService manages direct-callback OAuth host allowlist rules.
+// Reach it via Client.WebhookCallbacks.
+type WebhookCallbacksService struct {
+	OauthHosts *WebhookCallbacksOauthHostsService
+}
+
+// WebhookCallbacksOauthHostsService manages the direct-callback OAuth host allowlist.
+// Reach it via Client.WebhookCallbacks.OauthHosts.
+type WebhookCallbacksOauthHostsService struct{ resource }
 
 // Event is a verified webhook event. Switch on Type, or call AsAny and
 // type-switch on the concrete payload (e.g. EmailDeliveredEvent).
@@ -128,14 +145,18 @@ type WebhooksCreateParams struct {
 	// event: build it with FromWebhookConnectorDestinationCreate. Its
 	// credentials are write-only.
 	Destination *WebhookDestinationCreate
+	// OauthProfileId links a workspace OAuth 2.0 profile (wop_ prefix) to plain
+	// webhook destinations so deliveries attach a Bearer token.
+	OauthProfileId *WebhookOAuthProfileID
 }
 
 func (p WebhooksCreateParams) toWire() oapi.WebhookEndpointCreate {
 	body := oapi.WebhookEndpointCreate{
-		Events:      make([]oapi.WebhookEventType, len(p.Events)),
-		Description: p.Description,
-		Filter:      p.Filter,
-		Destination: p.Destination,
+		Events:         make([]oapi.WebhookEventType, len(p.Events)),
+		Description:    p.Description,
+		Filter:         p.Filter,
+		Destination:    p.Destination,
+		OauthProfileId: p.OauthProfileId,
 	}
 	for i, v := range p.Events {
 		body.Events[i] = oapi.WebhookEventType(v)

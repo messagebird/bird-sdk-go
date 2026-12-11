@@ -333,6 +333,16 @@ const (
 	EmailBlockSubmissionStatusPublished = oapi.EmailBlockSubmissionStatusPublished
 )
 
+// EmailBroadcastLimitResolutionAction is an open string on the wire: a value added by a newer server
+// deserializes unchanged, so compare against the EmailBroadcastLimitResolutionAction* constants with a
+// default branch rather than treating the set as closed.
+type EmailBroadcastLimitResolutionAction = oapi.EmailBroadcastLimitResolutionAction
+
+const (
+	EmailBroadcastLimitResolutionActionContactSales = oapi.EmailBroadcastLimitResolutionActionContactSales
+	EmailBroadcastLimitResolutionActionUpgradePlan  = oapi.EmailBroadcastLimitResolutionActionUpgradePlan
+)
+
 // EmailBroadcastParameterProblemCode is an open string on the wire: a value added by a newer server
 // deserializes unchanged, so compare against the EmailBroadcastParameterProblemCode* constants with a
 // default branch rather than treating the set as closed.

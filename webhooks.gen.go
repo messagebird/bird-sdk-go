@@ -40,17 +40,20 @@ type WebhooksListParams struct {
 	IncludeTotal bool
 	// Only endpoints delivering to exactly this URL. Several endpoints can share a URL, so this finds matches for a setup to reuse; it does not prevent a duplicate.
 	URL string
+	// Only endpoints linked to this workspace OAuth profile ID (including paused endpoints). Cannot be combined with `mcp_owner`.
+	OauthProfileID string
 }
 
 func (p WebhooksListParams) toWire(startingAfter string) *oapi.ListWebhooksParams {
 	return &oapi.ListWebhooksParams{
-		Sort:          optZero(p.Sort),
-		Order:         optZero(p.Order),
-		Limit:         optInt(p.Limit),
-		EndingBefore:  optStr(p.EndingBefore),
-		IncludeTotal:  optBool(p.IncludeTotal),
-		Url:           optStr(p.URL),
-		StartingAfter: optStr(startingAfter),
+		Sort:           optZero(p.Sort),
+		Order:          optZero(p.Order),
+		Limit:          optInt(p.Limit),
+		EndingBefore:   optStr(p.EndingBefore),
+		IncludeTotal:   optBool(p.IncludeTotal),
+		Url:            optStr(p.URL),
+		OauthProfileId: optZero(p.OauthProfileID),
+		StartingAfter:  optStr(startingAfter),
 	}
 }
 
@@ -117,6 +120,8 @@ type WebhooksUpdateParams struct {
 	Destination *WebhookDestinationUpdate
 	// `paused` stops all deliveries; `active` re-enables a paused endpoint. Omit to leave the status unchanged. Events that fire while paused are not delivered and a replay cannot recover them, because they were never attempted; after re-enabling, [Replay failed deliveries](/docs/api/reference/create-webhook-replay) reaches only the deliveries that failed before the pause. A `degraded` endpoint cannot be reset through this field: it returns to `active` automatically once deliveries succeed again.
 	Status *WebhookEndpointUpdateStatus
+	// Replace the linked workspace OAuth profile ID (`wop_` prefix). Omit to keep unchanged, or send null to unlink.
+	OauthProfileID Nullable[string]
 }
 
 func (p WebhooksUpdateParams) toWire() oapi.WebhookEndpointUpdate {
@@ -137,6 +142,7 @@ func (p WebhooksUpdateParams) toWire() oapi.WebhookEndpointUpdate {
 	if p.Status != nil {
 		body.Status = p.Status
 	}
+	body.OauthProfileId = p.OauthProfileID
 	return body
 }
 

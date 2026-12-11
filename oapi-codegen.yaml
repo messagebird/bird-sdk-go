@@ -234,6 +234,8 @@ output-options:
     - getWhatsAppSuppression
     - createWhatsAppSuppression
     - deleteWhatsAppSuppression
+    - listWhatsAppCallingPermissions
+    - getWhatsAppCallingPermission
     - listWhatsAppConversations
     - getWhatsAppConversation
     - updateWhatsAppConversation
@@ -332,6 +334,15 @@ output-options:
     - createWebhookReplay
     - rotateWebhookSecret
     - updateWebhook
+    - listWebhookOAuthProfiles
+    - getWebhookOAuthProfile
+    - createWebhookOAuthProfile
+    - updateWebhookOAuthProfile
+    - deleteWebhookOAuthProfile
+    - testWebhookOAuthProfile
+    - listWebhookCallbackOAuthHosts
+    - upsertWebhookCallbackOAuthHost
+    - deleteWebhookCallbackOAuthHost
     - getCurrentWorkspace
     - listWorkspaceRateLimits
     - listWorkspaceQuotas

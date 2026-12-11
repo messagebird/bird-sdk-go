@@ -37,7 +37,7 @@ import (
 )
 
 const (
-	version = "0.171.0"
+	version = "0.172.0"
 	// userAgent is human-readable only; the API attributes the SDK from the
 	// Bird-* headers set in callEditors, not the UA.
 	userAgent = "bird-sdk-go/" + version
@@ -76,6 +76,7 @@ type Client struct {
 	Voice             *VoiceService
 	Verify            *VerifyService
 	Webhooks          *WebhooksService
+	WebhookCallbacks  *WebhookCallbacksService
 	Contacts          *ContactsService
 	Audiences         *AudiencesService
 	ContactProperties *ContactPropertiesService
@@ -247,6 +248,7 @@ func NewClient(opts ...option.RequestOption) (*Client, error) {
 	c.Whatsapp.BusinessAccounts = &WhatsappBusinessAccountsService{resource{client: c}}
 	c.Whatsapp.KeywordRules = &WhatsappKeywordRulesService{resource{client: c}}
 	c.Whatsapp.Suppressions = &WhatsappSuppressionsService{resource{client: c}}
+	c.Whatsapp.CallingPermissions = &WhatsappCallingPermissionsService{resource{client: c}}
 	c.Whatsapp.Agents = &WhatsappAgentsService{resource: resource{client: c}}
 	c.Whatsapp.Agents.Notifications = &WhatsappAgentsNotificationsService{resource{client: c}}
 	c.Whatsapp.Conversations = &WhatsappConversationsService{resource{client: c}}
@@ -275,7 +277,13 @@ func NewClient(opts ...option.RequestOption) (*Client, error) {
 		},
 	}
 	c.Verify = &VerifyService{Verifications: &VerifyVerificationsService{resource{client: c}}}
-	c.Webhooks = &WebhooksService{resource{client: c}}
+	c.Webhooks = &WebhooksService{
+		resource: resource{client: c},
+		Oauth:    &WebhooksOauthService{resource{client: c}},
+	}
+	c.WebhookCallbacks = &WebhookCallbacksService{
+		OauthHosts: &WebhookCallbacksOauthHostsService{resource{client: c}},
+	}
 	c.Contacts = &ContactsService{resource: resource{client: c}}
 	c.Contacts.Preferences = &ContactsPreferencesService{resource{client: c}}
 	c.Audiences = &AudiencesService{resource{client: c}}
