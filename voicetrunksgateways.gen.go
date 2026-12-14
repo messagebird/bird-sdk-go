@@ -19,6 +19,8 @@ type VoiceTrunksGatewaysCreateParams struct {
 	OriginationFormat *string
 	// How this gateway formats the dialed number. In the template, `{number}` represents the number without its leading `+`. The result is placed before the `sip_uri` host. For example, `1234#{number}` formats `+31201234567` as `sip:1234#31201234567@pbx.example.com:5060`. Omit it for E.164, which is `+{number}`. A format with no `{number}` at all sends every number this trunk answers to one fixed number, so `777000447973` reaches `sip:777000447973@pbx.example.com:5060` whatever was dialed. The same rules as `origination_format` apply to what the template may contain.
 	DestinationFormat *string
+	// A label for this gateway, shown wherever the trunk's inbound routing refers to it.
+	Name *string
 }
 
 func (p VoiceTrunksGatewaysCreateParams) toWire() oapi.VoiceTrunkGatewayCreate {
@@ -27,6 +29,7 @@ func (p VoiceTrunksGatewaysCreateParams) toWire() oapi.VoiceTrunkGatewayCreate {
 	body.Priority = p.Priority
 	body.OriginationFormat = p.OriginationFormat
 	body.DestinationFormat = p.DestinationFormat
+	body.Name = p.Name
 	return body
 }
 
@@ -40,6 +43,8 @@ type VoiceTrunksGatewaysUpdateParams struct {
 	OriginationFormat *string
 	// How this gateway formats the dialed number. In the template, `{number}` represents the number without its leading `+`. The result is placed before the `sip_uri` host. For example, `1234#{number}` formats `+31201234567` as `sip:1234#31201234567@pbx.example.com:5060`. Send an empty string to go back to E.164, which is `+{number}`. A format with no `{number}` at all sends every number this trunk answers to one fixed number, so `777000447973` reaches `sip:777000447973@pbx.example.com:5060` whatever was dialed. The same rules as `origination_format` apply to what the template may contain.
 	DestinationFormat *string
+	// A label for this gateway, shown wherever the trunk's inbound routing refers to it. `null` removes it.
+	Name Nullable[string]
 }
 
 func (p VoiceTrunksGatewaysUpdateParams) toWire() oapi.VoiceTrunkGatewayUpdate {
@@ -48,6 +53,7 @@ func (p VoiceTrunksGatewaysUpdateParams) toWire() oapi.VoiceTrunkGatewayUpdate {
 	body.Priority = p.Priority
 	body.OriginationFormat = p.OriginationFormat
 	body.DestinationFormat = p.DestinationFormat
+	body.Name = p.Name
 	return body
 }
 

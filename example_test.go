@@ -4326,6 +4326,217 @@ func ExampleEmailCompetitiveDeclarationService_Set() {
 	fmt.Println(string(encoded))
 }
 
+func ExampleEmailCompetitiveExploreService_Search() {
+	// Requires competitive:read permission in the target workspace.
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	found, err := client.Email.Competitive.Explore.Search(context.Background(), bird.EmailCompetitiveExploreSearchParams{Q: "J Crew"})
+	if err != nil {
+		log.Fatal(err)
+	}
+	for _, brand := range found.Brands {
+		fmt.Println(brand.BrandId, brand.Name)
+	}
+}
+
+func ExampleEmailCompetitiveExploreBrandsService_Get() {
+	// Requires competitive:read permission in the target workspace.
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	brand, err := client.Email.Competitive.Explore.Brands.Get(context.Background(), "7558")
+	if err != nil {
+		log.Fatal(err)
+	}
+	for _, d := range brand.Domains {
+		fmt.Println(d.Domain, d.ProjectedVolume)
+	}
+}
+
+func ExampleEmailCompetitiveExploreCompaniesBrandsService_List() {
+	// Requires competitive:read permission in the target workspace.
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	for brand, err := range client.Email.Competitive.Explore.Companies.Brands.List(context.Background(), "5048", bird.EmailCompetitiveExploreCompaniesBrandsListParams{Limit: 25}) {
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Println(brand.BrandId, brand.Name)
+	}
+}
+
+func ExampleEmailCompetitiveExploreIndustriesBrandsService_List() {
+	// Requires competitive:read permission in the target workspace.
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	seen := 0
+	for brand, err := range client.Email.Competitive.Explore.Industries.Brands.List(context.Background(), "8", bird.EmailCompetitiveExploreIndustriesBrandsListParams{Limit: 100}) {
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Println(brand.BrandId, brand.Name)
+		// An industry can hold over a thousand brands; search by name for a particular one.
+		if seen++; seen == 100 {
+			break
+		}
+	}
+}
+
+func ExampleEmailCompetitiveExploreService_Estimate() {
+	// Requires competitive:read permission in the target workspace.
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	estimate, err := client.Email.Competitive.Explore.Estimate(context.Background(), bird.EmailCompetitiveExploreEstimateParams{
+		Operation: "measure",
+		Domain:    "e.jcrew.com",
+		Metrics:   []bird.EmailCompetitiveExploreMetric{"volume", "placement"},
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	if estimate.BlockedBy != nil {
+		fmt.Println("the run would be refused:", *estimate.BlockedBy)
+	}
+	if estimate.Price != nil {
+		fmt.Println(estimate.Price.GrossAmount.Amount, estimate.Price.GrossAmount.CurrencyCode)
+	}
+}
+
+func ExampleEmailCompetitiveExploreDomainsMeasuresService_Get() {
+	// Requires competitive:read permission in the target workspace.
+	// Charged one unit per metric: price it first with Explore.Estimate.
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	measures, err := client.Email.Competitive.Explore.Domains.Measures.Get(context.Background(), "e.jcrew.com", bird.EmailCompetitiveExploreDomainsMeasuresGetParams{
+		Metrics: []bird.EmailCompetitiveExploreMetric{"volume", "placement"},
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	encoded, err := json.MarshalIndent(measures, "", "  ")
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(string(encoded))
+}
+
+func ExampleEmailCompetitiveExploreDomainsCampaignsService_ListPage() {
+	// Requires competitive:read permission in the target workspace.
+	// Each page is charged one unit: price it first with Explore.Estimate, then read one page.
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	page, err := client.Email.Competitive.Explore.Domains.Campaigns.ListPage(context.Background(), "e.jcrew.com", bird.EmailCompetitiveExploreDomainsCampaignsListParams{Limit: 25}, "")
+	if err != nil {
+		log.Fatal(err)
+	}
+	for _, campaign := range page.Data {
+		fmt.Println(*campaign.Id, *campaign.SentAt, *campaign.Subject)
+	}
+	// The next page is another charged read: pass page.NextCursor as startingAfter to buy it.
+}
+
+func ExampleEmailCompetitiveExploreCampaignsService_Get() {
+	// Requires competitive:read permission in the target workspace.
+	// Charged one unit: the campaign list already carries these figures.
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	campaign, err := client.Email.Competitive.Explore.Campaigns.Get(context.Background(), "3914827265", bird.EmailCompetitiveExploreCampaignsGetParams{})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(campaign.Subject, campaign.Reach)
+}
+
+func ExampleEmailCompetitiveExploreCampaignsService_Search() {
+	// Requires competitive:read permission in the target workspace.
+	// Reads one page, charged one unit: price it first with Explore.Estimate. Own campaigns
+	// are left out, so a page can hold fewer rows than its size.
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	page, err := client.Email.Competitive.Explore.Campaigns.SearchPage(context.Background(), bird.EmailCompetitiveExploreCampaignsSearchParams{Subject: "winter sale", OnlyCommercial: true, Limit: 25}, "")
+	if err != nil {
+		log.Fatal(err)
+	}
+	for _, campaign := range page.Data {
+		fmt.Println(campaign.SendingDomain, campaign.Subject)
+	}
+}
+
+func ExampleEmailCompetitiveExploreIPsService_Get() {
+	// Requires competitive:read permission in the target workspace.
+	// Charged one unit: price it first with Explore.Estimate.
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	ip, err := client.Email.Competitive.Explore.IPs.Get(context.Background(), "13.110.210.245", bird.EmailCompetitiveExploreIPsGetParams{})
+	if err != nil {
+		log.Fatal(err)
+	}
+	encoded, err := json.MarshalIndent(ip, "", "  ")
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(string(encoded))
+}
+
+func ExampleEmailCompetitiveExploreIPRangesTotalService_Get() {
+	// Requires competitive:read permission in the target workspace.
+	// Charged one unit: price it first with Explore.Estimate.
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	total, err := client.Email.Competitive.Explore.IPRanges.Total.Get(context.Background(), "13.110.210.0", bird.EmailCompetitiveExploreIPRangesTotalGetParams{
+		LastBlock: bird.Int(255),
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	if total.ProjectedInbox != nil {
+		fmt.Println("projected inbox:", *total.ProjectedInbox)
+	}
+}
+
+func ExampleEmailCompetitiveExploreIPRangesIPsService_List() {
+	// Requires competitive:read permission in the target workspace.
+	// Charged one unit for the whole range: price it first with Explore.Estimate.
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	scan, err := client.Email.Competitive.Explore.IPRanges.IPs.List(context.Background(), "13.110.210.0", bird.EmailCompetitiveExploreIPRangesIPsListParams{
+		LastBlock: bird.Int(255),
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	if scan.Data != nil {
+		for _, row := range *scan.Data {
+			if row.Ip != nil && row.Domains != nil {
+				fmt.Println(*row.Ip, *row.Domains)
+			}
+		}
+	}
+}
+
 func ExampleEmailCompetitiveWatchlistBrandsCampaignsService_List() {
 	// Requires competitive:read permission in the target workspace.
 	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))

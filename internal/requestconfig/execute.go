@@ -75,29 +75,44 @@ func (cfg Config) Execute(ctx context.Context, mutation bool, call Attempt) ([]b
 		if cancel != nil {
 			cancel()
 		}
-		if readErr != nil {
-			if ctx.Err() != nil {
-				return nil, ctx.Err()
-			}
-			if attemptNum >= cfg.MaxRetries {
-				return nil, &apierror.ConnectionError{Err: readErr}
-			}
-			if !sleep(ctx, backoff(attemptNum)) {
-				return nil, ctx.Err()
-			}
-			continue
-		}
-
-		if (resp.StatusCode >= 200 && resp.StatusCode < 300) || resp.StatusCode == cfg.SuccessStatus {
+		if readErr == nil && ((resp.StatusCode >= 200 && resp.StatusCode < 300) || resp.StatusCode == cfg.SuccessStatus) {
 			cfg.fillResponse(resp)
 			return body, nil
 		}
-		if !isRetryable(resp.StatusCode) || attemptNum >= cfg.MaxRetries {
-			return nil, apierror.FromResponse(resp.StatusCode, body, resp.Header)
+		retryable := isRetryable(resp.StatusCode)
+		delay, advised := apierror.ParseRetryAfter(resp.Header)
+		if readErr != nil {
+			if err := ctx.Err(); err != nil {
+				return nil, err
+			}
+			// Once the server supplied a retryable status and a minimum wait, a
+			// truncated error body cannot turn the response into an earlier retry.
+			if !retryable || !advised {
+				if attemptNum >= cfg.MaxRetries {
+					return nil, &apierror.ConnectionError{Err: readErr}
+				}
+				if !sleep(ctx, backoff(attemptNum)) {
+					return nil, ctx.Err()
+				}
+				continue
+			}
 		}
-		if !sleep(ctx, retryDelay(attemptNum, resp.Header)) {
-			return nil, ctx.Err()
+
+		if retryable && attemptNum < cfg.MaxRetries {
+			if err := ctx.Err(); err != nil {
+				return nil, err
+			}
+			if !advised || canWaitForRetry(ctx, delay) {
+				if !advised {
+					delay = backoff(attemptNum)
+				}
+				if !sleep(ctx, delay) {
+					return nil, ctx.Err()
+				}
+				continue
+			}
 		}
+		return nil, apierror.FromResponse(resp.StatusCode, body, resp.Header)
 	}
 }
 
@@ -143,12 +158,11 @@ func backoff(attemptNum int) time.Duration {
 	return time.Duration(rand.Int64N(int64(ceiling) + 1))
 }
 
-// retryDelay honors Retry-After on a retryable response, else falls back to backoff.
-func retryDelay(attemptNum int, header http.Header) time.Duration {
-	if d, ok := apierror.ParseRetryAfter(header); ok {
-		return min(d, retryAfterCap)
-	}
-	return backoff(attemptNum)
+// Retry-After is the earliest permitted retry. Keep the original API error
+// when the client or its caller cannot wait that long.
+func canWaitForRetry(ctx context.Context, d time.Duration) bool {
+	deadline, hasDeadline := ctx.Deadline()
+	return d <= retryAfterCap && (!hasDeadline || d < time.Until(deadline))
 }
 
 // sleep waits for d, returning false if the context is cancelled first.

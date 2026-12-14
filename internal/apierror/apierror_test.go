@@ -5,12 +5,14 @@ import (
 	"go/ast"
 	"go/parser"
 	"go/token"
+	"math"
 	"net/http"
 	"path/filepath"
 	"reflect"
 	"strconv"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/messagebird/bird-sdk-go/internal/oapi"
 )
@@ -110,6 +112,40 @@ func TestFromResponseSurfacesRateLimitContext(t *testing.T) {
 	bare := FromResponse(http.StatusTooManyRequests, []byte(`{"error":{"type":"rate_limit_error","code":"E01003","message":"x"}}`), http.Header{})
 	if !errors.As(bare, &limited) || limited.RateLimit != nil {
 		t.Fatalf("got %+v, want a RateLimitError without RateLimit", bare)
+	}
+}
+
+func TestRetryAfterHTTPDateFormats(t *testing.T) {
+	when := time.Now().In(time.FixedZone("GMT", 0)).Add(24 * time.Hour).Truncate(time.Second)
+	for _, layout := range []string{http.TimeFormat, time.RFC850, time.ANSIC} {
+		value := when.Format(layout)
+		before := time.Now()
+		delay, ok := ParseRetryAfter(http.Header{"Retry-After": {value}})
+		if !ok || delay < time.Until(when) || delay > when.Sub(before) {
+			t.Errorf("ParseRetryAfter(%q) = %s, %t; want the delay until %s", value, delay, ok, when)
+		}
+	}
+}
+
+func TestRetryAfterRejectsDatesOutsideGMT(t *testing.T) {
+	when := time.Now().Add(24 * time.Hour)
+	for _, layout := range []string{time.RFC850, time.RFC1123} {
+		for _, zone := range []string{"PST", "UTC"} {
+			value := when.In(time.FixedZone(zone, 0)).Format(layout)
+			if delay, ok := ParseRetryAfter(http.Header{"Retry-After": {value}}); ok {
+				t.Errorf("ParseRetryAfter(%q) = %s, true; want no advice", value, delay)
+			}
+		}
+	}
+}
+
+func TestRateLimitRetryAfterSaturates(t *testing.T) {
+	for _, delay := range []string{"10000000000", "999999999999999999999999"} {
+		err := FromResponse(http.StatusTooManyRequests, nil, http.Header{"Retry-After": {delay}})
+		var limited *RateLimitError
+		if !errors.As(err, &limited) || limited.RetryAfter != math.MaxInt64 {
+			t.Fatalf("Retry-After %s: got %#v, want the largest representable delay", delay, err)
+		}
 	}
 }
 

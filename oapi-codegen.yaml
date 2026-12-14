@@ -55,6 +55,18 @@ output-options:
     - getEmailCompetitiveDeclaration
     - getEmailCompetitiveDeclarationSuggestions
     - updateEmailCompetitiveDeclaration
+    - searchEmailCompetitiveExploreEntities
+    - getEmailCompetitiveExploreBrand
+    - listEmailCompetitiveExploreCompanyBrands
+    - listEmailCompetitiveExploreIndustryBrands
+    - getEmailCompetitiveExploreDomainMeasures
+    - listEmailCompetitiveExploreDomainCampaigns
+    - getEmailCompetitiveExploreCampaign
+    - searchEmailCompetitiveExploreCampaigns
+    - getEmailCompetitiveExploreEstimate
+    - getEmailCompetitiveExploreIp
+    - getEmailCompetitiveExploreIpRangeTotal
+    - listEmailCompetitiveExploreIpRangeIps
     - getEmailInboxInsightsDomains
     - getEmailInboxInsightsPlacement
     - getEmailInboxInsightsAuthentication

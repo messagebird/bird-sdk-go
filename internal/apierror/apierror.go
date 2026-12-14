@@ -7,8 +7,10 @@ package apierror
 import (
 	"encoding/json"
 	"fmt"
+	"math"
 	"net/http"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/messagebird/bird-sdk-go/internal/requesterror"
@@ -57,6 +59,8 @@ type APIError struct {
 	DocURL string
 	// RequestID correlates with the X-Request-Id response header.
 	RequestID string
+	// RetryAfter is the server-advised wait, or zero when absent or invalid.
+	RetryAfter time.Duration
 	// Param is the offending field, when applicable.
 	Param string
 	// VendorCode is a verbatim code from a downstream system (SMTP reply, decline).
@@ -101,6 +105,8 @@ func (e *APIError) Error() string {
 // none was advised.
 type RateLimitError struct {
 	*APIError
+	// Retain the field for callers constructing RateLimitError literals. SDK
+	// responses also carry this delay on the embedded APIError.
 	RetryAfter time.Duration
 }
 
@@ -214,7 +220,9 @@ func FromResponse(status int, body []byte, header http.Header) error {
 		message = fmt.Sprintf("request failed with status %d", status)
 	}
 
+	retryAfter, _ := ParseRetryAfter(header)
 	base := &APIError{
+		RetryAfter:  retryAfter,
 		StatusCode:  status,
 		Type:        typ,
 		Code:        w.Code,
@@ -232,7 +240,6 @@ func FromResponse(status int, body []byte, header http.Header) error {
 
 	switch typ {
 	case ErrorTypeRateLimit:
-		retryAfter, _ := ParseRetryAfter(header)
 		return &RateLimitError{APIError: base, RetryAfter: retryAfter}
 	case ErrorTypeValidation:
 		return &ValidationError{APIError: base, Details: w.Details}
@@ -288,20 +295,36 @@ func inferType(status int) ErrorType {
 // duration. A negative or unparseable value reports ok=false — a negative wait
 // is meaningless.
 func ParseRetryAfter(header http.Header) (time.Duration, bool) {
-	v := header.Get("Retry-After")
+	v := strings.Trim(header.Get("Retry-After"), " \t")
 	if v == "" {
 		return 0, false
 	}
-	if secs, err := strconv.Atoi(v); err == nil {
-		if secs < 0 {
-			return 0, false
+	if strings.Trim(v, "0123456789") == "" {
+		secs, err := strconv.ParseUint(v, 10, 64)
+		// The valid interval can exceed both the integer and duration ranges.
+		if err != nil || secs > math.MaxInt64/uint64(time.Second) {
+			return time.Duration(math.MaxInt64), true
 		}
 		return time.Duration(secs) * time.Second, true
 	}
-	if t, err := http.ParseTime(v); err == nil {
-		if d := time.Until(t); d >= 0 {
-			return d, true
-		}
+	// ParseTime's RFC 850 layout takes any zone abbreviation and resolves it
+	// against the host's zone, but an HTTP-date with a zone is always GMT.
+	if strings.Contains(v, ",") && !strings.HasSuffix(v, " GMT") {
+		return 0, false
+	}
+	t, err := http.ParseTime(v)
+	if err != nil {
+		return 0, false
+	}
+	// ParseTime recognizes weekday names but ignores whether they match the date.
+	token, _, _ := strings.Cut(v, " ")
+	weekday := strings.TrimSuffix(token, ",")
+	name := t.Weekday().String()
+	if weekday != name && weekday != name[:3] {
+		return 0, false
+	}
+	if d := time.Until(t); d >= 0 {
+		return d, true
 	}
 	return 0, false
 }

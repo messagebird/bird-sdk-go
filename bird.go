@@ -37,7 +37,7 @@ import (
 )
 
 const (
-	version = "0.173.0"
+	version = "0.174.0"
 	// userAgent is human-readable only; the API attributes the SDK from the
 	// Bird-* headers set in callEditors, not the UA.
 	userAgent = "bird-sdk-go/" + version
@@ -182,6 +182,20 @@ func NewClient(opts ...option.RequestOption) (*Client, error) {
 	c.Email.Competitive = &EmailCompetitiveService{resource: resource{client: c}}
 	c.Email.Competitive.Brands = &EmailCompetitiveBrandsService{resource: resource{client: c}}
 	c.Email.Competitive.Declaration = &EmailCompetitiveDeclarationService{resource: resource{client: c}}
+	c.Email.Competitive.Explore = &EmailCompetitiveExploreService{resource: resource{client: c}}
+	c.Email.Competitive.Explore.Brands = &EmailCompetitiveExploreBrandsService{resource: resource{client: c}}
+	c.Email.Competitive.Explore.Campaigns = &EmailCompetitiveExploreCampaignsService{resource: resource{client: c}}
+	c.Email.Competitive.Explore.Companies = &EmailCompetitiveExploreCompaniesService{resource: resource{client: c}}
+	c.Email.Competitive.Explore.Domains = &EmailCompetitiveExploreDomainsService{resource: resource{client: c}}
+	c.Email.Competitive.Explore.Domains.Campaigns = &EmailCompetitiveExploreDomainsCampaignsService{resource: resource{client: c}}
+	c.Email.Competitive.Explore.Domains.Measures = &EmailCompetitiveExploreDomainsMeasuresService{resource: resource{client: c}}
+	c.Email.Competitive.Explore.Industries = &EmailCompetitiveExploreIndustriesService{resource: resource{client: c}}
+	c.Email.Competitive.Explore.IPs = &EmailCompetitiveExploreIPsService{resource: resource{client: c}}
+	c.Email.Competitive.Explore.IPRanges = &EmailCompetitiveExploreIPRangesService{resource: resource{client: c}}
+	c.Email.Competitive.Explore.IPRanges.Total = &EmailCompetitiveExploreIPRangesTotalService{resource: resource{client: c}}
+	c.Email.Competitive.Explore.IPRanges.IPs = &EmailCompetitiveExploreIPRangesIPsService{resource: resource{client: c}}
+	c.Email.Competitive.Explore.Companies.Brands = &EmailCompetitiveExploreCompaniesBrandsService{resource: resource{client: c}}
+	c.Email.Competitive.Explore.Industries.Brands = &EmailCompetitiveExploreIndustriesBrandsService{resource: resource{client: c}}
 	c.Email.Competitive.Watchlist = &EmailCompetitiveWatchlistService{resource: resource{client: c}}
 	c.Email.Competitive.Watchlist.Brands = &EmailCompetitiveWatchlistBrandsService{resource: resource{client: c}}
 	c.Email.Competitive.Watchlist.Brands.Campaigns = &EmailCompetitiveWatchlistBrandsCampaignsService{resource: resource{client: c}}

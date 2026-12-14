@@ -13,6 +13,7 @@ import (
 	"os"
 	"strconv"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -250,6 +251,65 @@ func TestErrorMapping(t *testing.T) {
 				t.Fatal("want error, got nil")
 			} else {
 				tc.check(t, err)
+			}
+		})
+	}
+}
+
+func TestPublicRetryAfter(t *testing.T) {
+	tomorrow := time.Now().UTC().AddDate(0, 0, 1)
+	wrongWeekday := tomorrow.AddDate(0, 0, 1).Format("Mon") + tomorrow.Format(", 02 Jan 2006 15:04:05 GMT")
+	for _, tc := range []struct {
+		name       string
+		status     int
+		retryAfter string
+		truncated  bool
+		wantRetry  bool
+	}{
+		{name: "service unavailable before deadline", status: http.StatusServiceUnavailable, retryAfter: "30"},
+		{name: "truncated rate limit", status: http.StatusTooManyRequests, retryAfter: "120", truncated: true},
+		{name: "invalid signed seconds", status: http.StatusTooManyRequests, retryAfter: "+61", wantRetry: true},
+		{name: "mismatched weekday", status: http.StatusServiceUnavailable, retryAfter: wrongWeekday, wantRetry: true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			var attempts atomic.Int32
+			server := newServer(t, func(w http.ResponseWriter, _ *http.Request) {
+				if attempts.Add(1) > 1 {
+					_, _ = io.WriteString(w, messageJSON)
+					return
+				}
+				w.Header().Set("Retry-After", tc.retryAfter)
+				w.Header().Set("X-Request-Id", "req_first")
+				body := `{"error":{"message":"retry later"}}`
+				if tc.truncated {
+					w.Header().Set("Content-Length", "1024")
+					body = `{"error":`
+				}
+				w.WriteHeader(tc.status)
+				_, _ = io.WriteString(w, body)
+			})
+			ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
+			defer cancel()
+			_, err := newClient(t, server, option.WithMaxRetries(1)).Email.Get(ctx, "em_x")
+			if tc.wantRetry {
+				if err != nil || attempts.Load() != 2 {
+					t.Fatalf("got %v after %d attempts, want success on retry", err, attempts.Load())
+				}
+				return
+			}
+			var apiErr *bird.APIError
+			if !errors.As(err, &apiErr) || apiErr.StatusCode != tc.status || apiErr.RequestID != "req_first" || attempts.Load() != 1 {
+				t.Fatalf("got %v after %d attempts, want the first HTTP %d refusal", err, attempts.Load(), tc.status)
+			}
+			seconds, _ := strconv.Atoi(tc.retryAfter)
+			if apiErr.RetryAfter != time.Duration(seconds)*time.Second {
+				t.Fatalf("RetryAfter = %s, want %ds", apiErr.RetryAfter, seconds)
+			}
+			if tc.truncated {
+				var limited *bird.RateLimitError
+				if !errors.As(err, &limited) || limited.RetryAfter != 120*time.Second {
+					t.Fatalf("got %#v, want the advertised rate-limit interval", err)
+				}
 			}
 		})
 	}

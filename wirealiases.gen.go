@@ -207,6 +207,28 @@ type (
 	EmailCompetitiveDeclarationStatus                      = oapi.EmailCompetitiveDeclarationStatus
 	EmailCompetitiveDeclarationSuggestion                  = oapi.EmailCompetitiveDeclarationSuggestion
 	EmailCompetitiveExcludedDomain                         = oapi.EmailCompetitiveExcludedDomain
+	EmailCompetitiveExploration                            = oapi.EmailCompetitiveExploration
+	EmailCompetitiveExplorationTarget                      = oapi.EmailCompetitiveExplorationTarget
+	EmailCompetitiveExploreBlockedBy                       = oapi.EmailCompetitiveExploreBlockedBy
+	EmailCompetitiveExploreBrandDomain                     = oapi.EmailCompetitiveExploreBrandDomain
+	EmailCompetitiveExploreBrandRef                        = oapi.EmailCompetitiveExploreBrandRef
+	EmailCompetitiveExploreCadence                         = oapi.EmailCompetitiveExploreCadence
+	EmailCompetitiveExploreCompanyRef                      = oapi.EmailCompetitiveExploreCompanyRef
+	EmailCompetitiveExploreEsp                             = oapi.EmailCompetitiveExploreEsp
+	EmailCompetitiveExploreEspRef                          = oapi.EmailCompetitiveExploreEspRef
+	EmailCompetitiveExploreEstimateStatus                  = oapi.EmailCompetitiveExploreEstimateStatus
+	EmailCompetitiveExploreIndustryRef                     = oapi.EmailCompetitiveExploreIndustryRef
+	EmailCompetitiveExploreIpFigures                       = oapi.EmailCompetitiveExploreIpFigures
+	EmailCompetitiveExploreIpPlacementRow                  = oapi.EmailCompetitiveExploreIpPlacementRow
+	EmailCompetitiveExploreIpSampleCampaign                = oapi.EmailCompetitiveExploreIpSampleCampaign
+	EmailCompetitiveExplorePeriod                          = oapi.EmailCompetitiveExplorePeriod
+	EmailCompetitiveExplorePlacement                       = oapi.EmailCompetitiveExplorePlacement
+	EmailCompetitiveExplorePlacementRow                    = oapi.EmailCompetitiveExplorePlacementRow
+	EmailCompetitiveExploreReadRate                        = oapi.EmailCompetitiveExploreReadRate
+	EmailCompetitiveExploreVolume                          = oapi.EmailCompetitiveExploreVolume
+	EmailCompetitiveExploreVolumeBucket                    = oapi.EmailCompetitiveExploreVolumeBucket
+	EmailCompetitiveExploreVolumeGrain                     = oapi.EmailCompetitiveExploreVolumeGrain
+	EmailCompetitiveExploreVolumeTotal                     = oapi.EmailCompetitiveExploreVolumeTotal
 	EmailCompetitiveFieldSource                            = oapi.EmailCompetitiveFieldSource
 	EmailCompetitiveNotableCampaign                        = oapi.EmailCompetitiveNotableCampaign
 	EmailCompetitiveNotableClaim                           = oapi.EmailCompetitiveNotableClaim
@@ -1489,6 +1511,42 @@ const (
 const (
 	EmailCompetitiveDeclarationUpdateStatusInPanel    EmailCompetitiveDeclarationUpdateStatus = "in_panel"
 	EmailCompetitiveDeclarationUpdateStatusNotInPanel EmailCompetitiveDeclarationUpdateStatus = "not_in_panel"
+)
+
+const (
+	EmailCompetitiveExploreBlockedByExplorationDaysUsed EmailCompetitiveExploreBlockedBy = "exploration_days_used"
+	EmailCompetitiveExploreBlockedByInsufficientFunds   EmailCompetitiveExploreBlockedBy = "insufficient_funds"
+	EmailCompetitiveExploreBlockedBySpendCapReached     EmailCompetitiveExploreBlockedBy = "spend_cap_reached"
+)
+
+const (
+	EmailCompetitiveExploreEstimateStatusNoPrice EmailCompetitiveExploreEstimateStatus = "no_price"
+	EmailCompetitiveExploreEstimateStatusPriced  EmailCompetitiveExploreEstimateStatus = "priced"
+)
+
+const (
+	EmailCompetitiveExploreMetricCadence   EmailCompetitiveExploreMetric = "cadence"
+	EmailCompetitiveExploreMetricEsp       EmailCompetitiveExploreMetric = "esp"
+	EmailCompetitiveExploreMetricPlacement EmailCompetitiveExploreMetric = "placement"
+	EmailCompetitiveExploreMetricReadRate  EmailCompetitiveExploreMetric = "read_rate"
+	EmailCompetitiveExploreMetricVolume    EmailCompetitiveExploreMetric = "volume"
+)
+
+const (
+	EmailCompetitiveExploreOperationBodySearch      EmailCompetitiveExploreOperation = "body_search"
+	EmailCompetitiveExploreOperationCampaign        EmailCompetitiveExploreOperation = "campaign"
+	EmailCompetitiveExploreOperationCampaignSearch  EmailCompetitiveExploreOperation = "campaign_search"
+	EmailCompetitiveExploreOperationDomainCampaigns EmailCompetitiveExploreOperation = "domain_campaigns"
+	EmailCompetitiveExploreOperationIp              EmailCompetitiveExploreOperation = "ip"
+	EmailCompetitiveExploreOperationIpRangeScan     EmailCompetitiveExploreOperation = "ip_range_scan"
+	EmailCompetitiveExploreOperationIpRangeTotal    EmailCompetitiveExploreOperation = "ip_range_total"
+	EmailCompetitiveExploreOperationMeasure         EmailCompetitiveExploreOperation = "measure"
+)
+
+const (
+	EmailCompetitiveExploreVolumeGrainDay   EmailCompetitiveExploreVolumeGrain = "day"
+	EmailCompetitiveExploreVolumeGrainMonth EmailCompetitiveExploreVolumeGrain = "month"
+	EmailCompetitiveExploreVolumeGrainWeek  EmailCompetitiveExploreVolumeGrain = "week"
 )
 
 const (

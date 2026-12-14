@@ -3918,6 +3918,129 @@ func (e EmailCompetitiveExcludedDomainSource) Valid() bool {
 	}
 }
 
+// Defines values for EmailCompetitiveExploreBlockedBy.
+const (
+	EmailCompetitiveExploreBlockedByExplorationDaysUsed EmailCompetitiveExploreBlockedBy = "exploration_days_used"
+	EmailCompetitiveExploreBlockedByInsufficientFunds   EmailCompetitiveExploreBlockedBy = "insufficient_funds"
+	EmailCompetitiveExploreBlockedBySpendCapReached     EmailCompetitiveExploreBlockedBy = "spend_cap_reached"
+)
+
+// Valid indicates whether the value is a known member of the EmailCompetitiveExploreBlockedBy enum.
+func (e EmailCompetitiveExploreBlockedBy) Valid() bool {
+	switch e {
+	case EmailCompetitiveExploreBlockedByExplorationDaysUsed:
+		return true
+	case EmailCompetitiveExploreBlockedByInsufficientFunds:
+		return true
+	case EmailCompetitiveExploreBlockedBySpendCapReached:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EmailCompetitiveExploreEstimateStatus.
+const (
+	EmailCompetitiveExploreEstimateStatusNoPrice EmailCompetitiveExploreEstimateStatus = "no_price"
+	EmailCompetitiveExploreEstimateStatusPriced  EmailCompetitiveExploreEstimateStatus = "priced"
+)
+
+// Valid indicates whether the value is a known member of the EmailCompetitiveExploreEstimateStatus enum.
+func (e EmailCompetitiveExploreEstimateStatus) Valid() bool {
+	switch e {
+	case EmailCompetitiveExploreEstimateStatusNoPrice:
+		return true
+	case EmailCompetitiveExploreEstimateStatusPriced:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EmailCompetitiveExploreMetric.
+const (
+	Cadence   EmailCompetitiveExploreMetric = "cadence"
+	Esp       EmailCompetitiveExploreMetric = "esp"
+	Placement EmailCompetitiveExploreMetric = "placement"
+	ReadRate  EmailCompetitiveExploreMetric = "read_rate"
+	Volume    EmailCompetitiveExploreMetric = "volume"
+)
+
+// Valid indicates whether the value is a known member of the EmailCompetitiveExploreMetric enum.
+func (e EmailCompetitiveExploreMetric) Valid() bool {
+	switch e {
+	case Cadence:
+		return true
+	case Esp:
+		return true
+	case Placement:
+		return true
+	case ReadRate:
+		return true
+	case Volume:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EmailCompetitiveExploreOperation.
+const (
+	BodySearch      EmailCompetitiveExploreOperation = "body_search"
+	Campaign        EmailCompetitiveExploreOperation = "campaign"
+	CampaignSearch  EmailCompetitiveExploreOperation = "campaign_search"
+	DomainCampaigns EmailCompetitiveExploreOperation = "domain_campaigns"
+	Ip              EmailCompetitiveExploreOperation = "ip"
+	IpRangeScan     EmailCompetitiveExploreOperation = "ip_range_scan"
+	IpRangeTotal    EmailCompetitiveExploreOperation = "ip_range_total"
+	Measure         EmailCompetitiveExploreOperation = "measure"
+)
+
+// Valid indicates whether the value is a known member of the EmailCompetitiveExploreOperation enum.
+func (e EmailCompetitiveExploreOperation) Valid() bool {
+	switch e {
+	case BodySearch:
+		return true
+	case Campaign:
+		return true
+	case CampaignSearch:
+		return true
+	case DomainCampaigns:
+		return true
+	case Ip:
+		return true
+	case IpRangeScan:
+		return true
+	case IpRangeTotal:
+		return true
+	case Measure:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EmailCompetitiveExploreVolumeGrain.
+const (
+	EmailCompetitiveExploreVolumeGrainDay   EmailCompetitiveExploreVolumeGrain = "day"
+	EmailCompetitiveExploreVolumeGrainMonth EmailCompetitiveExploreVolumeGrain = "month"
+	EmailCompetitiveExploreVolumeGrainWeek  EmailCompetitiveExploreVolumeGrain = "week"
+)
+
+// Valid indicates whether the value is a known member of the EmailCompetitiveExploreVolumeGrain enum.
+func (e EmailCompetitiveExploreVolumeGrain) Valid() bool {
+	switch e {
+	case EmailCompetitiveExploreVolumeGrainDay:
+		return true
+	case EmailCompetitiveExploreVolumeGrainMonth:
+		return true
+	case EmailCompetitiveExploreVolumeGrainWeek:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EmailCompetitiveFieldSource.
 const (
 	EmailCompetitiveFieldSourceMeasured EmailCompetitiveFieldSource = "measured"
@@ -3965,19 +4088,19 @@ func (e EmailCompetitivePanelStatus) Valid() bool {
 
 // Defines values for EmailCompetitivePricingEstimateStatus.
 const (
-	Covered EmailCompetitivePricingEstimateStatus = "covered"
-	NoPrice EmailCompetitivePricingEstimateStatus = "no_price"
-	Priced  EmailCompetitivePricingEstimateStatus = "priced"
+	EmailCompetitivePricingEstimateStatusCovered EmailCompetitivePricingEstimateStatus = "covered"
+	EmailCompetitivePricingEstimateStatusNoPrice EmailCompetitivePricingEstimateStatus = "no_price"
+	EmailCompetitivePricingEstimateStatusPriced  EmailCompetitivePricingEstimateStatus = "priced"
 )
 
 // Valid indicates whether the value is a known member of the EmailCompetitivePricingEstimateStatus enum.
 func (e EmailCompetitivePricingEstimateStatus) Valid() bool {
 	switch e {
-	case Covered:
+	case EmailCompetitivePricingEstimateStatusCovered:
 		return true
-	case NoPrice:
+	case EmailCompetitivePricingEstimateStatusNoPrice:
 		return true
-	case Priced:
+	case EmailCompetitivePricingEstimateStatusPriced:
 		return true
 	default:
 		return false
@@ -4946,34 +5069,34 @@ func (e EmailRecipientBounceType) Valid() bool {
 
 // Defines values for EmailRecipientRejectionReason.
 const (
-	DomainUnverified    EmailRecipientRejectionReason = "domain_unverified"
-	GenerationFailure   EmailRecipientRejectionReason = "generation_failure"
-	PolicyRejection     EmailRecipientRejectionReason = "policy_rejection"
-	QuotaExceeded       EmailRecipientRejectionReason = "quota_exceeded"
-	RecipientNotAllowed EmailRecipientRejectionReason = "recipient_not_allowed"
-	RecipientSuppressed EmailRecipientRejectionReason = "recipient_suppressed"
-	TransmissionFailed  EmailRecipientRejectionReason = "transmission_failed"
-	WorkspaceSuspended  EmailRecipientRejectionReason = "workspace_suspended"
+	EmailRecipientRejectionReasonDomainUnverified    EmailRecipientRejectionReason = "domain_unverified"
+	EmailRecipientRejectionReasonGenerationFailure   EmailRecipientRejectionReason = "generation_failure"
+	EmailRecipientRejectionReasonPolicyRejection     EmailRecipientRejectionReason = "policy_rejection"
+	EmailRecipientRejectionReasonQuotaExceeded       EmailRecipientRejectionReason = "quota_exceeded"
+	EmailRecipientRejectionReasonRecipientNotAllowed EmailRecipientRejectionReason = "recipient_not_allowed"
+	EmailRecipientRejectionReasonRecipientSuppressed EmailRecipientRejectionReason = "recipient_suppressed"
+	EmailRecipientRejectionReasonTransmissionFailed  EmailRecipientRejectionReason = "transmission_failed"
+	EmailRecipientRejectionReasonWorkspaceSuspended  EmailRecipientRejectionReason = "workspace_suspended"
 )
 
 // Valid indicates whether the value is a known member of the EmailRecipientRejectionReason enum.
 func (e EmailRecipientRejectionReason) Valid() bool {
 	switch e {
-	case DomainUnverified:
+	case EmailRecipientRejectionReasonDomainUnverified:
 		return true
-	case GenerationFailure:
+	case EmailRecipientRejectionReasonGenerationFailure:
 		return true
-	case PolicyRejection:
+	case EmailRecipientRejectionReasonPolicyRejection:
 		return true
-	case QuotaExceeded:
+	case EmailRecipientRejectionReasonQuotaExceeded:
 		return true
-	case RecipientNotAllowed:
+	case EmailRecipientRejectionReasonRecipientNotAllowed:
 		return true
-	case RecipientSuppressed:
+	case EmailRecipientRejectionReasonRecipientSuppressed:
 		return true
-	case TransmissionFailed:
+	case EmailRecipientRejectionReasonTransmissionFailed:
 		return true
-	case WorkspaceSuspended:
+	case EmailRecipientRejectionReasonWorkspaceSuspended:
 		return true
 	default:
 		return false
@@ -13298,16 +13421,16 @@ func (e ListMailboxReceiveRulesParamsAction) Valid() bool {
 
 // Defines values for GetMailboxStatsParamsGranularity.
 const (
-	GetMailboxStatsParamsGranularityDay  GetMailboxStatsParamsGranularity = "day"
-	GetMailboxStatsParamsGranularityHour GetMailboxStatsParamsGranularity = "hour"
+	Day  GetMailboxStatsParamsGranularity = "day"
+	Hour GetMailboxStatsParamsGranularity = "hour"
 )
 
 // Valid indicates whether the value is a known member of the GetMailboxStatsParamsGranularity enum.
 func (e GetMailboxStatsParamsGranularity) Valid() bool {
 	switch e {
-	case GetMailboxStatsParamsGranularityDay:
+	case Day:
 		return true
-	case GetMailboxStatsParamsGranularityHour:
+	case Hour:
 		return true
 	default:
 		return false
@@ -22270,7 +22393,7 @@ type EmailCompatibilitySeverity string
 
 // EmailCompetitiveAnswerReceipt When a competitive answer was read from the panel, whether it is one returned again, and what the request cost.
 type EmailCompetitiveAnswerReceipt struct {
-	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or viewed in the dashboard. An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
+	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or a watched-brand read viewed in the dashboard (Explore reads are charged in the dashboard too). An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
 	Cost *EmailCompetitiveCost `json:"cost"`
 
 	// FetchedAt When Bird read this answer from the panel. On a returned answer this is the original read, up to 24 hours ago.
@@ -22311,7 +22434,7 @@ type EmailCompetitiveBrandProfile struct {
 	// reports.
 	Brand EmailCompetitiveWatchlistRow `json:"brand"`
 
-	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or viewed in the dashboard. An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
+	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or a watched-brand read viewed in the dashboard (Explore reads are charged in the dashboard too). An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
 	Cost *EmailCompetitiveCost `json:"cost"`
 
 	// FetchedAt When Bird read this answer from the panel. On a returned answer this is the original read, up to 24 hours ago.
@@ -22413,7 +22536,7 @@ type EmailCompetitiveCampaign struct {
 
 // EmailCompetitiveCampaignDetail defines model for EmailCompetitiveCampaignDetail.
 type EmailCompetitiveCampaignDetail struct {
-	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or viewed in the dashboard. An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
+	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or a watched-brand read viewed in the dashboard (Explore reads are charged in the dashboard too). An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
 	Cost *EmailCompetitiveCost `json:"cost"`
 
 	// DiscountPercent The first recognized percentage-discount offer in the subject, null when none is recognized. Does not detect dollar discounts, free shipping or offers revealed only inside the email.
@@ -22463,7 +22586,7 @@ type EmailCompetitiveCampaignFeed struct {
 	// Captured Number of eligible campaigns in the first 100 newest panel rows for each tracked domain. This sampled value is independent of the returned page.
 	Captured *int `json:"captured,omitempty"`
 
-	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or viewed in the dashboard. An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
+	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or a watched-brand read viewed in the dashboard (Explore reads are charged in the dashboard too). An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
 	Cost *EmailCompetitiveCost `json:"cost"`
 
 	// Data Campaigns in this page, in the requested order.
@@ -22576,7 +22699,7 @@ type EmailCompetitiveCompanyBrand struct {
 // EmailCompetitiveCompanyID Identifier of a company in the panel's catalog. It is a string for the same reason a brand id is: the values are wide enough that a client storing every number as a floating point value would round them.
 type EmailCompetitiveCompanyID = string
 
-// EmailCompetitiveCost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or viewed in the dashboard. An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
+// EmailCompetitiveCost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or a watched-brand read viewed in the dashboard (Explore reads are charged in the dashboard too). An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
 type EmailCompetitiveCost struct {
 	// Amount Amount charged, as a decimal string. Net of tax, which applies to your wallet balance rather than to an individual charge.
 	Amount *string `json:"amount,omitempty"`
@@ -22688,6 +22811,9 @@ type EmailCompetitiveDeclarationUpdate struct {
 // and takes neither.
 type EmailCompetitiveDeclarationUpdateStatus string
 
+// EmailCompetitiveEspID Identifier of an email service provider in the panel's catalog. It is a string for the same reason a brand id is: the values are wide enough that a client storing every number as a floating point value would round them.
+type EmailCompetitiveEspID = string
+
 // EmailCompetitiveExcludedDomain A domain reported for the declared company or observed on a dedicated IP.
 type EmailCompetitiveExcludedDomain struct {
 	// Domain The domain reported by the panel.
@@ -22704,6 +22830,733 @@ type EmailCompetitiveExcludedDomain struct {
 // panel saw sending from one of the workspace's dedicated IPs.
 type EmailCompetitiveExcludedDomainSource string
 
+// EmailCompetitiveExploration The organization's Explore plan limits and the days the run would use.
+type EmailCompetitiveExploration struct {
+	// DaysLimit Distinct UTC days per calendar month the organization may explore one registrable domain; null when unlimited. A limit of 31 never refuses.
+	DaysLimit *int64 `json:"days_limit"`
+
+	// HistoryDaysMax How many days back from today a window may start.
+	HistoryDaysMax int64 `json:"history_days_max"`
+
+	// Targets One entry per registrable domain the run counts a day for; empty for reads that count none.
+	Targets []EmailCompetitiveExplorationTarget `json:"targets"`
+}
+
+// EmailCompetitiveExplorationTarget One registrable domain the run would count a day for.
+type EmailCompetitiveExplorationTarget struct {
+	// Blocked Whether this target has no day left, which refuses the run with `E24012`.
+	Blocked bool `json:"blocked"`
+
+	// CountsNewDay Whether the run would count today as a new day; false when today is already counted.
+	CountsNewDay bool `json:"counts_new_day"`
+
+	// DaysUsed Distinct UTC days the organization explored it this calendar month (UTC).
+	DaysUsed int `json:"days_used"`
+
+	// Target The registrable domain the day limit counts, such as `jcrew.com` for `e.jcrew.com`.
+	Target string `json:"target"`
+}
+
+// EmailCompetitiveExploreBlockedBy What would refuse the run now, the first in the order the run checks them; `null` when
+// nothing would:
+//
+//   - `exploration_days_used`: a target has used its days this month (`E24012`), and they
+//     reset on the 1st (UTC). Watching the domain's brand removes the limit only when the
+//     brand lookup lists this domain first, since a watched brand tracks only that domain;
+//     for any other of its domains, wait for the reset.
+//   - `insufficient_funds`: the wallet cannot pay (`E03000`). Top it up.
+//   - `spend_cap_reached`: the caller's monthly spend cap would be passed (`E24007`). An
+//     organization admin must raise it, or set it again when it is in another currency
+//     than the wallet.
+type EmailCompetitiveExploreBlockedBy string
+
+// EmailCompetitiveExploreBrand A brand in the panel's catalog and the domains it sends from.
+type EmailCompetitiveExploreBrand struct {
+	// BrandId Identifier of the brand in the panel's catalog, used to add it to the watchlist. It is a string for the same reason a campaign id is: the values are wide enough that a client storing every number as a floating point value would round them, and a rounded identifier matches no brand at all.
+	BrandId EmailCompetitiveBrandID `json:"brand_id"`
+
+	// Domains The domains the brand sends from, at most 100, ordered by the panel's rank (observed volume), not by `projected_volume`, so the figures need not descend. If `own_results_excluded` is true, creating a new watchlist entry is refused (`E24006`). Otherwise the first domain is the one a new entry would track. Existing entries keep their stored tracked domains; resuming an entry checks those domains for ownership.
+	Domains []EmailCompetitiveExploreBrandDomain `json:"domains"`
+
+	// OwnResultsExcluded Whether domains that are the workspace's own were left out. Own sending is outside Competitive Insights; Inbox Insights covers the workspace's verified sending domains.
+	OwnResultsExcluded bool `json:"own_results_excluded"`
+
+	// Truncated Whether eligible domains were omitted because of the 100-domain limit. Own-domain filtering is reported separately in `own_results_excluded`.
+	Truncated bool `json:"truncated"`
+}
+
+// EmailCompetitiveExploreBrandDomain One domain a brand sends from.
+type EmailCompetitiveExploreBrandDomain struct {
+	// Domain The sending domain.
+	Domain string `json:"domain"`
+
+	// ProjectedVolume Estimated messages sent from this domain over the panel's trailing 30 days, scaled from the panel's sample to the whole market. The list is not ordered by this figure.
+	ProjectedVolume int64 `json:"projected_volume"`
+}
+
+// EmailCompetitiveExploreBrandList defines model for EmailCompetitiveExploreBrandList.
+type EmailCompetitiveExploreBrandList struct {
+	Data []EmailCompetitiveExploreBrandRef `json:"data"`
+
+	// NextCursor Cursor for the next page. Pass back as `starting_after` to advance forward. `null` when no next page exists.
+	NextCursor *string `json:"next_cursor"`
+
+	// PrevCursor Cursor for the previous page. Pass back as `ending_before` to step backward. `null` when no previous page exists.
+	PrevCursor *string `json:"prev_cursor"`
+
+	// RefreshCursor Always null. The panel catalog supports page navigation, not refresh anchors.
+	RefreshCursor *string `json:"refresh_cursor"`
+}
+
+// EmailCompetitiveExploreBrandRef A brand in the panel's catalog.
+type EmailCompetitiveExploreBrandRef struct {
+	// BrandId Identifier of the brand in the panel's catalog, used to add it to the watchlist. It is a string for the same reason a campaign id is: the values are wide enough that a client storing every number as a floating point value would round them, and a rounded identifier matches no brand at all.
+	BrandId EmailCompetitiveBrandID `json:"brand_id"`
+
+	// Name The brand's name.
+	Name string `json:"name"`
+}
+
+// EmailCompetitiveExploreCadence How often the domain sends campaigns. The panel averages whole weeks counted back from now, so this covers the whole weeks between `from` and now (at least one and at most 52), not the window's end: for a window ending in the past it spans more than the window, and for a start less than a week ago it spans the last 7 days.
+type EmailCompetitiveExploreCadence struct {
+	// CampaignsPerWeek Average campaigns per week; null unless `status` is `ok`.
+	CampaignsPerWeek *float32 `json:"campaigns_per_week,omitempty"`
+
+	// Status Whether panel figures are available for a row, and when they are not, why.
+	//
+	// `ok` means the panel reported figures for the requested period. `not_in_panel`
+	// means the panel does not track the sending domain at all, which is common for
+	// smaller and newer senders. `no_data` means the panel tracks the domain but
+	// observed no mail from it in the period. `unavailable` means the figures could
+	// not be retrieved this time and the same request may well succeed on a retry.
+	Status EmailCompetitivePanelStatus `json:"status"`
+
+	// Weeks The whole weeks the average covers, counted back from now: the complete weeks between `from` and today, at least one and at most 52, the most the panel averages.
+	Weeks *int `json:"weeks,omitempty"`
+}
+
+// EmailCompetitiveExploreCampaign defines model for EmailCompetitiveExploreCampaign.
+type EmailCompetitiveExploreCampaign struct {
+	// DiscountPercent The first recognized percentage-discount offer in the subject, null when none is recognized. Does not detect dollar discounts, free shipping or offers revealed only inside the email.
+	DiscountPercent *float32 `json:"discount_percent,omitempty"`
+
+	// HasCreative Whether the panel captured the rendered email for this campaign.
+	HasCreative *bool `json:"has_creative,omitempty"`
+
+	// Id The identifier for this campaign. Use it to fetch this one campaign on its own.
+	//
+	// It is a string, and it needs to stay one. The values are long enough that
+	// JavaScript, and any other language that stores every number as a floating point
+	// value, will round them, and a rounded identifier matches no campaign at all.
+	// Compare it and pass it back as text.
+	Id *string `json:"id,omitempty"`
+
+	// ImageUrl Where the panel's capture of the rendered email can be fetched, null when it captured none. Panels image only some of what they observe, so an absent creative is an ordinary outcome rather than a failed one. The image is served from the panel's own host rather than from ours, so a page embedding it has to allow that host.
+	ImageUrl *string `json:"image_url,omitempty"`
+
+	// InboxRate Share of this campaign that reached an inbox, null when the panel observed it without recording where it landed. It describes this send rather than the brand's domain, so a single bad campaign is visible against a brand whose overall placement still looks healthy.
+	InboxRate *float32 `json:"inbox_rate,omitempty"`
+
+	// Reach Estimated recipients this campaign reached, null when the panel observed the campaign but published no estimate for it.
+	Reach *int64 `json:"reach,omitempty"`
+
+	// ReadRate Estimated share of recipients who read this campaign, null when the panel published no rate for it. Panel read rates count dwell time, so they do not move with the automatic opens that inflate a sender's own open rate.
+	ReadRate *float32 `json:"read_rate,omitempty"`
+
+	// SendingDomain The domain the campaign was sent from, the domain part of its from address, lowercased.
+	SendingDomain *string `json:"sending_domain,omitempty"`
+
+	// SentAt When the panel first saw this campaign arrive.
+	SentAt *time.Time `json:"sent_at,omitempty"`
+
+	// SpamRate Share of this campaign that was filed as spam, null on the same terms.
+	SpamRate *float32 `json:"spam_rate,omitempty"`
+
+	// Subject The subject line the panel saw on this campaign.
+	Subject *string `json:"subject,omitempty"`
+}
+
+// EmailCompetitiveExploreCampaignDetail defines model for EmailCompetitiveExploreCampaignDetail.
+type EmailCompetitiveExploreCampaignDetail struct {
+	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or a watched-brand read viewed in the dashboard (Explore reads are charged in the dashboard too). An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
+	Cost *EmailCompetitiveCost `json:"cost"`
+
+	// DiscountPercent The first recognized percentage-discount offer in the subject, null when none is recognized. Does not detect dollar discounts, free shipping or offers revealed only inside the email.
+	DiscountPercent *float32 `json:"discount_percent,omitempty"`
+
+	// FetchedAt When Bird read this answer from the panel. On a returned answer this is the original read, up to 24 hours ago.
+	FetchedAt *time.Time `json:"fetched_at,omitempty"`
+
+	// HasCreative Whether the panel captured the rendered email for this campaign.
+	HasCreative *bool `json:"has_creative,omitempty"`
+
+	// Id The identifier for this campaign. Use it to fetch this one campaign on its own.
+	//
+	// It is a string, and it needs to stay one. The values are long enough that
+	// JavaScript, and any other language that stores every number as a floating point
+	// value, will round them, and a rounded identifier matches no campaign at all.
+	// Compare it and pass it back as text.
+	Id *string `json:"id,omitempty"`
+
+	// ImageUrl Where the panel's capture of the rendered email can be fetched, null when it captured none. Panels image only some of what they observe, so an absent creative is an ordinary outcome rather than a failed one. The image is served from the panel's own host rather than from ours, so a page embedding it has to allow that host.
+	ImageUrl *string `json:"image_url,omitempty"`
+
+	// InboxRate Share of this campaign that reached an inbox, null when the panel observed it without recording where it landed. It describes this send rather than the brand's domain, so a single bad campaign is visible against a brand whose overall placement still looks healthy.
+	InboxRate *float32 `json:"inbox_rate,omitempty"`
+
+	// Reach Estimated recipients this campaign reached, null when the panel observed the campaign but published no estimate for it.
+	Reach *int64 `json:"reach,omitempty"`
+
+	// ReadRate Estimated share of recipients who read this campaign, null when the panel published no rate for it. Panel read rates count dwell time, so they do not move with the automatic opens that inflate a sender's own open rate.
+	ReadRate *float32 `json:"read_rate,omitempty"`
+
+	// Replayed Whether this is the answer the workspace got for the same request in the last 24 hours, returned again for free. Pass `refresh=true` to read the panel again.
+	Replayed *bool `json:"replayed,omitempty"`
+
+	// SendingDomain The domain the campaign was sent from, the domain part of its from address, lowercased.
+	SendingDomain *string `json:"sending_domain,omitempty"`
+
+	// SentAt When the panel first saw this campaign arrive.
+	SentAt *time.Time `json:"sent_at,omitempty"`
+
+	// SpamRate Share of this campaign that was filed as spam, null on the same terms.
+	SpamRate *float32 `json:"spam_rate,omitempty"`
+
+	// Subject The subject line the panel saw on this campaign.
+	Subject *string `json:"subject,omitempty"`
+}
+
+// EmailCompetitiveExploreCampaignID Identifier of a campaign in the panel, from an Explore campaign list. It is a string for the same reason a brand id is: the values are wide enough that a client storing every number as a floating point value would round them.
+type EmailCompetitiveExploreCampaignID = string
+
+// EmailCompetitiveExploreCampaignList defines model for EmailCompetitiveExploreCampaignList.
+type EmailCompetitiveExploreCampaignList struct {
+	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or a watched-brand read viewed in the dashboard (Explore reads are charged in the dashboard too). An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
+	Cost *EmailCompetitiveCost `json:"cost"`
+
+	// Data The page's campaigns. The panel's synthetic daily low-volume entries and campaigns it recorded without a subject are left out, so a page can hold fewer than its size.
+	Data []EmailCompetitiveExploreCampaign `json:"data"`
+
+	// FetchedAt When Bird read this answer from the panel. On a returned answer this is the original read, up to 24 hours ago.
+	FetchedAt *time.Time `json:"fetched_at,omitempty"`
+
+	// NextCursor Cursor for the next page. Pass back as `starting_after` to advance forward. `null` when no next page exists.
+	NextCursor *string `json:"next_cursor"`
+
+	// Period The window an Explore answer covers, as UTC dates, both inclusive.
+	Period *EmailCompetitiveExplorePeriod `json:"period,omitempty"`
+
+	// PrevCursor Cursor for the previous page. Pass back as `ending_before` to step backward. `null` when no previous page exists.
+	PrevCursor *string `json:"prev_cursor"`
+
+	// RefreshCursor Refresh anchor, the first row of this response. Pass back as `ending_before` to fetch what precedes it in the current sort order. On a newest-first sort those are the items that have appeared since; on any other sort they are the items that sort earlier, so refreshing such a list means re-fetching it instead. Non-`null` whenever `data` is non-empty; `null` only on an empty page. Distinct from `prev_cursor`.
+	RefreshCursor *string `json:"refresh_cursor"`
+
+	// Replayed Whether this is the answer the workspace got for the same request in the last 24 hours, returned again for free. Pass `refresh=true` to read the panel again.
+	Replayed *bool `json:"replayed,omitempty"`
+}
+
+// EmailCompetitiveExploreCampaignSearchList defines model for EmailCompetitiveExploreCampaignSearchList.
+type EmailCompetitiveExploreCampaignSearchList struct {
+	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or a watched-brand read viewed in the dashboard (Explore reads are charged in the dashboard too). An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
+	Cost *EmailCompetitiveCost `json:"cost"`
+
+	// Data The page's campaigns. Campaigns sent from the workspace's own domains, the panel's synthetic daily low-volume entries and campaigns it recorded without a subject are left out, so a page can hold fewer than its size, or none. A campaign whose from address names no domain is credited to the search's `sending_domain` filter, then to its `from_address` filter's domain, and is left out when the search named neither. Such a campaign cannot be opened on its own (`E24004`), so use its figures here rather than searching again.
+	Data []EmailCompetitiveExploreCampaign `json:"data"`
+
+	// FetchedAt When Bird read this answer from the panel. On a returned answer this is the original read, up to 24 hours ago.
+	FetchedAt *time.Time `json:"fetched_at,omitempty"`
+
+	// NextCursor Cursor for the next page. Pass back as `starting_after` to advance forward. `null` when no next page exists.
+	NextCursor *string `json:"next_cursor"`
+
+	// OwnResultsExcluded Whether campaigns sent from the workspace's own domains were left out of this page. The page is charged either way. Own sending is outside Competitive Insights; Inbox Insights covers the workspace's verified sending domains.
+	OwnResultsExcluded bool `json:"own_results_excluded"`
+
+	// Period The window an Explore answer covers, as UTC dates, both inclusive.
+	Period *EmailCompetitiveExplorePeriod `json:"period,omitempty"`
+
+	// PrevCursor Cursor for the previous page. Pass back as `ending_before` to step backward. `null` when no previous page exists.
+	PrevCursor *string `json:"prev_cursor"`
+
+	// RefreshCursor Refresh anchor, the first row of this response. Pass back as `ending_before` to fetch what precedes it in the current sort order. On a newest-first sort those are the items that have appeared since; on any other sort they are the items that sort earlier, so refreshing such a list means re-fetching it instead. Non-`null` whenever `data` is non-empty; `null` only on an empty page. Distinct from `prev_cursor`.
+	RefreshCursor *string `json:"refresh_cursor"`
+
+	// Replayed Whether this is the answer the workspace got for the same request in the last 24 hours, returned again for free. Pass `refresh=true` to read the panel again.
+	Replayed *bool `json:"replayed,omitempty"`
+}
+
+// EmailCompetitiveExploreCompanyRef A company in the panel's catalog, which owns one or more brands.
+type EmailCompetitiveExploreCompanyRef struct {
+	// CompanyId Identifier of a company in the panel's catalog. It is a string for the same reason a brand id is: the values are wide enough that a client storing every number as a floating point value would round them.
+	CompanyId EmailCompetitiveCompanyID `json:"company_id"`
+
+	// Name The company's name.
+	Name string `json:"name"`
+}
+
+// EmailCompetitiveExploreDomain A sending domain to research, such as `e.jcrew.com`. Case and a trailing dot are ignored. The day limit counts its registrable domain (`jcrew.com`), so every subdomain of one registrable domain shares its days.
+type EmailCompetitiveExploreDomain = string
+
+// EmailCompetitiveExploreEntities The brands, companies, email service providers and industries whose names match the search, best match first, with at most 100 of each.
+type EmailCompetitiveExploreEntities struct {
+	// Brands Matching brands. Look one up to see the domains it sends from.
+	Brands []EmailCompetitiveExploreBrandRef `json:"brands"`
+
+	// Companies Matching companies. Look one up to see its brands.
+	Companies []EmailCompetitiveExploreCompanyRef `json:"companies"`
+
+	// Esps Matching email service providers.
+	Esps []EmailCompetitiveExploreEspRef `json:"esps"`
+
+	// Industries Matching industries. Look one up to see its brands.
+	Industries []EmailCompetitiveExploreIndustryRef `json:"industries"`
+}
+
+// EmailCompetitiveExploreEsp The email service providers the domain sends through and its estimated list size, over the panel's own trailing 30 days rather than the window.
+type EmailCompetitiveExploreEsp struct {
+	// AsOf When the panel last computed these figures; null when it has not.
+	AsOf *time.Time `json:"as_of,omitempty"`
+
+	// Esps The providers the panel detected. Often empty even for a domain that sends through one, so an empty list does not mean it uses none.
+	Esps *[]EmailCompetitiveExploreEspRef `json:"esps,omitempty"`
+
+	// ListSize Estimated number of recipients the domain mails; null when the panel has no estimate.
+	ListSize *int64 `json:"list_size,omitempty"`
+
+	// Status Whether panel figures are available for a row, and when they are not, why.
+	//
+	// `ok` means the panel reported figures for the requested period. `not_in_panel`
+	// means the panel does not track the sending domain at all, which is common for
+	// smaller and newer senders. `no_data` means the panel tracks the domain but
+	// observed no mail from it in the period. `unavailable` means the figures could
+	// not be retrieved this time and the same request may well succeed on a retry.
+	Status EmailCompetitivePanelStatus `json:"status"`
+}
+
+// EmailCompetitiveExploreEspRef An email service provider in the panel's catalog.
+type EmailCompetitiveExploreEspRef struct {
+	// EspId Identifier of an email service provider in the panel's catalog. It is a string for the same reason a brand id is: the values are wide enough that a client storing every number as a floating point value would round them.
+	EspId EmailCompetitiveEspID `json:"esp_id"`
+
+	// Name The email service provider's name.
+	Name string `json:"name"`
+}
+
+// EmailCompetitiveExploreEstimate Advisory cost of one fresh Explore read, and whether anything would refuse it now. It reserves nothing and does not authorize the read: the wallet, spend caps and day usage can change before it runs. Repeating a read within 24 hours returns the saved answer for free, which this estimate does not consider.
+type EmailCompetitiveExploreEstimate struct {
+	// AsOf When the estimate was calculated.
+	AsOf *time.Time `json:"as_of,omitempty"`
+
+	// BlockedBy What would refuse the run now, the first in the order the run checks them; `null` when
+	// nothing would:
+	//
+	// - `exploration_days_used`: a target has used its days this month (`E24012`), and they
+	//   reset on the 1st (UTC). Watching the domain's brand removes the limit only when the
+	//   brand lookup lists this domain first, since a watched brand tracks only that domain;
+	//   for any other of its domains, wait for the reset.
+	// - `insufficient_funds`: the wallet cannot pay (`E03000`). Top it up.
+	// - `spend_cap_reached`: the caller's monthly spend cap would be passed (`E24007`). An
+	//   organization admin must raise it, or set it again when it is in another currency
+	//   than the wallet.
+	BlockedBy *EmailCompetitiveExploreBlockedBy `json:"blocked_by"`
+
+	// Dimensions Billing dimensions identifying the rate-card row for this read.
+	Dimensions *map[string]string `json:"dimensions,omitempty"`
+
+	// Exploration The organization's Explore plan limits and the days the run would use.
+	Exploration *EmailCompetitiveExploration `json:"exploration,omitempty"`
+
+	// Operation A charged Explore read: `measure` reads a domain's figures (`email.competitive.explore.domains.measures.get`), `domain_campaigns` one page of a domain's campaigns (`email.competitive.explore.domains.campaigns.list`), `campaign` opens one campaign (`email.competitive.explore.campaigns.get`), `campaign_search` and `body_search` read one page of a campaign search (`email.competitive.explore.campaigns.search`) without and with `body`, `ip` one IPv4 address (`email.competitive.explore.ips.get`), `ip_range_total` a range's total volume (`email.competitive.explore.ip_ranges.total.get`) and `ip_range_scan` a range address by address (`email.competitive.explore.ip_ranges.ips.list`).
+	Operation EmailCompetitiveExploreOperation `json:"operation"`
+
+	// Price Estimated charge in the organization's wallet currency, priced as the read's own charge would be, with tax calculated separately.
+	Price *EmailCompetitivePricingEstimatePrice `json:"price,omitempty"`
+
+	// Product The product the read is charged as, as it appears on usage and invoices.
+	Product *string `json:"product,omitempty"`
+
+	// Status `priced` includes the estimated charge. `no_price` means the read has no published price for your account; contact sales. Explore has no included requests, so the price is what a fresh run that answers in full is charged; a run a failure cuts short, or a replay of a charged answer, costs nothing.
+	Status EmailCompetitiveExploreEstimateStatus `json:"status"`
+
+	// Units Units the read would be charged for, such as one per Measure metric.
+	Units *int64 `json:"units,omitempty"`
+}
+
+// EmailCompetitiveExploreEstimateStatus `priced` includes the estimated charge. `no_price` means the read has no published price for your account; contact sales. Explore has no included requests, so the price is what a fresh run that answers in full is charged; a run a failure cuts short, or a replay of a charged answer, costs nothing.
+type EmailCompetitiveExploreEstimateStatus string
+
+// EmailCompetitiveExploreFromAddress A sender's from address, such as `news@e.jcrew.com`. Case in its domain part is ignored. The day limit counts the registrable domain of its domain part (`jcrew.com`).
+type EmailCompetitiveExploreFromAddress = string
+
+// EmailCompetitiveExploreIndustryRef An industry in the panel's catalog.
+type EmailCompetitiveExploreIndustryRef struct {
+	// IndustryId Identifier of an industry in the panel's catalog. It is a string for the same reason a brand id is: the values are wide enough that a client storing every number as a floating point value would round them.
+	IndustryId EmailCompetitiveIndustryID `json:"industry_id"`
+
+	// Name The industry's name.
+	Name string `json:"name"`
+}
+
+// EmailCompetitiveExploreIp defines model for EmailCompetitiveExploreIp.
+type EmailCompetitiveExploreIp struct {
+	// Blocklisted Whether the panel found the address on a blocklist; null when it did not report it.
+	Blocklisted *bool `json:"blocklisted,omitempty"`
+
+	// CampaignCount Campaigns the panel saw sent from the address.
+	CampaignCount *int64 `json:"campaign_count,omitempty"`
+
+	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or a watched-brand read viewed in the dashboard (Explore reads are charged in the dashboard too). An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
+	Cost *EmailCompetitiveCost `json:"cost"`
+
+	// Domains The sending domains the panel saw on the address, without the workspace's own. A shared ESP address lists many unrelated senders.
+	Domains *[]string `json:"domains,omitempty"`
+
+	// FetchedAt When Bird read this answer from the panel. On a returned answer this is the original read, up to 24 hours ago.
+	FetchedAt *time.Time `json:"fetched_at,omitempty"`
+
+	// FirstSeenOn The first UTC day in the window the panel saw mail from the address; the panel reports addresses by day. Null when it did not report one.
+	FirstSeenOn *openapi_types.Date `json:"first_seen_on,omitempty"`
+
+	// Ip The address.
+	Ip *string `json:"ip,omitempty"`
+
+	// LastSeenOn The last UTC day in the window the panel saw mail from the address, inclusive. Null when it did not report one.
+	LastSeenOn *openapi_types.Date `json:"last_seen_on,omitempty"`
+
+	// OwnResultsExcluded Whether domains or sample campaigns that are the workspace's own were left out. The address's figures still include them.
+	OwnResultsExcluded *bool `json:"own_results_excluded,omitempty"`
+
+	// Period The window an Explore answer covers, as UTC dates, both inclusive.
+	Period *EmailCompetitiveExplorePeriod `json:"period,omitempty"`
+
+	// Placement Placement by mailbox provider, in the order the panel returned them.
+	Placement *[]EmailCompetitiveExploreIpPlacementRow `json:"placement,omitempty"`
+
+	// Replayed Whether this is the answer the workspace got for the same request in the last 24 hours, returned again for free. Pass `refresh=true` to read the panel again.
+	Replayed *bool `json:"replayed,omitempty"`
+
+	// SampleCampaigns A sample of the campaigns the panel saw from the address, without those sent from the workspace's own domains.
+	SampleCampaigns *[]EmailCompetitiveExploreIpSampleCampaign `json:"sample_campaigns,omitempty"`
+
+	// Volume Messages the panel's members received from the address: a raw observation count, not a projection. A range's per-address counts do not add up to its range total.
+	Volume *int64 `json:"volume,omitempty"`
+}
+
+// EmailCompetitiveExploreIpFigures What the panel saw sent from one address over the window. These are whole-IP figures: they cover every sender on the address, so on a shared address they can include the workspace's own sending even though its domains are left out of `domains`.
+type EmailCompetitiveExploreIpFigures struct {
+	// Blocklisted Whether the panel found the address on a blocklist; null when it did not report it.
+	Blocklisted *bool `json:"blocklisted,omitempty"`
+
+	// CampaignCount Campaigns the panel saw sent from the address.
+	CampaignCount *int64 `json:"campaign_count,omitempty"`
+
+	// Domains The sending domains the panel saw on the address, without the workspace's own. A shared ESP address lists many unrelated senders.
+	Domains *[]string `json:"domains,omitempty"`
+
+	// FirstSeenOn The first UTC day in the window the panel saw mail from the address; the panel reports addresses by day. Null when it did not report one.
+	FirstSeenOn *openapi_types.Date `json:"first_seen_on,omitempty"`
+
+	// Ip The address.
+	Ip *string `json:"ip,omitempty"`
+
+	// LastSeenOn The last UTC day in the window the panel saw mail from the address, inclusive. Null when it did not report one.
+	LastSeenOn *openapi_types.Date `json:"last_seen_on,omitempty"`
+
+	// Placement Placement by mailbox provider, in the order the panel returned them.
+	Placement *[]EmailCompetitiveExploreIpPlacementRow `json:"placement,omitempty"`
+
+	// Volume Messages the panel's members received from the address: a raw observation count, not a projection. A range's per-address counts do not add up to its range total.
+	Volume *int64 `json:"volume,omitempty"`
+}
+
+// EmailCompetitiveExploreIpLookup The window a single-address answer covers, its sample campaigns and what was left out.
+type EmailCompetitiveExploreIpLookup struct {
+	// OwnResultsExcluded Whether domains or sample campaigns that are the workspace's own were left out. The address's figures still include them.
+	OwnResultsExcluded *bool `json:"own_results_excluded,omitempty"`
+
+	// Period The window an Explore answer covers, as UTC dates, both inclusive.
+	Period *EmailCompetitiveExplorePeriod `json:"period,omitempty"`
+
+	// SampleCampaigns A sample of the campaigns the panel saw from the address, without those sent from the workspace's own domains.
+	SampleCampaigns *[]EmailCompetitiveExploreIpSampleCampaign `json:"sample_campaigns,omitempty"`
+}
+
+// EmailCompetitiveExploreIpPlacementRow How one mailbox provider placed the mail sent from the address over the window.
+type EmailCompetitiveExploreIpPlacementRow struct {
+	// InboxRate Share of the address's mail this provider put in the inbox, as a fraction.
+	InboxRate *float32 `json:"inbox_rate,omitempty"`
+
+	// MailboxProvider The provider exactly as the panel names it on IP reads, such as `Google`, `Hotmail` or `Mail.com`. Treat the set as open. These names are not the identifiers Measure and the watched reads use (`gmail`, `hotmail`), so the two cannot be joined.
+	MailboxProvider *string `json:"mailbox_provider,omitempty"`
+
+	// SpamRate Share of the address's mail this provider put in spam, as a fraction.
+	SpamRate *float32 `json:"spam_rate,omitempty"`
+}
+
+// EmailCompetitiveExploreIpRangeScan The addresses in an IPv4 range the panel saw mail from over the window, one row each. Addresses with no traffic are left out, so `data` can be short or empty.
+type EmailCompetitiveExploreIpRangeScan struct {
+	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or a watched-brand read viewed in the dashboard (Explore reads are charged in the dashboard too). An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
+	Cost *EmailCompetitiveCost `json:"cost"`
+
+	// Data One row per address with traffic, in the panel's order. The organization's own dedicated IP addresses are left out, and so are the workspace's own domains within each row.
+	Data *[]EmailCompetitiveExploreIpRow `json:"data,omitempty"`
+
+	// EndIp The range's last address, inclusive.
+	EndIp *string `json:"end_ip,omitempty"`
+
+	// FetchedAt When Bird read this answer from the panel. On a returned answer this is the original read, up to 24 hours ago.
+	FetchedAt *time.Time `json:"fetched_at,omitempty"`
+
+	// OwnResultsExcluded Whether an own dedicated IP address with traffic, or one of the workspace's own domains, was left out. Each remaining row's figures still cover every sender on its address.
+	OwnResultsExcluded *bool `json:"own_results_excluded,omitempty"`
+
+	// Period The window an Explore answer covers, as UTC dates, both inclusive.
+	Period *EmailCompetitiveExplorePeriod `json:"period,omitempty"`
+
+	// Replayed Whether this is the answer the workspace got for the same request in the last 24 hours, returned again for free. Pass `refresh=true` to read the panel again.
+	Replayed *bool `json:"replayed,omitempty"`
+
+	// StartIp The range's first address.
+	StartIp *string `json:"start_ip,omitempty"`
+}
+
+// EmailCompetitiveExploreIpRangeTotal The panel's volume across an IPv4 range over the window. These are whole-range figures: they cover every sender on the addresses, so they can include the workspace's own sending through a shared address. They are not the sum of a range scan's per-address `volume`, which the panel counts differently.
+type EmailCompetitiveExploreIpRangeTotal struct {
+	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or a watched-brand read viewed in the dashboard (Explore reads are charged in the dashboard too). An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
+	Cost *EmailCompetitiveCost `json:"cost"`
+
+	// EndIp The range's last address, inclusive.
+	EndIp *string `json:"end_ip,omitempty"`
+
+	// FetchedAt When Bird read this answer from the panel. On a returned answer this is the original read, up to 24 hours ago.
+	FetchedAt *time.Time `json:"fetched_at,omitempty"`
+
+	// Period The window an Explore answer covers, as UTC dates, both inclusive.
+	Period *EmailCompetitiveExplorePeriod `json:"period,omitempty"`
+
+	// ProjectedInbox Estimated inbox deliveries from the range across all mailboxes.
+	ProjectedInbox *int64 `json:"projected_inbox,omitempty"`
+
+	// ProjectedSpam Estimated spam deliveries from the range across all mailboxes.
+	ProjectedSpam *int64 `json:"projected_spam,omitempty"`
+
+	// RawInbox Messages panel members received in the inbox from the range.
+	RawInbox *int64 `json:"raw_inbox,omitempty"`
+
+	// RawSpam Messages panel members received in spam from the range.
+	RawSpam *int64 `json:"raw_spam,omitempty"`
+
+	// Replayed Whether this is the answer the workspace got for the same request in the last 24 hours, returned again for free. Pass `refresh=true` to read the panel again.
+	Replayed *bool `json:"replayed,omitempty"`
+
+	// StartIp The range's first address.
+	StartIp *string `json:"start_ip,omitempty"`
+}
+
+// EmailCompetitiveExploreIpRow What the panel saw sent from one address over the window. These are whole-IP figures: they cover every sender on the address, so on a shared address they can include the workspace's own sending even though its domains are left out of `domains`.
+type EmailCompetitiveExploreIpRow = EmailCompetitiveExploreIpFigures
+
+// EmailCompetitiveExploreIpSampleCampaign One campaign the panel saw sent from the address. The panel gives a sample no campaign identifier, so it cannot be opened.
+type EmailCompetitiveExploreIpSampleCampaign struct {
+	// FirstSeenAt When the panel first saw the campaign.
+	FirstSeenAt *time.Time `json:"first_seen_at,omitempty"`
+
+	// LastSeenAt When the panel last saw the campaign.
+	LastSeenAt *time.Time `json:"last_seen_at,omitempty"`
+
+	// SendingDomain The domain the campaign was sent from.
+	SendingDomain *string `json:"sending_domain,omitempty"`
+
+	// Subject The campaign's subject, with personal details redacted by the panel.
+	Subject *string `json:"subject,omitempty"`
+}
+
+// EmailCompetitiveExploreIpv4 A public IPv4 address in dotted decimal, such as `13.110.210.245`. IPv6 is not supported. Private, loopback, link-local, shared (CGNAT), multicast, documentation, benchmarking and other reserved addresses are refused, because the panel never sees mail from them.
+type EmailCompetitiveExploreIpv4 = string
+
+// EmailCompetitiveExploreMeasures A domain's figures over the window. Each requested metric is present with its own `status`, and those not requested are absent.
+type EmailCompetitiveExploreMeasures struct {
+	// Cadence How often the domain sends campaigns. The panel averages whole weeks counted back from now, so this covers the whole weeks between `from` and now (at least one and at most 52), not the window's end: for a window ending in the past it spans more than the window, and for a start less than a week ago it spans the last 7 days.
+	Cadence *EmailCompetitiveExploreCadence `json:"cadence,omitempty"`
+
+	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or a watched-brand read viewed in the dashboard (Explore reads are charged in the dashboard too). An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
+	Cost *EmailCompetitiveCost `json:"cost"`
+
+	// Domain The domain measured, lowercased and without a trailing dot.
+	Domain *string `json:"domain,omitempty"`
+
+	// Esp The email service providers the domain sends through and its estimated list size, over the panel's own trailing 30 days rather than the window.
+	Esp *EmailCompetitiveExploreEsp `json:"esp,omitempty"`
+
+	// FetchedAt When Bird read this answer from the panel. On a returned answer this is the original read, up to 24 hours ago.
+	FetchedAt *time.Time `json:"fetched_at,omitempty"`
+
+	// Period The window an Explore answer covers, as UTC dates, both inclusive.
+	Period *EmailCompetitiveExplorePeriod `json:"period,omitempty"`
+
+	// Placement Placement by mailbox provider over the window.
+	Placement *EmailCompetitiveExplorePlacement `json:"placement,omitempty"`
+
+	// ReadRate The share of the domain's mail that panel members read over the window. A panel read rate is not an open rate.
+	ReadRate *EmailCompetitiveExploreReadRate `json:"read_rate,omitempty"`
+
+	// Replayed Whether this is the answer the workspace got for the same request in the last 24 hours, returned again for free. Pass `refresh=true` to read the panel again.
+	Replayed *bool `json:"replayed,omitempty"`
+
+	// Volume The domain's volume over the window, in total and as a series.
+	Volume *EmailCompetitiveExploreVolume `json:"volume,omitempty"`
+}
+
+// EmailCompetitiveExploreMetric One figure Measure reads, each charged as one unit:
+//
+//   - `volume`: the domain's total volume over the window and its volume series.
+//   - `placement`: how each mailbox provider placed its mail over the window.
+//   - `cadence`: average campaigns per week over the whole weeks between `from` and
+//     now, at least one and at most 52.
+//   - `read_rate`: the share of its mail panel members read over the window.
+//   - `esp`: the email service providers it sends through and its estimated list size,
+//     over the panel's trailing 30 days.
+type EmailCompetitiveExploreMetric string
+
+// EmailCompetitiveExploreOperation A charged Explore read: `measure` reads a domain's figures (`email.competitive.explore.domains.measures.get`), `domain_campaigns` one page of a domain's campaigns (`email.competitive.explore.domains.campaigns.list`), `campaign` opens one campaign (`email.competitive.explore.campaigns.get`), `campaign_search` and `body_search` read one page of a campaign search (`email.competitive.explore.campaigns.search`) without and with `body`, `ip` one IPv4 address (`email.competitive.explore.ips.get`), `ip_range_total` a range's total volume (`email.competitive.explore.ip_ranges.total.get`) and `ip_range_scan` a range address by address (`email.competitive.explore.ip_ranges.ips.list`).
+type EmailCompetitiveExploreOperation string
+
+// EmailCompetitiveExplorePeriod The window an Explore answer covers, as UTC dates, both inclusive.
+type EmailCompetitiveExplorePeriod struct {
+	// From First UTC day of the window, inclusive.
+	From openapi_types.Date `json:"from"`
+
+	// To Last UTC day of the window, inclusive.
+	To openapi_types.Date `json:"to"`
+}
+
+// EmailCompetitiveExplorePlacement Placement by mailbox provider over the window.
+type EmailCompetitiveExplorePlacement struct {
+	// Providers One row per provider the panel observed, in the order it returned them.
+	Providers *[]EmailCompetitiveExplorePlacementRow `json:"providers,omitempty"`
+
+	// Status Whether panel figures are available for a row, and when they are not, why.
+	//
+	// `ok` means the panel reported figures for the requested period. `not_in_panel`
+	// means the panel does not track the sending domain at all, which is common for
+	// smaller and newer senders. `no_data` means the panel tracks the domain but
+	// observed no mail from it in the period. `unavailable` means the figures could
+	// not be retrieved this time and the same request may well succeed on a retry.
+	Status EmailCompetitivePanelStatus `json:"status"`
+}
+
+// EmailCompetitiveExplorePlacementRow How one mailbox provider placed the domain's mail over the window.
+type EmailCompetitiveExplorePlacementRow struct {
+	// InboxRate Share of the domain's mail this provider put in the inbox, as a fraction.
+	InboxRate *float32 `json:"inbox_rate,omitempty"`
+
+	// MailboxProvider A mailbox provider, as the email panel identifies it. A lowercase identifier rather than a
+	// display name, so pick your own label for it, and treat the set as open: the panel reports
+	// whichever providers it observed, and `gmail`, `hotmail`, `yahoo`, `aol` and `comcast` are the
+	// ones it returns most. Apple never appears, because the panel does not measure it, so a surface
+	// offering an Apple row has no measurement behind it.
+	//
+	// The panel's buckets are not the same as the ones the [mailbox-provider stats
+	// breakdown](/docs/api/reference/get-email-stats-by-mailbox-provider) reports: Microsoft's
+	// properties appear here as `hotmail` rather than `microsoft`, and Apple is absent, so the two
+	// are not a joinable dimension.
+	MailboxProvider *EmailCompetitivePanelMailboxProvider `json:"mailbox_provider,omitempty"`
+
+	// SpamRate Share of the domain's mail this provider put in spam, as a fraction.
+	SpamRate *float32 `json:"spam_rate,omitempty"`
+}
+
+// EmailCompetitiveExploreReadRate The share of the domain's mail that panel members read over the window. A panel read rate is not an open rate.
+type EmailCompetitiveExploreReadRate struct {
+	// Rate The read rate as a fraction; null unless `status` is `ok`.
+	Rate *float32 `json:"rate,omitempty"`
+
+	// Status Whether panel figures are available for a row, and when they are not, why.
+	//
+	// `ok` means the panel reported figures for the requested period. `not_in_panel`
+	// means the panel does not track the sending domain at all, which is common for
+	// smaller and newer senders. `no_data` means the panel tracks the domain but
+	// observed no mail from it in the period. `unavailable` means the figures could
+	// not be retrieved this time and the same request may well succeed on a retry.
+	Status EmailCompetitivePanelStatus `json:"status"`
+}
+
+// EmailCompetitiveExploreSearchText Words to search campaigns for, matched without regard to case. Leading and trailing spaces are ignored.
+type EmailCompetitiveExploreSearchText = string
+
+// EmailCompetitiveExploreVolume The domain's volume over the window, in total and as a series.
+type EmailCompetitiveExploreVolume struct {
+	// Grain The width of each series bucket, which the panel sets from the window's length:
+	//
+	// - `day` for windows up to 31 days.
+	// - `week` for windows up to 182 days.
+	// - `month` (calendar months) beyond that.
+	//
+	// `null` when the series could not be read or holds no bucket.
+	Grain *EmailCompetitiveExploreVolumeGrain `json:"grain"`
+
+	// Series The window's buckets, oldest first. Empty when `status` is `unavailable`.
+	Series *[]EmailCompetitiveExploreVolumeBucket `json:"series,omitempty"`
+
+	// Status Whether panel figures are available for a row, and when they are not, why.
+	//
+	// `ok` means the panel reported figures for the requested period. `not_in_panel`
+	// means the panel does not track the sending domain at all, which is common for
+	// smaller and newer senders. `no_data` means the panel tracks the domain but
+	// observed no mail from it in the period. `unavailable` means the figures could
+	// not be retrieved this time and the same request may well succeed on a retry.
+	Status EmailCompetitivePanelStatus `json:"status"`
+
+	// Total Volume over the whole window; null when `status` is `unavailable`.
+	Total *EmailCompetitiveExploreVolumeTotal `json:"total,omitempty"`
+}
+
+// EmailCompetitiveExploreVolumeBucket Volume over one bucket of the series: a UTC day, a week (Monday to Sunday) or a calendar month. The first and last buckets are cut to the window, so none reaches outside it.
+type EmailCompetitiveExploreVolumeBucket struct {
+	// PeriodEnd Last UTC day of the bucket, inclusive.
+	PeriodEnd openapi_types.Date `json:"period_end"`
+
+	// PeriodStart First UTC day of the bucket, inclusive.
+	PeriodStart openapi_types.Date `json:"period_start"`
+
+	// ProjectedInbox Estimated inbox deliveries across all mailboxes.
+	ProjectedInbox int64 `json:"projected_inbox"`
+
+	// ProjectedSpam Estimated spam deliveries across all mailboxes.
+	ProjectedSpam int64 `json:"projected_spam"`
+
+	// RawInbox Messages panel members received in the inbox.
+	RawInbox int64 `json:"raw_inbox"`
+
+	// RawSpam Messages panel members received in spam.
+	RawSpam int64 `json:"raw_spam"`
+}
+
+// EmailCompetitiveExploreVolumeGrain The width of each series bucket, which the panel sets from the window's length:
+//
+// - `day` for windows up to 31 days.
+// - `week` for windows up to 182 days.
+// - `month` (calendar months) beyond that.
+//
+// `null` when the series could not be read or holds no bucket.
+type EmailCompetitiveExploreVolumeGrain string
+
+// EmailCompetitiveExploreVolumeTotal Volume over the whole window. Raw counts are what the panel's members received; projected counts scale them to the estimated mailbox population.
+type EmailCompetitiveExploreVolumeTotal struct {
+	// ProjectedInbox Estimated inbox deliveries across all mailboxes.
+	ProjectedInbox int64 `json:"projected_inbox"`
+
+	// ProjectedSpam Estimated spam deliveries across all mailboxes.
+	ProjectedSpam int64 `json:"projected_spam"`
+
+	// RawInbox Messages panel members received in the inbox.
+	RawInbox int64 `json:"raw_inbox"`
+
+	// RawSpam Messages panel members received in spam.
+	RawSpam int64 `json:"raw_spam"`
+}
+
 // EmailCompetitiveFieldSource Where a figure came from. `measured` means it is counted from your own
 // sending. `panel` means it is an estimate from an email panel, which observes a
 // sample of real inboxes and scales what it sees up to a whole audience. `none`
@@ -22713,6 +23566,9 @@ type EmailCompetitiveExcludedDomainSource string
 // Only your own row carries `measured` figures, and only where the metric is counted
 // rather than estimated. Everything about a competitor is a panel estimate.
 type EmailCompetitiveFieldSource string
+
+// EmailCompetitiveIndustryID Identifier of an industry in the panel's catalog. It is a string for the same reason a brand id is: the values are wide enough that a client storing every number as a floating point value would round them.
+type EmailCompetitiveIndustryID = string
 
 // EmailCompetitiveNotableCampaign A campaign the panel surfaced, and the reason it did.
 type EmailCompetitiveNotableCampaign struct {
@@ -22768,7 +23624,7 @@ type EmailCompetitiveNotableEvidence struct {
 
 // EmailCompetitiveNotableFeed Campaigns worth a second look across the brands a workspace watches.
 type EmailCompetitiveNotableFeed struct {
-	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or viewed in the dashboard. An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
+	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or a watched-brand read viewed in the dashboard (Explore reads are charged in the dashboard too). An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
 	Cost *EmailCompetitiveCost `json:"cost"`
 
 	// Data Up to 100 campaigns selected across watched brands. Selection takes turns across
@@ -22960,7 +23816,7 @@ type EmailCompetitiveSendTimeGrid struct {
 	// Cells Every weekday and hour of the week, Monday first and hour ascending: 168 in all, whether or not the brand sent in them, so the grid needs no filling in. Empty when there was nothing to read, which `panel_status` explains.
 	Cells *[]EmailCompetitiveSendTimeCell `json:"cells,omitempty"`
 
-	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or viewed in the dashboard. An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
+	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or a watched-brand read viewed in the dashboard (Explore reads are charged in the dashboard too). An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
 	Cost *EmailCompetitiveCost `json:"cost"`
 
 	// FetchedAt When Bird read this answer from the panel. On a returned answer this is the original read, up to 24 hours ago.
@@ -23025,7 +23881,7 @@ type EmailCompetitiveVolumePoint struct {
 
 // EmailCompetitiveVolumeSeries Volume over time for the requested watched brands, plus your own sending, on one shared daily axis.
 type EmailCompetitiveVolumeSeries struct {
-	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or viewed in the dashboard. An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
+	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or a watched-brand read viewed in the dashboard (Explore reads are charged in the dashboard too). An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
 	Cost *EmailCompetitiveCost `json:"cost"`
 
 	// Data Your own line first, then the requested brands in the order they were asked for. Your line is present once your workspace has sent email. Every line carries the same days in the same order, so they can be plotted against one axis without aligning them first.
@@ -23048,7 +23904,7 @@ type EmailCompetitiveVolumeSeries struct {
 // The list is capped by the organization's competitor limit and is returned whole,
 // so it is not paginated. Your own row is included and is always first.
 type EmailCompetitiveWatchlist struct {
-	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or viewed in the dashboard. An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
+	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or a watched-brand read viewed in the dashboard (Explore reads are charged in the dashboard too). An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
 	Cost *EmailCompetitiveCost `json:"cost"`
 
 	// Data Your own row first, then each watched brand in the order it was added. Your row is present once your workspace has sent email, since before that there is no sending of yours to compare against. Empty for a workspace that has neither sent nor added a brand.
@@ -38252,6 +39108,9 @@ type VoiceTrunkGateway struct {
 	DestinationFormat string              `json:"destination_format"`
 	Id                VoiceTrunkGatewayID `json:"id"`
 
+	// Name A label for this gateway, shown wherever the trunk's inbound routing refers to it. `null` when none was given.
+	Name *string `json:"name,omitempty"`
+
 	// OriginationFormat The format of the calling number sent to this gateway. On an ordinary
 	// call, the result is the user part of `From`. A withheld caller has an
 	// anonymous `From`. Use `{number}` for the digits without the leading
@@ -38289,6 +39148,9 @@ type VoiceTrunkGatewayCreate struct {
 	// dialed. The same rules as `origination_format` apply to what the template
 	// may contain.
 	DestinationFormat *string `json:"destination_format,omitempty"`
+
+	// Name A label for this gateway, shown wherever the trunk's inbound routing refers to it.
+	Name *string `json:"name,omitempty"`
 
 	// OriginationFormat The format of the calling number sent to this gateway. On an ordinary
 	// call, the result is the user part of `From`. A withheld caller has an
@@ -38337,6 +39199,9 @@ type VoiceTrunkGatewayUpdate struct {
 	// whatever was dialed. The same rules as `origination_format` apply to what
 	// the template may contain.
 	DestinationFormat *string `json:"destination_format,omitempty"`
+
+	// Name A label for this gateway, shown wherever the trunk's inbound routing refers to it. `null` removes it.
+	Name nullable.Nullable[string] `json:"name,omitempty"`
 
 	// OriginationFormat The format of the calling number sent to this gateway. On an ordinary
 	// call, the result is the user part of `From`. A withheld caller has an
@@ -43908,6 +44773,18 @@ type UnderscoreConversationUpdate struct {
 	Read *time.Time `json:"read,omitempty"`
 }
 
+// UnderscoreExploreCatalogListEnvelope defines model for _ExploreCatalogListEnvelope.
+type UnderscoreExploreCatalogListEnvelope struct {
+	// NextCursor Cursor for the next page. Pass back as `starting_after` to advance forward. `null` when no next page exists.
+	NextCursor *string `json:"next_cursor"`
+
+	// PrevCursor Cursor for the previous page. Pass back as `ending_before` to step backward. `null` when no previous page exists.
+	PrevCursor *string `json:"prev_cursor"`
+
+	// RefreshCursor Always null. The panel catalog supports page navigation, not refresh anchors.
+	RefreshCursor *string `json:"refresh_cursor"`
+}
+
 // UnderscoreListEnvelope defines model for _ListEnvelope.
 type UnderscoreListEnvelope struct {
 	// NextCursor Cursor for the next page. Pass back as `starting_after` to advance forward. `null` when no next page exists.
@@ -43988,6 +44865,18 @@ type EmailBroadcastSearchFilter = string
 
 // EmailBroadcastStatusFilter defines model for EmailBroadcastStatusFilter.
 type EmailBroadcastStatusFilter = []EmailBroadcastStatus
+
+// EmailCompetitiveExploreFrom defines model for EmailCompetitiveExploreFrom.
+type EmailCompetitiveExploreFrom = openapi_types.Date
+
+// EmailCompetitiveExploreLastBlock defines model for EmailCompetitiveExploreLastBlock.
+type EmailCompetitiveExploreLastBlock = int
+
+// EmailCompetitiveExploreRefresh defines model for EmailCompetitiveExploreRefresh.
+type EmailCompetitiveExploreRefresh = bool
+
+// EmailCompetitiveExploreTo defines model for EmailCompetitiveExploreTo.
+type EmailCompetitiveExploreTo = openapi_types.Date
 
 // EmailCompetitiveRange defines model for EmailCompetitiveRange.
 type EmailCompetitiveRange int
@@ -48265,6 +49154,294 @@ type UpdateEmailCompetitiveDeclarationParams struct {
 
 // GetEmailCompetitiveDeclarationSuggestionsParams defines parameters for GetEmailCompetitiveDeclarationSuggestions.
 type GetEmailCompetitiveDeclarationSuggestionsParams struct {
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// GetEmailCompetitiveExploreBrandParams defines parameters for GetEmailCompetitiveExploreBrand.
+type GetEmailCompetitiveExploreBrandParams struct {
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// SearchEmailCompetitiveExploreCampaignsParams defines parameters for SearchEmailCompetitiveExploreCampaigns.
+type SearchEmailCompetitiveExploreCampaignsParams struct {
+	// Subject Words the campaign's subject contains, in any case. Cannot be combined with `body`.
+	Subject *EmailCompetitiveExploreSearchText `form:"subject,omitempty" json:"subject,omitempty"`
+
+	// Body Words the campaign's body contains: whole words in any case, every word required in any order, with no phrase or partial-word match. Makes the page a body search. Cannot be combined with `subject`.
+	Body *EmailCompetitiveExploreSearchText `form:"body,omitempty" json:"body,omitempty"`
+
+	// BrandId A panel brand, from `email.competitive.explore.search`, whose campaigns to search. Uses an exploration day for its top sending domain.
+	BrandId *EmailCompetitiveBrandID `form:"brand_id,omitempty" json:"brand_id,omitempty"`
+
+	// SendingDomain The domain the campaigns were sent from. Uses an exploration day for its registrable domain.
+	SendingDomain *EmailCompetitiveExploreDomain `form:"sending_domain,omitempty" json:"sending_domain,omitempty"`
+
+	// FromAddress The sender's from address. Uses an exploration day for the registrable domain of its domain part.
+	FromAddress *EmailCompetitiveExploreFromAddress `form:"from_address,omitempty" json:"from_address,omitempty"`
+
+	// IndustryId An industry, from `email.competitive.explore.search`, whose senders to search.
+	IndustryId *EmailCompetitiveIndustryID `form:"industry_id,omitempty" json:"industry_id,omitempty"`
+
+	// EspId An email service provider, from `email.competitive.explore.search`, whose senders to search.
+	EspId *EmailCompetitiveEspID `form:"esp_id,omitempty" json:"esp_id,omitempty"`
+
+	// OnlyCommercial Whether to keep commercial email only. It narrows another filter and is not a search on its own.
+	OnlyCommercial *bool `form:"only_commercial,omitempty" json:"only_commercial,omitempty"`
+
+	// From First UTC day of the window, inclusive, in YYYY-MM-DD: the same window convention as Inbox Insights and the email statistics endpoints, so a window copied from them covers the same days. Defaults to 30 days before `to`. It must be on or before `to` and no earlier than the plan's Explore history reaches back from today (`E24013`, with the limit in the error's details).
+	From *EmailCompetitiveExploreFrom `form:"from,omitempty" json:"from,omitempty"`
+
+	// To Last UTC day of the window, inclusive, in YYYY-MM-DD. Defaults to today, and can be at most today.
+	To *EmailCompetitiveExploreTo `form:"to,omitempty" json:"to,omitempty"`
+
+	// Limit Maximum number of items to return per page.
+	Limit *PaginationLimit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// StartingAfter Cursor from the `next_cursor` field of a previous list response. Returns items immediately after the cursor position in the current sort order.
+	StartingAfter *StartingAfter `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+
+	// EndingBefore Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
+	EndingBefore *EndingBefore `form:"ending_before,omitempty" json:"ending_before,omitempty"`
+
+	// Refresh Whether to read the panel again rather than return the answer this workspace got for the same request in the last 24 hours. A returned answer is free; a fresh one is charged again, including in the dashboard.
+	Refresh *EmailCompetitiveExploreRefresh `form:"refresh,omitempty" json:"refresh,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// GetEmailCompetitiveExploreCampaignParams defines parameters for GetEmailCompetitiveExploreCampaign.
+type GetEmailCompetitiveExploreCampaignParams struct {
+	// Refresh Whether to read the panel again rather than return the answer this workspace got for the same request in the last 24 hours. A returned answer is free; a fresh one is charged again, including in the dashboard.
+	Refresh *EmailCompetitiveExploreRefresh `form:"refresh,omitempty" json:"refresh,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// ListEmailCompetitiveExploreCompanyBrandsParams defines parameters for ListEmailCompetitiveExploreCompanyBrands.
+type ListEmailCompetitiveExploreCompanyBrandsParams struct {
+	// Limit Maximum number of items to return per page.
+	Limit *PaginationLimit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// StartingAfter Cursor from the `next_cursor` field of a previous list response. Returns items immediately after the cursor position in the current sort order.
+	StartingAfter *StartingAfter `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+
+	// EndingBefore Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
+	EndingBefore *EndingBefore `form:"ending_before,omitempty" json:"ending_before,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// ListEmailCompetitiveExploreDomainCampaignsParams defines parameters for ListEmailCompetitiveExploreDomainCampaigns.
+type ListEmailCompetitiveExploreDomainCampaignsParams struct {
+	// From First UTC day of the window, inclusive, in YYYY-MM-DD: the same window convention as Inbox Insights and the email statistics endpoints, so a window copied from them covers the same days. Defaults to 30 days before `to`. It must be on or before `to` and no earlier than the plan's Explore history reaches back from today (`E24013`, with the limit in the error's details).
+	From *EmailCompetitiveExploreFrom `form:"from,omitempty" json:"from,omitempty"`
+
+	// To Last UTC day of the window, inclusive, in YYYY-MM-DD. Defaults to today, and can be at most today.
+	To *EmailCompetitiveExploreTo `form:"to,omitempty" json:"to,omitempty"`
+
+	// Limit Maximum number of items to return per page.
+	Limit *PaginationLimit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// StartingAfter Cursor from the `next_cursor` field of a previous list response. Returns items immediately after the cursor position in the current sort order.
+	StartingAfter *StartingAfter `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+
+	// EndingBefore Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
+	EndingBefore *EndingBefore `form:"ending_before,omitempty" json:"ending_before,omitempty"`
+
+	// Refresh Whether to read the panel again rather than return the answer this workspace got for the same request in the last 24 hours. A returned answer is free; a fresh one is charged again, including in the dashboard.
+	Refresh *EmailCompetitiveExploreRefresh `form:"refresh,omitempty" json:"refresh,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// GetEmailCompetitiveExploreDomainMeasuresParams defines parameters for GetEmailCompetitiveExploreDomainMeasures.
+type GetEmailCompetitiveExploreDomainMeasuresParams struct {
+	// Metrics The figures to read, comma-separated. Each is charged as one unit.
+	Metrics []EmailCompetitiveExploreMetric `form:"metrics" json:"metrics"`
+
+	// From First UTC day of the window, inclusive, in YYYY-MM-DD: the same window convention as Inbox Insights and the email statistics endpoints, so a window copied from them covers the same days. Defaults to 30 days before `to`. It must be on or before `to` and no earlier than the plan's Explore history reaches back from today (`E24013`, with the limit in the error's details).
+	From *EmailCompetitiveExploreFrom `form:"from,omitempty" json:"from,omitempty"`
+
+	// To Last UTC day of the window, inclusive, in YYYY-MM-DD. Defaults to today, and can be at most today.
+	To *EmailCompetitiveExploreTo `form:"to,omitempty" json:"to,omitempty"`
+
+	// Refresh Whether to read the panel again rather than return the answer this workspace got for the same request in the last 24 hours. A returned answer is free; a fresh one is charged again, including in the dashboard.
+	Refresh *EmailCompetitiveExploreRefresh `form:"refresh,omitempty" json:"refresh,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// SearchEmailCompetitiveExploreEntitiesParams defines parameters for SearchEmailCompetitiveExploreEntities.
+type SearchEmailCompetitiveExploreEntitiesParams struct {
+	// Q The name to search for.
+	Q string `form:"q" json:"q"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// GetEmailCompetitiveExploreEstimateParams defines parameters for GetEmailCompetitiveExploreEstimate.
+type GetEmailCompetitiveExploreEstimateParams struct {
+	// Operation The read to estimate.
+	Operation EmailCompetitiveExploreOperation `form:"operation" json:"operation"`
+
+	// Domain The domain the read researches. Required for `measure` and `domain_campaigns`.
+	Domain *EmailCompetitiveExploreDomain `form:"domain,omitempty" json:"domain,omitempty"`
+
+	// Metrics The figures `measure` would read, comma-separated. Required for `measure`.
+	Metrics *[]EmailCompetitiveExploreMetric `form:"metrics,omitempty" json:"metrics,omitempty"`
+
+	// Ip The address `ip` researches. Required for `ip`.
+	Ip *EmailCompetitiveExploreIpv4 `form:"ip,omitempty" json:"ip,omitempty"`
+
+	// StartIp The range's first address. Required for `ip_range_total` and `ip_range_scan`.
+	StartIp *EmailCompetitiveExploreIpv4 `form:"start_ip,omitempty" json:"start_ip,omitempty"`
+
+	// LastBlock The last octet of the range's final address. Required for `ip_range_total` and `ip_range_scan`.
+	LastBlock *int `form:"last_block,omitempty" json:"last_block,omitempty"`
+
+	// From First UTC day of the window, inclusive, in YYYY-MM-DD: the same window convention as Inbox Insights and the email statistics endpoints, so a window copied from them covers the same days. Defaults to 30 days before `to`. It must be on or before `to` and no earlier than the plan's Explore history reaches back from today (`E24013`, with the limit in the error's details).
+	From *EmailCompetitiveExploreFrom `form:"from,omitempty" json:"from,omitempty"`
+
+	// To Last UTC day of the window, inclusive, in YYYY-MM-DD. Defaults to today, and can be at most today.
+	To *EmailCompetitiveExploreTo `form:"to,omitempty" json:"to,omitempty"`
+
+	// CampaignId The campaign `campaign` would open. Required for `campaign`.
+	CampaignId *EmailCompetitiveExploreCampaignID `form:"campaign_id,omitempty" json:"campaign_id,omitempty"`
+
+	// Subject The words `campaign_search` would search subjects for.
+	Subject *EmailCompetitiveExploreSearchText `form:"subject,omitempty" json:"subject,omitempty"`
+
+	// Body The words `body_search` would search bodies for. Required for `body_search`, and not allowed for `campaign_search`.
+	Body *EmailCompetitiveExploreSearchText `form:"body,omitempty" json:"body,omitempty"`
+
+	// BrandId The brand a search would narrow to.
+	BrandId *EmailCompetitiveBrandID `form:"brand_id,omitempty" json:"brand_id,omitempty"`
+
+	// SendingDomain The sending domain a search would narrow to.
+	SendingDomain *EmailCompetitiveExploreDomain `form:"sending_domain,omitempty" json:"sending_domain,omitempty"`
+
+	// FromAddress The from address a search would narrow to.
+	FromAddress *EmailCompetitiveExploreFromAddress `form:"from_address,omitempty" json:"from_address,omitempty"`
+
+	// IndustryId The industry a search would cover.
+	IndustryId *EmailCompetitiveIndustryID `form:"industry_id,omitempty" json:"industry_id,omitempty"`
+
+	// EspId The email service provider a search would cover.
+	EspId *EmailCompetitiveEspID `form:"esp_id,omitempty" json:"esp_id,omitempty"`
+
+	// OnlyCommercial Whether a search would keep commercial email only.
+	OnlyCommercial *bool `form:"only_commercial,omitempty" json:"only_commercial,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// ListEmailCompetitiveExploreIndustryBrandsParams defines parameters for ListEmailCompetitiveExploreIndustryBrands.
+type ListEmailCompetitiveExploreIndustryBrandsParams struct {
+	// Limit Maximum number of items to return per page.
+	Limit *PaginationLimit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// StartingAfter Cursor from the `next_cursor` field of a previous list response. Returns items immediately after the cursor position in the current sort order.
+	StartingAfter *StartingAfter `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+
+	// EndingBefore Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
+	EndingBefore *EndingBefore `form:"ending_before,omitempty" json:"ending_before,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// ListEmailCompetitiveExploreIpRangeIpsParams defines parameters for ListEmailCompetitiveExploreIpRangeIps.
+type ListEmailCompetitiveExploreIpRangeIpsParams struct {
+	// LastBlock The last octet of the range's final address, from `start_ip`'s last octet to 255. The range runs from `start_ip` to `start_ip` with its last octet replaced by this value, inclusive, so it stays within one /24 and holds at most 256 addresses.
+	LastBlock EmailCompetitiveExploreLastBlock `form:"last_block" json:"last_block"`
+
+	// From First UTC day of the window, inclusive, in YYYY-MM-DD: the same window convention as Inbox Insights and the email statistics endpoints, so a window copied from them covers the same days. Defaults to 30 days before `to`. It must be on or before `to` and no earlier than the plan's Explore history reaches back from today (`E24013`, with the limit in the error's details).
+	From *EmailCompetitiveExploreFrom `form:"from,omitempty" json:"from,omitempty"`
+
+	// To Last UTC day of the window, inclusive, in YYYY-MM-DD. Defaults to today, and can be at most today.
+	To *EmailCompetitiveExploreTo `form:"to,omitempty" json:"to,omitempty"`
+
+	// Refresh Whether to read the panel again rather than return the answer this workspace got for the same request in the last 24 hours. A returned answer is free; a fresh one is charged again, including in the dashboard.
+	Refresh *EmailCompetitiveExploreRefresh `form:"refresh,omitempty" json:"refresh,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// GetEmailCompetitiveExploreIpRangeTotalParams defines parameters for GetEmailCompetitiveExploreIpRangeTotal.
+type GetEmailCompetitiveExploreIpRangeTotalParams struct {
+	// LastBlock The last octet of the range's final address, from `start_ip`'s last octet to 255. The range runs from `start_ip` to `start_ip` with its last octet replaced by this value, inclusive, so it stays within one /24 and holds at most 256 addresses.
+	LastBlock EmailCompetitiveExploreLastBlock `form:"last_block" json:"last_block"`
+
+	// From First UTC day of the window, inclusive, in YYYY-MM-DD: the same window convention as Inbox Insights and the email statistics endpoints, so a window copied from them covers the same days. Defaults to 30 days before `to`. It must be on or before `to` and no earlier than the plan's Explore history reaches back from today (`E24013`, with the limit in the error's details).
+	From *EmailCompetitiveExploreFrom `form:"from,omitempty" json:"from,omitempty"`
+
+	// To Last UTC day of the window, inclusive, in YYYY-MM-DD. Defaults to today, and can be at most today.
+	To *EmailCompetitiveExploreTo `form:"to,omitempty" json:"to,omitempty"`
+
+	// Refresh Whether to read the panel again rather than return the answer this workspace got for the same request in the last 24 hours. A returned answer is free; a fresh one is charged again, including in the dashboard.
+	Refresh *EmailCompetitiveExploreRefresh `form:"refresh,omitempty" json:"refresh,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// GetEmailCompetitiveExploreIpParams defines parameters for GetEmailCompetitiveExploreIp.
+type GetEmailCompetitiveExploreIpParams struct {
+	// From First UTC day of the window, inclusive, in YYYY-MM-DD: the same window convention as Inbox Insights and the email statistics endpoints, so a window copied from them covers the same days. Defaults to 30 days before `to`. It must be on or before `to` and no earlier than the plan's Explore history reaches back from today (`E24013`, with the limit in the error's details).
+	From *EmailCompetitiveExploreFrom `form:"from,omitempty" json:"from,omitempty"`
+
+	// To Last UTC day of the window, inclusive, in YYYY-MM-DD. Defaults to today, and can be at most today.
+	To *EmailCompetitiveExploreTo `form:"to,omitempty" json:"to,omitempty"`
+
+	// Refresh Whether to read the panel again rather than return the answer this workspace got for the same request in the last 24 hours. A returned answer is free; a fresh one is charged again, including in the dashboard.
+	Refresh *EmailCompetitiveExploreRefresh `form:"refresh,omitempty" json:"refresh,omitempty"`
+
 	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
 	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
 
@@ -67342,6 +68519,42 @@ type ClientInterface interface {
 	// GetEmailCompetitiveDeclarationSuggestions request
 	GetEmailCompetitiveDeclarationSuggestions(ctx context.Context, params *GetEmailCompetitiveDeclarationSuggestionsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetEmailCompetitiveExploreBrand request
+	GetEmailCompetitiveExploreBrand(ctx context.Context, brandId EmailCompetitiveBrandID, params *GetEmailCompetitiveExploreBrandParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SearchEmailCompetitiveExploreCampaigns request
+	SearchEmailCompetitiveExploreCampaigns(ctx context.Context, params *SearchEmailCompetitiveExploreCampaignsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetEmailCompetitiveExploreCampaign request
+	GetEmailCompetitiveExploreCampaign(ctx context.Context, campaignId EmailCompetitiveExploreCampaignID, params *GetEmailCompetitiveExploreCampaignParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListEmailCompetitiveExploreCompanyBrands request
+	ListEmailCompetitiveExploreCompanyBrands(ctx context.Context, companyId EmailCompetitiveCompanyID, params *ListEmailCompetitiveExploreCompanyBrandsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListEmailCompetitiveExploreDomainCampaigns request
+	ListEmailCompetitiveExploreDomainCampaigns(ctx context.Context, domain EmailCompetitiveExploreDomain, params *ListEmailCompetitiveExploreDomainCampaignsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetEmailCompetitiveExploreDomainMeasures request
+	GetEmailCompetitiveExploreDomainMeasures(ctx context.Context, domain EmailCompetitiveExploreDomain, params *GetEmailCompetitiveExploreDomainMeasuresParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SearchEmailCompetitiveExploreEntities request
+	SearchEmailCompetitiveExploreEntities(ctx context.Context, params *SearchEmailCompetitiveExploreEntitiesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetEmailCompetitiveExploreEstimate request
+	GetEmailCompetitiveExploreEstimate(ctx context.Context, params *GetEmailCompetitiveExploreEstimateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListEmailCompetitiveExploreIndustryBrands request
+	ListEmailCompetitiveExploreIndustryBrands(ctx context.Context, industryId EmailCompetitiveIndustryID, params *ListEmailCompetitiveExploreIndustryBrandsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListEmailCompetitiveExploreIpRangeIps request
+	ListEmailCompetitiveExploreIpRangeIps(ctx context.Context, startIp EmailCompetitiveExploreIpv4, params *ListEmailCompetitiveExploreIpRangeIpsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetEmailCompetitiveExploreIpRangeTotal request
+	GetEmailCompetitiveExploreIpRangeTotal(ctx context.Context, startIp EmailCompetitiveExploreIpv4, params *GetEmailCompetitiveExploreIpRangeTotalParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetEmailCompetitiveExploreIp request
+	GetEmailCompetitiveExploreIp(ctx context.Context, ip EmailCompetitiveExploreIpv4, params *GetEmailCompetitiveExploreIpParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetEmailCompetitivePricingEstimate request
 	GetEmailCompetitivePricingEstimate(ctx context.Context, params *GetEmailCompetitivePricingEstimateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -71204,6 +72417,150 @@ func (c *Client) UpdateEmailCompetitiveDeclaration(ctx context.Context, params *
 
 func (c *Client) GetEmailCompetitiveDeclarationSuggestions(ctx context.Context, params *GetEmailCompetitiveDeclarationSuggestionsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetEmailCompetitiveDeclarationSuggestionsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetEmailCompetitiveExploreBrand(ctx context.Context, brandId EmailCompetitiveBrandID, params *GetEmailCompetitiveExploreBrandParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetEmailCompetitiveExploreBrandRequest(c.Server, brandId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) SearchEmailCompetitiveExploreCampaigns(ctx context.Context, params *SearchEmailCompetitiveExploreCampaignsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSearchEmailCompetitiveExploreCampaignsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetEmailCompetitiveExploreCampaign(ctx context.Context, campaignId EmailCompetitiveExploreCampaignID, params *GetEmailCompetitiveExploreCampaignParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetEmailCompetitiveExploreCampaignRequest(c.Server, campaignId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListEmailCompetitiveExploreCompanyBrands(ctx context.Context, companyId EmailCompetitiveCompanyID, params *ListEmailCompetitiveExploreCompanyBrandsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListEmailCompetitiveExploreCompanyBrandsRequest(c.Server, companyId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListEmailCompetitiveExploreDomainCampaigns(ctx context.Context, domain EmailCompetitiveExploreDomain, params *ListEmailCompetitiveExploreDomainCampaignsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListEmailCompetitiveExploreDomainCampaignsRequest(c.Server, domain, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetEmailCompetitiveExploreDomainMeasures(ctx context.Context, domain EmailCompetitiveExploreDomain, params *GetEmailCompetitiveExploreDomainMeasuresParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetEmailCompetitiveExploreDomainMeasuresRequest(c.Server, domain, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) SearchEmailCompetitiveExploreEntities(ctx context.Context, params *SearchEmailCompetitiveExploreEntitiesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSearchEmailCompetitiveExploreEntitiesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetEmailCompetitiveExploreEstimate(ctx context.Context, params *GetEmailCompetitiveExploreEstimateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetEmailCompetitiveExploreEstimateRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListEmailCompetitiveExploreIndustryBrands(ctx context.Context, industryId EmailCompetitiveIndustryID, params *ListEmailCompetitiveExploreIndustryBrandsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListEmailCompetitiveExploreIndustryBrandsRequest(c.Server, industryId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListEmailCompetitiveExploreIpRangeIps(ctx context.Context, startIp EmailCompetitiveExploreIpv4, params *ListEmailCompetitiveExploreIpRangeIpsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListEmailCompetitiveExploreIpRangeIpsRequest(c.Server, startIp, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetEmailCompetitiveExploreIpRangeTotal(ctx context.Context, startIp EmailCompetitiveExploreIpv4, params *GetEmailCompetitiveExploreIpRangeTotalParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetEmailCompetitiveExploreIpRangeTotalRequest(c.Server, startIp, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetEmailCompetitiveExploreIp(ctx context.Context, ip EmailCompetitiveExploreIpv4, params *GetEmailCompetitiveExploreIpParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetEmailCompetitiveExploreIpRequest(c.Server, ip, params)
 	if err != nil {
 		return nil, err
 	}
@@ -93519,6 +94876,1574 @@ func NewGetEmailCompetitiveDeclarationSuggestionsRequest(server string, params *
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetEmailCompetitiveExploreBrandRequest generates requests for GetEmailCompetitiveExploreBrand
+func NewGetEmailCompetitiveExploreBrandRequest(server string, brandId EmailCompetitiveBrandID, params *GetEmailCompetitiveExploreBrandParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "brand_id", brandId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/email/competitive/explore/brands/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSearchEmailCompetitiveExploreCampaignsRequest generates requests for SearchEmailCompetitiveExploreCampaigns
+func NewSearchEmailCompetitiveExploreCampaignsRequest(server string, params *SearchEmailCompetitiveExploreCampaignsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/email/competitive/explore/campaigns")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Subject != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "subject", *params.Subject, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Body != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "body", *params.Body, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.BrandId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "brand_id", *params.BrandId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SendingDomain != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sending_domain", *params.SendingDomain, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "hostname"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FromAddress != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from_address", *params.FromAddress, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IndustryId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "industry_id", *params.IndustryId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EspId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "esp_id", *params.EspId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.OnlyCommercial != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "only_commercial", *params.OnlyCommercial, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.From != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from", *params.From, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.To != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "to", *params.To, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StartingAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "starting_after", *params.StartingAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndingBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ending_before", *params.EndingBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Refresh != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "refresh", *params.Refresh, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetEmailCompetitiveExploreCampaignRequest generates requests for GetEmailCompetitiveExploreCampaign
+func NewGetEmailCompetitiveExploreCampaignRequest(server string, campaignId EmailCompetitiveExploreCampaignID, params *GetEmailCompetitiveExploreCampaignParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "campaign_id", campaignId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/email/competitive/explore/campaigns/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Refresh != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "refresh", *params.Refresh, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListEmailCompetitiveExploreCompanyBrandsRequest generates requests for ListEmailCompetitiveExploreCompanyBrands
+func NewListEmailCompetitiveExploreCompanyBrandsRequest(server string, companyId EmailCompetitiveCompanyID, params *ListEmailCompetitiveExploreCompanyBrandsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "company_id", companyId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/email/competitive/explore/companies/%s/brands", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StartingAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "starting_after", *params.StartingAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndingBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ending_before", *params.EndingBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListEmailCompetitiveExploreDomainCampaignsRequest generates requests for ListEmailCompetitiveExploreDomainCampaigns
+func NewListEmailCompetitiveExploreDomainCampaignsRequest(server string, domain EmailCompetitiveExploreDomain, params *ListEmailCompetitiveExploreDomainCampaignsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "domain", domain, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "hostname"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/email/competitive/explore/domains/%s/campaigns", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.From != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from", *params.From, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.To != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "to", *params.To, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StartingAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "starting_after", *params.StartingAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndingBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ending_before", *params.EndingBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Refresh != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "refresh", *params.Refresh, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetEmailCompetitiveExploreDomainMeasuresRequest generates requests for GetEmailCompetitiveExploreDomainMeasures
+func NewGetEmailCompetitiveExploreDomainMeasuresRequest(server string, domain EmailCompetitiveExploreDomain, params *GetEmailCompetitiveExploreDomainMeasuresParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "domain", domain, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "hostname"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/email/competitive/explore/domains/%s/measures", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Metrics != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "metrics", params.Metrics, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.From != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from", *params.From, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.To != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "to", *params.To, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Refresh != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "refresh", *params.Refresh, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSearchEmailCompetitiveExploreEntitiesRequest generates requests for SearchEmailCompetitiveExploreEntities
+func NewSearchEmailCompetitiveExploreEntitiesRequest(server string, params *SearchEmailCompetitiveExploreEntitiesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/email/competitive/explore/entities")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "q", params.Q, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetEmailCompetitiveExploreEstimateRequest generates requests for GetEmailCompetitiveExploreEstimate
+func NewGetEmailCompetitiveExploreEstimateRequest(server string, params *GetEmailCompetitiveExploreEstimateParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/email/competitive/explore/estimate")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "operation", params.Operation, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.Domain != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "domain", *params.Domain, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "hostname"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Metrics != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "metrics", *params.Metrics, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Ip != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ip", *params.Ip, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "ipv4"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StartIp != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "start_ip", *params.StartIp, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "ipv4"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.LastBlock != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "last_block", *params.LastBlock, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.From != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from", *params.From, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.To != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "to", *params.To, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CampaignId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "campaign_id", *params.CampaignId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Subject != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "subject", *params.Subject, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Body != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "body", *params.Body, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.BrandId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "brand_id", *params.BrandId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SendingDomain != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sending_domain", *params.SendingDomain, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "hostname"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FromAddress != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from_address", *params.FromAddress, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IndustryId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "industry_id", *params.IndustryId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EspId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "esp_id", *params.EspId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.OnlyCommercial != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "only_commercial", *params.OnlyCommercial, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListEmailCompetitiveExploreIndustryBrandsRequest generates requests for ListEmailCompetitiveExploreIndustryBrands
+func NewListEmailCompetitiveExploreIndustryBrandsRequest(server string, industryId EmailCompetitiveIndustryID, params *ListEmailCompetitiveExploreIndustryBrandsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "industry_id", industryId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/email/competitive/explore/industries/%s/brands", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StartingAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "starting_after", *params.StartingAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndingBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ending_before", *params.EndingBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListEmailCompetitiveExploreIpRangeIpsRequest generates requests for ListEmailCompetitiveExploreIpRangeIps
+func NewListEmailCompetitiveExploreIpRangeIpsRequest(server string, startIp EmailCompetitiveExploreIpv4, params *ListEmailCompetitiveExploreIpRangeIpsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "start_ip", startIp, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "ipv4"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/email/competitive/explore/ip-ranges/%s/ips", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "last_block", params.LastBlock, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.From != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from", *params.From, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.To != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "to", *params.To, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Refresh != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "refresh", *params.Refresh, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetEmailCompetitiveExploreIpRangeTotalRequest generates requests for GetEmailCompetitiveExploreIpRangeTotal
+func NewGetEmailCompetitiveExploreIpRangeTotalRequest(server string, startIp EmailCompetitiveExploreIpv4, params *GetEmailCompetitiveExploreIpRangeTotalParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "start_ip", startIp, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "ipv4"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/email/competitive/explore/ip-ranges/%s/total", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "last_block", params.LastBlock, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.From != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from", *params.From, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.To != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "to", *params.To, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Refresh != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "refresh", *params.Refresh, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetEmailCompetitiveExploreIpRequest generates requests for GetEmailCompetitiveExploreIp
+func NewGetEmailCompetitiveExploreIpRequest(server string, ip EmailCompetitiveExploreIpv4, params *GetEmailCompetitiveExploreIpParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "ip", ip, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "ipv4"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/email/competitive/explore/ips/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.From != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from", *params.From, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.To != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "to", *params.To, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Refresh != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "refresh", *params.Refresh, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -131177,6 +134102,42 @@ type ClientWithResponsesInterface interface {
 	// GetEmailCompetitiveDeclarationSuggestionsWithResponse request
 	GetEmailCompetitiveDeclarationSuggestionsWithResponse(ctx context.Context, params *GetEmailCompetitiveDeclarationSuggestionsParams, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveDeclarationSuggestionsResponse, error)
 
+	// GetEmailCompetitiveExploreBrandWithResponse request
+	GetEmailCompetitiveExploreBrandWithResponse(ctx context.Context, brandId EmailCompetitiveBrandID, params *GetEmailCompetitiveExploreBrandParams, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveExploreBrandResponse, error)
+
+	// SearchEmailCompetitiveExploreCampaignsWithResponse request
+	SearchEmailCompetitiveExploreCampaignsWithResponse(ctx context.Context, params *SearchEmailCompetitiveExploreCampaignsParams, reqEditors ...RequestEditorFn) (*SearchEmailCompetitiveExploreCampaignsResponse, error)
+
+	// GetEmailCompetitiveExploreCampaignWithResponse request
+	GetEmailCompetitiveExploreCampaignWithResponse(ctx context.Context, campaignId EmailCompetitiveExploreCampaignID, params *GetEmailCompetitiveExploreCampaignParams, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveExploreCampaignResponse, error)
+
+	// ListEmailCompetitiveExploreCompanyBrandsWithResponse request
+	ListEmailCompetitiveExploreCompanyBrandsWithResponse(ctx context.Context, companyId EmailCompetitiveCompanyID, params *ListEmailCompetitiveExploreCompanyBrandsParams, reqEditors ...RequestEditorFn) (*ListEmailCompetitiveExploreCompanyBrandsResponse, error)
+
+	// ListEmailCompetitiveExploreDomainCampaignsWithResponse request
+	ListEmailCompetitiveExploreDomainCampaignsWithResponse(ctx context.Context, domain EmailCompetitiveExploreDomain, params *ListEmailCompetitiveExploreDomainCampaignsParams, reqEditors ...RequestEditorFn) (*ListEmailCompetitiveExploreDomainCampaignsResponse, error)
+
+	// GetEmailCompetitiveExploreDomainMeasuresWithResponse request
+	GetEmailCompetitiveExploreDomainMeasuresWithResponse(ctx context.Context, domain EmailCompetitiveExploreDomain, params *GetEmailCompetitiveExploreDomainMeasuresParams, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveExploreDomainMeasuresResponse, error)
+
+	// SearchEmailCompetitiveExploreEntitiesWithResponse request
+	SearchEmailCompetitiveExploreEntitiesWithResponse(ctx context.Context, params *SearchEmailCompetitiveExploreEntitiesParams, reqEditors ...RequestEditorFn) (*SearchEmailCompetitiveExploreEntitiesResponse, error)
+
+	// GetEmailCompetitiveExploreEstimateWithResponse request
+	GetEmailCompetitiveExploreEstimateWithResponse(ctx context.Context, params *GetEmailCompetitiveExploreEstimateParams, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveExploreEstimateResponse, error)
+
+	// ListEmailCompetitiveExploreIndustryBrandsWithResponse request
+	ListEmailCompetitiveExploreIndustryBrandsWithResponse(ctx context.Context, industryId EmailCompetitiveIndustryID, params *ListEmailCompetitiveExploreIndustryBrandsParams, reqEditors ...RequestEditorFn) (*ListEmailCompetitiveExploreIndustryBrandsResponse, error)
+
+	// ListEmailCompetitiveExploreIpRangeIpsWithResponse request
+	ListEmailCompetitiveExploreIpRangeIpsWithResponse(ctx context.Context, startIp EmailCompetitiveExploreIpv4, params *ListEmailCompetitiveExploreIpRangeIpsParams, reqEditors ...RequestEditorFn) (*ListEmailCompetitiveExploreIpRangeIpsResponse, error)
+
+	// GetEmailCompetitiveExploreIpRangeTotalWithResponse request
+	GetEmailCompetitiveExploreIpRangeTotalWithResponse(ctx context.Context, startIp EmailCompetitiveExploreIpv4, params *GetEmailCompetitiveExploreIpRangeTotalParams, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveExploreIpRangeTotalResponse, error)
+
+	// GetEmailCompetitiveExploreIpWithResponse request
+	GetEmailCompetitiveExploreIpWithResponse(ctx context.Context, ip EmailCompetitiveExploreIpv4, params *GetEmailCompetitiveExploreIpParams, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveExploreIpResponse, error)
+
 	// GetEmailCompetitivePricingEstimateWithResponse request
 	GetEmailCompetitivePricingEstimateWithResponse(ctx context.Context, params *GetEmailCompetitivePricingEstimateParams, reqEditors ...RequestEditorFn) (*GetEmailCompetitivePricingEstimateResponse, error)
 
@@ -138912,6 +141873,486 @@ func (r GetEmailCompetitiveDeclarationSuggestionsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetEmailCompetitiveDeclarationSuggestionsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetEmailCompetitiveExploreBrandResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *EmailCompetitiveExploreBrand
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON412      *PreconditionFailed
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r GetEmailCompetitiveExploreBrandResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetEmailCompetitiveExploreBrandResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetEmailCompetitiveExploreBrandResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SearchEmailCompetitiveExploreCampaignsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *EmailCompetitiveExploreCampaignSearchList
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON402      *PaymentRequired
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON409      *Conflict
+	JSON412      *PreconditionFailed
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r SearchEmailCompetitiveExploreCampaignsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SearchEmailCompetitiveExploreCampaignsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SearchEmailCompetitiveExploreCampaignsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetEmailCompetitiveExploreCampaignResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *EmailCompetitiveExploreCampaignDetail
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON402      *PaymentRequired
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON409      *Conflict
+	JSON412      *PreconditionFailed
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r GetEmailCompetitiveExploreCampaignResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetEmailCompetitiveExploreCampaignResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetEmailCompetitiveExploreCampaignResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListEmailCompetitiveExploreCompanyBrandsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *EmailCompetitiveExploreBrandList
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON412      *PreconditionFailed
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r ListEmailCompetitiveExploreCompanyBrandsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListEmailCompetitiveExploreCompanyBrandsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListEmailCompetitiveExploreCompanyBrandsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListEmailCompetitiveExploreDomainCampaignsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *EmailCompetitiveExploreCampaignList
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON402      *PaymentRequired
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON409      *Conflict
+	JSON412      *PreconditionFailed
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r ListEmailCompetitiveExploreDomainCampaignsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListEmailCompetitiveExploreDomainCampaignsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListEmailCompetitiveExploreDomainCampaignsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetEmailCompetitiveExploreDomainMeasuresResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *EmailCompetitiveExploreMeasures
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON402      *PaymentRequired
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON409      *Conflict
+	JSON412      *PreconditionFailed
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r GetEmailCompetitiveExploreDomainMeasuresResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetEmailCompetitiveExploreDomainMeasuresResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetEmailCompetitiveExploreDomainMeasuresResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SearchEmailCompetitiveExploreEntitiesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *EmailCompetitiveExploreEntities
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON412      *PreconditionFailed
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r SearchEmailCompetitiveExploreEntitiesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SearchEmailCompetitiveExploreEntitiesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SearchEmailCompetitiveExploreEntitiesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetEmailCompetitiveExploreEstimateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *EmailCompetitiveExploreEstimate
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON409      *Conflict
+	JSON412      *PreconditionFailed
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r GetEmailCompetitiveExploreEstimateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetEmailCompetitiveExploreEstimateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetEmailCompetitiveExploreEstimateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListEmailCompetitiveExploreIndustryBrandsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *EmailCompetitiveExploreBrandList
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON412      *PreconditionFailed
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r ListEmailCompetitiveExploreIndustryBrandsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListEmailCompetitiveExploreIndustryBrandsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListEmailCompetitiveExploreIndustryBrandsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListEmailCompetitiveExploreIpRangeIpsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *EmailCompetitiveExploreIpRangeScan
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON402      *PaymentRequired
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON412      *PreconditionFailed
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r ListEmailCompetitiveExploreIpRangeIpsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListEmailCompetitiveExploreIpRangeIpsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListEmailCompetitiveExploreIpRangeIpsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetEmailCompetitiveExploreIpRangeTotalResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *EmailCompetitiveExploreIpRangeTotal
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON402      *PaymentRequired
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON412      *PreconditionFailed
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r GetEmailCompetitiveExploreIpRangeTotalResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetEmailCompetitiveExploreIpRangeTotalResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetEmailCompetitiveExploreIpRangeTotalResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetEmailCompetitiveExploreIpResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *EmailCompetitiveExploreIp
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON402      *PaymentRequired
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON412      *PreconditionFailed
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r GetEmailCompetitiveExploreIpResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetEmailCompetitiveExploreIpResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetEmailCompetitiveExploreIpResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -155166,6 +158607,114 @@ func (c *ClientWithResponses) GetEmailCompetitiveDeclarationSuggestionsWithRespo
 		return nil, err
 	}
 	return ParseGetEmailCompetitiveDeclarationSuggestionsResponse(rsp)
+}
+
+// GetEmailCompetitiveExploreBrandWithResponse request returning *GetEmailCompetitiveExploreBrandResponse
+func (c *ClientWithResponses) GetEmailCompetitiveExploreBrandWithResponse(ctx context.Context, brandId EmailCompetitiveBrandID, params *GetEmailCompetitiveExploreBrandParams, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveExploreBrandResponse, error) {
+	rsp, err := c.GetEmailCompetitiveExploreBrand(ctx, brandId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetEmailCompetitiveExploreBrandResponse(rsp)
+}
+
+// SearchEmailCompetitiveExploreCampaignsWithResponse request returning *SearchEmailCompetitiveExploreCampaignsResponse
+func (c *ClientWithResponses) SearchEmailCompetitiveExploreCampaignsWithResponse(ctx context.Context, params *SearchEmailCompetitiveExploreCampaignsParams, reqEditors ...RequestEditorFn) (*SearchEmailCompetitiveExploreCampaignsResponse, error) {
+	rsp, err := c.SearchEmailCompetitiveExploreCampaigns(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSearchEmailCompetitiveExploreCampaignsResponse(rsp)
+}
+
+// GetEmailCompetitiveExploreCampaignWithResponse request returning *GetEmailCompetitiveExploreCampaignResponse
+func (c *ClientWithResponses) GetEmailCompetitiveExploreCampaignWithResponse(ctx context.Context, campaignId EmailCompetitiveExploreCampaignID, params *GetEmailCompetitiveExploreCampaignParams, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveExploreCampaignResponse, error) {
+	rsp, err := c.GetEmailCompetitiveExploreCampaign(ctx, campaignId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetEmailCompetitiveExploreCampaignResponse(rsp)
+}
+
+// ListEmailCompetitiveExploreCompanyBrandsWithResponse request returning *ListEmailCompetitiveExploreCompanyBrandsResponse
+func (c *ClientWithResponses) ListEmailCompetitiveExploreCompanyBrandsWithResponse(ctx context.Context, companyId EmailCompetitiveCompanyID, params *ListEmailCompetitiveExploreCompanyBrandsParams, reqEditors ...RequestEditorFn) (*ListEmailCompetitiveExploreCompanyBrandsResponse, error) {
+	rsp, err := c.ListEmailCompetitiveExploreCompanyBrands(ctx, companyId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListEmailCompetitiveExploreCompanyBrandsResponse(rsp)
+}
+
+// ListEmailCompetitiveExploreDomainCampaignsWithResponse request returning *ListEmailCompetitiveExploreDomainCampaignsResponse
+func (c *ClientWithResponses) ListEmailCompetitiveExploreDomainCampaignsWithResponse(ctx context.Context, domain EmailCompetitiveExploreDomain, params *ListEmailCompetitiveExploreDomainCampaignsParams, reqEditors ...RequestEditorFn) (*ListEmailCompetitiveExploreDomainCampaignsResponse, error) {
+	rsp, err := c.ListEmailCompetitiveExploreDomainCampaigns(ctx, domain, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListEmailCompetitiveExploreDomainCampaignsResponse(rsp)
+}
+
+// GetEmailCompetitiveExploreDomainMeasuresWithResponse request returning *GetEmailCompetitiveExploreDomainMeasuresResponse
+func (c *ClientWithResponses) GetEmailCompetitiveExploreDomainMeasuresWithResponse(ctx context.Context, domain EmailCompetitiveExploreDomain, params *GetEmailCompetitiveExploreDomainMeasuresParams, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveExploreDomainMeasuresResponse, error) {
+	rsp, err := c.GetEmailCompetitiveExploreDomainMeasures(ctx, domain, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetEmailCompetitiveExploreDomainMeasuresResponse(rsp)
+}
+
+// SearchEmailCompetitiveExploreEntitiesWithResponse request returning *SearchEmailCompetitiveExploreEntitiesResponse
+func (c *ClientWithResponses) SearchEmailCompetitiveExploreEntitiesWithResponse(ctx context.Context, params *SearchEmailCompetitiveExploreEntitiesParams, reqEditors ...RequestEditorFn) (*SearchEmailCompetitiveExploreEntitiesResponse, error) {
+	rsp, err := c.SearchEmailCompetitiveExploreEntities(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSearchEmailCompetitiveExploreEntitiesResponse(rsp)
+}
+
+// GetEmailCompetitiveExploreEstimateWithResponse request returning *GetEmailCompetitiveExploreEstimateResponse
+func (c *ClientWithResponses) GetEmailCompetitiveExploreEstimateWithResponse(ctx context.Context, params *GetEmailCompetitiveExploreEstimateParams, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveExploreEstimateResponse, error) {
+	rsp, err := c.GetEmailCompetitiveExploreEstimate(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetEmailCompetitiveExploreEstimateResponse(rsp)
+}
+
+// ListEmailCompetitiveExploreIndustryBrandsWithResponse request returning *ListEmailCompetitiveExploreIndustryBrandsResponse
+func (c *ClientWithResponses) ListEmailCompetitiveExploreIndustryBrandsWithResponse(ctx context.Context, industryId EmailCompetitiveIndustryID, params *ListEmailCompetitiveExploreIndustryBrandsParams, reqEditors ...RequestEditorFn) (*ListEmailCompetitiveExploreIndustryBrandsResponse, error) {
+	rsp, err := c.ListEmailCompetitiveExploreIndustryBrands(ctx, industryId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListEmailCompetitiveExploreIndustryBrandsResponse(rsp)
+}
+
+// ListEmailCompetitiveExploreIpRangeIpsWithResponse request returning *ListEmailCompetitiveExploreIpRangeIpsResponse
+func (c *ClientWithResponses) ListEmailCompetitiveExploreIpRangeIpsWithResponse(ctx context.Context, startIp EmailCompetitiveExploreIpv4, params *ListEmailCompetitiveExploreIpRangeIpsParams, reqEditors ...RequestEditorFn) (*ListEmailCompetitiveExploreIpRangeIpsResponse, error) {
+	rsp, err := c.ListEmailCompetitiveExploreIpRangeIps(ctx, startIp, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListEmailCompetitiveExploreIpRangeIpsResponse(rsp)
+}
+
+// GetEmailCompetitiveExploreIpRangeTotalWithResponse request returning *GetEmailCompetitiveExploreIpRangeTotalResponse
+func (c *ClientWithResponses) GetEmailCompetitiveExploreIpRangeTotalWithResponse(ctx context.Context, startIp EmailCompetitiveExploreIpv4, params *GetEmailCompetitiveExploreIpRangeTotalParams, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveExploreIpRangeTotalResponse, error) {
+	rsp, err := c.GetEmailCompetitiveExploreIpRangeTotal(ctx, startIp, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetEmailCompetitiveExploreIpRangeTotalResponse(rsp)
+}
+
+// GetEmailCompetitiveExploreIpWithResponse request returning *GetEmailCompetitiveExploreIpResponse
+func (c *ClientWithResponses) GetEmailCompetitiveExploreIpWithResponse(ctx context.Context, ip EmailCompetitiveExploreIpv4, params *GetEmailCompetitiveExploreIpParams, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveExploreIpResponse, error) {
+	rsp, err := c.GetEmailCompetitiveExploreIp(ctx, ip, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetEmailCompetitiveExploreIpResponse(rsp)
 }
 
 // GetEmailCompetitivePricingEstimateWithResponse request returning *GetEmailCompetitivePricingEstimateResponse
@@ -173474,6 +177023,1158 @@ func ParseGetEmailCompetitiveDeclarationSuggestionsResponse(rsp *http.Response) 
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetEmailCompetitiveExploreBrandResponse parses an HTTP response from a GetEmailCompetitiveExploreBrandWithResponse call
+func ParseGetEmailCompetitiveExploreBrandResponse(rsp *http.Response) (*GetEmailCompetitiveExploreBrandResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetEmailCompetitiveExploreBrandResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EmailCompetitiveExploreBrand
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSearchEmailCompetitiveExploreCampaignsResponse parses an HTTP response from a SearchEmailCompetitiveExploreCampaignsWithResponse call
+func ParseSearchEmailCompetitiveExploreCampaignsResponse(rsp *http.Response) (*SearchEmailCompetitiveExploreCampaignsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SearchEmailCompetitiveExploreCampaignsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EmailCompetitiveExploreCampaignSearchList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest PaymentRequired
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetEmailCompetitiveExploreCampaignResponse parses an HTTP response from a GetEmailCompetitiveExploreCampaignWithResponse call
+func ParseGetEmailCompetitiveExploreCampaignResponse(rsp *http.Response) (*GetEmailCompetitiveExploreCampaignResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetEmailCompetitiveExploreCampaignResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EmailCompetitiveExploreCampaignDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest PaymentRequired
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListEmailCompetitiveExploreCompanyBrandsResponse parses an HTTP response from a ListEmailCompetitiveExploreCompanyBrandsWithResponse call
+func ParseListEmailCompetitiveExploreCompanyBrandsResponse(rsp *http.Response) (*ListEmailCompetitiveExploreCompanyBrandsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListEmailCompetitiveExploreCompanyBrandsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EmailCompetitiveExploreBrandList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListEmailCompetitiveExploreDomainCampaignsResponse parses an HTTP response from a ListEmailCompetitiveExploreDomainCampaignsWithResponse call
+func ParseListEmailCompetitiveExploreDomainCampaignsResponse(rsp *http.Response) (*ListEmailCompetitiveExploreDomainCampaignsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListEmailCompetitiveExploreDomainCampaignsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EmailCompetitiveExploreCampaignList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest PaymentRequired
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetEmailCompetitiveExploreDomainMeasuresResponse parses an HTTP response from a GetEmailCompetitiveExploreDomainMeasuresWithResponse call
+func ParseGetEmailCompetitiveExploreDomainMeasuresResponse(rsp *http.Response) (*GetEmailCompetitiveExploreDomainMeasuresResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetEmailCompetitiveExploreDomainMeasuresResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EmailCompetitiveExploreMeasures
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest PaymentRequired
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSearchEmailCompetitiveExploreEntitiesResponse parses an HTTP response from a SearchEmailCompetitiveExploreEntitiesWithResponse call
+func ParseSearchEmailCompetitiveExploreEntitiesResponse(rsp *http.Response) (*SearchEmailCompetitiveExploreEntitiesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SearchEmailCompetitiveExploreEntitiesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EmailCompetitiveExploreEntities
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetEmailCompetitiveExploreEstimateResponse parses an HTTP response from a GetEmailCompetitiveExploreEstimateWithResponse call
+func ParseGetEmailCompetitiveExploreEstimateResponse(rsp *http.Response) (*GetEmailCompetitiveExploreEstimateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetEmailCompetitiveExploreEstimateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EmailCompetitiveExploreEstimate
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListEmailCompetitiveExploreIndustryBrandsResponse parses an HTTP response from a ListEmailCompetitiveExploreIndustryBrandsWithResponse call
+func ParseListEmailCompetitiveExploreIndustryBrandsResponse(rsp *http.Response) (*ListEmailCompetitiveExploreIndustryBrandsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListEmailCompetitiveExploreIndustryBrandsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EmailCompetitiveExploreBrandList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListEmailCompetitiveExploreIpRangeIpsResponse parses an HTTP response from a ListEmailCompetitiveExploreIpRangeIpsWithResponse call
+func ParseListEmailCompetitiveExploreIpRangeIpsResponse(rsp *http.Response) (*ListEmailCompetitiveExploreIpRangeIpsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListEmailCompetitiveExploreIpRangeIpsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EmailCompetitiveExploreIpRangeScan
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest PaymentRequired
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetEmailCompetitiveExploreIpRangeTotalResponse parses an HTTP response from a GetEmailCompetitiveExploreIpRangeTotalWithResponse call
+func ParseGetEmailCompetitiveExploreIpRangeTotalResponse(rsp *http.Response) (*GetEmailCompetitiveExploreIpRangeTotalResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetEmailCompetitiveExploreIpRangeTotalResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EmailCompetitiveExploreIpRangeTotal
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest PaymentRequired
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetEmailCompetitiveExploreIpResponse parses an HTTP response from a GetEmailCompetitiveExploreIpWithResponse call
+func ParseGetEmailCompetitiveExploreIpResponse(rsp *http.Response) (*GetEmailCompetitiveExploreIpResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetEmailCompetitiveExploreIpResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EmailCompetitiveExploreIp
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest PaymentRequired
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Unprocessable
