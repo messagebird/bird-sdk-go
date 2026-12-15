@@ -19181,6 +19181,9 @@ type BillingWallet struct {
 	CurrencyCode CurrencyCode `json:"currency_code"`
 	Id           WalletID     `json:"id"`
 
+	// PaymentsUnderReview Payments Bird is reviewing. Bird adds a payment to the balance only if the review approves it. Empty when there are none.
+	PaymentsUnderReview []BillingWalletPaymentUnderReview `json:"payments_under_review"`
+
 	// Provisional When `true`, the wallet currency has not yet been committed and can be changed once. When `false`, the currency is permanent.
 	Provisional bool `json:"provisional"`
 
@@ -19207,6 +19210,25 @@ type BillingWalletCollectionStatus string
 // BillingWalletList defines model for BillingWalletList.
 type BillingWalletList struct {
 	Data []BillingWallet `json:"data"`
+}
+
+// BillingWalletPaymentUnderReview A payment Bird is reviewing before adding it to the wallet balance.
+type BillingWalletPaymentUnderReview struct {
+	// Amount Amount paid, as a decimal string.
+	Amount string `json:"amount"`
+
+	// CardBrand Brand of the saved card that paid. Absent when the payment used no saved card.
+	CardBrand *string `json:"card_brand,omitempty"`
+
+	// CardLastFour Last four digits of the saved card that paid. Absent when the payment used no saved card.
+	CardLastFour *string `json:"card_last_four,omitempty"`
+
+	// CurrencyCode ISO 4217 three-letter currency code.
+	CurrencyCode CurrencyCode `json:"currency_code"`
+
+	// DecidesBy The latest time Bird finishes reviewing the payment.
+	DecidesBy       time.Time       `json:"decides_by"`
+	PaymentIntentId PaymentIntentID `json:"payment_intent_id"`
 }
 
 // BillingWhatsAppCallingInboundRate What your organization pays per minute to receive an inbound (user-initiated) WhatsApp call, whatever the caller's country. Meta charges no fee for inbound WhatsApp calls. This rate does not include the voice call handling fee or any other voice feature, which are charged separately.
@@ -19338,10 +19360,10 @@ type CompetitiveWatchlistBrandID = string
 // Send exactly one of the four. Order in a list is preserved and is part of the
 // answer.
 type ComplianceAnswer struct {
-	// AttachmentId The uploaded document, for a requirement that takes one. Upload the file as an attachment first, then send the id it returns.
+	// AttachmentId The document for a requirement answered once. Select the ID from one `reusable_documents` set on the requirements response, or upload a new file with the attachments endpoint and send its ID. Selecting an existing document does not establish approval for this registration.
 	AttachmentId *AttachmentID `json:"attachment_id,omitempty"`
 
-	// AttachmentIds The uploaded documents, for a requirement whose `max_items` is set and which takes documents. Upload each file first and send the ids it returns, in order. At most `max_items` of them.
+	// AttachmentIds The documents for a requirement whose `max_items` is set. Select one `reusable_documents` set on the requirements response and preserve its ID order, or upload new files and send their IDs in the intended order. At most `max_items` of them. Selecting existing documents does not establish approval for this registration.
 	AttachmentIds *[]AttachmentID `json:"attachment_ids,omitempty"`
 
 	// Key The requirement this answers, as given by its key in the requirements read.
@@ -19558,6 +19580,9 @@ type ComplianceRequirement struct {
 	// Guidance What this country expects of you before and while you fill in the form, written by Bird's compliance team. It may point you to a registration you must complete elsewhere first. `null` when the form needs no introduction, or when no program applies.
 	Guidance *string `json:"guidance,omitempty"`
 
+	// IdentityId The business whose saved details or filed answers this form uses. If `submission_id` is set, that submission's business takes precedence over the requested `identity_id`. For a replacement form without `submission_id`, the requested live business is used; omitting it keeps the closed submission's business if it is still available. An emergency form uses the current ownership business when one exists. Without one, an unfiled emergency form does not default to a historical business. Submit these answers with the returned business identity. A deleted business remains identified on its existing filing, but cannot be used for a new submission. `null` when no business has been resolved for this form. For `subject_kind=identity`, this is the business named by `subject_id`; omit `identity_id` when creating that submission.
+	IdentityId *ComplianceIdentityID `json:"identity_id,omitempty"`
+
 	// NeedsInput Whether anything is waiting on you. True when a required requirement has no answer, its answer was refused or has gone stale, a business contact has not yet confirmed its emailed link (`awaiting_confirmation`), the registration needs correction as described by `reason`, or a closed submission accepts corrected details (`resubmission_allowed`). False does not imply that review is pending: a closed verifier correction can leave the requirements unsatisfied with no editable answers. Read `review_pending` to determine whether an answer is awaiting review. Read this independently of `satisfied`, which reports whether your paperwork is accepted. An unresolved verifier correction also sets it while the matching grant is live and the correction deadline has not passed, until you supply updated details. At the deadline or after grant withdrawal, an unresolved rejection alone does not set it because accepted answers can no longer be replaced. A corrected optional answer that is rejected or expires still needs your input through ordinary resupply, including after that deadline.
 	NeedsInput *bool `json:"needs_input,omitempty"`
 
@@ -19652,6 +19677,9 @@ type ComplianceRequirementField struct {
 	// Required Whether an answer is needed before the registration can be approved. Optional requirements are still reviewed when you supply them.
 	Required *bool `json:"required,omitempty"`
 
+	// ReusableDocuments Previously approved, unexpired documents available for this business and requirement. Returned for eligible unanswered document requirements when the business identity is known. Choose one set and submit its attachment IDs through the existing answer fields. An absent or empty list means no reusable documents were found. These suggestions do not change this requirement's state or establish approval for this registration.
+	ReusableDocuments *[]ComplianceReusableDocument `json:"reusable_documents,omitempty"`
+
 	// Section A stable key grouping related requirements together. Use it to keep your own grouping consistent across requests; use section_label for what to show someone.
 	Section *string `json:"section,omitempty"`
 
@@ -19689,6 +19717,21 @@ type ComplianceRequirementFieldOptionCondition struct {
 
 	// Values The answers to that requirement this value is offered for.
 	Values []string `json:"values"`
+}
+
+// ComplianceReusableDocument Documents previously supplied for this business that can be offered for this requirement. Selecting them supplies an answer when you submit; it does not approve the new registration. Attachment availability is checked when you submit or replace an answer. Creating a submission also checks whether approval can be inherited; replacing an answer sends it back for review.
+type ComplianceReusableDocument struct {
+	// AttachmentIds The existing documents in their original order. Use the one ID as attachment_id for a single-document requirement, or this list as attachment_ids for a requirement that takes several documents.
+	AttachmentIds []AttachmentID `json:"attachment_ids"`
+
+	// ExpiresAt When the source answer expires, or null when it has no expiry.
+	ExpiresAt *time.Time `json:"expires_at"`
+
+	// SubmissionId The submission where these documents were supplied.
+	SubmissionId ComplianceSubmissionID `json:"submission_id"`
+
+	// SubmittedAt When the source submission was created.
+	SubmittedAt time.Time `json:"submitted_at"`
 }
 
 // ComplianceSubjectID What is being registered. For `sms_sender` this is the `scr_` id returned when you register a sender for a country. For `number` it is the `nda_` id of a dedicated number you hold, as returned by `GET /v1/numbers`. For `number_emergency`, it is the `nes_` ID of the emergency service being registered. A shared short code (`nal_`) is not accepted: it is shared, so its ownership paperwork is not yours to file. For `identity` it is the `cid_` id of the party being registered, picked from the parties your workspace holds, as returned by `GET /v1/compliance/identities`.
@@ -19768,7 +19811,7 @@ type ComplianceSubmissionCreate struct {
 	// `identity_id` from the response for the countries that follow.
 	Identity *ComplianceSubmissionIdentity `json:"identity,omitempty"`
 
-	// IdentityId An existing party this registration is for. It fills in the business details you left out from what that party already holds (except `business_website` on a business verification), and each single-value answer you file about the party is written back onto it for next time, whatever the verdict. Documents and multi-value answers are asked fresh each time. Send this or `identity`, never both. An id belonging to another organization is rejected; nothing is created here. When `subject_kind` is `identity`, send neither: `subject_id` already names the party.
+	// IdentityId An existing party this registration is for. It fills in the business details you left out from what that party already holds (except `business_website` on a business verification), and each single-value answer you file about the party is written back onto it for next time, whatever the verdict. Select documents explicitly from reusable_documents on the requirements response or upload new documents. Multi-value answers are supplied explicitly. Send this or `identity`, never both. An id belonging to another workspace is rejected; nothing is created here. When `subject_kind` is `identity`, send neither: `subject_id` already names the party.
 	IdentityId *ComplianceIdentityID `json:"identity_id,omitempty"`
 
 	// Program The registration program a country runs. Available programs depend on the registered resource. An SMS sender registers under an authority regime (`alpha` or `numeric`). A phone number proves ownership under its number type (`mobile`, `local`, `national`, `short_code`, `short_code_fteu`, `toll_free`, or `uifn`), matching the values of `NumberType`. A `uifn` number belongs to no country, so its coordinate's country is always `XX`. An identity registers your business itself under `business`, internationally: its coordinate's country is always `ZZ`. A value is therefore only meaningful alongside the subject it describes. More are added as coverage grows, so treat this as an open set rather than a fixed list.
@@ -20078,6 +20121,9 @@ type ContactUpsertError struct {
 
 	// Param The field in this entry that caused the failure, such as `data` or `email`. Omitted when the failure names no field.
 	Param *string `json:"param,omitempty"`
+
+	// Quota The quota limit that refused a resource change. A change in a workspace is checked against its organization's limit and its workspace's limit, whether set manually or derived from the organization's automatic allocation; the organization limit is reported when both refuse. When scope is workspace, follow the response remediation instead of the error code's organization-wide recovery guidance. An organization administrator can adjust the workspace limit or the automatic allocation; the shared organization limit still applies. Bird sets the mTLS limits, so for those, contact your Bird representative.
+	Quota *QuotaErrorContext `json:"quota,omitempty"`
 
 	// Type Machine-readable error category for this entry, such as `validation_error` or `conflict_error`, in the same vocabulary as the top-level error `type`. New categories may be added over time, so treat unrecognized values as a generic failure.
 	Type string `json:"type"`
@@ -30101,24 +30147,30 @@ type EsimPackage struct {
 	ZoneName *string `json:"zone_name,omitempty"`
 }
 
-// EsimPackageBalance Package allowance and reported consumption. `total_bytes` is the purchased allowance. `used_bytes`, `remaining_bytes`, and `used_percent` are null until usage is reported. Reports can lag device usage; use `as_of` to show when the balance was updated.
+// EsimPackageBalance Package allowance and reported consumption. `total_bytes` is the purchased allowance. `used_bytes`, `remaining_bytes`, and `used_percent` are null until usage is reported, or while a complete supplier inventory confirms the package is absent. A missing coverage in a partial inventory may retain its previous figures. Reports can lag device usage; use `as_of` to show when the balance was updated.
 type EsimPackageBalance struct {
 	// AsOf When the balance was last established. Before consumption is reported, this is the package delivery time. Check whether the consumption fields are null before treating this timestamp as a usage update.
 	AsOf *time.Time `json:"as_of,omitempty"`
 
+	// CheckedAt When Bird last checked for a balance, including a response with no usable measurement. Null before the first check. This does not change the last measured balance time in `as_of`.
+	CheckedAt *time.Time `json:"checked_at,omitempty"`
+
 	// ObservedAt Measurement time supplied by the mobile network. Null when no measurement or measurement time is available. Use `as_of` for the balance update time.
 	ObservedAt *time.Time `json:"observed_at,omitempty"`
 
-	// RemainingBytes Data remaining in bytes, or null while no network has reported on this package.
+	// RemainingBytes Data remaining in bytes, or null when no current measurement is available.
 	RemainingBytes *int `json:"remaining_bytes,omitempty"`
 
 	// TotalBytes Total data in bytes, as purchased. Known from the order, so never null.
 	TotalBytes *int `json:"total_bytes,omitempty"`
 
-	// UsedBytes Data used in bytes, or null while no network has reported on this package.
+	// Unavailable Whether a supplier read has confirmed the package is currently absent. Consumption is null while true. False also covers packages with no measurement yet; it does not promise a recent measurement.
+	Unavailable *bool `json:"unavailable,omitempty"`
+
+	// UsedBytes Data used in bytes, or null when no current measurement is available.
 	UsedBytes *int `json:"used_bytes,omitempty"`
 
-	// UsedPercent Share of the total data already used, as a percentage. Null while no network has reported on this package.
+	// UsedPercent Share of the total data already used, as a percentage. Null when no current measurement is available.
 	UsedPercent *float32 `json:"used_percent,omitempty"`
 }
 
@@ -34408,7 +34460,7 @@ type NumbersOrderCompliance struct {
 	// Answers Every answer at once, in the same shape `POST /v1/compliance/submissions` takes. There is no draft to fill in over several calls, so send a complete set.
 	Answers []ComplianceAnswer `json:"answers"`
 
-	// IdentityId An existing party this number is held for. It fills in the business details you left out from what that party already holds, and each single-value answer you file about the party is written back onto it for next time, whatever the verdict. Documents and multi-value answers are asked fresh each time. An id belonging to another organization is rejected.
+	// IdentityId An existing party this number is held for. It fills in the business details you left out from what that party already holds, and each single-value answer you file about the party is written back onto it for next time, whatever the verdict. Select documents explicitly from reusable_documents on the requirements response or upload new documents. Multi-value answers are supplied explicitly. The party must belong to this workspace.
 	IdentityId *ComplianceIdentityID `json:"identity_id,omitempty"`
 }
 
@@ -34497,6 +34549,9 @@ type OrganizationWorkspaceWhatsAppNumberCreate struct {
 	// Waba The WhatsApp Business Account your Embedded Signup returned, from the session info's `messaging_account_ids`.
 	Waba string `json:"waba"`
 }
+
+// PaymentIntentID defines model for PaymentIntentID.
+type PaymentIntentID = string
 
 // PhoneNumberLookup Information about a phone number.
 //
@@ -47911,7 +47966,7 @@ type GetWorkspaceComplianceRequirementsParams struct {
 	// Program The programme to read. Optional alongside `subject_id`, because a registration is under exactly one programme and that is the one used; supply it there only to confirm the programme you expect, since one that is not the registration's own returns a 422, as does supplying one at all for a country that runs no registration programme. Required when `subject_id` is omitted, because there is then no registration to resolve it from and a country can run more than one.
 	Program *ComplianceProgram `form:"program,omitempty" json:"program,omitempty"`
 
-	// IdentityId Prefill the business details from a party you have already described. Requirements that ask about the party come back carrying its answers, marked `prefilled`; requirements about this sender never prefill because you write the sender's intended use fresh each time. Anything you have already filed for this registration wins over the party's answer.
+	// IdentityId Prefill the business details from a party you have already described. Requirements that ask about the party come back carrying its answers, marked `prefilled`; requirements about this sender never prefill because you write the sender's intended use fresh each time. Anything you have already filed for this registration wins over the party's answer. Eligible document requirements offer reusable_documents separately; documents are not selected automatically. An existing submission keeps its own business identity. A replacement form without submission_id uses the requested live business, or the closed submission's business when omitted and still available. An unfiled emergency form uses the current ownership business when one exists and does not default to a historical business otherwise. Use the returned identity_id with these answers. For subject_kind=identity with a subject_id, the subject's business is always used. That submission names the business through subject_id, so omit identity_id when creating it.
 	IdentityId *ComplianceIdentityID `form:"identity_id,omitempty" json:"identity_id,omitempty"`
 
 	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.

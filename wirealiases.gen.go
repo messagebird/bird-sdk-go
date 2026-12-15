@@ -140,6 +140,7 @@ type (
 	BillingSMSRateUnit                                     = oapi.BillingSMSRateUnit
 	BillingSMSSenderRatePricing                            = oapi.BillingSMSSenderRatePricing
 	BillingWalletCollectionStatus                          = oapi.BillingWalletCollectionStatus
+	BillingWalletPaymentUnderReview                        = oapi.BillingWalletPaymentUnderReview
 	BulkRowError                                           = oapi.BulkRowError
 	ComplianceAnswer0                                      = oapi.ComplianceAnswer0
 	ComplianceAnswer1                                      = oapi.ComplianceAnswer1
@@ -153,6 +154,7 @@ type (
 	ComplianceRequirementField                             = oapi.ComplianceRequirementField
 	ComplianceRequirementFieldOption                       = oapi.ComplianceRequirementFieldOption
 	ComplianceRequirementFieldOptionCondition              = oapi.ComplianceRequirementFieldOptionCondition
+	ComplianceReusableDocument                             = oapi.ComplianceReusableDocument
 	ComplianceSubmissionItem                               = oapi.ComplianceSubmissionItem
 	ConnectionConfigPatch                                  = oapi.ConnectionConfigPatch
 	ContactMatchedOn                                       = oapi.ContactMatchedOn

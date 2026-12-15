@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.175.0
+
+- Add `payments_under_review` to billing wallets: the payments Bird is reviewing, which reach the balance only if the review approves them. Each lists its `amount`, `currency_code`, saved card details when a saved card paid, and `decides_by`.
+- Compliance requirements now identify the business used for the returned answers and offer `reusable_documents` for eligible fields. Select existing attachments when submitting a registration; availability and approval are checked again on submission.
+- Contact creates past the contacts quota now fail with error E10034, and a failed batch entry names the quota that refused it in `quota`.
+- Expose eSIM balance check time and confirmed unavailability separately from the last measurement.
+
 ## 0.174.0
 
 - Add the Explore campaign list and opening a campaign for Competitive Insights in the CLI, MCP and SDKs. `email competitive explore domains campaigns list` pages through a domain the workspace does not watch, newest first over the window its first page pinned, each page charged as one unit from the wallet. `email competitive explore campaigns get` opens one campaign, charged as one unit; one last seen before the plan's history, or sent from the workspace's own or a watched domain, is refused for free. The Explore estimate prices both, and the campaign-not-found error now covers Explore campaigns too.
