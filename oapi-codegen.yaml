@@ -61,9 +61,13 @@ output-options:
     - listEmailCompetitiveExploreIndustryBrands
     - getEmailCompetitiveExploreDomainMeasures
     - listEmailCompetitiveExploreDomainCampaigns
+    - getEmailCompetitiveExploreDomainOverlap
+    - getEmailCompetitiveExploreDomainCompetingAudiences
+    - getEmailCompetitiveExploreResearch
     - getEmailCompetitiveExploreCampaign
     - searchEmailCompetitiveExploreCampaigns
     - getEmailCompetitiveExploreEstimate
+    - getEmailCompetitiveExploreReadEstimate
     - getEmailCompetitiveExploreIp
     - getEmailCompetitiveExploreIpRangeTotal
     - listEmailCompetitiveExploreIpRangeIps
@@ -315,9 +319,15 @@ output-options:
     - deleteVoiceVerifiedNumber
     - listVoiceDestinations
     - updateVoiceDestinations
+    - listVerifications
+    - getVerification
     - createVerification
     - createVerificationCheck
     - createVerificationNextChannel
+    - createFlashCallVerification
+    - createFlashCallVerificationCheck
+    - getVerificationFlashCallSetup
+    - updateVerificationFlashCallSetup
     - createPhoneNumberLookup
     - createEmailLookup
     - createEmailLookupBatch

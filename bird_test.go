@@ -594,20 +594,24 @@ func TestVerbMethodsEscapeHatch(t *testing.T) {
 		gotIdem = r.Header.Get("Idempotency-Key")
 		b, _ := io.ReadAll(r.Body)
 		gotBody = string(b)
-		_, _ = io.WriteString(w, `{"ok":true}`)
+		_, _ = io.WriteString(w, `{"ok":true,"metadata":{"correlation_id":9007199254740993,"ratio":0.1234567890123456789}}`)
 	})
 
 	client := newClient(t, server)
 	ctx := context.Background()
 
 	var out struct {
-		OK bool `json:"ok"`
+		OK       bool                       `json:"ok"`
+		Metadata map[string]json.RawMessage `json:"metadata"`
 	}
 	if err := client.Get(ctx, "/v1/anything", &out); err != nil {
 		t.Fatalf("Get: %v", err)
 	}
 	if !out.OK {
 		t.Error("Get did not decode the body")
+	}
+	if string(out.Metadata["correlation_id"]) != "9007199254740993" || string(out.Metadata["ratio"]) != "0.1234567890123456789" {
+		t.Error("typed escape-hatch metadata must preserve JSON numbers exactly")
 	}
 	if gotMethod != http.MethodGet || gotPath != "/v1/anything" {
 		t.Errorf("method/path = %q %q", gotMethod, gotPath)

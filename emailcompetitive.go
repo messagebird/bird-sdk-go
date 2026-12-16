@@ -51,15 +51,25 @@ type EmailCompetitiveExploreCampaignsService struct {
 
 type EmailCompetitiveExploreDomainsService struct {
 	resource
-	Campaigns *EmailCompetitiveExploreDomainsCampaignsService
-	Measures  *EmailCompetitiveExploreDomainsMeasuresService
+	Campaigns          *EmailCompetitiveExploreDomainsCampaignsService
+	CompetingAudiences *EmailCompetitiveExploreDomainsCompetingAudiencesService
+	Measures           *EmailCompetitiveExploreDomainsMeasuresService
+	Overlap            *EmailCompetitiveExploreDomainsOverlapService
 }
 
 type EmailCompetitiveExploreDomainsCampaignsService struct {
 	resource
 }
 
+type EmailCompetitiveExploreDomainsCompetingAudiencesService struct {
+	resource
+}
+
 type EmailCompetitiveExploreDomainsMeasuresService struct {
+	resource
+}
+
+type EmailCompetitiveExploreDomainsOverlapService struct {
 	resource
 }
 

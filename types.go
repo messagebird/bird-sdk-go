@@ -936,8 +936,11 @@ type (
 // Verification is a verification's current state (id, status, channel plan);
 // VerificationCheckResult is a check outcome plus the verification's state.
 type (
-	Verification            = oapi.Verification
-	VerificationCheckResult = oapi.VerificationCheckResult
+	Verification               = oapi.Verification
+	VerificationCheckResult    = oapi.VerificationCheckResult
+	VerificationList           = oapi.VerificationList
+	VerificationStatusFilter   = oapi.VerificationStatusFilter
+	VerificationFlashCallSetup = oapi.VerificationFlashCallSetup
 )
 
 // Realtime read and publish results. RealtimePublishResult and
@@ -1231,6 +1234,9 @@ type (
 	EmailCompetitiveExploreCampaignDetail     = oapi.EmailCompetitiveExploreCampaignDetail
 	EmailCompetitiveExploreCampaignList       = oapi.EmailCompetitiveExploreCampaignList
 	EmailCompetitiveExploreCampaignSearchList = oapi.EmailCompetitiveExploreCampaignSearchList
+	EmailCompetitiveExploreCompetingAudiences = oapi.EmailCompetitiveExploreCompetingAudiences
+	EmailCompetitiveExploreDomain             = oapi.EmailCompetitiveExploreDomain
+	EmailCompetitiveExploreDomainResearch     = oapi.EmailCompetitiveExploreDomainResearch
 	EmailCompetitiveExploreEntities           = oapi.EmailCompetitiveExploreEntities
 	EmailCompetitiveExploreEstimate           = oapi.EmailCompetitiveExploreEstimate
 	EmailCompetitiveExploreIP                 = oapi.EmailCompetitiveExploreIp
@@ -1238,8 +1244,7 @@ type (
 	EmailCompetitiveExploreIPRangeTotal       = oapi.EmailCompetitiveExploreIpRangeTotal
 	EmailCompetitiveExploreIPRow              = oapi.EmailCompetitiveExploreIpRow
 	EmailCompetitiveExploreMeasures           = oapi.EmailCompetitiveExploreMeasures
-	EmailCompetitiveExploreMetric             = oapi.EmailCompetitiveExploreMetric
-	EmailCompetitiveExploreOperation          = oapi.EmailCompetitiveExploreOperation
+	EmailCompetitiveExploreOverlap            = oapi.EmailCompetitiveExploreOverlap
 	EmailCompetitiveNotableFeed               = oapi.EmailCompetitiveNotableFeed
 	EmailCompetitivePricingEstimate           = oapi.EmailCompetitivePricingEstimate
 	EmailCompetitiveReadOperation             = oapi.EmailCompetitiveReadOperation

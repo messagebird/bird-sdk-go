@@ -3,7 +3,9 @@ package bird
 
 import (
 	"context"
+	"iter"
 	"net/http"
+	"time"
 
 	"github.com/messagebird/bird-sdk-go/internal/oapi"
 	"github.com/messagebird/bird-sdk-go/option"
@@ -12,6 +14,37 @@ import (
 type VerificationOptions = oapi.VerificationOptions
 
 type VerificationTo = oapi.VerificationTo
+
+// VerifyVerificationsListParams filters the list. Zero-value fields are omitted.
+type VerifyVerificationsListParams struct {
+	// Maximum number of items to return per page.
+	Limit int
+	// Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
+	EndingBefore string
+	// Return only verifications with this status: `pending` (awaiting a correct code), `verified`, `failed` (the verification could not complete), or `expired` (including pending verifications past their `expires_at`).
+	Status VerificationStatusFilter
+	// Return only verifications for this exact recipient phone number in E.164 format. Include the leading plus sign and country code.
+	PhoneNumber string
+	// Return only verifications whose last-used channel matches this value, as shown in `last_channel`. Earlier attempts and channels that have not been used do not match.
+	Channel VerificationChannel
+	// Limits the response to resources created at or after this timestamp. Combine it with `created_before` to select a time window. Use an RFC 3339 timestamp with a timezone offset.
+	CreatedAfter time.Time
+	// Limits the response to resources created before this timestamp. Combine it with `created_after` to select a time window. Use an RFC 3339 timestamp with a timezone offset.
+	CreatedBefore time.Time
+}
+
+func (p VerifyVerificationsListParams) toWire(startingAfter string) *oapi.ListVerificationsParams {
+	return &oapi.ListVerificationsParams{
+		Limit:         optInt(p.Limit),
+		EndingBefore:  optStr(p.EndingBefore),
+		Status:        optZero(p.Status),
+		PhoneNumber:   optStr(p.PhoneNumber),
+		Channel:       optZero(p.Channel),
+		CreatedAfter:  optTime(p.CreatedAfter),
+		CreatedBefore: optTime(p.CreatedBefore),
+		StartingAfter: optStr(startingAfter),
+	}
+}
 
 // VerifyVerificationsCreateParams is the request body for create.
 type VerifyVerificationsCreateParams struct {
@@ -61,6 +94,54 @@ func (p VerifyVerificationsNextChannelParams) toWire() oapi.VerificationNextChan
 	body := oapi.VerificationNextChannelRequest{}
 	body.To = p.To
 	return body
+}
+
+// ListPage fetches one page of results. Pass the previous page's NextCursor as
+// startingAfter to advance; "" starts from the first page.
+func (s *VerifyVerificationsService) ListPage(ctx context.Context, params VerifyVerificationsListParams, startingAfter string, opts ...option.RequestOption) (*VerificationList, error) {
+	body, err := s.get(ctx, opts, func(ctx context.Context, cfg requestConfig) (*http.Response, error) {
+		return s.client.oapi.ListVerifications(ctx, params.toWire(startingAfter), cfg...)
+	})
+	if err != nil {
+		return nil, err
+	}
+	var out VerificationList
+	if err := decodeBody(body, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// List List this workspace's verifications, newest first. Filter by phone number, status, last-used channel or creation time. Flash results include the caller prefix and suffix length when available. Verification codes are not returned.
+// Range over it; the second value is non-nil only on the iteration where a
+// fetch failed.
+func (s *VerifyVerificationsService) List(ctx context.Context, params VerifyVerificationsListParams, opts ...option.RequestOption) iter.Seq2[*Verification, error] {
+	return paginate(func(cursor string) ([]Verification, *string, error) {
+		pageParams := params
+		if cursor != "" {
+			pageParams.EndingBefore = ""
+		}
+		page, err := s.ListPage(ctx, pageParams, cursor, opts...)
+		if err != nil {
+			return nil, nil, err
+		}
+		return page.Data, page.NextCursor, nil
+	})
+}
+
+// Get Read a verification's current status by the ID returned at creation. Use this to recover a lost check response or inspect a pending Flash Call. Resolved verifications are returned normally. This operation does not place a call, send a passcode or reveal the verification code. It can persist expiry for a lapsed pending session, changing a later check to not found. A first 404 or stale state can reflect replica lag: retry reads with bounded backoff and reconcile with events or the saved key before deciding on another call.
+func (s *VerifyVerificationsService) Get(ctx context.Context, verificationId string, opts ...option.RequestOption) (*Verification, error) {
+	body, err := s.get(ctx, opts, func(ctx context.Context, cfg requestConfig) (*http.Response, error) {
+		return s.client.oapi.GetVerification(ctx, oapi.VerificationID(verificationId), &oapi.GetVerificationParams{}, cfg...)
+	})
+	if err != nil {
+		return nil, err
+	}
+	var out Verification
+	if err := decodeBody(body, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 // Create Start a verification and send a one-time passcode to the email address, phone number, or both in `to`. Delivery uses one planned channel at a time and fails over when necessary. Calling again for the same recipient reuses the verification in progress and sends after the resend cooldown; each send past the cooldown spends one of the recipient's hourly send slots, so repeated resends can hit the cap and return 429. The passcode is never returned; submit the recipient's code with `verify.verifications.check`. SMS, WhatsApp, and Telegram delivery draw on the workspace's balance.

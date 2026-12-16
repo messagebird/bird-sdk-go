@@ -3986,14 +3986,17 @@ func (e EmailCompetitiveExploreMetric) Valid() bool {
 
 // Defines values for EmailCompetitiveExploreOperation.
 const (
-	BodySearch      EmailCompetitiveExploreOperation = "body_search"
-	Campaign        EmailCompetitiveExploreOperation = "campaign"
-	CampaignSearch  EmailCompetitiveExploreOperation = "campaign_search"
-	DomainCampaigns EmailCompetitiveExploreOperation = "domain_campaigns"
-	Ip              EmailCompetitiveExploreOperation = "ip"
-	IpRangeScan     EmailCompetitiveExploreOperation = "ip_range_scan"
-	IpRangeTotal    EmailCompetitiveExploreOperation = "ip_range_total"
-	Measure         EmailCompetitiveExploreOperation = "measure"
+	BodySearch         EmailCompetitiveExploreOperation = "body_search"
+	Campaign           EmailCompetitiveExploreOperation = "campaign"
+	CampaignSearch     EmailCompetitiveExploreOperation = "campaign_search"
+	CompetingAudiences EmailCompetitiveExploreOperation = "competing_audiences"
+	DomainCampaigns    EmailCompetitiveExploreOperation = "domain_campaigns"
+	DomainResearch     EmailCompetitiveExploreOperation = "domain_research"
+	Ip                 EmailCompetitiveExploreOperation = "ip"
+	IpRangeScan        EmailCompetitiveExploreOperation = "ip_range_scan"
+	IpRangeTotal       EmailCompetitiveExploreOperation = "ip_range_total"
+	Measure            EmailCompetitiveExploreOperation = "measure"
+	Overlap            EmailCompetitiveExploreOperation = "overlap"
 )
 
 // Valid indicates whether the value is a known member of the EmailCompetitiveExploreOperation enum.
@@ -4005,7 +4008,11 @@ func (e EmailCompetitiveExploreOperation) Valid() bool {
 		return true
 	case CampaignSearch:
 		return true
+	case CompetingAudiences:
+		return true
 	case DomainCampaigns:
+		return true
+	case DomainResearch:
 		return true
 	case Ip:
 		return true
@@ -4014,6 +4021,8 @@ func (e EmailCompetitiveExploreOperation) Valid() bool {
 	case IpRangeTotal:
 		return true
 	case Measure:
+		return true
+	case Overlap:
 		return true
 	default:
 		return false
@@ -9983,17 +9992,20 @@ func (e VerificationAttemptFailureReason) Valid() bool {
 
 // Defines values for VerificationChannel.
 const (
-	VerificationChannelEmail    VerificationChannel = "email"
-	VerificationChannelSms      VerificationChannel = "sms"
-	VerificationChannelTelegram VerificationChannel = "telegram"
-	VerificationChannelVoice    VerificationChannel = "voice"
-	VerificationChannelWhatsapp VerificationChannel = "whatsapp"
+	VerificationChannelEmail     VerificationChannel = "email"
+	VerificationChannelFlashCall VerificationChannel = "flash_call"
+	VerificationChannelSms       VerificationChannel = "sms"
+	VerificationChannelTelegram  VerificationChannel = "telegram"
+	VerificationChannelVoice     VerificationChannel = "voice"
+	VerificationChannelWhatsapp  VerificationChannel = "whatsapp"
 )
 
 // Valid indicates whether the value is a known member of the VerificationChannel enum.
 func (e VerificationChannel) Valid() bool {
 	switch e {
 	case VerificationChannelEmail:
+		return true
+	case VerificationChannelFlashCall:
 		return true
 	case VerificationChannelSms:
 		return true
@@ -10002,6 +10014,93 @@ func (e VerificationChannel) Valid() bool {
 	case VerificationChannelVoice:
 		return true
 	case VerificationChannelWhatsapp:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for VerificationFlashCallSetupSpendWindowSeconds.
+const (
+	N86400 VerificationFlashCallSetupSpendWindowSeconds = 86400
+)
+
+// Valid indicates whether the value is a known member of the VerificationFlashCallSetupSpendWindowSeconds enum.
+func (e VerificationFlashCallSetupSpendWindowSeconds) Valid() bool {
+	switch e {
+	case N86400:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for VerificationFlashCallSetupSpendLimitStatus.
+const (
+	VerificationFlashCallSetupSpendLimitStatusConversionUnavailable VerificationFlashCallSetupSpendLimitStatus = "conversion_unavailable"
+	VerificationFlashCallSetupSpendLimitStatusReady                 VerificationFlashCallSetupSpendLimitStatus = "ready"
+	VerificationFlashCallSetupSpendLimitStatusWalletRequired        VerificationFlashCallSetupSpendLimitStatus = "wallet_required"
+)
+
+// Valid indicates whether the value is a known member of the VerificationFlashCallSetupSpendLimitStatus enum.
+func (e VerificationFlashCallSetupSpendLimitStatus) Valid() bool {
+	switch e {
+	case VerificationFlashCallSetupSpendLimitStatusConversionUnavailable:
+		return true
+	case VerificationFlashCallSetupSpendLimitStatusReady:
+		return true
+	case VerificationFlashCallSetupSpendLimitStatusWalletRequired:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for VerificationPasscodeChannel.
+const (
+	VerificationPasscodeChannelEmail    VerificationPasscodeChannel = "email"
+	VerificationPasscodeChannelSms      VerificationPasscodeChannel = "sms"
+	VerificationPasscodeChannelTelegram VerificationPasscodeChannel = "telegram"
+	VerificationPasscodeChannelVoice    VerificationPasscodeChannel = "voice"
+	VerificationPasscodeChannelWhatsapp VerificationPasscodeChannel = "whatsapp"
+)
+
+// Valid indicates whether the value is a known member of the VerificationPasscodeChannel enum.
+func (e VerificationPasscodeChannel) Valid() bool {
+	switch e {
+	case VerificationPasscodeChannelEmail:
+		return true
+	case VerificationPasscodeChannelSms:
+		return true
+	case VerificationPasscodeChannelTelegram:
+		return true
+	case VerificationPasscodeChannelVoice:
+		return true
+	case VerificationPasscodeChannelWhatsapp:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for VerificationStatusFilter.
+const (
+	VerificationStatusFilterExpired  VerificationStatusFilter = "expired"
+	VerificationStatusFilterFailed   VerificationStatusFilter = "failed"
+	VerificationStatusFilterPending  VerificationStatusFilter = "pending"
+	VerificationStatusFilterVerified VerificationStatusFilter = "verified"
+)
+
+// Valid indicates whether the value is a known member of the VerificationStatusFilter enum.
+func (e VerificationStatusFilter) Valid() bool {
+	switch e {
+	case VerificationStatusFilterExpired:
+		return true
+	case VerificationStatusFilterFailed:
+		return true
+	case VerificationStatusFilterPending:
+		return true
+	case VerificationStatusFilterVerified:
 		return true
 	default:
 		return false
@@ -12437,22 +12536,22 @@ func (e WhatsAppReactedEventType) Valid() bool {
 
 // Defines values for WhatsAppReactionEventStatus.
 const (
-	Failed   WhatsAppReactionEventStatus = "failed"
-	Received WhatsAppReactionEventStatus = "received"
-	Rejected WhatsAppReactionEventStatus = "rejected"
-	Sent     WhatsAppReactionEventStatus = "sent"
+	WhatsAppReactionEventStatusFailed   WhatsAppReactionEventStatus = "failed"
+	WhatsAppReactionEventStatusReceived WhatsAppReactionEventStatus = "received"
+	WhatsAppReactionEventStatusRejected WhatsAppReactionEventStatus = "rejected"
+	WhatsAppReactionEventStatusSent     WhatsAppReactionEventStatus = "sent"
 )
 
 // Valid indicates whether the value is a known member of the WhatsAppReactionEventStatus enum.
 func (e WhatsAppReactionEventStatus) Valid() bool {
 	switch e {
-	case Failed:
+	case WhatsAppReactionEventStatusFailed:
 		return true
-	case Received:
+	case WhatsAppReactionEventStatusReceived:
 		return true
-	case Rejected:
+	case WhatsAppReactionEventStatusRejected:
 		return true
-	case Sent:
+	case WhatsAppReactionEventStatusSent:
 		return true
 	default:
 		return false
@@ -13205,16 +13304,16 @@ func (e WorkspaceRateLimitLimitSource) Valid() bool {
 
 // Defines values for WorkspaceRateLimitUsageStatus.
 const (
-	Available   WorkspaceRateLimitUsageStatus = "available"
-	Unavailable WorkspaceRateLimitUsageStatus = "unavailable"
+	WorkspaceRateLimitUsageStatusAvailable   WorkspaceRateLimitUsageStatus = "available"
+	WorkspaceRateLimitUsageStatusUnavailable WorkspaceRateLimitUsageStatus = "unavailable"
 )
 
 // Valid indicates whether the value is a known member of the WorkspaceRateLimitUsageStatus enum.
 func (e WorkspaceRateLimitUsageStatus) Valid() bool {
 	switch e {
-	case Available:
+	case WorkspaceRateLimitUsageStatusAvailable:
 		return true
-	case Unavailable:
+	case WorkspaceRateLimitUsageStatusUnavailable:
 		return true
 	default:
 		return false
@@ -22903,13 +23002,30 @@ type EmailCompetitiveExplorationTarget struct {
 	Target string `json:"target"`
 }
 
+// EmailCompetitiveExploreAudienceRow How much of the subject domain's audience also receives a domain's email, among the panel's members.
+type EmailCompetitiveExploreAudienceRow struct {
+	// Domain The compared domain, lowercased.
+	Domain string `json:"domain"`
+
+	// OverlapRate The fraction of the subject's panel recipients who also receive this domain's email (0.32 means 32%).
+	OverlapRate float32 `json:"overlap_rate"`
+
+	// ReadRate The fraction of this domain's panel email that was read; null when the panel reports none. A panel read rate is not an open rate.
+	ReadRate *float32 `json:"read_rate"`
+
+	// RecipientCount Panel members who receive email from both domains. A count of the panel's sample, not projected to the mailbox population.
+	RecipientCount int64 `json:"recipient_count"`
+}
+
 // EmailCompetitiveExploreBlockedBy What would refuse the run now, the first in the order the run checks them; `null` when
 // nothing would:
 //
 //   - `exploration_days_used`: a target has used its days this month (`E24012`), and they
 //     reset on the 1st (UTC). Watching the domain's brand removes the limit only when the
 //     brand lookup lists this domain first, since a watched brand tracks only that domain;
-//     for any other of its domains, wait for the reset.
+//     for any other of its domains, wait for the reset. Watching cannot unblock audience
+//     overlap or competing audiences, which refuse watched domains; wait for the reset
+//     or compare other domains instead.
 //   - `insufficient_funds`: the wallet cannot pay (`E03000`). Top it up.
 //   - `spend_cap_reached`: the caller's monthly spend cap would be passed (`E24007`). An
 //     organization admin must raise it, or set it again when it is in another currency
@@ -23141,8 +23257,53 @@ type EmailCompetitiveExploreCompanyRef struct {
 	Name string `json:"name"`
 }
 
+// EmailCompetitiveExploreCompetingAudiences defines model for EmailCompetitiveExploreCompetingAudiences.
+type EmailCompetitiveExploreCompetingAudiences struct {
+	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or a watched-brand read viewed in the dashboard (Explore reads are charged in the dashboard too). An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
+	Cost *EmailCompetitiveCost `json:"cost"`
+
+	// Data The competing domains, strongest overlap first. Domains the workspace watches are included; its own domains are left out. Empty when no domain shares 10% of the audience, which is still a charged answer.
+	Data []EmailCompetitiveExploreAudienceRow `json:"data"`
+
+	// Domain The subject domain, lowercased and without a trailing dot.
+	Domain string `json:"domain"`
+
+	// FetchedAt When Bird read this answer from the panel. On a returned answer this is the original read, up to 24 hours ago.
+	FetchedAt *time.Time `json:"fetched_at,omitempty"`
+
+	// OwnResultsExcluded Whether domains of the workspace's own were left out. The answer is charged either way. Own sending is outside Competitive Insights; Inbox Insights covers the workspace's verified sending domains.
+	OwnResultsExcluded bool `json:"own_results_excluded"`
+
+	// RecipientCount Panel members who receive the subject domain's email, the base each `overlap_rate` is a fraction of. A count of the panel's sample, not projected.
+	RecipientCount int64 `json:"recipient_count"`
+
+	// Replayed Whether this is the answer the workspace got for the same request in the last 24 hours, returned again for free. Pass `refresh=true` to read the panel again.
+	Replayed *bool `json:"replayed,omitempty"`
+}
+
 // EmailCompetitiveExploreDomain A sending domain to research, such as `e.jcrew.com`. Case and a trailing dot are ignored. The day limit counts its registrable domain (`jcrew.com`), so every subdomain of one registrable domain shares its days.
 type EmailCompetitiveExploreDomain = string
+
+// EmailCompetitiveExploreDomainResearch defines model for EmailCompetitiveExploreDomainResearch.
+type EmailCompetitiveExploreDomainResearch struct {
+	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or a watched-brand read viewed in the dashboard (Explore reads are charged in the dashboard too). An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
+	Cost *EmailCompetitiveCost `json:"cost"`
+
+	// Data One row per researched domain, sorted by domain. Domains of the workspace's own are left out.
+	Data []EmailCompetitiveExploreResearchRow `json:"data"`
+
+	// FetchedAt When Bird read this answer from the panel. On a returned answer this is the original read, up to 24 hours ago.
+	FetchedAt *time.Time `json:"fetched_at,omitempty"`
+
+	// OwnResultsExcluded Whether own domains were left out of the delivered answer, including domains excluded when a saved answer was first fetched. Replay does not fetch rows omitted earlier. The answer is charged either way. Own sending is outside Competitive Insights; Inbox Insights covers the workspace's verified sending domains.
+	OwnResultsExcluded bool `json:"own_results_excluded"`
+
+	// Period The window an Explore answer covers, as UTC dates, both inclusive.
+	Period *EmailCompetitiveExplorePeriod `json:"period,omitempty"`
+
+	// Replayed Whether this is the answer the workspace got for the same request in the last 24 hours, returned again for free. Pass `refresh=true` to read the panel again.
+	Replayed *bool `json:"replayed,omitempty"`
+}
 
 // EmailCompetitiveExploreEntities The brands, companies, email service providers and industries whose names match the search, best match first, with at most 100 of each.
 type EmailCompetitiveExploreEntities struct {
@@ -23200,7 +23361,9 @@ type EmailCompetitiveExploreEstimate struct {
 	// - `exploration_days_used`: a target has used its days this month (`E24012`), and they
 	//   reset on the 1st (UTC). Watching the domain's brand removes the limit only when the
 	//   brand lookup lists this domain first, since a watched brand tracks only that domain;
-	//   for any other of its domains, wait for the reset.
+	//   for any other of its domains, wait for the reset. Watching cannot unblock audience
+	//   overlap or competing audiences, which refuse watched domains; wait for the reset
+	//   or compare other domains instead.
 	// - `insufficient_funds`: the wallet cannot pay (`E03000`). Top it up.
 	// - `spend_cap_reached`: the caller's monthly spend cap would be passed (`E24007`). An
 	//   organization admin must raise it, or set it again when it is in another currency
@@ -23213,7 +23376,7 @@ type EmailCompetitiveExploreEstimate struct {
 	// Exploration The organization's Explore plan limits and the days the run would use.
 	Exploration *EmailCompetitiveExploration `json:"exploration,omitempty"`
 
-	// Operation A charged Explore read: `measure` reads a domain's figures (`email.competitive.explore.domains.measures.get`), `domain_campaigns` one page of a domain's campaigns (`email.competitive.explore.domains.campaigns.list`), `campaign` opens one campaign (`email.competitive.explore.campaigns.get`), `campaign_search` and `body_search` read one page of a campaign search (`email.competitive.explore.campaigns.search`) without and with `body`, `ip` one IPv4 address (`email.competitive.explore.ips.get`), `ip_range_total` a range's total volume (`email.competitive.explore.ip_ranges.total.get`) and `ip_range_scan` a range address by address (`email.competitive.explore.ip_ranges.ips.list`).
+	// Operation A charged Explore read: `measure` reads a domain's figures (`email.competitive.explore.domains.measures.get`), `domain_campaigns` one page of a domain's campaigns (`email.competitive.explore.domains.campaigns.list`), `campaign` opens one campaign (`email.competitive.explore.campaigns.get`), `campaign_search` and `body_search` read one page of a campaign search (`email.competitive.explore.campaigns.search`) without and with `body`, `ip` one IPv4 address (`email.competitive.explore.ips.get`), `ip_range_total` a range's total volume (`email.competitive.explore.ip_ranges.total.get`), `ip_range_scan` a range address by address (`email.competitive.explore.ip_ranges.ips.list`), `overlap` compares a domain's audience with named domains (`email.competitive.explore.domains.overlap.get`), `competing_audiences` lists the domains whose audiences overlap most with a domain's (`email.competitive.explore.domains.competing_audiences.get`), and `domain_research` researches multiple domains (`email.competitive.explore.research`).
 	Operation EmailCompetitiveExploreOperation `json:"operation"`
 
 	// Price Estimated charge in the organization's wallet currency, priced as the read's own charge would be, with tax calculated separately.
@@ -23227,6 +23390,66 @@ type EmailCompetitiveExploreEstimate struct {
 
 	// Units Units the read would be charged for, such as one per Measure metric.
 	Units *int64 `json:"units,omitempty"`
+}
+
+// EmailCompetitiveExploreEstimateRequest defines model for EmailCompetitiveExploreEstimateRequest.
+type EmailCompetitiveExploreEstimateRequest struct {
+	// Body Words to search campaigns for, matched without regard to case. Leading and trailing spaces are ignored.
+	Body *EmailCompetitiveExploreSearchText `json:"body,omitempty"`
+
+	// BrandId Identifier of the brand in the panel's catalog, used to add it to the watchlist. It is a string for the same reason a campaign id is: the values are wide enough that a client storing every number as a floating point value would round them, and a rounded identifier matches no brand at all.
+	BrandId *EmailCompetitiveBrandID `json:"brand_id,omitempty"`
+
+	// CampaignId Identifier of a campaign in the panel, from an Explore campaign list. It is a string for the same reason a brand id is: the values are wide enough that a client storing every number as a floating point value would round them.
+	CampaignId *EmailCompetitiveExploreCampaignID `json:"campaign_id,omitempty"`
+
+	// Domain A sending domain to research, such as `e.jcrew.com`. Case and a trailing dot are ignored. The day limit counts its registrable domain (`jcrew.com`), so every subdomain of one registrable domain shares its days.
+	Domain *EmailCompetitiveExploreDomain `json:"domain,omitempty"`
+
+	// Domains The domains `domain_research` would research. Required for `domain_research`.
+	Domains *[]EmailCompetitiveExploreDomain `json:"domains,omitempty"`
+
+	// EspId Identifier of an email service provider in the panel's catalog. It is a string for the same reason a brand id is: the values are wide enough that a client storing every number as a floating point value would round them.
+	EspId *EmailCompetitiveEspID `json:"esp_id,omitempty"`
+
+	// From First UTC day of the window, inclusive, in YYYY-MM-DD. Defaults to 30 days before `to`. It must be on or before `to` and no earlier than the plan's Explore history reaches back from today (`E24013`, with the limit in the error's details).
+	From *openapi_types.Date `json:"from,omitempty"`
+
+	// FromAddress A sender's from address, such as `news@e.jcrew.com`. Case in its domain part is ignored. The day limit counts the registrable domain of its domain part (`jcrew.com`).
+	FromAddress *EmailCompetitiveExploreFromAddress `json:"from_address,omitempty"`
+
+	// IndustryId Identifier of an industry in the panel's catalog. It is a string for the same reason a brand id is: the values are wide enough that a client storing every number as a floating point value would round them.
+	IndustryId *EmailCompetitiveIndustryID `json:"industry_id,omitempty"`
+
+	// Ip A public IPv4 address in dotted decimal, such as `13.110.210.245`. IPv6 is not supported. Private, loopback, link-local, shared (CGNAT), multicast, documentation, benchmarking and other reserved addresses are refused, because the panel never sees mail from them.
+	Ip *EmailCompetitiveExploreIpv4 `json:"ip,omitempty"`
+
+	// LastBlock The last octet of the range's final address. Required for `ip_range_total` and `ip_range_scan`.
+	LastBlock *int `json:"last_block,omitempty"`
+
+	// Metrics The figures `measure` would read. Required for `measure`.
+	Metrics *[]EmailCompetitiveExploreMetric `json:"metrics,omitempty"`
+
+	// OnlyCommercial Whether a search would keep commercial email only.
+	OnlyCommercial *bool `json:"only_commercial,omitempty"`
+
+	// Operation A charged Explore read: `measure` reads a domain's figures (`email.competitive.explore.domains.measures.get`), `domain_campaigns` one page of a domain's campaigns (`email.competitive.explore.domains.campaigns.list`), `campaign` opens one campaign (`email.competitive.explore.campaigns.get`), `campaign_search` and `body_search` read one page of a campaign search (`email.competitive.explore.campaigns.search`) without and with `body`, `ip` one IPv4 address (`email.competitive.explore.ips.get`), `ip_range_total` a range's total volume (`email.competitive.explore.ip_ranges.total.get`), `ip_range_scan` a range address by address (`email.competitive.explore.ip_ranges.ips.list`), `overlap` compares a domain's audience with named domains (`email.competitive.explore.domains.overlap.get`), `competing_audiences` lists the domains whose audiences overlap most with a domain's (`email.competitive.explore.domains.competing_audiences.get`), and `domain_research` researches multiple domains (`email.competitive.explore.research`).
+	Operation EmailCompetitiveExploreOperation `json:"operation"`
+
+	// SendingDomain A sending domain to research, such as `e.jcrew.com`. Case and a trailing dot are ignored. The day limit counts its registrable domain (`jcrew.com`), so every subdomain of one registrable domain shares its days.
+	SendingDomain *EmailCompetitiveExploreDomain `json:"sending_domain,omitempty"`
+
+	// StartIp A public IPv4 address in dotted decimal, such as `13.110.210.245`. IPv6 is not supported. Private, loopback, link-local, shared (CGNAT), multicast, documentation, benchmarking and other reserved addresses are refused, because the panel never sees mail from them.
+	StartIp *EmailCompetitiveExploreIpv4 `json:"start_ip,omitempty"`
+
+	// Subject Words to search campaigns for, matched without regard to case. Leading and trailing spaces are ignored.
+	Subject *EmailCompetitiveExploreSearchText `json:"subject,omitempty"`
+
+	// To Last UTC day of the window, inclusive, in YYYY-MM-DD. Defaults to today, and can be at most today.
+	To *openapi_types.Date `json:"to,omitempty"`
+
+	// With The domains `overlap` would compare `domain` with. Required for `overlap`.
+	With *[]EmailCompetitiveExploreDomain `json:"with,omitempty"`
 }
 
 // EmailCompetitiveExploreEstimateStatus `priced` includes the estimated charge. `no_price` means the read has no published price for your account; contact sales. Explore has no included requests, so the price is what a fresh run that answers in full is charged; a run a failure cuts short, or a replay of a charged answer, costs nothing.
@@ -23465,8 +23688,32 @@ type EmailCompetitiveExploreMeasures struct {
 //     over the panel's trailing 30 days.
 type EmailCompetitiveExploreMetric string
 
-// EmailCompetitiveExploreOperation A charged Explore read: `measure` reads a domain's figures (`email.competitive.explore.domains.measures.get`), `domain_campaigns` one page of a domain's campaigns (`email.competitive.explore.domains.campaigns.list`), `campaign` opens one campaign (`email.competitive.explore.campaigns.get`), `campaign_search` and `body_search` read one page of a campaign search (`email.competitive.explore.campaigns.search`) without and with `body`, `ip` one IPv4 address (`email.competitive.explore.ips.get`), `ip_range_total` a range's total volume (`email.competitive.explore.ip_ranges.total.get`) and `ip_range_scan` a range address by address (`email.competitive.explore.ip_ranges.ips.list`).
+// EmailCompetitiveExploreOperation A charged Explore read: `measure` reads a domain's figures (`email.competitive.explore.domains.measures.get`), `domain_campaigns` one page of a domain's campaigns (`email.competitive.explore.domains.campaigns.list`), `campaign` opens one campaign (`email.competitive.explore.campaigns.get`), `campaign_search` and `body_search` read one page of a campaign search (`email.competitive.explore.campaigns.search`) without and with `body`, `ip` one IPv4 address (`email.competitive.explore.ips.get`), `ip_range_total` a range's total volume (`email.competitive.explore.ip_ranges.total.get`), `ip_range_scan` a range address by address (`email.competitive.explore.ip_ranges.ips.list`), `overlap` compares a domain's audience with named domains (`email.competitive.explore.domains.overlap.get`), `competing_audiences` lists the domains whose audiences overlap most with a domain's (`email.competitive.explore.domains.competing_audiences.get`), and `domain_research` researches multiple domains (`email.competitive.explore.research`).
 type EmailCompetitiveExploreOperation string
+
+// EmailCompetitiveExploreOverlap defines model for EmailCompetitiveExploreOverlap.
+type EmailCompetitiveExploreOverlap struct {
+	// Cost What this request was charged, net of tax, in the organization's wallet currency. Zero when it was free: covered by included requests, returned again within 24 hours, cut short by a panel failure, or a watched-brand read viewed in the dashboard (Explore reads are charged in the dashboard too). An answer with no data is charged like any other. `null` when the amount could not be read: Billing could not report the amount of a charge it made, or the wallet currency of a free request could not be read.
+	Cost *EmailCompetitiveCost `json:"cost"`
+
+	// Data One row per named domain the panel compared, strongest overlap first.
+	Data []EmailCompetitiveExploreAudienceRow `json:"data"`
+
+	// Domain The subject domain, lowercased and without a trailing dot.
+	Domain string `json:"domain"`
+
+	// FetchedAt When Bird read this answer from the panel. On a returned answer this is the original read, up to 24 hours ago.
+	FetchedAt *time.Time `json:"fetched_at,omitempty"`
+
+	// Missing Named domains the panel did not answer for, sorted. They were not charged and counted no exploration day. The panel does not say why, so one listed here may be a domain it has never seen or one it could not compare.
+	Missing []string `json:"missing"`
+
+	// RecipientCount Panel members who receive the subject domain's email, the base each `overlap_rate` is a fraction of. A count of the panel's sample, not projected.
+	RecipientCount int64 `json:"recipient_count"`
+
+	// Replayed Whether this is the answer the workspace got for the same request in the last 24 hours, returned again for free. Pass `refresh=true` to read the panel again.
+	Replayed *bool `json:"replayed,omitempty"`
+}
 
 // EmailCompetitiveExplorePeriod The window an Explore answer covers, as UTC dates, both inclusive.
 type EmailCompetitiveExplorePeriod struct {
@@ -23526,6 +23773,42 @@ type EmailCompetitiveExploreReadRate struct {
 	// observed no mail from it in the period. `unavailable` means the figures could
 	// not be retrieved this time and the same request may well succeed on a retry.
 	Status EmailCompetitivePanelStatus `json:"status"`
+}
+
+// EmailCompetitiveExploreResearchBrand The panel brand a researched domain belongs to, with the brand's volume and email service providers. Every figure is the whole brand's.
+type EmailCompetitiveExploreResearchBrand struct {
+	// BrandId Identifier of the brand in the panel's catalog, used to add it to the watchlist. It is a string for the same reason a campaign id is: the values are wide enough that a client storing every number as a floating point value would round them, and a rounded identifier matches no brand at all.
+	BrandId EmailCompetitiveBrandID `json:"brand_id"`
+
+	// Esps The email service providers the panel has detected for the brand. Often empty even for a brand that sends through one, so an empty list does not mean none.
+	Esps []EmailCompetitiveExploreEspRef `json:"esps"`
+
+	// Name The brand's name.
+	Name string `json:"name"`
+
+	// ProjectedVolumeAverage The brand's average daily projected email volume over the last 30 days: an average, not a total, and not comparable with the volume Measure reports. Every domain of one brand repeats the same figure, so never add rows together. It covers the whole brand, which can include the workspace's own sending when it shares the brand.
+	ProjectedVolumeAverage int64 `json:"projected_volume_average"`
+}
+
+// EmailCompetitiveExploreResearchRequest defines model for EmailCompetitiveExploreResearchRequest.
+type EmailCompetitiveExploreResearchRequest struct {
+	// Domains The domains to research, at most 100. Case, order and a trailing dot are ignored, and a domain named twice is researched once. The whole list is charged as one unit.
+	Domains []EmailCompetitiveExploreDomain `json:"domains"`
+
+	// Refresh Whether to read the panel again rather than return the answer this workspace got for the same request in the last 24 hours. A returned answer is free; a fresh one is charged again, including in the dashboard.
+	Refresh *bool `json:"refresh,omitempty"`
+}
+
+// EmailCompetitiveExploreResearchRow One researched domain.
+type EmailCompetitiveExploreResearchRow struct {
+	// Brands The brands the panel files the domain under, usually one.
+	Brands []EmailCompetitiveExploreResearchBrand `json:"brands"`
+
+	// Domain The domain, lowercased and without a trailing dot.
+	Domain string `json:"domain"`
+
+	// InPanel Whether the panel knows the domain. A domain it does not know has no brands and is still part of the charged answer.
+	InPanel bool `json:"in_panel"`
 }
 
 // EmailCompetitiveExploreSearchText Words to search campaigns for, matched without regard to case. Leading and trailing spaces are ignored.
@@ -32500,7 +32783,7 @@ type EventVerifyAttemptDeliveredData struct {
 	// Carrier Carrier that delivered the message, when the carrier network reports it. Always null for email, WhatsApp, Telegram, and voice.
 	Carrier *string `json:"carrier"`
 
-	// Channel The channel a passcode is delivered over. Open enum: new channels may be added over time, so treat any unrecognized value as a future channel rather than an error.
+	// Channel The channel used for a verification. Flash Call uses separate create and check operations. Open enum: new channels may be added over time, so treat any unrecognized value as a future channel rather than an error.
 	Channel VerificationChannel `json:"channel"`
 
 	// DeliveredAt Time delivery was confirmed.
@@ -32538,16 +32821,19 @@ type EventVerifyAttemptSentData struct {
 	// Address The single address this attempt was dispatched to, an E.164 phone number or an email address.
 	Address string `json:"address"`
 
-	// Channel The channel a passcode is delivered over. Open enum: new channels may be added over time, so treat any unrecognized value as a future channel rather than an error.
+	// Channel The channel used for a verification. Flash Call uses separate create and check operations. Open enum: new channels may be added over time, so treat any unrecognized value as a future channel rather than an error.
 	Channel VerificationChannel `json:"channel"`
 
-	// From The sender the passcode was sent from: a phone number, alphanumeric sender ID, short code, or email address. Null when the channel exposes no sender.
+	// FlashCall Present for an accepted Flash Call attempt. Relay the caller prefix and suffix length to the recipient if the create response did not include them. Flash Call does not automatically switch to another channel.
+	FlashCall *VerificationFlashCall `json:"flash_call,omitempty"`
+
+	// From The sender the passcode was sent from: a phone number, alphanumeric sender ID, short code, or email address. Null when the channel exposes no sender. Always null for Flash Call; its full caller number contains the code and is never exposed. Read flash_call for the redacted prompt.
 	From *string `json:"from"`
 
 	// Metadata The metadata object provided when the verification was created, echoed on every event for the session so you can correlate events with your own records. Null when the verification carried no metadata.
 	Metadata *map[string]interface{} `json:"metadata"`
 
-	// SentAt Time the passcode was dispatched.
+	// SentAt Time the passcode was dispatched or the Flash Call was accepted for placement.
 	SentAt time.Time `json:"sent_at"`
 
 	// To The recipient to verify. Provide an `email`, a `phone_number`, or both; at least one is required. The addresses also identify the verification: a check must supply exactly the set used on the create call, so a verification created with both addresses is not found by either one alone.
@@ -32576,7 +32862,7 @@ type EventVerifyAttemptUndeliveredData struct {
 	// Address The single address this attempt was dispatched to, an E.164 phone number or an email address.
 	Address string `json:"address"`
 
-	// Channel The channel a passcode is delivered over. Open enum: new channels may be added over time, so treat any unrecognized value as a future channel rather than an error.
+	// Channel The channel used for a verification. Flash Call uses separate create and check operations. Open enum: new channels may be added over time, so treat any unrecognized value as a future channel rather than an error.
 	Channel VerificationChannel `json:"channel"`
 
 	// Error Diagnostic text describing the failure, for display only. Null when none was reported.
@@ -32650,7 +32936,7 @@ type EventVerifyVerificationCreatedType string
 
 // EventVerifyVerificationCreatedData defines model for EventVerifyVerificationCreatedData.
 type EventVerifyVerificationCreatedData struct {
-	// Channel The channel a passcode is delivered over. Open enum: new channels may be added over time, so treat any unrecognized value as a future channel rather than an error.
+	// Channel The channel used for a verification. Flash Call uses separate create and check operations. Open enum: new channels may be added over time, so treat any unrecognized value as a future channel rather than an error.
 	Channel VerificationChannel `json:"channel"`
 
 	// CreatedAt Time the verification session was created.
@@ -33344,6 +33630,30 @@ type EventWhatsAppSuppressionCreatedData struct {
 	// Waba The WhatsApp Business Account the suppression is limited to, identified by its WhatsApp-issued account ID, or null when it covers the whole workspace.
 	Waba        *string     `json:"waba"`
 	WorkspaceId WorkspaceID `json:"workspace_id"`
+}
+
+// FlashCallCheckRequest defines model for FlashCallCheckRequest.
+type FlashCallCheckRequest struct {
+	// Code The incoming caller number, or the digits after `flash_call.caller_prefix` that the recipient typed. Send the full number in any format your app reads it in, such as `+31 85 027 9551`, `0031850279551` or `850279551`: spaces, dots, dashes, brackets and a leading `+` are ignored, and the last `flash_call.code_length` digits are compared. A value with fewer digits than that returns `422`. An incorrect value is a normal `200` outcome with `success: false`. It does not return an error.
+	Code string `json:"code"`
+
+	// To The phone number to call. It also identifies the Flash Call: a check must supply the same number.
+	To FlashCallTo `json:"to"`
+}
+
+// FlashCallCreateRequest defines model for FlashCallCreateRequest.
+type FlashCallCreateRequest struct {
+	// Metadata Optional key/value pairs to attach to the verification, for example a correlation id. Returned on the verification. Use strings for identifiers, especially integers above 9007199254740991: JavaScript numbers and the Go SDK's default map decoding can round larger integers.
+	Metadata *map[string]interface{} `json:"metadata,omitempty"`
+
+	// To The phone number to call. It also identifies the Flash Call: a check must supply the same number.
+	To FlashCallTo `json:"to"`
+}
+
+// FlashCallTo The phone number to call. It also identifies the Flash Call: a check must supply the same number.
+type FlashCallTo struct {
+	// PhoneNumber The recipient's phone number in E.164 format, with the leading `+` and country code (for example `+15551234567`). A number in any other format is rejected as an invalid recipient (`422`).
+	PhoneNumber string `json:"phone_number"`
 }
 
 // IPPoolID defines model for IPPoolID.
@@ -37589,15 +37899,18 @@ type ValidationError = Error
 
 // Verification defines model for Verification.
 type Verification struct {
-	// Channels The channels this verification uses to deliver the passcode, in attempt order: the first entry is tried first and later entries are fallbacks. An email recipient is verified over email; a phone recipient is verified over the phone channels enabled for its destination country, in the order that country's configuration sets.
+	// Channels The channels this verification uses to deliver the passcode, in attempt order: the first entry is tried first and later entries are fallbacks. An email recipient is verified over email; a phone recipient is verified over the phone channels enabled for its destination country, in the order that country's configuration sets. Flash Call verifications contain only `flash_call` and do not use fallbacks.
 	Channels  *[]VerificationChannelEntry `json:"channels,omitempty"`
 	CreatedAt *time.Time                  `json:"created_at,omitempty"`
 
-	// ExpiresAt When the verification expires if no correct passcode is submitted first. After this time its status reports `expired`.
-	ExpiresAt *time.Time     `json:"expires_at,omitempty"`
-	Id        VerificationID `json:"id"`
+	// ExpiresAt When the verification expires if no correct code is submitted first. After this time its status reports `expired`.
+	ExpiresAt *time.Time `json:"expires_at,omitempty"`
 
-	// LastChannel The channel the most recent passcode was sent on, or `null` before the first send. Open enum; new channels may be added over time, so treat any unrecognized value as a future channel rather than an error.
+	// FlashCall Absent before the Flash Call is accepted for placement, then present for the rest of the verification, including after it completes.
+	FlashCall *VerificationFlashCall `json:"flash_call,omitempty"`
+	Id        VerificationID         `json:"id"`
+
+	// LastChannel The channel used by the most recent send, or `null` before the first send. Includes Flash Calls. Open enum; new channels may be added over time, so treat any unrecognized value as a future channel rather than an error.
 	LastChannel *string `json:"last_channel,omitempty"`
 
 	// Metadata The key/value pairs attached when the verification was created.
@@ -37608,12 +37921,12 @@ type Verification struct {
 
 	// Status The verification's current state:
 	//
-	// - `pending`: Awaiting a correct passcode.
-	// - `verified`: A correct passcode was submitted.
+	// - `pending`: Awaiting a correct passcode or Flash Call code.
+	// - `verified`: A correct code was submitted.
 	// - `failed`: The verification cannot be completed. Either too many
-	//   incorrect passcodes were submitted, or no planned channel could
-	//   deliver one. Read `reason` to tell those apart.
-	// - `expired`: The validity window elapsed before a correct passcode.
+	//   incorrect codes were submitted, or no planned channel could
+	//   complete delivery. Read `reason` to tell those apart.
+	// - `expired`: The validity window elapsed before a correct code.
 	// - `canceled`: The verification was canceled before completion.
 	// - `blocked`: A fraud or abuse control stopped the verification.
 	Status *VerificationStatus `json:"status,omitempty"`
@@ -37628,12 +37941,12 @@ type Verification struct {
 
 // VerificationStatus The verification's current state:
 //
-//   - `pending`: Awaiting a correct passcode.
-//   - `verified`: A correct passcode was submitted.
+//   - `pending`: Awaiting a correct passcode or Flash Call code.
+//   - `verified`: A correct code was submitted.
 //   - `failed`: The verification cannot be completed. Either too many
-//     incorrect passcodes were submitted, or no planned channel could
-//     deliver one. Read `reason` to tell those apart.
-//   - `expired`: The validity window elapsed before a correct passcode.
+//     incorrect codes were submitted, or no planned channel could
+//     complete delivery. Read `reason` to tell those apart.
+//   - `expired`: The validity window elapsed before a correct code.
 //   - `canceled`: The verification was canceled before completion.
 //   - `blocked`: A fraud or abuse control stopped the verification.
 type VerificationStatus string
@@ -37666,12 +37979,12 @@ type VerificationStatus string
 // later rather than errors.
 type VerificationAttemptFailureReason string
 
-// VerificationChannel The channel a passcode is delivered over. Open enum: new channels may be added over time, so treat any unrecognized value as a future channel rather than an error.
+// VerificationChannel The channel used for a verification. Flash Call uses separate create and check operations. Open enum: new channels may be added over time, so treat any unrecognized value as a future channel rather than an error.
 type VerificationChannel string
 
 // VerificationChannelEntry defines model for VerificationChannelEntry.
 type VerificationChannelEntry struct {
-	// Channel The channel a passcode is delivered over. Open enum: new channels may be added over time, so treat any unrecognized value as a future channel rather than an error.
+	// Channel The channel used for a verification. Flash Call uses separate create and check operations. Open enum: new channels may be added over time, so treat any unrecognized value as a future channel rather than an error.
 	Channel VerificationChannel `json:"channel"`
 }
 
@@ -37691,7 +38004,7 @@ type VerificationCheckResult struct {
 
 	// Reason Why the check did not succeed:
 	//
-	// - `incorrect_code`: The passcode was wrong and attempts remain.
+	// - `incorrect_code`: The code was wrong and attempts remain.
 	// - `expired`: The validity window elapsed.
 	// - `attempts_exhausted`: Too many incorrect attempts were submitted.
 	//
@@ -37699,7 +38012,7 @@ type VerificationCheckResult struct {
 	// later.
 	Reason *string `json:"reason,omitempty"`
 
-	// Success Whether the submitted passcode verified this verification. `true` means the passcode was correct and the verification is now complete; `false` means it did not verify, and `reason` says why. A verification that has already reached a final state is no longer checkable and returns `404`.
+	// Success Whether the submitted code verified this verification. `true` means the code was correct and the verification is now complete; `false` means it did not verify, and `reason` says why. A verification that has already reached a final state is no longer checkable and returns `404`.
 	Success      *bool        `json:"success,omitempty"`
 	Verification Verification `json:"verification"`
 }
@@ -37716,8 +38029,86 @@ type VerificationCreateRequest struct {
 	To VerificationTo `json:"to"`
 }
 
+// VerificationFlashCall The prompt for the verification's accepted call. Submit the incoming caller number, or the digits after `caller_prefix`, to check the verification. It never contains the full caller number.
+type VerificationFlashCall struct {
+	// CallerPrefix The E.164 prefix before the code in the incoming caller number.
+	CallerPrefix string `json:"caller_prefix"`
+
+	// CodeLength The number of digits after the prefix, which the check compares.
+	CodeLength int `json:"code_length"`
+}
+
+// VerificationFlashCallSetup defines model for VerificationFlashCallSetup.
+type VerificationFlashCallSetup struct {
+	// AllowedCountries Saved Flash-only selection. Null allows all available countries; an empty list prevents new calls. Saved countries remain listed if Bird later pauses them.
+	AllowedCountries *[]CountryCode `json:"allowed_countries"`
+
+	// AvailableCountries Countries currently available from Bird before applying this workspace's Flash-only selection.
+	AvailableCountries []CountryCode `json:"available_countries"`
+
+	// Countries Available destination countries, after country policy, coverage and workspace restrictions.
+	Countries []CountryCode `json:"countries"`
+
+	// DefaultSpendLimit Bird's default rolling 24-hour workspace spending limit in the wallet currency. Unlimited by default. Null means unlimited when wallet_currency_code is available, or that the wallet currency is unavailable.
+	DefaultSpendLimit *Money `json:"default_spend_limit"`
+
+	// Enabled Whether Bird has enabled Flash Call for your organization.
+	Enabled bool `json:"enabled"`
+
+	// MaxSpendLimit Maximum rolling 24-hour workspace spending limit permitted by Bird in the wallet currency. Unlimited by default. Null means unlimited when wallet_currency_code is available, or that the wallet currency is unavailable.
+	MaxSpendLimit *Money `json:"max_spend_limit"`
+
+	// SavedWorkspaceSpendLimit Original saved workspace limit in the currency used when it was set. Null uses Bird's default. Remains available if conversion into the current wallet currency fails.
+	SavedWorkspaceSpendLimit *Money `json:"saved_workspace_spend_limit"`
+
+	// SpendLimit Gross spending limit for this workspace in its wallet currency. Null with spend_limit_status ready means unlimited. Otherwise null means the wallet currency or a required conversion is unavailable. A zero maximum confirms a zero limit without converting the saved amount. A zero limit prevents new calls.
+	SpendLimit *Money `json:"spend_limit"`
+
+	// SpendLimitStatus Whether the effective spending limit is confirmed. ready includes a confirmed zero limit and unlimited spending (spend_limit is null). wallet_required means the wallet currency is unavailable. conversion_unavailable means the saved limit could not be converted to the wallet currency. Refresh setup to try again. This may be a lookup timeout and does not establish that call admission will fail. Call admission independently requires a wallet and any needed currency conversion.
+	SpendLimitStatus VerificationFlashCallSetupSpendLimitStatus `json:"spend_limit_status"`
+
+	// SpendWindowSeconds Rolling period to which the spending limit applies, in seconds.
+	SpendWindowSeconds VerificationFlashCallSetupSpendWindowSeconds `json:"spend_window_seconds"`
+
+	// WalletCurrencyCode Wallet currency for setting a workspace limit, including when spending is unlimited. Null until a wallet currency is available.
+	WalletCurrencyCode *CurrencyCode `json:"wallet_currency_code,omitempty"`
+
+	// WorkspaceSpendLimit Saved workspace limit expressed in the current wallet currency. Null when no override is saved or its currency conversion is unavailable or unnecessary because the maximum is zero. Any finite max_spend_limit caps the effective spend_limit.
+	WorkspaceSpendLimit *Money `json:"workspace_spend_limit"`
+}
+
+// VerificationFlashCallSetupSpendWindowSeconds Rolling period to which the spending limit applies, in seconds.
+type VerificationFlashCallSetupSpendWindowSeconds int32
+
+// VerificationFlashCallSetupSpendLimitStatus Whether the effective spending limit is confirmed. ready includes a confirmed zero limit and unlimited spending (spend_limit is null). wallet_required means the wallet currency is unavailable. conversion_unavailable means the saved limit could not be converted to the wallet currency. Refresh setup to try again. This may be a lookup timeout and does not establish that call admission will fail. Call admission independently requires a wallet and any needed currency conversion.
+type VerificationFlashCallSetupSpendLimitStatus string
+
+// VerificationFlashCallSetupUpdate defines model for VerificationFlashCallSetupUpdate.
+type VerificationFlashCallSetupUpdate struct {
+	// AllowedCountries Flash-only destination countries. Omit to keep the selection, null allows all available countries, and an empty list prevents new calls. Bird's availability restrictions always apply.
+	AllowedCountries nullable.Nullable[[]CountryCode] `json:"allowed_countries,omitempty"`
+
+	// WorkspaceSpendLimit Rolling 24-hour workspace limit in the wallet currency, from zero up to any finite max_spend_limit, with at most six decimal places. Omit to keep the saved limit; null restores Bird's default, which is unlimited unless Bird has assigned a limit. Changes do not reset usage or end calls in progress.
+	WorkspaceSpendLimit nullable.Nullable[Money] `json:"workspace_spend_limit,omitempty"`
+}
+
 // VerificationID defines model for VerificationID.
 type VerificationID = string
+
+// VerificationList defines model for VerificationList.
+type VerificationList struct {
+	// Data Page of verification objects.
+	Data []Verification `json:"data"`
+
+	// NextCursor Cursor for the next page. Pass back as `starting_after` to advance forward. `null` when no next page exists.
+	NextCursor *string `json:"next_cursor"`
+
+	// PrevCursor Cursor for the previous page. Pass back as `ending_before` to step backward. `null` when no previous page exists.
+	PrevCursor *string `json:"prev_cursor"`
+
+	// RefreshCursor Refresh anchor, the first row of this response. Pass back as `ending_before` to fetch what precedes it in the current sort order. On a newest-first sort those are the items that have appeared since; on any other sort they are the items that sort earlier, so refreshing such a list means re-fetching it instead. Non-`null` whenever `data` is non-empty; `null` only on an empty page. Distinct from `prev_cursor`.
+	RefreshCursor *string `json:"refresh_cursor"`
+}
 
 // VerificationNextChannelRequest defines model for VerificationNextChannelRequest.
 type VerificationNextChannelRequest struct {
@@ -37736,7 +38127,7 @@ type VerificationOptions struct {
 	// AutofillTopLevelOrigin For a passcode entered in a cross-origin frame, such as a payment form embedded in a shop's checkout, the website of the top-level page in the browser tab. `autofill_origin` then names the frame. The SMS line names both sites, as in `@shop.example #123456 @pay.example`, and email passcodes carry no `OTP-Token` header, which can name only one site. It uses the same format as `autofill_origin`. The request is rejected with `422` when the value is not in that format, when no `autofill_origin` is set in the request or the configuration, or when it equals that origin. Autofill works only when this page embeds the frame directly.
 	AutofillTopLevelOrigin *string `json:"autofill_top_level_origin,omitempty"`
 
-	// Channels Reorder or narrow the delivery channels for this request. List channel names in the order to try them; a channel you omit is not used for this request, and a channel not already enabled for the recipient is ignored. A list that leaves no usable channel fails the request with `422`. Omit the field to use the configured order.
+	// Channels Reorder or narrow the delivery channels for this request. List channel names in the order to try them; a channel you omit is not used for this request, and a channel not already enabled for the recipient is ignored. A list that leaves no usable channel fails the request with `422`. Omit the field to use the configured order. Flash Call uses separate create and check operations. Including `flash_call` here returns `422 E13044`.
 	Channels *[]VerificationChannel `json:"channels,omitempty"`
 
 	// CodeLength Passcode length for this verification. Omit to use the configured length.
@@ -37745,6 +38136,12 @@ type VerificationOptions struct {
 	// Language A language tag in BCP-47 form, for example `en` or `pt-BR`.
 	Language *LanguageTag `json:"language,omitempty"`
 }
+
+// VerificationPasscodeChannel A passcode delivery channel. A channel not enabled for the recipient is ignored. Flash Call uses its own create and check operations and is not accepted in a passcode delivery plan.
+type VerificationPasscodeChannel string
+
+// VerificationStatusFilter Filter by verification status. Pending verifications past their expiry are returned as expired.
+type VerificationStatusFilter string
 
 // VerificationTerminalReason Why a verification session reached its final state without succeeding: `attempts_exhausted` (too many incorrect passcodes), `ttl_elapsed` (the time window elapsed before a correct passcode), or `undeliverable` (no planned channel could deliver a passcode, so the recipient never had one to submit). Open enum: new reasons may be added over time, so treat any unrecognized value as a future reason rather than an error.
 type VerificationTerminalReason string
@@ -49306,6 +49703,37 @@ type ListEmailCompetitiveExploreCompanyBrandsParams struct {
 	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
 }
 
+// GetEmailCompetitiveExploreResearchParams defines parameters for GetEmailCompetitiveExploreResearch.
+type GetEmailCompetitiveExploreResearchParams struct {
+	// IdempotencyKey Client-supplied key. On operations supporting request deduplication, a retained
+	// response is replayed for duplicate requests with the same key within the
+	// idempotency window (3 hours by default). This protection requires a workspace,
+	// organization, or staff-account scope. User-only and unscoped unauthenticated operations,
+	// streams, and operations with a separate replay contract do not use this
+	// response replay.
+	//
+	// On a supported operation, if idempotency protection is unavailable before execution, the API returns
+	// `503 IdempotencyUnavailable` (E01033) without executing this attempt. Retry with
+	// backoff using the same key and request. An operation that takes effect before
+	// its response is retained can still execute again on retry.
+	//
+	// Two distinct 409 errors signal misuse:
+	//
+	// - `request_in_progress` (E01004): The same key is currently being
+	//   processed by a concurrent request. Wait briefly and retry. The lock expires within 30 seconds.
+	// - `idempotency_key_reuse` (E01005): The same key has already completed
+	//   against a different request body or method. Generate a new key.
+	//
+	// Recommended key format is `<event-type>/<entity-id>` (for example `welcome-user/usr_abc123`).
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
 // ListEmailCompetitiveExploreDomainCampaignsParams defines parameters for ListEmailCompetitiveExploreDomainCampaigns.
 type ListEmailCompetitiveExploreDomainCampaignsParams struct {
 	// From First UTC day of the window, inclusive, in YYYY-MM-DD: the same window convention as Inbox Insights and the email statistics endpoints, so a window copied from them covers the same days. Defaults to 30 days before `to`. It must be on or before `to` and no earlier than the plan's Explore history reaches back from today (`E24013`, with the limit in the error's details).
@@ -49323,6 +49751,18 @@ type ListEmailCompetitiveExploreDomainCampaignsParams struct {
 	// EndingBefore Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
 	EndingBefore *EndingBefore `form:"ending_before,omitempty" json:"ending_before,omitempty"`
 
+	// Refresh Whether to read the panel again rather than return the answer this workspace got for the same request in the last 24 hours. A returned answer is free; a fresh one is charged again, including in the dashboard.
+	Refresh *EmailCompetitiveExploreRefresh `form:"refresh,omitempty" json:"refresh,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// GetEmailCompetitiveExploreDomainCompetingAudiencesParams defines parameters for GetEmailCompetitiveExploreDomainCompetingAudiences.
+type GetEmailCompetitiveExploreDomainCompetingAudiencesParams struct {
 	// Refresh Whether to read the panel again rather than return the answer this workspace got for the same request in the last 24 hours. A returned answer is free; a fresh one is charged again, including in the dashboard.
 	Refresh *EmailCompetitiveExploreRefresh `form:"refresh,omitempty" json:"refresh,omitempty"`
 
@@ -49354,6 +49794,21 @@ type GetEmailCompetitiveExploreDomainMeasuresParams struct {
 	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
 }
 
+// GetEmailCompetitiveExploreDomainOverlapParams defines parameters for GetEmailCompetitiveExploreDomainOverlap.
+type GetEmailCompetitiveExploreDomainOverlapParams struct {
+	// With The domains to compare the subject with, comma-separated, at most 20. Case and a trailing dot are ignored, and a domain named twice is compared once. Each one the panel answers for is charged as one unit and counts an exploration day.
+	With []EmailCompetitiveExploreDomain `form:"with" json:"with"`
+
+	// Refresh Whether to read the panel again rather than return the answer this workspace got for the same request in the last 24 hours. A returned answer is free; a fresh one is charged again, including in the dashboard.
+	Refresh *EmailCompetitiveExploreRefresh `form:"refresh,omitempty" json:"refresh,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
 // SearchEmailCompetitiveExploreEntitiesParams defines parameters for SearchEmailCompetitiveExploreEntities.
 type SearchEmailCompetitiveExploreEntitiesParams struct {
 	// Q The name to search for.
@@ -49371,7 +49826,7 @@ type GetEmailCompetitiveExploreEstimateParams struct {
 	// Operation The read to estimate.
 	Operation EmailCompetitiveExploreOperation `form:"operation" json:"operation"`
 
-	// Domain The domain the read researches. Required for `measure` and `domain_campaigns`.
+	// Domain The domain the read researches. Required for `measure`, `domain_campaigns`, `overlap` and `competing_audiences`.
 	Domain *EmailCompetitiveExploreDomain `form:"domain,omitempty" json:"domain,omitempty"`
 
 	// Metrics The figures `measure` would read, comma-separated. Required for `measure`.
@@ -49418,6 +49873,43 @@ type GetEmailCompetitiveExploreEstimateParams struct {
 
 	// OnlyCommercial Whether a search would keep commercial email only.
 	OnlyCommercial *bool `form:"only_commercial,omitempty" json:"only_commercial,omitempty"`
+
+	// With The domains `overlap` would compare `domain` with, comma-separated. Required for `overlap`.
+	With *[]EmailCompetitiveExploreDomain `form:"with,omitempty" json:"with,omitempty"`
+
+	// Domains The domains `domain_research` would research, comma-separated. Required for `domain_research`.
+	Domains *[]EmailCompetitiveExploreDomain `form:"domains,omitempty" json:"domains,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// GetEmailCompetitiveExploreReadEstimateParams defines parameters for GetEmailCompetitiveExploreReadEstimate.
+type GetEmailCompetitiveExploreReadEstimateParams struct {
+	// IdempotencyKey Client-supplied key. On operations supporting request deduplication, a retained
+	// response is replayed for duplicate requests with the same key within the
+	// idempotency window (3 hours by default). This protection requires a workspace,
+	// organization, or staff-account scope. User-only and unscoped unauthenticated operations,
+	// streams, and operations with a separate replay contract do not use this
+	// response replay.
+	//
+	// On a supported operation, if idempotency protection is unavailable before execution, the API returns
+	// `503 IdempotencyUnavailable` (E01033) without executing this attempt. Retry with
+	// backoff using the same key and request. An operation that takes effect before
+	// its response is retained can still execute again on retry.
+	//
+	// Two distinct 409 errors signal misuse:
+	//
+	// - `request_in_progress` (E01004): The same key is currently being
+	//   processed by a concurrent request. Wait briefly and retry. The lock expires within 30 seconds.
+	// - `idempotency_key_reuse` (E01005): The same key has already completed
+	//   against a different request body or method. Generate a new key.
+	//
+	// Recommended key format is `<event-type>/<entity-id>` (for example `welcome-user/usr_abc123`).
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 
 	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
 	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
@@ -55372,6 +55864,141 @@ type GetSMSTemplateVersionLanguageParams struct {
 	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
 }
 
+// CreateFlashCallVerificationParams defines parameters for CreateFlashCallVerification.
+type CreateFlashCallVerificationParams struct {
+	// IdempotencyKey Client-supplied key. On operations supporting request deduplication, a retained
+	// response is replayed for duplicate requests with the same key within the
+	// idempotency window (3 hours by default). This protection requires a workspace,
+	// organization, or staff-account scope. User-only and unscoped unauthenticated operations,
+	// streams, and operations with a separate replay contract do not use this
+	// response replay.
+	//
+	// On a supported operation, if idempotency protection is unavailable before execution, the API returns
+	// `503 IdempotencyUnavailable` (E01033) without executing this attempt. Retry with
+	// backoff using the same key and request. An operation that takes effect before
+	// its response is retained can still execute again on retry.
+	//
+	// Two distinct 409 errors signal misuse:
+	//
+	// - `request_in_progress` (E01004): The same key is currently being
+	//   processed by a concurrent request. Wait briefly and retry. The lock expires within 30 seconds.
+	// - `idempotency_key_reuse` (E01005): The same key has already completed
+	//   against a different request body or method. Generate a new key.
+	//
+	// Recommended key format is `<event-type>/<entity-id>` (for example `welcome-user/usr_abc123`).
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// CreateFlashCallVerificationCheckParams defines parameters for CreateFlashCallVerificationCheck.
+type CreateFlashCallVerificationCheckParams struct {
+	// IdempotencyKey Client-supplied key. On operations supporting request deduplication, a retained
+	// response is replayed for duplicate requests with the same key within the
+	// idempotency window (3 hours by default). This protection requires a workspace,
+	// organization, or staff-account scope. User-only and unscoped unauthenticated operations,
+	// streams, and operations with a separate replay contract do not use this
+	// response replay.
+	//
+	// On a supported operation, if idempotency protection is unavailable before execution, the API returns
+	// `503 IdempotencyUnavailable` (E01033) without executing this attempt. Retry with
+	// backoff using the same key and request. An operation that takes effect before
+	// its response is retained can still execute again on retry.
+	//
+	// Two distinct 409 errors signal misuse:
+	//
+	// - `request_in_progress` (E01004): The same key is currently being
+	//   processed by a concurrent request. Wait briefly and retry. The lock expires within 30 seconds.
+	// - `idempotency_key_reuse` (E01005): The same key has already completed
+	//   against a different request body or method. Generate a new key.
+	//
+	// Recommended key format is `<event-type>/<entity-id>` (for example `welcome-user/usr_abc123`).
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// GetVerificationFlashCallSetupParams defines parameters for GetVerificationFlashCallSetup.
+type GetVerificationFlashCallSetupParams struct {
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// UpdateVerificationFlashCallSetupParams defines parameters for UpdateVerificationFlashCallSetup.
+type UpdateVerificationFlashCallSetupParams struct {
+	// IdempotencyKey Client-supplied key. On operations supporting request deduplication, a retained
+	// response is replayed for duplicate requests with the same key within the
+	// idempotency window (3 hours by default). This protection requires a workspace,
+	// organization, or staff-account scope. User-only and unscoped unauthenticated operations,
+	// streams, and operations with a separate replay contract do not use this
+	// response replay.
+	//
+	// On a supported operation, if idempotency protection is unavailable before execution, the API returns
+	// `503 IdempotencyUnavailable` (E01033) without executing this attempt. Retry with
+	// backoff using the same key and request. An operation that takes effect before
+	// its response is retained can still execute again on retry.
+	//
+	// Two distinct 409 errors signal misuse:
+	//
+	// - `request_in_progress` (E01004): The same key is currently being
+	//   processed by a concurrent request. Wait briefly and retry. The lock expires within 30 seconds.
+	// - `idempotency_key_reuse` (E01005): The same key has already completed
+	//   against a different request body or method. Generate a new key.
+	//
+	// Recommended key format is `<event-type>/<entity-id>` (for example `welcome-user/usr_abc123`).
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// ListVerificationsParams defines parameters for ListVerifications.
+type ListVerificationsParams struct {
+	// Limit Maximum number of items to return per page.
+	Limit *PaginationLimit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// StartingAfter Cursor from the `next_cursor` field of a previous list response. Returns items immediately after the cursor position in the current sort order.
+	StartingAfter *StartingAfter `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+
+	// EndingBefore Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
+	EndingBefore *EndingBefore `form:"ending_before,omitempty" json:"ending_before,omitempty"`
+
+	// Status Return only verifications with this status: `pending` (awaiting a correct code), `verified`, `failed` (the verification could not complete), or `expired` (including pending verifications past their `expires_at`).
+	Status *VerificationStatusFilter `form:"status,omitempty" json:"status,omitempty"`
+
+	// PhoneNumber Return only verifications for this exact recipient phone number in E.164 format. Include the leading plus sign and country code.
+	PhoneNumber *string `form:"phone_number,omitempty" json:"phone_number,omitempty"`
+
+	// Channel Return only verifications whose last-used channel matches this value, as shown in `last_channel`. Earlier attempts and channels that have not been used do not match.
+	Channel *VerificationChannel `form:"channel,omitempty" json:"channel,omitempty"`
+
+	// CreatedAfter Limits the response to resources created at or after this timestamp. Combine it with `created_before` to select a time window. Use an RFC 3339 timestamp with a timezone offset.
+	CreatedAfter *CreatedAfter `form:"created_after,omitempty" json:"created_after,omitempty"`
+
+	// CreatedBefore Limits the response to resources created before this timestamp. Combine it with `created_after` to select a time window. Use an RFC 3339 timestamp with a timezone offset.
+	CreatedBefore *CreatedBefore `form:"created_before,omitempty" json:"created_before,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
 // CreateVerificationParams defines parameters for CreateVerification.
 type CreateVerificationParams struct {
 	// IdempotencyKey Client-supplied key. On operations supporting request deduplication, a retained
@@ -55458,6 +56085,15 @@ type CreateVerificationNextChannelParams struct {
 	// Recommended key format is `<event-type>/<entity-id>` (for example `welcome-user/usr_abc123`).
 	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// GetVerificationParams defines parameters for GetVerification.
+type GetVerificationParams struct {
 	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
 	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
 
@@ -59045,6 +59681,12 @@ type ValidateEmailBroadcastJSONRequestBody = EmailBroadcastValidationRequest
 // UpdateEmailCompetitiveDeclarationJSONRequestBody defines body for UpdateEmailCompetitiveDeclaration for application/json ContentType.
 type UpdateEmailCompetitiveDeclarationJSONRequestBody = EmailCompetitiveDeclarationUpdate
 
+// GetEmailCompetitiveExploreResearchJSONRequestBody defines body for GetEmailCompetitiveExploreResearch for application/json ContentType.
+type GetEmailCompetitiveExploreResearchJSONRequestBody = EmailCompetitiveExploreResearchRequest
+
+// GetEmailCompetitiveExploreReadEstimateJSONRequestBody defines body for GetEmailCompetitiveExploreReadEstimate for application/json ContentType.
+type GetEmailCompetitiveExploreReadEstimateJSONRequestBody = EmailCompetitiveExploreEstimateRequest
+
 // CreateEmailCompetitiveWatchlistBrandJSONRequestBody defines body for CreateEmailCompetitiveWatchlistBrand for application/json ContentType.
 type CreateEmailCompetitiveWatchlistBrandJSONRequestBody = EmailCompetitiveWatchlistBrandCreate
 
@@ -59203,6 +59845,15 @@ type CreateWorkspaceSMSSenderRegistrationJSONRequestBody = SMSCountryRegistratio
 
 // CreateSMSSuppressionJSONRequestBody defines body for CreateSMSSuppression for application/json ContentType.
 type CreateSMSSuppressionJSONRequestBody = SMSSuppressionCreate
+
+// CreateFlashCallVerificationJSONRequestBody defines body for CreateFlashCallVerification for application/json ContentType.
+type CreateFlashCallVerificationJSONRequestBody = FlashCallCreateRequest
+
+// CreateFlashCallVerificationCheckJSONRequestBody defines body for CreateFlashCallVerificationCheck for application/json ContentType.
+type CreateFlashCallVerificationCheckJSONRequestBody = FlashCallCheckRequest
+
+// UpdateVerificationFlashCallSetupJSONRequestBody defines body for UpdateVerificationFlashCallSetup for application/json ContentType.
+type UpdateVerificationFlashCallSetupJSONRequestBody = VerificationFlashCallSetupUpdate
 
 // CreateVerificationJSONRequestBody defines body for CreateVerification for application/json ContentType.
 type CreateVerificationJSONRequestBody = VerificationCreateRequest
@@ -68586,17 +69237,33 @@ type ClientInterface interface {
 	// ListEmailCompetitiveExploreCompanyBrands request
 	ListEmailCompetitiveExploreCompanyBrands(ctx context.Context, companyId EmailCompetitiveCompanyID, params *ListEmailCompetitiveExploreCompanyBrandsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetEmailCompetitiveExploreResearchWithBody request with any body
+	GetEmailCompetitiveExploreResearchWithBody(ctx context.Context, params *GetEmailCompetitiveExploreResearchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	GetEmailCompetitiveExploreResearch(ctx context.Context, params *GetEmailCompetitiveExploreResearchParams, body GetEmailCompetitiveExploreResearchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListEmailCompetitiveExploreDomainCampaigns request
 	ListEmailCompetitiveExploreDomainCampaigns(ctx context.Context, domain EmailCompetitiveExploreDomain, params *ListEmailCompetitiveExploreDomainCampaignsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetEmailCompetitiveExploreDomainCompetingAudiences request
+	GetEmailCompetitiveExploreDomainCompetingAudiences(ctx context.Context, domain EmailCompetitiveExploreDomain, params *GetEmailCompetitiveExploreDomainCompetingAudiencesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetEmailCompetitiveExploreDomainMeasures request
 	GetEmailCompetitiveExploreDomainMeasures(ctx context.Context, domain EmailCompetitiveExploreDomain, params *GetEmailCompetitiveExploreDomainMeasuresParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetEmailCompetitiveExploreDomainOverlap request
+	GetEmailCompetitiveExploreDomainOverlap(ctx context.Context, domain EmailCompetitiveExploreDomain, params *GetEmailCompetitiveExploreDomainOverlapParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SearchEmailCompetitiveExploreEntities request
 	SearchEmailCompetitiveExploreEntities(ctx context.Context, params *SearchEmailCompetitiveExploreEntitiesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetEmailCompetitiveExploreEstimate request
 	GetEmailCompetitiveExploreEstimate(ctx context.Context, params *GetEmailCompetitiveExploreEstimateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetEmailCompetitiveExploreReadEstimateWithBody request with any body
+	GetEmailCompetitiveExploreReadEstimateWithBody(ctx context.Context, params *GetEmailCompetitiveExploreReadEstimateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	GetEmailCompetitiveExploreReadEstimate(ctx context.Context, params *GetEmailCompetitiveExploreReadEstimateParams, body GetEmailCompetitiveExploreReadEstimateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListEmailCompetitiveExploreIndustryBrands request
 	ListEmailCompetitiveExploreIndustryBrands(ctx context.Context, industryId EmailCompetitiveIndustryID, params *ListEmailCompetitiveExploreIndustryBrandsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -69406,6 +70073,27 @@ type ClientInterface interface {
 	// GetSMSTemplateVersionLanguage request
 	GetSMSTemplateVersionLanguage(ctx context.Context, templateRef string, versionId SMSTemplateVersionID, language LanguageTag, params *GetSMSTemplateVersionLanguageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// CreateFlashCallVerificationWithBody request with any body
+	CreateFlashCallVerificationWithBody(ctx context.Context, params *CreateFlashCallVerificationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CreateFlashCallVerification(ctx context.Context, params *CreateFlashCallVerificationParams, body CreateFlashCallVerificationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateFlashCallVerificationCheckWithBody request with any body
+	CreateFlashCallVerificationCheckWithBody(ctx context.Context, params *CreateFlashCallVerificationCheckParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CreateFlashCallVerificationCheck(ctx context.Context, params *CreateFlashCallVerificationCheckParams, body CreateFlashCallVerificationCheckJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetVerificationFlashCallSetup request
+	GetVerificationFlashCallSetup(ctx context.Context, params *GetVerificationFlashCallSetupParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateVerificationFlashCallSetupWithBody request with any body
+	UpdateVerificationFlashCallSetupWithBody(ctx context.Context, params *UpdateVerificationFlashCallSetupParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	UpdateVerificationFlashCallSetup(ctx context.Context, params *UpdateVerificationFlashCallSetupParams, body UpdateVerificationFlashCallSetupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListVerifications request
+	ListVerifications(ctx context.Context, params *ListVerificationsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// CreateVerificationWithBody request with any body
 	CreateVerificationWithBody(ctx context.Context, params *CreateVerificationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -69420,6 +70108,9 @@ type ClientInterface interface {
 	CreateVerificationNextChannelWithBody(ctx context.Context, params *CreateVerificationNextChannelParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	CreateVerificationNextChannel(ctx context.Context, params *CreateVerificationNextChannelParams, body CreateVerificationNextChannelJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetVerification request
+	GetVerification(ctx context.Context, verificationId VerificationID, params *GetVerificationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateVoiceCallWithBody request with any body
 	CreateVoiceCallWithBody(ctx context.Context, params *CreateVoiceCallParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -72530,6 +73221,30 @@ func (c *Client) ListEmailCompetitiveExploreCompanyBrands(ctx context.Context, c
 	return c.Client.Do(req)
 }
 
+func (c *Client) GetEmailCompetitiveExploreResearchWithBody(ctx context.Context, params *GetEmailCompetitiveExploreResearchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetEmailCompetitiveExploreResearchRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetEmailCompetitiveExploreResearch(ctx context.Context, params *GetEmailCompetitiveExploreResearchParams, body GetEmailCompetitiveExploreResearchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetEmailCompetitiveExploreResearchRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) ListEmailCompetitiveExploreDomainCampaigns(ctx context.Context, domain EmailCompetitiveExploreDomain, params *ListEmailCompetitiveExploreDomainCampaignsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListEmailCompetitiveExploreDomainCampaignsRequest(c.Server, domain, params)
 	if err != nil {
@@ -72542,8 +73257,32 @@ func (c *Client) ListEmailCompetitiveExploreDomainCampaigns(ctx context.Context,
 	return c.Client.Do(req)
 }
 
+func (c *Client) GetEmailCompetitiveExploreDomainCompetingAudiences(ctx context.Context, domain EmailCompetitiveExploreDomain, params *GetEmailCompetitiveExploreDomainCompetingAudiencesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetEmailCompetitiveExploreDomainCompetingAudiencesRequest(c.Server, domain, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) GetEmailCompetitiveExploreDomainMeasures(ctx context.Context, domain EmailCompetitiveExploreDomain, params *GetEmailCompetitiveExploreDomainMeasuresParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetEmailCompetitiveExploreDomainMeasuresRequest(c.Server, domain, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetEmailCompetitiveExploreDomainOverlap(ctx context.Context, domain EmailCompetitiveExploreDomain, params *GetEmailCompetitiveExploreDomainOverlapParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetEmailCompetitiveExploreDomainOverlapRequest(c.Server, domain, params)
 	if err != nil {
 		return nil, err
 	}
@@ -72568,6 +73307,30 @@ func (c *Client) SearchEmailCompetitiveExploreEntities(ctx context.Context, para
 
 func (c *Client) GetEmailCompetitiveExploreEstimate(ctx context.Context, params *GetEmailCompetitiveExploreEstimateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetEmailCompetitiveExploreEstimateRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetEmailCompetitiveExploreReadEstimateWithBody(ctx context.Context, params *GetEmailCompetitiveExploreReadEstimateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetEmailCompetitiveExploreReadEstimateRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetEmailCompetitiveExploreReadEstimate(ctx context.Context, params *GetEmailCompetitiveExploreReadEstimateParams, body GetEmailCompetitiveExploreReadEstimateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetEmailCompetitiveExploreReadEstimateRequest(c.Server, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -76022,6 +76785,102 @@ func (c *Client) GetSMSTemplateVersionLanguage(ctx context.Context, templateRef 
 	return c.Client.Do(req)
 }
 
+func (c *Client) CreateFlashCallVerificationWithBody(ctx context.Context, params *CreateFlashCallVerificationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateFlashCallVerificationRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateFlashCallVerification(ctx context.Context, params *CreateFlashCallVerificationParams, body CreateFlashCallVerificationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateFlashCallVerificationRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateFlashCallVerificationCheckWithBody(ctx context.Context, params *CreateFlashCallVerificationCheckParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateFlashCallVerificationCheckRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateFlashCallVerificationCheck(ctx context.Context, params *CreateFlashCallVerificationCheckParams, body CreateFlashCallVerificationCheckJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateFlashCallVerificationCheckRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetVerificationFlashCallSetup(ctx context.Context, params *GetVerificationFlashCallSetupParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetVerificationFlashCallSetupRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateVerificationFlashCallSetupWithBody(ctx context.Context, params *UpdateVerificationFlashCallSetupParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateVerificationFlashCallSetupRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateVerificationFlashCallSetup(ctx context.Context, params *UpdateVerificationFlashCallSetupParams, body UpdateVerificationFlashCallSetupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateVerificationFlashCallSetupRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListVerifications(ctx context.Context, params *ListVerificationsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListVerificationsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) CreateVerificationWithBody(ctx context.Context, params *CreateVerificationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateVerificationRequestWithBody(c.Server, params, contentType, body)
 	if err != nil {
@@ -76084,6 +76943,18 @@ func (c *Client) CreateVerificationNextChannelWithBody(ctx context.Context, para
 
 func (c *Client) CreateVerificationNextChannel(ctx context.Context, params *CreateVerificationNextChannelParams, body CreateVerificationNextChannelJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateVerificationNextChannelRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetVerification(ctx context.Context, verificationId VerificationID, params *GetVerificationParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetVerificationRequest(c.Server, verificationId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -95461,6 +96332,83 @@ func NewListEmailCompetitiveExploreCompanyBrandsRequest(server string, companyId
 	return req, nil
 }
 
+// NewGetEmailCompetitiveExploreResearchRequest calls the generic GetEmailCompetitiveExploreResearch builder with application/json body
+func NewGetEmailCompetitiveExploreResearchRequest(server string, params *GetEmailCompetitiveExploreResearchParams, body GetEmailCompetitiveExploreResearchJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewGetEmailCompetitiveExploreResearchRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewGetEmailCompetitiveExploreResearchRequestWithBody generates requests for GetEmailCompetitiveExploreResearch with any type of body
+func NewGetEmailCompetitiveExploreResearchRequestWithBody(server string, params *GetEmailCompetitiveExploreResearchParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/email/competitive/explore/domain-research")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.XWorkspaceId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam1)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam2 string
+
+			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam2)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewListEmailCompetitiveExploreDomainCampaignsRequest generates requests for ListEmailCompetitiveExploreDomainCampaigns
 func NewListEmailCompetitiveExploreDomainCampaignsRequest(server string, domain EmailCompetitiveExploreDomain, params *ListEmailCompetitiveExploreDomainCampaignsParams) (*http.Request, error) {
 	var err error
@@ -95608,6 +96556,93 @@ func NewListEmailCompetitiveExploreDomainCampaignsRequest(server string, domain 
 	return req, nil
 }
 
+// NewGetEmailCompetitiveExploreDomainCompetingAudiencesRequest generates requests for GetEmailCompetitiveExploreDomainCompetingAudiences
+func NewGetEmailCompetitiveExploreDomainCompetingAudiencesRequest(server string, domain EmailCompetitiveExploreDomain, params *GetEmailCompetitiveExploreDomainCompetingAudiencesParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "domain", domain, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "hostname"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/email/competitive/explore/domains/%s/competing-audiences", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Refresh != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "refresh", *params.Refresh, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewGetEmailCompetitiveExploreDomainMeasuresRequest generates requests for GetEmailCompetitiveExploreDomainMeasures
 func NewGetEmailCompetitiveExploreDomainMeasuresRequest(server string, domain EmailCompetitiveExploreDomain, params *GetEmailCompetitiveExploreDomainMeasuresParams) (*http.Request, error) {
 	var err error
@@ -95670,6 +96705,105 @@ func NewGetEmailCompetitiveExploreDomainMeasuresRequest(server string, domain Em
 		if params.To != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "to", *params.To, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Refresh != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "refresh", *params.Refresh, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetEmailCompetitiveExploreDomainOverlapRequest generates requests for GetEmailCompetitiveExploreDomainOverlap
+func NewGetEmailCompetitiveExploreDomainOverlapRequest(server string, domain EmailCompetitiveExploreDomain, params *GetEmailCompetitiveExploreDomainOverlapParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "domain", domain, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "hostname"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/email/competitive/explore/domains/%s/overlap", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.With != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "with", params.With, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -96035,6 +97169,30 @@ func NewGetEmailCompetitiveExploreEstimateRequest(server string, params *GetEmai
 
 		}
 
+		if params.With != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "with", *params.With, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Domains != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "domains", *params.Domains, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -96068,6 +97226,83 @@ func NewGetEmailCompetitiveExploreEstimateRequest(server string, params *GetEmai
 			}
 
 			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetEmailCompetitiveExploreReadEstimateRequest calls the generic GetEmailCompetitiveExploreReadEstimate builder with application/json body
+func NewGetEmailCompetitiveExploreReadEstimateRequest(server string, params *GetEmailCompetitiveExploreReadEstimateParams, body GetEmailCompetitiveExploreReadEstimateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewGetEmailCompetitiveExploreReadEstimateRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewGetEmailCompetitiveExploreReadEstimateRequestWithBody generates requests for GetEmailCompetitiveExploreReadEstimate with any type of body
+func NewGetEmailCompetitiveExploreReadEstimateRequestWithBody(server string, params *GetEmailCompetitiveExploreReadEstimateParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/email/competitive/explore/estimate")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.XWorkspaceId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam1)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam2 string
+
+			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam2)
 		}
 
 	}
@@ -120115,6 +121350,454 @@ func NewGetSMSTemplateVersionLanguageRequest(server string, templateRef string, 
 	return req, nil
 }
 
+// NewCreateFlashCallVerificationRequest calls the generic CreateFlashCallVerification builder with application/json body
+func NewCreateFlashCallVerificationRequest(server string, params *CreateFlashCallVerificationParams, body CreateFlashCallVerificationJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateFlashCallVerificationRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewCreateFlashCallVerificationRequestWithBody generates requests for CreateFlashCallVerification with any type of body
+func NewCreateFlashCallVerificationRequestWithBody(server string, params *CreateFlashCallVerificationParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/verify/flash-calls")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.XWorkspaceId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam1)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam2 string
+
+			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam2)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewCreateFlashCallVerificationCheckRequest calls the generic CreateFlashCallVerificationCheck builder with application/json body
+func NewCreateFlashCallVerificationCheckRequest(server string, params *CreateFlashCallVerificationCheckParams, body CreateFlashCallVerificationCheckJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateFlashCallVerificationCheckRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewCreateFlashCallVerificationCheckRequestWithBody generates requests for CreateFlashCallVerificationCheck with any type of body
+func NewCreateFlashCallVerificationCheckRequestWithBody(server string, params *CreateFlashCallVerificationCheckParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/verify/flash-calls/check")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.XWorkspaceId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam1)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam2 string
+
+			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam2)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetVerificationFlashCallSetupRequest generates requests for GetVerificationFlashCallSetup
+func NewGetVerificationFlashCallSetupRequest(server string, params *GetVerificationFlashCallSetupParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/verify/flash-calls/setup")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewUpdateVerificationFlashCallSetupRequest calls the generic UpdateVerificationFlashCallSetup builder with application/json body
+func NewUpdateVerificationFlashCallSetupRequest(server string, params *UpdateVerificationFlashCallSetupParams, body UpdateVerificationFlashCallSetupJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateVerificationFlashCallSetupRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewUpdateVerificationFlashCallSetupRequestWithBody generates requests for UpdateVerificationFlashCallSetup with any type of body
+func NewUpdateVerificationFlashCallSetupRequestWithBody(server string, params *UpdateVerificationFlashCallSetupParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/verify/flash-calls/setup")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.XWorkspaceId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam1)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam2 string
+
+			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam2)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListVerificationsRequest generates requests for ListVerifications
+func NewListVerificationsRequest(server string, params *ListVerificationsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/verify/verifications")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StartingAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "starting_after", *params.StartingAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndingBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ending_before", *params.EndingBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PhoneNumber != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "phone_number", *params.PhoneNumber, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Channel != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "channel", *params.Channel, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CreatedAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_after", *params.CreatedAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CreatedBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_before", *params.CreatedBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewCreateVerificationRequest calls the generic CreateVerification builder with application/json body
 func NewCreateVerificationRequest(server string, params *CreateVerificationParams, body CreateVerificationJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -120339,6 +122022,66 @@ func NewCreateVerificationNextChannelRequestWithBody(server string, params *Crea
 			}
 
 			req.Header.Set("X-Organization-Id", headerParam2)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetVerificationRequest generates requests for GetVerification
+func NewGetVerificationRequest(server string, verificationId VerificationID, params *GetVerificationParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "verification_id", verificationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/verify/verifications/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
 		}
 
 	}
@@ -134169,17 +135912,33 @@ type ClientWithResponsesInterface interface {
 	// ListEmailCompetitiveExploreCompanyBrandsWithResponse request
 	ListEmailCompetitiveExploreCompanyBrandsWithResponse(ctx context.Context, companyId EmailCompetitiveCompanyID, params *ListEmailCompetitiveExploreCompanyBrandsParams, reqEditors ...RequestEditorFn) (*ListEmailCompetitiveExploreCompanyBrandsResponse, error)
 
+	// GetEmailCompetitiveExploreResearchWithBodyWithResponse request with any body
+	GetEmailCompetitiveExploreResearchWithBodyWithResponse(ctx context.Context, params *GetEmailCompetitiveExploreResearchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveExploreResearchResponse, error)
+
+	GetEmailCompetitiveExploreResearchWithResponse(ctx context.Context, params *GetEmailCompetitiveExploreResearchParams, body GetEmailCompetitiveExploreResearchJSONRequestBody, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveExploreResearchResponse, error)
+
 	// ListEmailCompetitiveExploreDomainCampaignsWithResponse request
 	ListEmailCompetitiveExploreDomainCampaignsWithResponse(ctx context.Context, domain EmailCompetitiveExploreDomain, params *ListEmailCompetitiveExploreDomainCampaignsParams, reqEditors ...RequestEditorFn) (*ListEmailCompetitiveExploreDomainCampaignsResponse, error)
 
+	// GetEmailCompetitiveExploreDomainCompetingAudiencesWithResponse request
+	GetEmailCompetitiveExploreDomainCompetingAudiencesWithResponse(ctx context.Context, domain EmailCompetitiveExploreDomain, params *GetEmailCompetitiveExploreDomainCompetingAudiencesParams, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveExploreDomainCompetingAudiencesResponse, error)
+
 	// GetEmailCompetitiveExploreDomainMeasuresWithResponse request
 	GetEmailCompetitiveExploreDomainMeasuresWithResponse(ctx context.Context, domain EmailCompetitiveExploreDomain, params *GetEmailCompetitiveExploreDomainMeasuresParams, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveExploreDomainMeasuresResponse, error)
+
+	// GetEmailCompetitiveExploreDomainOverlapWithResponse request
+	GetEmailCompetitiveExploreDomainOverlapWithResponse(ctx context.Context, domain EmailCompetitiveExploreDomain, params *GetEmailCompetitiveExploreDomainOverlapParams, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveExploreDomainOverlapResponse, error)
 
 	// SearchEmailCompetitiveExploreEntitiesWithResponse request
 	SearchEmailCompetitiveExploreEntitiesWithResponse(ctx context.Context, params *SearchEmailCompetitiveExploreEntitiesParams, reqEditors ...RequestEditorFn) (*SearchEmailCompetitiveExploreEntitiesResponse, error)
 
 	// GetEmailCompetitiveExploreEstimateWithResponse request
 	GetEmailCompetitiveExploreEstimateWithResponse(ctx context.Context, params *GetEmailCompetitiveExploreEstimateParams, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveExploreEstimateResponse, error)
+
+	// GetEmailCompetitiveExploreReadEstimateWithBodyWithResponse request with any body
+	GetEmailCompetitiveExploreReadEstimateWithBodyWithResponse(ctx context.Context, params *GetEmailCompetitiveExploreReadEstimateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveExploreReadEstimateResponse, error)
+
+	GetEmailCompetitiveExploreReadEstimateWithResponse(ctx context.Context, params *GetEmailCompetitiveExploreReadEstimateParams, body GetEmailCompetitiveExploreReadEstimateJSONRequestBody, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveExploreReadEstimateResponse, error)
 
 	// ListEmailCompetitiveExploreIndustryBrandsWithResponse request
 	ListEmailCompetitiveExploreIndustryBrandsWithResponse(ctx context.Context, industryId EmailCompetitiveIndustryID, params *ListEmailCompetitiveExploreIndustryBrandsParams, reqEditors ...RequestEditorFn) (*ListEmailCompetitiveExploreIndustryBrandsResponse, error)
@@ -134989,6 +136748,27 @@ type ClientWithResponsesInterface interface {
 	// GetSMSTemplateVersionLanguageWithResponse request
 	GetSMSTemplateVersionLanguageWithResponse(ctx context.Context, templateRef string, versionId SMSTemplateVersionID, language LanguageTag, params *GetSMSTemplateVersionLanguageParams, reqEditors ...RequestEditorFn) (*GetSMSTemplateVersionLanguageResponse, error)
 
+	// CreateFlashCallVerificationWithBodyWithResponse request with any body
+	CreateFlashCallVerificationWithBodyWithResponse(ctx context.Context, params *CreateFlashCallVerificationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateFlashCallVerificationResponse, error)
+
+	CreateFlashCallVerificationWithResponse(ctx context.Context, params *CreateFlashCallVerificationParams, body CreateFlashCallVerificationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateFlashCallVerificationResponse, error)
+
+	// CreateFlashCallVerificationCheckWithBodyWithResponse request with any body
+	CreateFlashCallVerificationCheckWithBodyWithResponse(ctx context.Context, params *CreateFlashCallVerificationCheckParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateFlashCallVerificationCheckResponse, error)
+
+	CreateFlashCallVerificationCheckWithResponse(ctx context.Context, params *CreateFlashCallVerificationCheckParams, body CreateFlashCallVerificationCheckJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateFlashCallVerificationCheckResponse, error)
+
+	// GetVerificationFlashCallSetupWithResponse request
+	GetVerificationFlashCallSetupWithResponse(ctx context.Context, params *GetVerificationFlashCallSetupParams, reqEditors ...RequestEditorFn) (*GetVerificationFlashCallSetupResponse, error)
+
+	// UpdateVerificationFlashCallSetupWithBodyWithResponse request with any body
+	UpdateVerificationFlashCallSetupWithBodyWithResponse(ctx context.Context, params *UpdateVerificationFlashCallSetupParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateVerificationFlashCallSetupResponse, error)
+
+	UpdateVerificationFlashCallSetupWithResponse(ctx context.Context, params *UpdateVerificationFlashCallSetupParams, body UpdateVerificationFlashCallSetupJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateVerificationFlashCallSetupResponse, error)
+
+	// ListVerificationsWithResponse request
+	ListVerificationsWithResponse(ctx context.Context, params *ListVerificationsParams, reqEditors ...RequestEditorFn) (*ListVerificationsResponse, error)
+
 	// CreateVerificationWithBodyWithResponse request with any body
 	CreateVerificationWithBodyWithResponse(ctx context.Context, params *CreateVerificationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateVerificationResponse, error)
 
@@ -135003,6 +136783,9 @@ type ClientWithResponsesInterface interface {
 	CreateVerificationNextChannelWithBodyWithResponse(ctx context.Context, params *CreateVerificationNextChannelParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateVerificationNextChannelResponse, error)
 
 	CreateVerificationNextChannelWithResponse(ctx context.Context, params *CreateVerificationNextChannelParams, body CreateVerificationNextChannelJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateVerificationNextChannelResponse, error)
+
+	// GetVerificationWithResponse request
+	GetVerificationWithResponse(ctx context.Context, verificationId VerificationID, params *GetVerificationParams, reqEditors ...RequestEditorFn) (*GetVerificationResponse, error)
 
 	// CreateVoiceCallWithBodyWithResponse request with any body
 	CreateVoiceCallWithBodyWithResponse(ctx context.Context, params *CreateVoiceCallParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateVoiceCallResponse, error)
@@ -142094,6 +143877,46 @@ func (r ListEmailCompetitiveExploreCompanyBrandsResponse) ContentType() string {
 	return ""
 }
 
+type GetEmailCompetitiveExploreResearchResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *EmailCompetitiveExploreDomainResearch
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON402      *PaymentRequired
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON412      *PreconditionFailed
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r GetEmailCompetitiveExploreResearchResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetEmailCompetitiveExploreResearchResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetEmailCompetitiveExploreResearchResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListEmailCompetitiveExploreDomainCampaignsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -142135,6 +143958,47 @@ func (r ListEmailCompetitiveExploreDomainCampaignsResponse) ContentType() string
 	return ""
 }
 
+type GetEmailCompetitiveExploreDomainCompetingAudiencesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *EmailCompetitiveExploreCompetingAudiences
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON402      *PaymentRequired
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON409      *Conflict
+	JSON412      *PreconditionFailed
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r GetEmailCompetitiveExploreDomainCompetingAudiencesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetEmailCompetitiveExploreDomainCompetingAudiencesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetEmailCompetitiveExploreDomainCompetingAudiencesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetEmailCompetitiveExploreDomainMeasuresResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -142170,6 +144034,47 @@ func (r GetEmailCompetitiveExploreDomainMeasuresResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetEmailCompetitiveExploreDomainMeasuresResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetEmailCompetitiveExploreDomainOverlapResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *EmailCompetitiveExploreOverlap
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON402      *PaymentRequired
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON409      *Conflict
+	JSON412      *PreconditionFailed
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r GetEmailCompetitiveExploreDomainOverlapResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetEmailCompetitiveExploreDomainOverlapResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetEmailCompetitiveExploreDomainOverlapResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -142249,6 +144154,46 @@ func (r GetEmailCompetitiveExploreEstimateResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetEmailCompetitiveExploreEstimateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetEmailCompetitiveExploreReadEstimateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *EmailCompetitiveExploreEstimate
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON409      *Conflict
+	JSON412      *PreconditionFailed
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r GetEmailCompetitiveExploreReadEstimateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetEmailCompetitiveExploreReadEstimateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetEmailCompetitiveExploreReadEstimateResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -151203,6 +153148,200 @@ func (r GetSMSTemplateVersionLanguageResponse) ContentType() string {
 	return ""
 }
 
+type CreateFlashCallVerificationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *Verification
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON402      *PaymentRequired
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON409      *Conflict
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateFlashCallVerificationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateFlashCallVerificationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateFlashCallVerificationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateFlashCallVerificationCheckResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *VerificationCheckResult
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON409      *Conflict
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateFlashCallVerificationCheckResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateFlashCallVerificationCheckResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateFlashCallVerificationCheckResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetVerificationFlashCallSetupResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *VerificationFlashCallSetup
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r GetVerificationFlashCallSetupResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetVerificationFlashCallSetupResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetVerificationFlashCallSetupResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateVerificationFlashCallSetupResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *VerificationFlashCallSetup
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON409      *Conflict
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateVerificationFlashCallSetupResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateVerificationFlashCallSetupResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateVerificationFlashCallSetupResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListVerificationsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *VerificationList
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r ListVerificationsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListVerificationsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListVerificationsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type CreateVerificationResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -151314,6 +153453,44 @@ func (r CreateVerificationNextChannelResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CreateVerificationNextChannelResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetVerificationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *Verification
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r GetVerificationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetVerificationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetVerificationResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -158700,6 +160877,23 @@ func (c *ClientWithResponses) ListEmailCompetitiveExploreCompanyBrandsWithRespon
 	return ParseListEmailCompetitiveExploreCompanyBrandsResponse(rsp)
 }
 
+// GetEmailCompetitiveExploreResearchWithBodyWithResponse request with arbitrary body returning *GetEmailCompetitiveExploreResearchResponse
+func (c *ClientWithResponses) GetEmailCompetitiveExploreResearchWithBodyWithResponse(ctx context.Context, params *GetEmailCompetitiveExploreResearchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveExploreResearchResponse, error) {
+	rsp, err := c.GetEmailCompetitiveExploreResearchWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetEmailCompetitiveExploreResearchResponse(rsp)
+}
+
+func (c *ClientWithResponses) GetEmailCompetitiveExploreResearchWithResponse(ctx context.Context, params *GetEmailCompetitiveExploreResearchParams, body GetEmailCompetitiveExploreResearchJSONRequestBody, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveExploreResearchResponse, error) {
+	rsp, err := c.GetEmailCompetitiveExploreResearch(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetEmailCompetitiveExploreResearchResponse(rsp)
+}
+
 // ListEmailCompetitiveExploreDomainCampaignsWithResponse request returning *ListEmailCompetitiveExploreDomainCampaignsResponse
 func (c *ClientWithResponses) ListEmailCompetitiveExploreDomainCampaignsWithResponse(ctx context.Context, domain EmailCompetitiveExploreDomain, params *ListEmailCompetitiveExploreDomainCampaignsParams, reqEditors ...RequestEditorFn) (*ListEmailCompetitiveExploreDomainCampaignsResponse, error) {
 	rsp, err := c.ListEmailCompetitiveExploreDomainCampaigns(ctx, domain, params, reqEditors...)
@@ -158709,6 +160903,15 @@ func (c *ClientWithResponses) ListEmailCompetitiveExploreDomainCampaignsWithResp
 	return ParseListEmailCompetitiveExploreDomainCampaignsResponse(rsp)
 }
 
+// GetEmailCompetitiveExploreDomainCompetingAudiencesWithResponse request returning *GetEmailCompetitiveExploreDomainCompetingAudiencesResponse
+func (c *ClientWithResponses) GetEmailCompetitiveExploreDomainCompetingAudiencesWithResponse(ctx context.Context, domain EmailCompetitiveExploreDomain, params *GetEmailCompetitiveExploreDomainCompetingAudiencesParams, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveExploreDomainCompetingAudiencesResponse, error) {
+	rsp, err := c.GetEmailCompetitiveExploreDomainCompetingAudiences(ctx, domain, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetEmailCompetitiveExploreDomainCompetingAudiencesResponse(rsp)
+}
+
 // GetEmailCompetitiveExploreDomainMeasuresWithResponse request returning *GetEmailCompetitiveExploreDomainMeasuresResponse
 func (c *ClientWithResponses) GetEmailCompetitiveExploreDomainMeasuresWithResponse(ctx context.Context, domain EmailCompetitiveExploreDomain, params *GetEmailCompetitiveExploreDomainMeasuresParams, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveExploreDomainMeasuresResponse, error) {
 	rsp, err := c.GetEmailCompetitiveExploreDomainMeasures(ctx, domain, params, reqEditors...)
@@ -158716,6 +160919,15 @@ func (c *ClientWithResponses) GetEmailCompetitiveExploreDomainMeasuresWithRespon
 		return nil, err
 	}
 	return ParseGetEmailCompetitiveExploreDomainMeasuresResponse(rsp)
+}
+
+// GetEmailCompetitiveExploreDomainOverlapWithResponse request returning *GetEmailCompetitiveExploreDomainOverlapResponse
+func (c *ClientWithResponses) GetEmailCompetitiveExploreDomainOverlapWithResponse(ctx context.Context, domain EmailCompetitiveExploreDomain, params *GetEmailCompetitiveExploreDomainOverlapParams, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveExploreDomainOverlapResponse, error) {
+	rsp, err := c.GetEmailCompetitiveExploreDomainOverlap(ctx, domain, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetEmailCompetitiveExploreDomainOverlapResponse(rsp)
 }
 
 // SearchEmailCompetitiveExploreEntitiesWithResponse request returning *SearchEmailCompetitiveExploreEntitiesResponse
@@ -158734,6 +160946,23 @@ func (c *ClientWithResponses) GetEmailCompetitiveExploreEstimateWithResponse(ctx
 		return nil, err
 	}
 	return ParseGetEmailCompetitiveExploreEstimateResponse(rsp)
+}
+
+// GetEmailCompetitiveExploreReadEstimateWithBodyWithResponse request with arbitrary body returning *GetEmailCompetitiveExploreReadEstimateResponse
+func (c *ClientWithResponses) GetEmailCompetitiveExploreReadEstimateWithBodyWithResponse(ctx context.Context, params *GetEmailCompetitiveExploreReadEstimateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveExploreReadEstimateResponse, error) {
+	rsp, err := c.GetEmailCompetitiveExploreReadEstimateWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetEmailCompetitiveExploreReadEstimateResponse(rsp)
+}
+
+func (c *ClientWithResponses) GetEmailCompetitiveExploreReadEstimateWithResponse(ctx context.Context, params *GetEmailCompetitiveExploreReadEstimateParams, body GetEmailCompetitiveExploreReadEstimateJSONRequestBody, reqEditors ...RequestEditorFn) (*GetEmailCompetitiveExploreReadEstimateResponse, error) {
+	rsp, err := c.GetEmailCompetitiveExploreReadEstimate(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetEmailCompetitiveExploreReadEstimateResponse(rsp)
 }
 
 // ListEmailCompetitiveExploreIndustryBrandsWithResponse request returning *ListEmailCompetitiveExploreIndustryBrandsResponse
@@ -161266,6 +163495,75 @@ func (c *ClientWithResponses) GetSMSTemplateVersionLanguageWithResponse(ctx cont
 	return ParseGetSMSTemplateVersionLanguageResponse(rsp)
 }
 
+// CreateFlashCallVerificationWithBodyWithResponse request with arbitrary body returning *CreateFlashCallVerificationResponse
+func (c *ClientWithResponses) CreateFlashCallVerificationWithBodyWithResponse(ctx context.Context, params *CreateFlashCallVerificationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateFlashCallVerificationResponse, error) {
+	rsp, err := c.CreateFlashCallVerificationWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateFlashCallVerificationResponse(rsp)
+}
+
+func (c *ClientWithResponses) CreateFlashCallVerificationWithResponse(ctx context.Context, params *CreateFlashCallVerificationParams, body CreateFlashCallVerificationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateFlashCallVerificationResponse, error) {
+	rsp, err := c.CreateFlashCallVerification(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateFlashCallVerificationResponse(rsp)
+}
+
+// CreateFlashCallVerificationCheckWithBodyWithResponse request with arbitrary body returning *CreateFlashCallVerificationCheckResponse
+func (c *ClientWithResponses) CreateFlashCallVerificationCheckWithBodyWithResponse(ctx context.Context, params *CreateFlashCallVerificationCheckParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateFlashCallVerificationCheckResponse, error) {
+	rsp, err := c.CreateFlashCallVerificationCheckWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateFlashCallVerificationCheckResponse(rsp)
+}
+
+func (c *ClientWithResponses) CreateFlashCallVerificationCheckWithResponse(ctx context.Context, params *CreateFlashCallVerificationCheckParams, body CreateFlashCallVerificationCheckJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateFlashCallVerificationCheckResponse, error) {
+	rsp, err := c.CreateFlashCallVerificationCheck(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateFlashCallVerificationCheckResponse(rsp)
+}
+
+// GetVerificationFlashCallSetupWithResponse request returning *GetVerificationFlashCallSetupResponse
+func (c *ClientWithResponses) GetVerificationFlashCallSetupWithResponse(ctx context.Context, params *GetVerificationFlashCallSetupParams, reqEditors ...RequestEditorFn) (*GetVerificationFlashCallSetupResponse, error) {
+	rsp, err := c.GetVerificationFlashCallSetup(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetVerificationFlashCallSetupResponse(rsp)
+}
+
+// UpdateVerificationFlashCallSetupWithBodyWithResponse request with arbitrary body returning *UpdateVerificationFlashCallSetupResponse
+func (c *ClientWithResponses) UpdateVerificationFlashCallSetupWithBodyWithResponse(ctx context.Context, params *UpdateVerificationFlashCallSetupParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateVerificationFlashCallSetupResponse, error) {
+	rsp, err := c.UpdateVerificationFlashCallSetupWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateVerificationFlashCallSetupResponse(rsp)
+}
+
+func (c *ClientWithResponses) UpdateVerificationFlashCallSetupWithResponse(ctx context.Context, params *UpdateVerificationFlashCallSetupParams, body UpdateVerificationFlashCallSetupJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateVerificationFlashCallSetupResponse, error) {
+	rsp, err := c.UpdateVerificationFlashCallSetup(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateVerificationFlashCallSetupResponse(rsp)
+}
+
+// ListVerificationsWithResponse request returning *ListVerificationsResponse
+func (c *ClientWithResponses) ListVerificationsWithResponse(ctx context.Context, params *ListVerificationsParams, reqEditors ...RequestEditorFn) (*ListVerificationsResponse, error) {
+	rsp, err := c.ListVerifications(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListVerificationsResponse(rsp)
+}
+
 // CreateVerificationWithBodyWithResponse request with arbitrary body returning *CreateVerificationResponse
 func (c *ClientWithResponses) CreateVerificationWithBodyWithResponse(ctx context.Context, params *CreateVerificationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateVerificationResponse, error) {
 	rsp, err := c.CreateVerificationWithBody(ctx, params, contentType, body, reqEditors...)
@@ -161315,6 +163613,15 @@ func (c *ClientWithResponses) CreateVerificationNextChannelWithResponse(ctx cont
 		return nil, err
 	}
 	return ParseCreateVerificationNextChannelResponse(rsp)
+}
+
+// GetVerificationWithResponse request returning *GetVerificationResponse
+func (c *ClientWithResponses) GetVerificationWithResponse(ctx context.Context, verificationId VerificationID, params *GetVerificationParams, reqEditors ...RequestEditorFn) (*GetVerificationResponse, error) {
+	rsp, err := c.GetVerification(ctx, verificationId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetVerificationResponse(rsp)
 }
 
 // CreateVoiceCallWithBodyWithResponse request with arbitrary body returning *CreateVoiceCallResponse
@@ -177496,6 +179803,102 @@ func ParseListEmailCompetitiveExploreCompanyBrandsResponse(rsp *http.Response) (
 	return response, nil
 }
 
+// ParseGetEmailCompetitiveExploreResearchResponse parses an HTTP response from a GetEmailCompetitiveExploreResearchWithResponse call
+func ParseGetEmailCompetitiveExploreResearchResponse(rsp *http.Response) (*GetEmailCompetitiveExploreResearchResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetEmailCompetitiveExploreResearchResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EmailCompetitiveExploreDomainResearch
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest PaymentRequired
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListEmailCompetitiveExploreDomainCampaignsResponse parses an HTTP response from a ListEmailCompetitiveExploreDomainCampaignsWithResponse call
 func ParseListEmailCompetitiveExploreDomainCampaignsResponse(rsp *http.Response) (*ListEmailCompetitiveExploreDomainCampaignsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -177512,6 +179915,109 @@ func ParseListEmailCompetitiveExploreDomainCampaignsResponse(rsp *http.Response)
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest EmailCompetitiveExploreCampaignList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest PaymentRequired
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetEmailCompetitiveExploreDomainCompetingAudiencesResponse parses an HTTP response from a GetEmailCompetitiveExploreDomainCompetingAudiencesWithResponse call
+func ParseGetEmailCompetitiveExploreDomainCompetingAudiencesResponse(rsp *http.Response) (*GetEmailCompetitiveExploreDomainCompetingAudiencesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetEmailCompetitiveExploreDomainCompetingAudiencesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EmailCompetitiveExploreCompetingAudiences
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -177702,6 +180208,109 @@ func ParseGetEmailCompetitiveExploreDomainMeasuresResponse(rsp *http.Response) (
 	return response, nil
 }
 
+// ParseGetEmailCompetitiveExploreDomainOverlapResponse parses an HTTP response from a GetEmailCompetitiveExploreDomainOverlapWithResponse call
+func ParseGetEmailCompetitiveExploreDomainOverlapResponse(rsp *http.Response) (*GetEmailCompetitiveExploreDomainOverlapResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetEmailCompetitiveExploreDomainOverlapResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EmailCompetitiveExploreOverlap
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest PaymentRequired
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseSearchEmailCompetitiveExploreEntitiesResponse parses an HTTP response from a SearchEmailCompetitiveExploreEntitiesWithResponse call
 func ParseSearchEmailCompetitiveExploreEntitiesResponse(rsp *http.Response) (*SearchEmailCompetitiveExploreEntitiesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -177800,6 +180409,102 @@ func ParseGetEmailCompetitiveExploreEstimateResponse(rsp *http.Response) (*GetEm
 	}
 
 	response := &GetEmailCompetitiveExploreEstimateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EmailCompetitiveExploreEstimate
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest PreconditionFailed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetEmailCompetitiveExploreReadEstimateResponse parses an HTTP response from a GetEmailCompetitiveExploreReadEstimateWithResponse call
+func ParseGetEmailCompetitiveExploreReadEstimateResponse(rsp *http.Response) (*GetEmailCompetitiveExploreReadEstimateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetEmailCompetitiveExploreReadEstimateResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -197467,6 +200172,444 @@ func ParseGetSMSTemplateVersionLanguageResponse(rsp *http.Response) (*GetSMSTemp
 	return response, nil
 }
 
+// ParseCreateFlashCallVerificationResponse parses an HTTP response from a CreateFlashCallVerificationWithResponse call
+func ParseCreateFlashCallVerificationResponse(rsp *http.Response) (*CreateFlashCallVerificationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateFlashCallVerificationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Verification
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest PaymentRequired
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateFlashCallVerificationCheckResponse parses an HTTP response from a CreateFlashCallVerificationCheckWithResponse call
+func ParseCreateFlashCallVerificationCheckResponse(rsp *http.Response) (*CreateFlashCallVerificationCheckResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateFlashCallVerificationCheckResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest VerificationCheckResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetVerificationFlashCallSetupResponse parses an HTTP response from a GetVerificationFlashCallSetupWithResponse call
+func ParseGetVerificationFlashCallSetupResponse(rsp *http.Response) (*GetVerificationFlashCallSetupResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetVerificationFlashCallSetupResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest VerificationFlashCallSetup
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateVerificationFlashCallSetupResponse parses an HTTP response from a UpdateVerificationFlashCallSetupWithResponse call
+func ParseUpdateVerificationFlashCallSetupResponse(rsp *http.Response) (*UpdateVerificationFlashCallSetupResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateVerificationFlashCallSetupResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest VerificationFlashCallSetup
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListVerificationsResponse parses an HTTP response from a ListVerificationsWithResponse call
+func ParseListVerificationsResponse(rsp *http.Response) (*ListVerificationsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListVerificationsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest VerificationList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseCreateVerificationResponse parses an HTTP response from a CreateVerificationWithResponse call
 func ParseCreateVerificationResponse(rsp *http.Response) (*CreateVerificationResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -197686,6 +200829,88 @@ func ParseCreateVerificationNextChannelResponse(rsp *http.Response) (*CreateVeri
 			return nil, err
 		}
 		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetVerificationResponse parses an HTTP response from a GetVerificationWithResponse call
+func ParseGetVerificationResponse(rsp *http.Response) (*GetVerificationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetVerificationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Verification
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest Forbidden

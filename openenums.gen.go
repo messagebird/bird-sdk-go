@@ -1080,11 +1080,25 @@ const (
 type VerificationChannel = oapi.VerificationChannel
 
 const (
-	VerificationChannelEmail    = oapi.VerificationChannelEmail
-	VerificationChannelSms      = oapi.VerificationChannelSms
-	VerificationChannelTelegram = oapi.VerificationChannelTelegram
-	VerificationChannelVoice    = oapi.VerificationChannelVoice
-	VerificationChannelWhatsapp = oapi.VerificationChannelWhatsapp
+	VerificationChannelEmail     = oapi.VerificationChannelEmail
+	VerificationChannelFlashCall = oapi.VerificationChannelFlashCall
+	VerificationChannelSms       = oapi.VerificationChannelSms
+	VerificationChannelTelegram  = oapi.VerificationChannelTelegram
+	VerificationChannelVoice     = oapi.VerificationChannelVoice
+	VerificationChannelWhatsapp  = oapi.VerificationChannelWhatsapp
+)
+
+// VerificationPasscodeChannel is an open string on the wire: a value added by a newer server
+// deserializes unchanged, so compare against the VerificationPasscodeChannel* constants with a
+// default branch rather than treating the set as closed.
+type VerificationPasscodeChannel = oapi.VerificationPasscodeChannel
+
+const (
+	VerificationPasscodeChannelEmail    = oapi.VerificationPasscodeChannelEmail
+	VerificationPasscodeChannelSms      = oapi.VerificationPasscodeChannelSms
+	VerificationPasscodeChannelTelegram = oapi.VerificationPasscodeChannelTelegram
+	VerificationPasscodeChannelVoice    = oapi.VerificationPasscodeChannelVoice
+	VerificationPasscodeChannelWhatsapp = oapi.VerificationPasscodeChannelWhatsapp
 )
 
 // VerificationTerminalReason is an open string on the wire: a value added by a newer server

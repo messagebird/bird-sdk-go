@@ -4389,15 +4389,15 @@ func ExampleEmailCompetitiveExploreIndustriesBrandsService_List() {
 	}
 }
 
-func ExampleEmailCompetitiveExploreService_Estimate() {
+func ExampleEmailCompetitiveExploreService_EstimateRead() {
 	// Requires competitive:read permission in the target workspace.
 	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
 	if err != nil {
 		log.Fatal(err)
 	}
-	estimate, err := client.Email.Competitive.Explore.Estimate(context.Background(), bird.EmailCompetitiveExploreEstimateParams{
+	estimate, err := client.Email.Competitive.Explore.EstimateRead(context.Background(), bird.EmailCompetitiveExploreEstimateReadParams{
 		Operation: "measure",
-		Domain:    "e.jcrew.com",
+		Domain:    bird.Ptr("e.jcrew.com"),
 		Metrics:   []bird.EmailCompetitiveExploreMetric{"volume", "placement"},
 	})
 	if err != nil {
@@ -4429,6 +4429,62 @@ func ExampleEmailCompetitiveExploreDomainsMeasuresService_Get() {
 		log.Fatal(err)
 	}
 	fmt.Println(string(encoded))
+}
+
+func ExampleEmailCompetitiveExploreDomainsOverlapService_Get() {
+	// Requires competitive:read permission in the target workspace.
+	// Charged one unit per named domain the panel answers for: price it first with Explore.Estimate.
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	overlap, err := client.Email.Competitive.Explore.Domains.Overlap.Get(context.Background(), "mail.jcrew.com", bird.EmailCompetitiveExploreDomainsOverlapGetParams{
+		With: []bird.EmailCompetitiveExploreDomain{"email.oldnavy.com", "e.loft.com"},
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	for _, row := range overlap.Data {
+		fmt.Println(row.Domain, row.OverlapRate)
+	}
+	fmt.Println("not compared:", overlap.Missing)
+}
+
+func ExampleEmailCompetitiveExploreDomainsCompetingAudiencesService_Get() {
+	// Requires competitive:read permission in the target workspace.
+	// Charged one unit: price it first with Explore.Estimate.
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	audiences, err := client.Email.Competitive.Explore.Domains.CompetingAudiences.Get(context.Background(), "mail.jcrew.com", bird.EmailCompetitiveExploreDomainsCompetingAudiencesGetParams{})
+	if err != nil {
+		log.Fatal(err)
+	}
+	for _, row := range audiences.Data {
+		fmt.Println(row.Domain, row.OverlapRate)
+	}
+}
+
+func ExampleEmailCompetitiveExploreService_Research() {
+	// Requires competitive:read permission in the target workspace.
+	// Charged one unit for the whole list: price it first with Explore.EstimateRead with operation domain_research and the same domains.
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	research, err := client.Email.Competitive.Explore.Research(context.Background(), bird.EmailCompetitiveExploreResearchParams{
+		Domains: []bird.EmailCompetitiveExploreDomain{"mail.jcrew.com", "e.jcrew.com", "news.unknown-sender.com"},
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	// An average per day over research.Period, repeated for every domain of a brand: never add rows.
+	for _, row := range research.Data {
+		for _, brand := range row.Brands {
+			fmt.Println(row.Domain, brand.Name, brand.ProjectedVolumeAverage)
+		}
+	}
 }
 
 func ExampleEmailCompetitiveExploreDomainsCampaignsService_ListPage() {
@@ -8004,4 +8060,104 @@ func ExampleSignSIPUserToken() {
 	}
 	// Return the credential to the signed-in user's browser or app as JSON.
 	_ = json.NewEncoder(os.Stdout).Encode(credential)
+}
+
+func ExampleVerifyFlashCallsService_Create() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	// Save a unique key and the first request time. Reuse the key for retries
+	// within three hours of that first request. Later retries or lost responses
+	// do not restart the window. An expired key can place another billable call.
+	verification, err := client.Verify.FlashCalls.Create(context.Background(), bird.VerifyFlashCallsCreateParams{
+		To: bird.FlashCallTo{PhoneNumber: "+14155552671"},
+	}, option.WithIdempotencyKey("signup-flash-123"))
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(verification.Id, verification.FlashCall)
+}
+
+func ExampleVerifyFlashCallsService_Check() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	result, err := client.Verify.FlashCalls.Check(context.Background(), bird.VerifyFlashCallsCheckParams{
+		To: bird.FlashCallTo{PhoneNumber: "+14155552671"}, Code: "0042",
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(*result.Success)
+}
+
+func ExampleVerifyFlashCallsSettingsService_Get() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	settings, err := client.Verify.FlashCalls.Settings.Get(context.Background())
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(settings.Enabled, settings.Countries, settings.SpendLimit)
+}
+
+func ExampleVerifyVerificationsService_Get() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	verification, err := client.Verify.Verifications.Get(context.Background(), "vrf_01krdgeqcxet5s7t44vh8rt9mg")
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(verification.Status, verification.FlashCall)
+}
+
+func ExampleVerifyVerificationsService_List() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	// For an uncertain request at 10:00 UTC, include the preceding 120 seconds.
+	// Iteration follows pagination. Do not filter by the last-used channel.
+	for verification, err := range client.Verify.Verifications.List(context.Background(), bird.VerifyVerificationsListParams{
+		PhoneNumber:   "+14155552671",
+		CreatedAfter:  time.Date(2026, time.December, 15, 9, 58, 0, 0, time.UTC),
+		CreatedBefore: time.Date(2026, time.December, 15, 10, 1, 0, 0, time.UTC),
+		Limit:         100,
+	}) {
+		if err != nil {
+			log.Fatal(err)
+		}
+		if verification.Channels == nil {
+			continue
+		}
+		for _, entry := range *verification.Channels {
+			if entry.Channel == "flash_call" {
+				fmt.Println(verification.Id, verification.Status, verification.Metadata)
+				break
+			}
+		}
+	}
+	// Correlate candidates with saved metadata or events. An empty or ambiguous
+	// result does not prove no call occurred. Reads can lag recent changes.
+}
+
+func ExampleVerifyFlashCallsSettingsService_Update() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	// Use a key with verify_management:write. Omit the limit to keep it.
+	settings, err := client.Verify.FlashCalls.Settings.Update(context.Background(), bird.VerifyFlashCallsSettingsUpdateParams{
+		AllowedCountries: bird.Value([]string{"US"}),
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(settings.AllowedCountries, settings.WorkspaceSpendLimit)
 }

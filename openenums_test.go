@@ -2,6 +2,8 @@ package bird_test
 
 import (
 	"encoding/json"
+	"io"
+	"net/http"
 	"reflect"
 	"testing"
 
@@ -43,6 +45,39 @@ func TestOpenEnumFieldStaysOpen(t *testing.T) {
 // The re-exported constant carries the facade's enum type, not a bare string —
 // asserted at compile time, since that is where the distinction lives.
 var _ bird.VerificationChannel = bird.VerificationChannelSms
+
+func TestPasscodeOptionsKeepExistingChannelSlice(t *testing.T) {
+	t.Parallel()
+	channels := []bird.VerificationChannel{bird.VerificationChannelSms, bird.VerificationChannelEmail}
+	var body []byte
+	server := newServer(t, func(w http.ResponseWriter, r *http.Request) {
+		var err error
+		body, err = io.ReadAll(r.Body)
+		if err != nil {
+			t.Error(err)
+		}
+		w.WriteHeader(http.StatusUnprocessableEntity)
+		_, _ = w.Write([]byte(`{"error":{"type":"validation_error","code":"E13017","message":"No channel configured in this fixture"}}`))
+	})
+	_, err := newClient(t, server).Verify.Verifications.Create(t.Context(), bird.VerifyVerificationsCreateParams{
+		To:      bird.VerificationTo{PhoneNumber: bird.String("+14155552671")},
+		Options: &bird.VerificationOptions{Channels: &channels},
+	})
+	if err == nil {
+		t.Fatal("expected the fixture's channel refusal")
+	}
+	var request struct {
+		Options struct {
+			Channels []string `json:"channels"`
+		} `json:"options"`
+	}
+	if err := json.Unmarshal(body, &request); err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(request.Options.Channels, []string{"sms", "email"}) {
+		t.Fatalf("existing typed passcode options changed on the wire: %s", body)
+	}
+}
 
 // A named open enum is a DEFINED Go type, not a `type X = string` alias — a source
 // break for callers assigning the field to a string. Which one the generator emits

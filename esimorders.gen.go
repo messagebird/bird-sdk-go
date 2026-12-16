@@ -13,8 +13,6 @@ import (
 
 type EsimOrderRecurrence = oapi.EsimOrderRecurrence
 
-type Money = oapi.Money
-
 // EsimOrdersCreateParams is the request body for create.
 type EsimOrdersCreateParams struct {
 	// Offer to purchase.

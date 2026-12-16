@@ -211,6 +211,7 @@ type (
 	EmailCompetitiveExcludedDomain                         = oapi.EmailCompetitiveExcludedDomain
 	EmailCompetitiveExploration                            = oapi.EmailCompetitiveExploration
 	EmailCompetitiveExplorationTarget                      = oapi.EmailCompetitiveExplorationTarget
+	EmailCompetitiveExploreAudienceRow                     = oapi.EmailCompetitiveExploreAudienceRow
 	EmailCompetitiveExploreBlockedBy                       = oapi.EmailCompetitiveExploreBlockedBy
 	EmailCompetitiveExploreBrandDomain                     = oapi.EmailCompetitiveExploreBrandDomain
 	EmailCompetitiveExploreBrandRef                        = oapi.EmailCompetitiveExploreBrandRef
@@ -227,6 +228,8 @@ type (
 	EmailCompetitiveExplorePlacement                       = oapi.EmailCompetitiveExplorePlacement
 	EmailCompetitiveExplorePlacementRow                    = oapi.EmailCompetitiveExplorePlacementRow
 	EmailCompetitiveExploreReadRate                        = oapi.EmailCompetitiveExploreReadRate
+	EmailCompetitiveExploreResearchBrand                   = oapi.EmailCompetitiveExploreResearchBrand
+	EmailCompetitiveExploreResearchRow                     = oapi.EmailCompetitiveExploreResearchRow
 	EmailCompetitiveExploreVolume                          = oapi.EmailCompetitiveExploreVolume
 	EmailCompetitiveExploreVolumeBucket                    = oapi.EmailCompetitiveExploreVolumeBucket
 	EmailCompetitiveExploreVolumeGrain                     = oapi.EmailCompetitiveExploreVolumeGrain
@@ -640,6 +643,9 @@ type (
 	StatsGrain                                             = oapi.StatsGrain
 	TemplateVariable                                       = oapi.TemplateVariable
 	VerificationChannelEntry                               = oapi.VerificationChannelEntry
+	VerificationFlashCall                                  = oapi.VerificationFlashCall
+	VerificationFlashCallSetupSpendLimitStatus             = oapi.VerificationFlashCallSetupSpendLimitStatus
+	VerificationFlashCallSetupSpendWindowSeconds           = oapi.VerificationFlashCallSetupSpendWindowSeconds
 	VerificationStatus                                     = oapi.VerificationStatus
 	VerifyVerificationFailedEventType                      = oapi.VerifyVerificationFailedEventType
 	VoiceCallRouteSequence                                 = oapi.VoiceCallRouteSequence
@@ -1535,14 +1541,17 @@ const (
 )
 
 const (
-	EmailCompetitiveExploreOperationBodySearch      EmailCompetitiveExploreOperation = "body_search"
-	EmailCompetitiveExploreOperationCampaign        EmailCompetitiveExploreOperation = "campaign"
-	EmailCompetitiveExploreOperationCampaignSearch  EmailCompetitiveExploreOperation = "campaign_search"
-	EmailCompetitiveExploreOperationDomainCampaigns EmailCompetitiveExploreOperation = "domain_campaigns"
-	EmailCompetitiveExploreOperationIp              EmailCompetitiveExploreOperation = "ip"
-	EmailCompetitiveExploreOperationIpRangeScan     EmailCompetitiveExploreOperation = "ip_range_scan"
-	EmailCompetitiveExploreOperationIpRangeTotal    EmailCompetitiveExploreOperation = "ip_range_total"
-	EmailCompetitiveExploreOperationMeasure         EmailCompetitiveExploreOperation = "measure"
+	EmailCompetitiveExploreOperationBodySearch         EmailCompetitiveExploreOperation = "body_search"
+	EmailCompetitiveExploreOperationCampaign           EmailCompetitiveExploreOperation = "campaign"
+	EmailCompetitiveExploreOperationCampaignSearch     EmailCompetitiveExploreOperation = "campaign_search"
+	EmailCompetitiveExploreOperationCompetingAudiences EmailCompetitiveExploreOperation = "competing_audiences"
+	EmailCompetitiveExploreOperationDomainCampaigns    EmailCompetitiveExploreOperation = "domain_campaigns"
+	EmailCompetitiveExploreOperationDomainResearch     EmailCompetitiveExploreOperation = "domain_research"
+	EmailCompetitiveExploreOperationIp                 EmailCompetitiveExploreOperation = "ip"
+	EmailCompetitiveExploreOperationIpRangeScan        EmailCompetitiveExploreOperation = "ip_range_scan"
+	EmailCompetitiveExploreOperationIpRangeTotal       EmailCompetitiveExploreOperation = "ip_range_total"
+	EmailCompetitiveExploreOperationMeasure            EmailCompetitiveExploreOperation = "measure"
+	EmailCompetitiveExploreOperationOverlap            EmailCompetitiveExploreOperation = "overlap"
 )
 
 const (
@@ -2693,12 +2702,25 @@ const (
 )
 
 const (
+	VerificationFlashCallSetupSpendLimitStatusConversionUnavailable VerificationFlashCallSetupSpendLimitStatus = "conversion_unavailable"
+	VerificationFlashCallSetupSpendLimitStatusReady                 VerificationFlashCallSetupSpendLimitStatus = "ready"
+	VerificationFlashCallSetupSpendLimitStatusWalletRequired        VerificationFlashCallSetupSpendLimitStatus = "wallet_required"
+)
+
+const (
 	VerificationStatusBlocked  VerificationStatus = "blocked"
 	VerificationStatusCanceled VerificationStatus = "canceled"
 	VerificationStatusExpired  VerificationStatus = "expired"
 	VerificationStatusFailed   VerificationStatus = "failed"
 	VerificationStatusPending  VerificationStatus = "pending"
 	VerificationStatusVerified VerificationStatus = "verified"
+)
+
+const (
+	VerificationStatusFilterExpired  VerificationStatusFilter = "expired"
+	VerificationStatusFilterFailed   VerificationStatusFilter = "failed"
+	VerificationStatusFilterPending  VerificationStatusFilter = "pending"
+	VerificationStatusFilterVerified VerificationStatusFilter = "verified"
 )
 
 const (

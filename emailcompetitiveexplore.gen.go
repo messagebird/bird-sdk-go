@@ -10,6 +10,10 @@ import (
 	"github.com/messagebird/bird-sdk-go/option"
 )
 
+type EmailCompetitiveExploreMetric = oapi.EmailCompetitiveExploreMetric
+
+type EmailCompetitiveExploreOperation = oapi.EmailCompetitiveExploreOperation
+
 // EmailCompetitiveExploreSearchParams filters the search read.
 type EmailCompetitiveExploreSearchParams struct {
 	// The name to search for.
@@ -22,11 +26,30 @@ func (p EmailCompetitiveExploreSearchParams) toWire() *oapi.SearchEmailCompetiti
 	}
 }
 
+// EmailCompetitiveExploreResearchParams is the request body for research.
+type EmailCompetitiveExploreResearchParams struct {
+	// The domains to research, at most 100. Case, order and a trailing dot are ignored, and a domain named twice is researched once. The whole list is charged as one unit.
+	Domains []EmailCompetitiveExploreDomain
+	// Whether to read the panel again rather than return the answer this workspace got for the same request in the last 24 hours. A returned answer is free; a fresh one is charged again, including in the dashboard.
+	Refresh *bool
+}
+
+func (p EmailCompetitiveExploreResearchParams) toWire() oapi.EmailCompetitiveExploreResearchRequest {
+	body := oapi.EmailCompetitiveExploreResearchRequest{}
+	domains := make([]oapi.EmailCompetitiveExploreDomain, len(p.Domains))
+	for i, v := range p.Domains {
+		domains[i] = oapi.EmailCompetitiveExploreDomain(v)
+	}
+	body.Domains = domains
+	body.Refresh = p.Refresh
+	return body
+}
+
 // EmailCompetitiveExploreEstimateParams filters the estimate read.
 type EmailCompetitiveExploreEstimateParams struct {
 	// The read to estimate.
 	Operation EmailCompetitiveExploreOperation
-	// The domain the read researches. Required for `measure` and `domain_campaigns`.
+	// The domain the read researches. Required for `measure`, `domain_campaigns`, `overlap` and `competing_audiences`.
 	Domain string
 	// The figures `measure` would read, comma-separated. Required for `measure`.
 	Metrics []EmailCompetitiveExploreMetric
@@ -58,6 +81,10 @@ type EmailCompetitiveExploreEstimateParams struct {
 	EspID string
 	// Whether a search would keep commercial email only. The Go SDK sends this only when true; false is the same as leaving it out.
 	OnlyCommercial bool
+	// The domains `overlap` would compare `domain` with, comma-separated. Required for `overlap`.
+	With []EmailCompetitiveExploreDomain
+	// The domains `domain_research` would research, comma-separated. Required for `domain_research`.
+	Domains []EmailCompetitiveExploreDomain
 }
 
 func (p EmailCompetitiveExploreEstimateParams) toWire() *oapi.GetEmailCompetitiveExploreEstimateParams {
@@ -79,10 +106,96 @@ func (p EmailCompetitiveExploreEstimateParams) toWire() *oapi.GetEmailCompetitiv
 		IndustryId:     optZero(p.IndustryID),
 		EspId:          optZero(p.EspID),
 		OnlyCommercial: optBool(p.OnlyCommercial),
+		With:           optSlice(p.With),
+		Domains:        optSlice(p.Domains),
 	}
 }
 
-// Search Free. Search the panel's catalog by name for brands, companies, email service providers and industries, up to 100 of each, to research senders the workspace does not watch. Look a brand up with `email.competitive.explore.brands.get` for the domains it sends from, or list a company's or an industry's brands with `email.competitive.explore.companies.brands.list` or `email.competitive.explore.industries.brands.list`; all three lookups are free too. To watch a brand instead, `email.competitive.brands.search` returns at most eight watchable matches. Every Explore operation needs the workspace's company declared; `E24011` means it is not. Read `email.competitive.declaration.suggestions` and declare a suggested company. When the suggestions are empty because the workspace has no verified sending domains, ask the person to confirm that their company is not in the panel, and only on that confirmation declare `not_in_panel`.
+// EmailCompetitiveExploreEstimateReadParams is the request body for estimate_read.
+type EmailCompetitiveExploreEstimateReadParams struct {
+	// A charged Explore read: `measure` reads a domain's figures (`email.competitive.explore.domains.measures.get`), `domain_campaigns` one page of a domain's campaigns (`email.competitive.explore.domains.campaigns.list`), `campaign` opens one campaign (`email.competitive.explore.campaigns.get`), `campaign_search` and `body_search` read one page of a campaign search (`email.competitive.explore.campaigns.search`) without and with `body`, `ip` one IPv4 address (`email.competitive.explore.ips.get`), `ip_range_total` a range's total volume (`email.competitive.explore.ip_ranges.total.get`), `ip_range_scan` a range address by address (`email.competitive.explore.ip_ranges.ips.list`), `overlap` compares a domain's audience with named domains (`email.competitive.explore.domains.overlap.get`), `competing_audiences` lists the domains whose audiences overlap most with a domain's (`email.competitive.explore.domains.competing_audiences.get`), and `domain_research` researches multiple domains (`email.competitive.explore.research`).
+	Operation EmailCompetitiveExploreOperation
+	// A sending domain to research, such as `e.jcrew.com`. Case and a trailing dot are ignored. The day limit counts its registrable domain (`jcrew.com`), so every subdomain of one registrable domain shares its days.
+	Domain *string
+	// The figures `measure` would read. Required for `measure`.
+	Metrics []EmailCompetitiveExploreMetric
+	// A public IPv4 address in dotted decimal, such as `13.110.210.245`. IPv6 is not supported. Private, loopback, link-local, shared (CGNAT), multicast, documentation, benchmarking and other reserved addresses are refused, because the panel never sees mail from them.
+	IP *string
+	// A public IPv4 address in dotted decimal, such as `13.110.210.245`. IPv6 is not supported. Private, loopback, link-local, shared (CGNAT), multicast, documentation, benchmarking and other reserved addresses are refused, because the panel never sees mail from them.
+	StartIP *string
+	// The last octet of the range's final address. Required for `ip_range_total` and `ip_range_scan`.
+	LastBlock *int
+	// First UTC day of the window, inclusive, in YYYY-MM-DD. Defaults to 30 days before `to`. It must be on or before `to` and no earlier than the plan's Explore history reaches back from today (`E24013`, with the limit in the error's details).
+	From time.Time
+	// Last UTC day of the window, inclusive, in YYYY-MM-DD. Defaults to today, and can be at most today.
+	To time.Time
+	// Identifier of a campaign in the panel, from an Explore campaign list. It is a string for the same reason a brand id is: the values are wide enough that a client storing every number as a floating point value would round them.
+	CampaignID *string
+	// Words to search campaigns for, matched without regard to case. Leading and trailing spaces are ignored.
+	Subject *string
+	// Words to search campaigns for, matched without regard to case. Leading and trailing spaces are ignored.
+	Body *string
+	// Identifier of the brand in the panel's catalog, used to add it to the watchlist. It is a string for the same reason a campaign id is: the values are wide enough that a client storing every number as a floating point value would round them, and a rounded identifier matches no brand at all.
+	BrandID *string
+	// A sending domain to research, such as `e.jcrew.com`. Case and a trailing dot are ignored. The day limit counts its registrable domain (`jcrew.com`), so every subdomain of one registrable domain shares its days.
+	SendingDomain *string
+	// A sender's from address, such as `news@e.jcrew.com`. Case in its domain part is ignored. The day limit counts the registrable domain of its domain part (`jcrew.com`).
+	FromAddress *string
+	// Identifier of an industry in the panel's catalog. It is a string for the same reason a brand id is: the values are wide enough that a client storing every number as a floating point value would round them.
+	IndustryID *string
+	// Identifier of an email service provider in the panel's catalog. It is a string for the same reason a brand id is: the values are wide enough that a client storing every number as a floating point value would round them.
+	EspID *string
+	// Whether a search would keep commercial email only.
+	OnlyCommercial *bool
+	// The domains `overlap` would compare `domain` with. Required for `overlap`.
+	With []EmailCompetitiveExploreDomain
+	// The domains `domain_research` would research. Required for `domain_research`.
+	Domains []EmailCompetitiveExploreDomain
+}
+
+func (p EmailCompetitiveExploreEstimateReadParams) toWire() oapi.EmailCompetitiveExploreEstimateRequest {
+	body := oapi.EmailCompetitiveExploreEstimateRequest{}
+	body.Operation = p.Operation
+	body.Domain = p.Domain
+	metrics := make([]oapi.EmailCompetitiveExploreMetric, len(p.Metrics))
+	for i, v := range p.Metrics {
+		metrics[i] = oapi.EmailCompetitiveExploreMetric(v)
+	}
+	if p.Metrics != nil {
+		body.Metrics = &metrics
+	}
+	body.Ip = p.IP
+	body.StartIp = p.StartIP
+	body.LastBlock = p.LastBlock
+	body.From = optDate(p.From)
+	body.To = optDate(p.To)
+	body.CampaignId = p.CampaignID
+	body.Subject = p.Subject
+	body.Body = p.Body
+	body.BrandId = p.BrandID
+	body.SendingDomain = p.SendingDomain
+	body.FromAddress = p.FromAddress
+	body.IndustryId = p.IndustryID
+	body.EspId = p.EspID
+	body.OnlyCommercial = p.OnlyCommercial
+	with := make([]oapi.EmailCompetitiveExploreDomain, len(p.With))
+	for i, v := range p.With {
+		with[i] = oapi.EmailCompetitiveExploreDomain(v)
+	}
+	if p.With != nil {
+		body.With = &with
+	}
+	domains := make([]oapi.EmailCompetitiveExploreDomain, len(p.Domains))
+	for i, v := range p.Domains {
+		domains[i] = oapi.EmailCompetitiveExploreDomain(v)
+	}
+	if p.Domains != nil {
+		body.Domains = &domains
+	}
+	return body
+}
+
+// Search Free. Search the panel's catalog by name for brands, companies, email service providers and industries, up to 100 of each, to research senders the workspace does not watch. Look a brand up with `email.competitive.explore.brands.get` for the domains it sends from, or list a company's or an industry's brands with `email.competitive.explore.companies.brands.list` or `email.competitive.explore.industries.brands.list`; all three lookups are free too. To watch a brand instead, `email.competitive.brands.search` returns at most eight watchable matches. Explore reads of a domain's data are charged from the wallet: ask the person before spending more than 1 in the wallet currency, and price a run with the Explore estimate first. Every Explore operation needs the workspace's company declared; `E24011` means it is not. Read `email.competitive.declaration.suggestions` and declare a suggested company. When the suggestions are empty because the workspace has no verified sending domains, ask the person to confirm that their company is not in the panel, and only on that confirmation declare `not_in_panel`.
 func (s *EmailCompetitiveExploreService) Search(ctx context.Context, params EmailCompetitiveExploreSearchParams, opts ...option.RequestOption) (*EmailCompetitiveExploreEntities, error) {
 	body, err := s.get(ctx, opts, func(ctx context.Context, cfg requestConfig) (*http.Response, error) {
 		return s.client.oapi.SearchEmailCompetitiveExploreEntities(ctx, params.toWire(), cfg...)
@@ -97,10 +210,48 @@ func (s *EmailCompetitiveExploreService) Search(ctx context.Context, params Emai
 	return &out, nil
 }
 
-// Estimate Free. Before an Explore read, use `operation` and the same parameters the read takes, with any `from` and `to`: for `measure`, `domain` and `metrics`; for `domain_campaigns`, `domain`, priced as one page; for `campaign`, `campaign_id` only; for a campaign search, its filters, priced as one page, as `body_search` with `body` and `campaign_search` without; for `ip`, `ip`; for `ip_range_total` and `ip_range_scan`, `start_ip` and `last_block`. It reads nothing from the panel but a `brand_id` search's free lookup of the brand's top domain. `price.gross_amount` (tax included) is the expected wallet debit and what spend caps count; the read's `cost` is its `price.net_amount`. Ask the person before spending more than 1 in the wallet currency; on `no_price` say the read has no published price and suggest contacting sales. `blocked_by` names what would refuse the read now. `exploration_days_used`: the `exploration.targets` entry marked `blocked` has no day left this month, and days reset on the 1st (UTC). Offer to watch the domain's brand (`email.competitive.watchlist.brands.create`) only when `email.competitive.explore.brands.get` lists this domain first, since a watched brand tracks only that domain. For `insufficient_funds` the wallet needs topping up. `spend_cap_reached` means an organization admin must raise the caller's cap, or set it again when it is in another currency than the wallet. It refuses as the read would: `E24011` (declare the workspace's company with `email.competitive.declaration.set`; with no verified sending domains, ask the person to confirm their company is not in the panel and declare `not_in_panel`), `E24013`, `E24014` and `E24015`, a `campaign_id` no campaign can have (zero, or too large) with `E24004`, and `E24016` for a searched brand with no sending domain. It cannot see any other `E24016`, nor an opened campaign's `E24004` for an identifier the panel does not hold, `E24013`, `E24014` or `E24015`, which only the read finds. IP reads count no exploration day, so their `targets` are empty.
+// Research Charges one unit per list (up to 100 domains), even for partial panel coverage; no exploration day. Estimate with `email.competitive.explore.estimate_read` (`operation=domain_research`, same `domains`). Ask before spending more than 1 in wallet currency. Domain order does not affect replay matching. Paid answers are retained for 24 hours: a match replays free (`replayed=true`, zero `cost` when known). Without a match, even a non-refresh repeat can buy again while the original finishes; this is not a status query. Repeat only if another charge is authorized. A new purchase has `replayed=false`; null `cost` means unknown. `fetched_at` shows age. For fresh results, use CLI/SDK with retries set to zero before `refresh=true`; refresh can charge again with the same idempotency key. Hosted MCP retries internally with no caller control: leave `refresh` off. `projected_volume_average` is the brand's average daily projected volume over 30 days. Never sum rows: domains repeat their brand's figure. Empty `esps` does not mean no provider; `in_panel: false` means unknown to the panel. Own domains are excluded (`own_results_excluded`); watched domains are accepted. For one domain's volume over a chosen window, use `email.competitive.explore.domains.measures.get`. Refusals are free. `E24011`: use `email.competitive.declaration.set`. Without verified sending domains, suggestions are empty; confirm the company is absent from the panel before declaring `not_in_panel`. `E24014`: all domains are the workspace's own. `E24016`: none are known to the panel. `E03000`: ask for a wallet top-up. `E24007` (HTTP 402): an organization admin must raise the caller's monthly cap or reset it in the wallet currency.
+func (s *EmailCompetitiveExploreService) Research(ctx context.Context, params EmailCompetitiveExploreResearchParams, opts ...option.RequestOption) (*EmailCompetitiveExploreDomainResearch, error) {
+	body, err := s.post(ctx, opts, func(ctx context.Context, idempotencyKey string, cfg requestConfig) (*http.Response, error) {
+		op := &oapi.GetEmailCompetitiveExploreResearchParams{}
+		if idempotencyKey != "" {
+			op.IdempotencyKey = &idempotencyKey
+		}
+		return s.client.oapi.GetEmailCompetitiveExploreResearch(ctx, op, params.toWire(), cfg...)
+	})
+	if err != nil {
+		return nil, err
+	}
+	var out EmailCompetitiveExploreDomainResearch
+	if err := decodeBody(body, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// Estimate Free. Call before a charged Explore read with `operation`, which each read's description names, and the parameters that read takes, without `refresh` or paging. A list or search is priced as one page; a search with `body` is `body_search`, otherwise `campaign_search`. An overlap is priced as if the panel answers for every named domain, so the read can cost less. It reads nothing from the panel, except a `brand_id` search's free lookup of the brand's top sending domain. `price.gross_amount` (tax included) is the expected wallet debit and what spend caps count; the read's `cost` is its `price.net_amount`. Ask the person before spending more than 1 in the wallet currency, and on `no_price` say the read has no published price and suggest contacting sales. `blocked_by` names what would refuse the read now. `exploration_days_used`: the `exploration.targets` entry marked `blocked` has no day left this month, and days reset on the 1st (UTC). Offer to watch the domain's brand (`email.competitive.watchlist.brands.create`) only when `email.competitive.explore.brands.get` lists this domain first, since a watched brand tracks only that domain, and never for `overlap` or `competing_audiences`, which refuse watched domains. For `insufficient_funds` the wallet needs topping up. `spend_cap_reached` means an organization admin must raise the caller's cap, or set it again when it is in another currency than the wallet. It refuses as the read would: `E24011` (declare the workspace's company with `email.competitive.declaration.set`; with no verified sending domains, ask the person to confirm their company is not in the panel and declare `not_in_panel`), `E24013`, `E24014`, `E24015`, `E24004` for a `campaign_id` no campaign can have (zero, or too large), and `E24016` for a searched brand with no sending domain. Any other `E24016`, and an opened campaign's `E24004`, `E24013`, `E24014` or `E24015`, only the read finds. IP reads and domain research count no exploration day, so their `targets` are empty.
 func (s *EmailCompetitiveExploreService) Estimate(ctx context.Context, params EmailCompetitiveExploreEstimateParams, opts ...option.RequestOption) (*EmailCompetitiveExploreEstimate, error) {
 	body, err := s.get(ctx, opts, func(ctx context.Context, cfg requestConfig) (*http.Response, error) {
 		return s.client.oapi.GetEmailCompetitiveExploreEstimate(ctx, params.toWire(), cfg...)
+	})
+	if err != nil {
+		return nil, err
+	}
+	var out EmailCompetitiveExploreEstimate
+	if err := decodeBody(body, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EstimateRead Free. Call before a charged Explore read with `operation`, which each read's description names, and the parameters that read takes, without `refresh` or paging. A list or search is priced as one page; a search with `body` is `body_search`, otherwise `campaign_search`. An overlap is priced as if the panel answers for every named domain, so the read can cost less. It reads nothing from the panel, except a `brand_id` search's free lookup of the brand's top sending domain. `price.gross_amount` (tax included) is the expected wallet debit and what spend caps count; the read's `cost` is its `price.net_amount`. Ask the person before spending more than 1 in the wallet currency, and on `no_price` say the read has no published price and suggest contacting sales. `blocked_by` names what would refuse the read now. `exploration_days_used`: the `exploration.targets` entry marked `blocked` has no day left this month, and days reset on the 1st (UTC). Offer to watch the domain's brand (`email.competitive.watchlist.brands.create`) only when `email.competitive.explore.brands.get` lists this domain first, since a watched brand tracks only that domain, and never for `overlap` or `competing_audiences`, which refuse watched domains. For `insufficient_funds` the wallet needs topping up. `spend_cap_reached` means an organization admin must raise the caller's cap, or reset it if it is in another currency. It refuses as the read would: `E24011` (declare the workspace's company with `email.competitive.declaration.set`; with no verified sending domains, ask the person to confirm their company is not in the panel and declare `not_in_panel`), `E24013`, `E24014`, `E24015`, `E24004` for a `campaign_id` no campaign can have (zero, or too large), and `E24016` for a searched brand with no sending domain. Any other `E24016`, and an opened campaign's `E24004`, `E24013`, `E24014` or `E24015`, only the read finds. IP reads and domain research count no exploration day, so their `targets` are empty.
+func (s *EmailCompetitiveExploreService) EstimateRead(ctx context.Context, params EmailCompetitiveExploreEstimateReadParams, opts ...option.RequestOption) (*EmailCompetitiveExploreEstimate, error) {
+	body, err := s.post(ctx, opts, func(ctx context.Context, idempotencyKey string, cfg requestConfig) (*http.Response, error) {
+		op := &oapi.GetEmailCompetitiveExploreReadEstimateParams{}
+		if idempotencyKey != "" {
+			op.IdempotencyKey = &idempotencyKey
+		}
+		return s.client.oapi.GetEmailCompetitiveExploreReadEstimate(ctx, op, params.toWire(), cfg...)
 	})
 	if err != nil {
 		return nil, err
