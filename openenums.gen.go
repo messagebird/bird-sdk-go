@@ -353,6 +353,7 @@ const (
 	EmailBroadcastParameterProblemCodeBrandUnavailable           = oapi.EmailBroadcastParameterProblemCodeBrandUnavailable
 	EmailBroadcastParameterProblemCodeContactPropertyUnknown     = oapi.EmailBroadcastParameterProblemCodeContactPropertyUnknown
 	EmailBroadcastParameterProblemCodeLanguageUnavailable        = oapi.EmailBroadcastParameterProblemCodeLanguageUnavailable
+	EmailBroadcastParameterProblemCodeParameterBindingInvalid    = oapi.EmailBroadcastParameterProblemCodeParameterBindingInvalid
 	EmailBroadcastParameterProblemCodeParameterBytesExceeded     = oapi.EmailBroadcastParameterProblemCodeParameterBytesExceeded
 	EmailBroadcastParameterProblemCodeParameterDepthExceeded     = oapi.EmailBroadcastParameterProblemCodeParameterDepthExceeded
 	EmailBroadcastParameterProblemCodeParameterDuplicateKey      = oapi.EmailBroadcastParameterProblemCodeParameterDuplicateKey
@@ -363,6 +364,7 @@ const (
 	EmailBroadcastParameterProblemCodeParameterNameInvalid       = oapi.EmailBroadcastParameterProblemCodeParameterNameInvalid
 	EmailBroadcastParameterProblemCodeParameterNamesExceeded     = oapi.EmailBroadcastParameterProblemCodeParameterNamesExceeded
 	EmailBroadcastParameterProblemCodeParameterRequired          = oapi.EmailBroadcastParameterProblemCodeParameterRequired
+	EmailBroadcastParameterProblemCodeParameterSourceConflict    = oapi.EmailBroadcastParameterProblemCodeParameterSourceConflict
 	EmailBroadcastParameterProblemCodeParameterValueUnsupported  = oapi.EmailBroadcastParameterProblemCodeParameterValueUnsupported
 	EmailBroadcastParameterProblemCodeRecipientRenderFailed      = oapi.EmailBroadcastParameterProblemCodeRecipientRenderFailed
 	EmailBroadcastParameterProblemCodeRenderBudgetExceeded       = oapi.EmailBroadcastParameterProblemCodeRenderBudgetExceeded

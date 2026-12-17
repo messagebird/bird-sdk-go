@@ -192,6 +192,8 @@ type (
 	EmailBroadcastFundingHoldResolution                    = oapi.EmailBroadcastFundingHoldResolution
 	EmailBroadcastFundingHoldResolutionAction              = oapi.EmailBroadcastFundingHoldResolutionAction
 	EmailBroadcastLimitResolution                          = oapi.EmailBroadcastLimitResolution
+	EmailBroadcastParameterBindingOverrides                = oapi.EmailBroadcastParameterBindingOverrides
+	EmailBroadcastParameterBindings                        = oapi.EmailBroadcastParameterBindings
 	EmailBroadcastParameterOverrides                       = oapi.EmailBroadcastParameterOverrides
 	EmailBroadcastParameterProblem                         = oapi.EmailBroadcastParameterProblem
 	EmailBroadcastResolution                               = oapi.EmailBroadcastResolution

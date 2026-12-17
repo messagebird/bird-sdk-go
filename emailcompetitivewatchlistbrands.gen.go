@@ -23,7 +23,7 @@ func (p EmailCompetitiveWatchlistBrandsCreateParams) toWire() oapi.EmailCompetit
 
 // EmailCompetitiveWatchlistBrandsGetParams filters the get read.
 type EmailCompetitiveWatchlistBrandsGetParams struct {
-	// Whether to read the panel again rather than return the answer this workspace got for the same request in the last 24 hours. A returned answer is free. A fresh one uses one of each covered brand's monthly included requests, and is charged for brands that have none left. Repeating `refresh=true` after a lost response can buy another answer. To recover a saved answer, repeat the same request without `refresh=true`; simultaneous requests can still both buy. Dashboard views always read fresh and are never charged. The Go SDK sends this only when true; false is the same as leaving it out.
+	// Whether to read the panel again rather than return the answer this workspace got for the same request in the last 24 hours. A returned answer is free. A fresh one uses one of each covered brand's monthly included requests, and is charged for brands that have none left. Repeating `refresh=true` after a lost response can buy another answer. To recover a saved answer, repeat the same request without `refresh=true`; simultaneous requests can still both buy. The Go SDK sends this only when true; false is the same as leaving it out.
 	Refresh bool
 	// How many days back the response covers, counting from now. One of three fixed trend windows rather than an open date range, matching how a competitive-intelligence chart is read. Defaults to 30.
 	Range int
@@ -38,7 +38,7 @@ func (p EmailCompetitiveWatchlistBrandsGetParams) toWire() *oapi.GetEmailCompeti
 
 // EmailCompetitiveWatchlistBrandsSendTimeParams filters the send_time read.
 type EmailCompetitiveWatchlistBrandsSendTimeParams struct {
-	// Whether to read the panel again rather than return the answer this workspace got for the same request in the last 24 hours. A returned answer is free. A fresh one uses one of each covered brand's monthly included requests, and is charged for brands that have none left. Repeating `refresh=true` after a lost response can buy another answer. To recover a saved answer, repeat the same request without `refresh=true`; simultaneous requests can still both buy. Dashboard views always read fresh and are never charged. The Go SDK sends this only when true; false is the same as leaving it out.
+	// Whether to read the panel again rather than return the answer this workspace got for the same request in the last 24 hours. A returned answer is free. A fresh one uses one of each covered brand's monthly included requests, and is charged for brands that have none left. Repeating `refresh=true` after a lost response can buy another answer. To recover a saved answer, repeat the same request without `refresh=true`; simultaneous requests can still both buy. The Go SDK sends this only when true; false is the same as leaving it out.
 	Refresh bool
 	// IANA timezone identifier to report send times in; defaults to UTC. The grid is folded into this zone before it is summed, so a send lands on the weekday and hour it happened at locally rather than the one it happened at in UTC. A zone this API does not know returns 422 rather than falling back to UTC, so an axis is never labelled with a zone the figures were not folded into.
 	Timezone string

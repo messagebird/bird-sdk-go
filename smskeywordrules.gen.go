@@ -45,7 +45,7 @@ type SmsKeywordRulesCreateParams struct {
 	Number Nullable[string]
 	// Extra keywords to match, on top of the ones Bird already ships for this operation and country. Omit to keep Bird's keywords and change only the reply, including keywords Bird adds later. You cannot remove one of Bird's keywords, and a keyword Bird has bound to another operation cannot be reused here. Required for `custom`, which inherits none.
 	Keywords []string
-	// The message to send back when a keyword matches, except on a `confirm` rule, which never sends one whatever this is set to. Set it to null together with `confirmed_self_managed` to send nothing at all.
+	// The message to send back when a keyword matches, except on a `confirm` rule, which never sends one whatever this is set to. Must fit within 12 SMS segments (including any `reply_suffix` Bird appends on `help` rules), or the request fails with `422` `SMSBodyTooLong`. Set it to null together with `confirmed_self_managed` to send nothing at all.
 	Reply Nullable[string]
 	// Set this with `reply: null` to confirm you send this reply from your own system, which switches Bird's auto-reply off for the rule while keeping suppression tracking active. For `stop` rules, the fresh `keyword_stop` suppression does not itself block a `transactional` reply from the number the subscriber texted for 60 seconds after `last_asserted_at`, so your application can send its own opt-out confirmation without `options.ignore_suppression` (other suppressions such as `manual` or `carrier_opted_out`, revoked preferences, and normal send checks still apply). Required to send no reply, and rejected when a reply is given, so the two can never disagree.
 	ConfirmedSelfManaged *bool
@@ -70,7 +70,7 @@ func (p SmsKeywordRulesCreateParams) toWire() oapi.SMSKeywordRuleCreate {
 type SmsKeywordRulesUpdateParams struct {
 	// Replaces the extra keywords this rule matches, on top of the ones Bird ships. Send an empty array to keep Bird's keywords only. Omit to leave the current ones unchanged.
 	Keywords []string
-	// Replaces the message sent back when a keyword matches, except on a `confirm` rule, which never sends one whatever this is set to. Set it to null together with `confirmed_self_managed` to switch the auto-reply off. Omit to leave it unchanged.
+	// Replaces the message sent back when a keyword matches, except on a `confirm` rule, which never sends one whatever this is set to. Must fit within 12 SMS segments (including any `reply_suffix` Bird appends on `help` rules), or the request fails with `422` `SMSBodyTooLong`. Set it to null together with `confirmed_self_managed` to switch the auto-reply off. Omit both `reply` and `confirmed_self_managed` to leave the stored reply unchanged.
 	Reply Nullable[string]
 	// Set this with `reply: null` to confirm you send this reply from your own system, switching Bird's auto-reply off while keeping suppression tracking active. For `stop` rules, the fresh `keyword_stop` suppression does not itself block a `transactional` reply from the number the subscriber texted for 60 seconds after `last_asserted_at`, so your application can send its own opt-out confirmation without `options.ignore_suppression` (other suppressions such as `manual` or `carrier_opted_out`, revoked preferences, and normal send checks still apply). Required to switch the auto-reply off, and rejected when a reply is given.
 	ConfirmedSelfManaged *bool

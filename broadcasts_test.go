@@ -331,3 +331,142 @@ func TestBroadcastPreviewSendsValidationOnlyWhenSet(t *testing.T) {
 		t.Errorf("test send carried the preview option: %v", bodies[2])
 	}
 }
+
+// Bindings follow the parameter maps: a supplied empty map reaches the wire as
+// {} on every operation, since {} clears and null is refused.
+func TestBroadcastParameterBindingsWire(t *testing.T) {
+	t.Parallel()
+	const id = "eb_01krdgeqcxet5s7t44vh8rt9mg"
+	template := "emt_01krdgeqcxet5s7t44vh8rt9mg"
+	bindings := map[string]string{"full_name": "{{ bird.contact.first_name }} {{ bird.contact.last_name }}"}
+	overrides := map[string]map[string]string{"es": {"full_name": "{{ bird.contact.first_name }}"}, "fr": nil}
+	wantPopulated := `{"parameter_binding_overrides":{"es":{"full_name":"{{ bird.contact.first_name }}"},"fr":{}},"parameter_bindings":{"full_name":"{{ bird.contact.first_name }} {{ bird.contact.last_name }}"}}`
+	var nilBindings map[string]string
+	var nilOverrides map[string]map[string]string
+	wantEmpty := `{"parameter_binding_overrides":{},"parameter_bindings":{}}`
+
+	for _, tc := range []struct {
+		name      string
+		bindings  *map[string]string
+		overrides *map[string]map[string]string
+		want      string
+	}{
+		{"populated", &bindings, &overrides, wantPopulated},
+		{"empty clears", &map[string]string{}, &map[string]map[string]string{}, wantEmpty},
+		{"pointer to nil clears", &nilBindings, &nilOverrides, wantEmpty},
+		{"unset is omitted", nil, nil, `{}`},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			var bodies []string
+			server := newServer(t, func(w http.ResponseWriter, r *http.Request) {
+				var body struct {
+					Template map[string]json.RawMessage `json:"template"`
+				}
+				if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+					t.Error(err)
+				}
+				picked := map[string]json.RawMessage{}
+				for _, key := range []string{"parameter_bindings", "parameter_binding_overrides"} {
+					if raw, ok := body.Template[key]; ok {
+						picked[key] = raw
+					}
+				}
+				got, _ := json.Marshal(picked)
+				bodies = append(bodies, string(got))
+				w.Header().Set("Content-Type", "application/json")
+				_, _ = io.WriteString(w, `{"id":"eb_123"}`)
+			})
+			client := newClient(t, server)
+			ctx := context.Background()
+			selected := bird.BroadcastsParameterTemplate{ID: &template, ParameterBindings: tc.bindings, ParameterBindingOverrides: tc.overrides}
+			validate := bird.BroadcastsValidateParams{Template: bird.Value(selected)}
+			preview := bird.BroadcastsPreviewParams{BroadcastsValidateParams: validate}
+			create := bird.BroadcastsCreateParams{Template: template}
+			if tc.bindings != nil {
+				create.ParameterBindings = *tc.bindings
+				if create.ParameterBindings == nil {
+					create.ParameterBindings = map[string]string{}
+				}
+			}
+			if tc.overrides != nil {
+				create.ParameterBindingOverrides = *tc.overrides
+				if create.ParameterBindingOverrides == nil {
+					create.ParameterBindingOverrides = map[string]map[string]string{}
+				}
+			}
+			calls := []func() error{
+				func() error { _, err := client.Broadcasts.Create(ctx, create); return err },
+				func() error {
+					_, err := client.Broadcasts.Update(ctx, id, bird.BroadcastsUpdateParams{Template: bird.Value(selected)})
+					return err
+				},
+				func() error { _, err := client.Broadcasts.Validate(ctx, id, validate); return err },
+				func() error { _, err := client.Broadcasts.Preview(ctx, id, preview); return err },
+				func() error {
+					_, err := client.Broadcasts.Test(ctx, id, bird.BroadcastsTestParams{BroadcastsPreviewParams: preview, To: "member@example.com", PreviewFingerprint: "matching"}, option.WithIdempotencyKey("bindings-test"))
+					return err
+				},
+			}
+			for _, call := range calls {
+				if err := call(); err != nil {
+					t.Fatal(err)
+				}
+			}
+			if len(bodies) != len(calls) {
+				t.Fatalf("captured calls: %d", len(bodies))
+			}
+			for i, got := range bodies {
+				if got != tc.want {
+					t.Errorf("call %d: template bindings = %s, want %s", i, got, tc.want)
+				}
+			}
+		})
+	}
+}
+
+func TestBroadcastsCreateRefusesParameterBindingsWithoutATemplate(t *testing.T) {
+	t.Parallel()
+	for _, tc := range []struct {
+		name   string
+		params bird.BroadcastsCreateParams
+		want   string
+	}{
+		{"empty bindings", bird.BroadcastsCreateParams{ParameterBindings: map[string]string{}}, "ParameterBindings need a Template"},
+		{"bindings", bird.BroadcastsCreateParams{ParameterBindings: map[string]string{"full_name": "{{ bird.contact.first_name }}"}}, "ParameterBindings need a Template"},
+		{"empty binding overrides", bird.BroadcastsCreateParams{ParameterBindingOverrides: map[string]map[string]string{}}, "ParameterBindingOverrides need a Template"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			server := newServer(t, func(w http.ResponseWriter, _ *http.Request) {
+				t.Error("request reached the server")
+				w.WriteHeader(http.StatusInternalServerError)
+			})
+			_, err := newClient(t, server).Broadcasts.Create(context.Background(), tc.params)
+			if err == nil || !strings.Contains(err.Error(), tc.want) {
+				t.Fatalf("Create: got %v, want %q", err, tc.want)
+			}
+		})
+	}
+}
+
+func TestBroadcastReadsParameterBindings(t *testing.T) {
+	t.Parallel()
+	server := newServer(t, func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = io.WriteString(w, `{"id":"eb_123","template":{"id":"emt_123","parameter_bindings":{"full_name":"{{ bird.contact.first_name }}"},"parameter_binding_overrides":{"es":{"full_name":"{{ bird.contact.last_name }}"}}}}`)
+	})
+	broadcast, err := newClient(t, server).Broadcasts.Get(context.Background(), "eb_123")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if broadcast.Template == nil || broadcast.Template.ParameterBindings == nil || broadcast.Template.ParameterBindingOverrides == nil {
+		t.Fatalf("template bindings missing: %+v", broadcast.Template)
+	}
+	if got := (*broadcast.Template.ParameterBindings)["full_name"]; got != "{{ bird.contact.first_name }}" {
+		t.Errorf("parameter_bindings.full_name = %q", got)
+	}
+	if got := (*broadcast.Template.ParameterBindingOverrides)["es"]["full_name"]; got != "{{ bird.contact.last_name }}" {
+		t.Errorf("parameter_binding_overrides.es.full_name = %q", got)
+	}
+}

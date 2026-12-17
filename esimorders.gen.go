@@ -31,7 +31,7 @@ type EsimOrdersCreateParams struct {
 	DisplayName *string
 	// Tags for the new eSIM, echoed on its lifecycle webhook events. Ignored when esim_id is set.
 	Tags []Tag
-	// Your own key-value data for the new eSIM, echoed on its lifecycle webhook events. Maximum 2 KB serialized. Ignored when esim_id is set.
+	// Your own key-value data for this order. Maximum 2 KB serialized. For a new eSIM, also copied to the eSIM and echoed on its lifecycle webhook events. When esim_id is set, retained only on this order; the existing eSIM metadata is unchanged.
 	Metadata map[string]any
 	// Set to true to accept a validity cut short by the eSIM's service period. Without it, an order whose package would expire early is refused with a conflict that states the effective validity.
 	AcknowledgeShortenedValidity *bool

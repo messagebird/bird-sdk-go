@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.177.0
+
+- Add purchase `metadata` to eSIM order responses, including top-ups, while preserving the existing eSIM metadata.
+- **Breaking:** New top-up orders now validate `metadata`. Keep it within 2 KB serialized and remove reserved keys reported by the API, or omit metadata.
+- Email broadcast templates now accept `parameter_bindings` and `parameter_binding_overrides`. Use them to fill a template input for each recipient from their contact fields, such as `{{ bird.contact.first_name }} {{ bird.contact.last_name }}`.
+- Creating a voice call, in the SDKs, `bird voice calls create` and the `voice_calls_create` MCP tool, now needs only `voice:write`; `voice_management:write` is no longer required.
+
 ## 0.176.0
 
 - Add Explore audience overlap, competing audiences and bulk domain research for Competitive Insights in the CLI, MCP and SDKs. `email competitive explore domains overlap get` compares a domain's audience with up to 20 named domains, charged one unit per domain the panel answers for. `email competitive explore domains competing-audiences get` lists up to 100 domains whose audiences overlap most with a domain's, charged as one unit. `email competitive explore research` returns each of up to 100 domains' matched brands, with each brand's average daily projected volume over the last 30 days and detected email service providers, charged as one unit for the list. Domains of the same brand repeat its volume, so do not add those rows together. Overlap refuses owned inputs. Competing audiences refuses an owned subject and filters owned result rows. Research omits owned inputs, or refuses the request if all inputs are owned. The Explore estimate prices all three.

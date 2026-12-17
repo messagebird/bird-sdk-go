@@ -933,10 +933,11 @@ func ExampleBroadcastsService_Create() {
 		log.Fatal(err)
 	}
 	broadcast, err := client.Broadcasts.Create(context.Background(), bird.BroadcastsCreateParams{
-		From:       "newsletter@example.com",
-		AudienceID: "adn_01krdgeqcxet5s7t44vh8rt9mg",
-		Template:   "emt_01krdgeqcxet5s7t44vh8rt9mg",
-		Parameters: map[string]json.RawMessage{"title": json.RawMessage(`"Welcome"`), "offer": json.RawMessage(`"OCTOBER20"`), "discount": json.RawMessage(`20`), "featured": json.RawMessage(`false`)},
+		From:              "newsletter@example.com",
+		AudienceID:        "adn_01krdgeqcxet5s7t44vh8rt9mg",
+		Template:          "emt_01krdgeqcxet5s7t44vh8rt9mg",
+		Parameters:        map[string]json.RawMessage{"title": json.RawMessage(`"Welcome"`), "offer": json.RawMessage(`"OCTOBER20"`), "discount": json.RawMessage(`20`), "featured": json.RawMessage(`false`)},
+		ParameterBindings: map[string]string{"full_name": "{{ bird.contact.first_name }} {{ bird.contact.last_name }}"},
 	})
 	if err != nil {
 		log.Fatal(err)

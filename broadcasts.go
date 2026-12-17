@@ -34,6 +34,10 @@ type BroadcastsCreateParams struct {
 	Parameters map[string]json.RawMessage
 	// Values for one language, keyed by language tag, that replace the Parameters value of the same name. A name a language leaves out uses Parameters. Sent alongside Template only.
 	ParameterOverrides map[string]map[string]json.RawMessage
+	// Text filled for each recipient from their contact fields, keyed by input name, such as "{{ bird.contact.first_name }}". An input has a value in Parameters or here, never both. Sent alongside Template only.
+	ParameterBindings map[string]string
+	// Contact-field values for one language, keyed by language tag, that replace the ParameterBindings or Parameters entry of the same name. A non-empty entry for the template's default language is kept but not used. Sent alongside Template only.
+	ParameterBindingOverrides map[string]map[string]string
 	// The address the broadcast sends from. The domain has to be one this workspace has verified.
 	From string
 	// The audience this broadcast sends to. Its contacts are taken as they stand when the send starts, minus any suppressed addresses.
@@ -112,6 +116,14 @@ func (p BroadcastsCreateParams) toWire() oapi.EmailBroadcastCreateRequest {
 		if p.ParameterOverrides != nil {
 			overrides := broadcastParameterOverridesWire(p.ParameterOverrides)
 			template.ParameterOverrides = &overrides
+		}
+		if p.ParameterBindings != nil {
+			bindings := broadcastParameterBindingsWire(p.ParameterBindings)
+			template.ParameterBindings = &bindings
+		}
+		if p.ParameterBindingOverrides != nil {
+			overrides := broadcastParameterBindingOverridesWire(p.ParameterBindingOverrides)
+			template.ParameterBindingOverrides = &overrides
 		}
 		body.Template = &template
 	}
@@ -201,10 +213,10 @@ func (s *BroadcastsService) Create(ctx context.Context, params BroadcastsCreateP
 	if err != nil {
 		return nil, err
 	}
-	// Language, Parameters and ParameterOverrides travel inside the template
-	// reference, so without one they would be dropped from the wire body.
+	// Language, parameters, bindings and their overrides travel inside the
+	// template reference, so without one they would be dropped from the wire body.
 	if params.Template == "" {
-		if err := templateInputWithoutTemplate(params.Language != "", params.Parameters != nil, params.ParameterOverrides != nil); err != nil {
+		if err := templateInputWithoutTemplate(params.Language != "", params.Parameters != nil, params.ParameterOverrides != nil, params.ParameterBindings != nil, params.ParameterBindingOverrides != nil); err != nil {
 			return nil, err
 		}
 	}
@@ -229,7 +241,7 @@ func (s *BroadcastsService) Create(ctx context.Context, params BroadcastsCreateP
 // BroadcastsUpdateParams changes a draft or scheduled broadcast. Unspecified
 // fields keep their current values. Template is a nested update: omit ID to keep
 // the selected template/version while changing its language or parameters, except
-// that adding parameters or an initial override map to a legacy draft can adopt
+// that adding parameters, contact-field values or an initial override map to a legacy draft can adopt
 // parameter-aware execution and clear its pinned version.
 // Repeating the current template ID refreshes the pinned version to that
 // template's latest published version.
@@ -319,6 +331,14 @@ func (p BroadcastsUpdateParams) toWire() oapi.EmailBroadcastUpdateRequest {
 				overrides := broadcastParameterOverridesWire(*selected.ParameterOverrides)
 				template.ParameterOverrides = &overrides
 			}
+			if selected.ParameterBindings != nil {
+				bindings := broadcastParameterBindingsWire(*selected.ParameterBindings)
+				template.ParameterBindings = &bindings
+			}
+			if selected.ParameterBindingOverrides != nil {
+				overrides := broadcastParameterBindingOverridesWire(*selected.ParameterBindingOverrides)
+				template.ParameterBindingOverrides = &overrides
+			}
 			body.Template = Value(template)
 		}
 	}
@@ -400,7 +420,7 @@ func (s *BroadcastsService) Send(ctx context.Context, broadcastId string, params
 }
 
 // templateInputWithoutTemplate names the first input that has no template to sit on.
-func templateInputWithoutTemplate(language, parameters, overrides bool) error {
+func templateInputWithoutTemplate(language, parameters, overrides, bindings, bindingOverrides bool) error {
 	switch {
 	case language:
 		return errors.New("bird: Language needs a Template: the language is chosen from the template it belongs to")
@@ -408,6 +428,10 @@ func templateInputWithoutTemplate(language, parameters, overrides bool) error {
 		return errors.New("bird: Parameters need a Template: the values fill the template they belong to")
 	case overrides:
 		return errors.New("bird: ParameterOverrides need a Template: the overrides fill the languages of the template they belong to")
+	case bindings:
+		return errors.New("bird: ParameterBindings need a Template: the values fill the template they belong to")
+	case bindingOverrides:
+		return errors.New("bird: ParameterBindingOverrides need a Template: the overrides fill the languages of the template they belong to")
 	}
 	return nil
 }
@@ -428,4 +452,22 @@ func broadcastParametersWire(parameters map[string]json.RawMessage) oapi.EmailBr
 		values[name] = value
 	}
 	return values
+}
+
+// broadcastParameterBindingsWire copies the map so a nil one still reaches the wire as an
+// object, never the null the request schema refuses.
+func broadcastParameterBindingsWire(bindings map[string]string) oapi.EmailBroadcastParameterBindings {
+	out := make(oapi.EmailBroadcastParameterBindings, len(bindings))
+	for name, source := range bindings {
+		out[name] = source
+	}
+	return out
+}
+
+func broadcastParameterBindingOverridesWire(overrides map[string]map[string]string) oapi.EmailBroadcastParameterBindingOverrides {
+	out := make(oapi.EmailBroadcastParameterBindingOverrides, len(overrides))
+	for language, bindings := range overrides {
+		out[language] = broadcastParameterBindingsWire(bindings)
+	}
+	return out
 }

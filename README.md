@@ -73,6 +73,15 @@ params := bird.BroadcastsUpdateParams{Template: bird.Value(bird.BroadcastsParame
 empty := bird.BroadcastsUpdateParams{Template: bird.Value(bird.BroadcastsParameterTemplate{})}
 ```
 
+`ParameterBindings` fills an input for each recipient from their contact fields instead of a fixed value, and `ParameterBindingOverrides` does the same per language. A pointer to an empty map clears that whole map. A non-empty `ParameterBindingOverrides` entry for the template's default language is kept but not used.
+
+```go
+bindings := map[string]string{"full_name": "{{ bird.contact.first_name }} {{ bird.contact.last_name }}"}
+params := bird.BroadcastsUpdateParams{Template: bird.Value(bird.BroadcastsParameterTemplate{
+    ParameterBindings: &bindings,
+})}
+```
+
 ## Examples
 
 Runnable, per-method examples live in [`example_test.go`](https://github.com/messagebird/bird-sdk-go/blob/main/example_test.go) and render under each method on [pkg.go.dev](https://pkg.go.dev/github.com/messagebird/bird-sdk-go): sending (simple and rich), error handling, get, pagination, channel defaults, the webhook receiver, and the escape hatch.

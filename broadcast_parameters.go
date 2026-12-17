@@ -17,6 +17,10 @@ type BroadcastsParameterTemplate struct {
 	Parameters *map[string]json.RawMessage `json:"parameters,omitempty"`
 	// The complete per-language override map; a pointer to an empty map clears every override.
 	ParameterOverrides *map[string]map[string]json.RawMessage `json:"parameter_overrides,omitempty"`
+	// Text filled for each recipient from their contact fields, keyed by input name; a pointer to an empty map clears the map.
+	ParameterBindings *map[string]string `json:"parameter_bindings,omitempty"`
+	// The complete per-language map of contact-field values; a pointer to an empty map clears every language, and any pointer applies language rules. A non-empty entry for the template's default language is kept but not used.
+	ParameterBindingOverrides *map[string]map[string]string `json:"parameter_binding_overrides,omitempty"`
 }
 
 type BroadcastsValidateParams struct {
@@ -68,6 +72,12 @@ func (p BroadcastsValidateParams) body() map[string]any {
 			}
 			if selected.ParameterOverrides != nil {
 				template["parameter_overrides"] = broadcastParameterOverridesWire(*selected.ParameterOverrides)
+			}
+			if selected.ParameterBindings != nil {
+				template["parameter_bindings"] = broadcastParameterBindingsWire(*selected.ParameterBindings)
+			}
+			if selected.ParameterBindingOverrides != nil {
+				template["parameter_binding_overrides"] = broadcastParameterBindingOverridesWire(*selected.ParameterBindingOverrides)
 			}
 			body["template"] = template
 		}
