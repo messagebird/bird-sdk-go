@@ -21396,7 +21396,7 @@ type EmailBroadcast struct {
 	//   - We could not hand the prepared message to the delivery system. This is a problem on our side.
 	// - `insufficient_funds`: There was not enough in the workspace balance to pay for the send.
 	// - `quota_exceeded`: The send would have gone past your organization's daily or monthly email allowance, whichever runs out first. This can happen when the broadcast is being prepared, or partway through sending if the remaining recipients no longer fit. `failure_detail` gives you the count and the limit.
-	// - `internal_error`: Something went wrong on our side. Open a support ticket if it keeps happening.
+	// - `internal_error`: Something went wrong on our side. If the recipient data could not be read, some recipients may already have received the email. Contact Bird support before sending again to avoid duplicates. For other errors, open a support ticket if the problem persists.
 	// - `workspace_suspended`: The workspace is suspended, so the broadcast stopped sending. Recipients not yet sent to are not sent to, even after reactivation. Contact Bird support to reactivate the workspace.
 	// - `pause_expired`: The broadcast stayed paused for 35 days and was not resumed. Recipients not yet sent to were not sent to.
 	FailureReason *EmailBroadcastFailureReason `json:"failure_reason,omitempty"`
@@ -21504,7 +21504,7 @@ type EmailBroadcastCategory string
 //
 // - `insufficient_funds`: There was not enough in the workspace balance to pay for the send.
 // - `quota_exceeded`: The send would have gone past your organization's daily or monthly email allowance, whichever runs out first. This can happen when the broadcast is being prepared, or partway through sending if the remaining recipients no longer fit. `failure_detail` gives you the count and the limit.
-// - `internal_error`: Something went wrong on our side. Open a support ticket if it keeps happening.
+// - `internal_error`: Something went wrong on our side. If the recipient data could not be read, some recipients may already have received the email. Contact Bird support before sending again to avoid duplicates. For other errors, open a support ticket if the problem persists.
 // - `workspace_suspended`: The workspace is suspended, so the broadcast stopped sending. Recipients not yet sent to are not sent to, even after reactivation. Contact Bird support to reactivate the workspace.
 // - `pause_expired`: The broadcast stayed paused for 35 days and was not resumed. Recipients not yet sent to were not sent to.
 type EmailBroadcastFailureReason string
@@ -29774,6 +29774,9 @@ type ErrorBodyType string
 
 // ErrorDetail defines model for ErrorDetail.
 type ErrorDetail struct {
+	// Code A stable problem code for this field, present when one field can be refused for several reasons, so you can branch on it instead of the message.
+	Code *string `json:"code,omitempty"`
+
 	// Message What is wrong with this field.
 	Message string `json:"message"`
 
@@ -143488,6 +143491,7 @@ type ListEmailBroadcastRecipientsResponse struct {
 	JSON422      *Unprocessable
 	JSON429      *RateLimited
 	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
 }
 
 // Status returns HTTPResponse.Status
@@ -178780,6 +178784,13 @@ func ParseListEmailBroadcastRecipientsResponse(rsp *http.Response) (*ListEmailBr
 			return nil, err
 		}
 		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
 
 	}
 

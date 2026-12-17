@@ -185,14 +185,14 @@ func TestErrorMapping(t *testing.T) {
 		{
 			name:   "validation",
 			status: http.StatusUnprocessableEntity,
-			body:   `{"error":{"type":"validation_error","code":"E12001","name":"invalid_recipient","message":"bad","doc_url":"https://bird.com/docs/api/errors/E12001","request_id":"req_body","param":"to","vendor_code":"550","details":[{"param":"to[0]","message":"invalid address"}]}}`,
+			body:   `{"error":{"type":"validation_error","code":"E12001","name":"invalid_recipient","message":"bad","doc_url":"https://bird.com/docs/api/errors/E12001","request_id":"req_body","param":"to","vendor_code":"550","details":[{"param":"to[0]","message":"invalid address","code":"recipient_invalid"}]}}`,
 			check: func(t *testing.T, err error) {
 				var ve *bird.ValidationError
 				var api *bird.APIError
 				if !errors.As(err, &ve) || !errors.As(err, &api) {
 					t.Fatalf("want *ValidationError unwrapping to *APIError, got %T", err)
 				}
-				if len(ve.Details) != 1 || ve.Details[0].Param != "to[0]" {
+				if len(ve.Details) != 1 || ve.Details[0].Param != "to[0]" || ve.Details[0].Code != "recipient_invalid" {
 					t.Errorf("details = %+v", ve.Details)
 				}
 				if api.Code != "E12001" || api.Name != "invalid_recipient" || api.Message != "bad" ||

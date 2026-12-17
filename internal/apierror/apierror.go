@@ -118,6 +118,8 @@ type ErrorDetail struct {
 	Param string `json:"param"`
 	// Message is what is wrong with this field.
 	Message string `json:"message"`
+	// Code is a stable problem code, set when one field can be refused for several reasons.
+	Code string `json:"code,omitempty"`
 }
 
 // NextAction is one recovery step the server suggests (ADR-0124). Read Kind
