@@ -7650,6 +7650,45 @@ func (e InboundRouteUpdateMatchType) Valid() bool {
 	}
 }
 
+// Defines values for IncompletePeriodReason.
+const (
+	PairBudgetExceeded IncompletePeriodReason = "pair_budget_exceeded"
+	ValueLimitExceeded IncompletePeriodReason = "value_limit_exceeded"
+	WindowIncomplete   IncompletePeriodReason = "window_incomplete"
+)
+
+// Valid indicates whether the value is a known member of the IncompletePeriodReason enum.
+func (e IncompletePeriodReason) Valid() bool {
+	switch e {
+	case PairBudgetExceeded:
+		return true
+	case ValueLimitExceeded:
+		return true
+	case WindowIncomplete:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for IncompletePeriodWindow.
+const (
+	Current            IncompletePeriodWindow = "current"
+	PreviousComparison IncompletePeriodWindow = "previous_comparison"
+)
+
+// Valid indicates whether the value is a known member of the IncompletePeriodWindow enum.
+func (e IncompletePeriodWindow) Valid() bool {
+	switch e {
+	case Current:
+		return true
+	case PreviousComparison:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ItemizedExportFormat.
 const (
 	Csv     ItemizedExportFormat = "csv"
@@ -10590,6 +10629,39 @@ func (e VoiceRecordingDisposition) Valid() bool {
 	}
 }
 
+// Defines values for VoiceRegistrationNotAcceptingReason.
+const (
+	VoiceRegistrationNotAcceptingReasonBusy          VoiceRegistrationNotAcceptingReason = "busy"
+	VoiceRegistrationNotAcceptingReasonNotResponding VoiceRegistrationNotAcceptingReason = "not_responding"
+)
+
+// Valid indicates whether the value is a known member of the VoiceRegistrationNotAcceptingReason enum.
+func (e VoiceRegistrationNotAcceptingReason) Valid() bool {
+	switch e {
+	case VoiceRegistrationNotAcceptingReasonBusy:
+		return true
+	case VoiceRegistrationNotAcceptingReasonNotResponding:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for VoiceRegistrationSortField.
+const (
+	VoiceRegistrationSortFieldCreatedAt VoiceRegistrationSortField = "created_at"
+)
+
+// Valid indicates whether the value is a known member of the VoiceRegistrationSortField enum.
+func (e VoiceRegistrationSortField) Valid() bool {
+	switch e {
+	case VoiceRegistrationSortFieldCreatedAt:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for VoiceRingGroupUserMemberType.
 const (
 	VoiceRingGroupUserMemberTypeUser VoiceRingGroupUserMemberType = "user"
@@ -10617,6 +10689,78 @@ func (e VoiceSIPDigestAlgorithm) Valid() bool {
 	case MD5:
 		return true
 	case SHA256:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for VoiceSIPUserCredentialType.
+const (
+	Static VoiceSIPUserCredentialType = "static"
+	Token  VoiceSIPUserCredentialType = "token"
+)
+
+// Valid indicates whether the value is a known member of the VoiceSIPUserCredentialType enum.
+func (e VoiceSIPUserCredentialType) Valid() bool {
+	switch e {
+	case Static:
+		return true
+	case Token:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for VoiceSIPUserRegistrationType.
+const (
+	SipUser VoiceSIPUserRegistrationType = "sip_user"
+)
+
+// Valid indicates whether the value is a known member of the VoiceSIPUserRegistrationType enum.
+func (e VoiceSIPUserRegistrationType) Valid() bool {
+	switch e {
+	case SipUser:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for VoiceSIPUserRegistrationTransport.
+const (
+	Tcp VoiceSIPUserRegistrationTransport = "tcp"
+	Tls VoiceSIPUserRegistrationTransport = "tls"
+	Udp VoiceSIPUserRegistrationTransport = "udp"
+	Ws  VoiceSIPUserRegistrationTransport = "ws"
+)
+
+// Valid indicates whether the value is a known member of the VoiceSIPUserRegistrationTransport enum.
+func (e VoiceSIPUserRegistrationTransport) Valid() bool {
+	switch e {
+	case Tcp:
+		return true
+	case Tls:
+		return true
+	case Udp:
+		return true
+	case Ws:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for VoiceSIPUserSortField.
+const (
+	VoiceSIPUserSortFieldCreatedAt VoiceSIPUserSortField = "created_at"
+)
+
+// Valid indicates whether the value is a known member of the VoiceSIPUserSortField enum.
+func (e VoiceSIPUserSortField) Valid() bool {
+	switch e {
+	case VoiceSIPUserSortFieldCreatedAt:
 		return true
 	default:
 		return false
@@ -10719,6 +10863,21 @@ const (
 func (e VoiceTrunkSortField) Valid() bool {
 	switch e {
 	case VoiceTrunkSortFieldCreatedAt:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for VoiceUserRegistrationType.
+const (
+	User VoiceUserRegistrationType = "user"
+)
+
+// Valid indicates whether the value is a known member of the VoiceUserRegistrationType enum.
+func (e VoiceUserRegistrationType) Valid() bool {
+	switch e {
+	case User:
 		return true
 	default:
 		return false
@@ -16577,13 +16736,13 @@ type AMBStatsByTagResponse struct {
 	// A response never mixes the two axes: every row and total in one payload shares the same attribution.
 	Attribution *AMBStatsAttribution `json:"attribution,omitempty"`
 
-	// Data Tag rows ranked by accepted volume descending.
+	// Data Retained tag rows ranked by accepted volume descending. A missing pair does not prove zero activity because monthly tag cardinality limits may omit high-cardinality values.
 	Data *[]AMBTagStatsPoint `json:"data,omitempty"`
 
 	// Period The window the server actually computed against. The summary serves two window grains: calendar days (bounds are YYYY-MM-DD) and hours (bounds are RFC 3339 instants on the hour). The grain of `from` and `to` mirrors the grain of the request's bounds.
 	Period AMBStatsSummaryPeriod `json:"period"`
 
-	// Total Total distinct tags with activity in the period, regardless of `limit`.
+	// Total Total distinct retained tag pairs with activity in the period before `limit`, subject to monthly tag cardinality limits.
 	Total *int `json:"total,omitempty"`
 }
 
@@ -28367,7 +28526,7 @@ type EmailStatsSummaryPeriod struct {
 
 // EmailStatsTagsResponse Per-tag breakdown for the requested period, ranked by the `sort` metric (default `processed`) descending and paginated with the requested `limit` (default 50, max 200).
 type EmailStatsTagsResponse struct {
-	// Data Tag breakdown rows, ranked by the `sort` metric (default `processed`) descending. Empty when no tagged sends occurred in the period.
+	// Data Retained tag breakdown rows, ranked by the `sort` metric (default `processed`) descending. Empty when no retained tagged sends appear in the period; a missing pair does not prove zero activity because monthly tag cardinality limits may omit high-cardinality values.
 	Data *[]EmailTagStatsPoint `json:"data,omitempty"`
 
 	// NextCursor Cursor for the next page. Pass back as `starting_after` to advance forward. `null` when no next page exists.
@@ -28382,7 +28541,7 @@ type EmailStatsTagsResponse struct {
 	// RefreshCursor Refresh anchor, the first row of this response. Pass back as `ending_before` to fetch what precedes it in the current sort order. On a newest-first sort those are the items that have appeared since; on any other sort they are the items that sort earlier, so refreshing such a list means re-fetching it instead. Non-`null` whenever `data` is non-empty; `null` only on an empty page. Distinct from `prev_cursor`.
 	RefreshCursor *string `json:"refresh_cursor"`
 
-	// Total Total number of distinct tags (name and value pairs) with activity in the period, regardless of `limit`. Pass `next_cursor` as `starting_after` to request the next page.
+	// Total Total number of distinct retained tag pairs (`name` and `value`) with activity in the period before pagination, regardless of `limit`. Subject to monthly tag cardinality limits, so high-cardinality values beyond the cap are not included. Pass `next_cursor` as `starting_after` to request the next page.
 	Total *int `json:"total,omitempty"`
 }
 
@@ -29737,6 +29896,9 @@ type ErrorBody struct {
 
 	// DocUrl Stable link to the docs page for this error code.
 	DocUrl string `json:"doc_url"`
+
+	// IncompletePeriod Time range and cause for an `E01038` refusal when requested tag statistics span buckets affected by monthly tag cardinality caps or an ingestion gap.
+	IncompletePeriod *IncompletePeriodErrorContext `json:"incomplete_period,omitempty"`
 
 	// Message Human-readable description. Not stable; clients must not parse it.
 	Message string `json:"message"`
@@ -34076,6 +34238,30 @@ type InboundRouteUpdateAction string
 // InboundRouteUpdateMatchType How the route matches recipients.
 type InboundRouteUpdateMatchType string
 
+// IncompletePeriodErrorContext Time range and cause for an `E01038` refusal when requested tag statistics span buckets affected by monthly tag cardinality caps or an ingestion gap.
+type IncompletePeriodErrorContext struct {
+	// From Inclusive UTC start of the incomplete sub-range inside the requested window.
+	From time.Time `json:"from"`
+
+	// Reason Why per-value tag statistics are unavailable across `[from, to)`: `value_limit_exceeded` when distinct values for `tag_name` exceeded its monthly share, `pair_budget_exceeded` when the workspace exhausted its monthly `(tag_name, tag_value)` pair budget before admitting `tag_name`, or `window_incomplete` when an ingestion gap or cold restore prevented exact per-value verification.
+	Reason IncompletePeriodReason `json:"reason"`
+
+	// TagName Tag name whose statistics were incomplete in the window. Omitted when the incomplete window is not scoped to a single tag name.
+	TagName *string `json:"tag_name,omitempty"`
+
+	// To Exclusive UTC end of the incomplete sub-range inside the requested window.
+	To time.Time `json:"to"`
+
+	// Window Which period failed completeness verification: `current` for the primary `[from, to]` request window, or `previous_comparison` when `compare=previous_period` was requested and only the prior comparison window was incomplete.
+	Window IncompletePeriodWindow `json:"window"`
+}
+
+// IncompletePeriodReason Why per-value tag statistics are unavailable across `[from, to)`: `value_limit_exceeded` when distinct values for `tag_name` exceeded its monthly share, `pair_budget_exceeded` when the workspace exhausted its monthly `(tag_name, tag_value)` pair budget before admitting `tag_name`, or `window_incomplete` when an ingestion gap or cold restore prevented exact per-value verification.
+type IncompletePeriodReason string
+
+// IncompletePeriodWindow Which period failed completeness verification: `current` for the primary `[from, to]` request window, or `previous_comparison` when `compare=previous_period` was requested and only the prior comparison window was incomplete.
+type IncompletePeriodWindow string
+
 // InvoiceID defines model for InvoiceID.
 type InvoiceID = string
 
@@ -37217,13 +37403,13 @@ type SMSStatsByStatusResponse struct {
 
 // SMSStatsByTagResponse Per-tag breakdown for the requested period, ranked by the `sort` metric (default `accepted`) descending and capped at the requested `limit` (default 50, max 200).
 type SMSStatsByTagResponse struct {
-	// Data Tag breakdown rows, ranked by the `sort` metric (default `accepted`) descending. Empty when no tagged messages were sent in the period.
+	// Data Retained tag breakdown rows, ranked by the `sort` metric (default `accepted`) descending. Empty when no retained tagged messages appear in the period; a missing pair does not prove zero activity because monthly tag cardinality limits may omit high-cardinality values.
 	Data *[]SMSTagStatsPoint `json:"data,omitempty"`
 
 	// Period The window the server actually computed against. The summary serves two window grains: calendar days (bounds are YYYY-MM-DD) and hours (bounds are RFC 3339 instants on the hour). The grain of `from` and `to` mirrors the grain of the request's bounds.
 	Period SMSStatsSummaryPeriod `json:"period"`
 
-	// Total Total number of distinct tags with activity in the period, regardless of `limit`. When it exceeds the number of rows returned, the ranking was capped; raise `limit` (up to 200) or narrow the window to see more.
+	// Total Total number of distinct retained tag pairs with activity in the period before `limit`, subject to monthly tag cardinality limits. When it exceeds the number of rows returned, the ranking was capped; raise `limit` (up to 200) or narrow the window to see more.
 	Total *int `json:"total,omitempty"`
 }
 
@@ -39315,8 +39501,64 @@ type VoicePartySIPEndpoint struct {
 // VoiceRecordingDisposition Whether a signed audio URL plays the recording or saves it. The signature carries this, so it cannot be changed after the URL is minted.
 type VoiceRecordingDisposition string
 
+// VoiceRegistration A registration that receives calls, with the stored facts that decide whether a call rings it. `type` names what holds it: `user` for a user's browser phone, `sip_user` for a SIP user's device.
+type VoiceRegistration struct {
+	union json.RawMessage
+}
+
+// VoiceRegistrationBase The fields every kind of registration has.
+type VoiceRegistrationBase struct {
+	// Connected Whether the registration is live. False once `expires_at` passes without the device refreshing it; calls do not ring it then.
+	Connected bool `json:"connected"`
+
+	// CreatedAt When the registration was created.
+	CreatedAt time.Time `json:"created_at"`
+
+	// ExpiresAt When the registration lapses unless the device refreshes it.
+	ExpiresAt time.Time           `json:"expires_at"`
+	Id        VoiceRegistrationID `json:"id"`
+
+	// RingGroups The ring groups the registration's user or SIP user is a member of, in the ring group list's order: the default group first while a user's registration is connected, then the others, oldest first. The default group never rings SIP users.
+	RingGroups []VoiceRingGroupSummary `json:"ring_groups"`
+}
+
+// VoiceRegistrationDevice The device that holds the registration. Calls ring only that device.
+type VoiceRegistrationDevice struct {
+	// Label The device's browser and operating system. Null when the browser did not name them.
+	Label *string `json:"label"`
+}
+
 // VoiceRegistrationID defines model for VoiceRegistrationID.
 type VoiceRegistrationID = string
+
+// VoiceRegistrationList defines model for VoiceRegistrationList.
+type VoiceRegistrationList struct {
+	Data []VoiceRegistration `json:"data"`
+
+	// NextCursor Cursor for the next page. Pass back as `starting_after` to advance forward. `null` when no next page exists.
+	NextCursor *string `json:"next_cursor"`
+
+	// PrevCursor Cursor for the previous page. Pass back as `ending_before` to step backward. `null` when no previous page exists.
+	PrevCursor *string `json:"prev_cursor"`
+
+	// RefreshCursor Refresh anchor, the first row of this response. Pass back as `ending_before` to fetch what precedes it in the current sort order. On a newest-first sort those are the items that have appeared since; on any other sort they are the items that sort earlier, so refreshing such a list means re-fetching it instead. Non-`null` whenever `data` is non-empty; `null` only on an empty page. Distinct from `prev_cursor`.
+	RefreshCursor *string `json:"refresh_cursor"`
+}
+
+// VoiceRegistrationNotAcceptingReason Why a user is not accepting calls.
+//
+// - `busy`: the user chose not to accept calls.
+// - `not_responding`: the user missed or declined three calls in a row.
+type VoiceRegistrationNotAcceptingReason string
+
+// VoiceRegistrationSortField Field used to sort the list.
+type VoiceRegistrationSortField string
+
+// VoiceRegistrationUpdate A change to your registration.
+type VoiceRegistrationUpdate struct {
+	// AcceptingCalls `false` stops calls ringing you and sets `not_accepting_reason` to `busy`. `true` makes you available again and clears `busy` and `not_responding`. It resets `missed_calls` if you had missed or declined three calls in a row, even while `not_accepting_reason` showed `busy`. A call already on its way to you can still ring, and missing or declining it still counts.
+	AcceptingCalls bool `json:"accepting_calls"`
+}
 
 // VoiceRingGroup A set of workspace users that an inbound call rings in the browser phone. Every workspace also has a default group, which rings the workspace's online users and cannot be changed.
 type VoiceRingGroup struct {
@@ -39368,6 +39610,17 @@ type VoiceRingGroupMemberList struct {
 	Data []VoiceRingGroupMember `json:"data"`
 }
 
+// VoiceRingGroupSummary A ring group's ID, name and online member count.
+type VoiceRingGroupSummary struct {
+	Id VoiceRingGroupID `json:"id"`
+
+	// Name The ring group's name.
+	Name string `json:"name"`
+
+	// OnlineMemberCount How many of the group's members are connected to the browser phone and accepting calls, read live, as the ring group's own `online_member_count` counts them.
+	OnlineMemberCount int `json:"online_member_count"`
+}
+
 // VoiceRingGroupUpdate A change to the ring group's name.
 type VoiceRingGroupUpdate struct {
 	// Name The ring group's new name.
@@ -39387,6 +39640,207 @@ type VoiceRingGroupUserMemberType string
 
 // VoiceSIPDigestAlgorithm A hash algorithm for SIP Digest authentication, spelled as it appears in the `algorithm=` parameter on the wire. `SHA-256` is the stronger option and is offered first; `MD5` is the algorithm most PBX and ITSP equipment implements.
 type VoiceSIPDigestAlgorithm string
+
+// VoiceSIPSigningKeyID defines model for VoiceSIPSigningKeyID.
+type VoiceSIPSigningKeyID = string
+
+// VoiceSIPUser A customer-managed calling identity. Devices register and place calls with a Digest credential. To place calls, turn on SIP users in the trunk's settings in the dashboard; the trunk's routing rules, also set in the dashboard, decide where those calls go. A SIP user is not a workspace member and has no access to the dashboard.
+type VoiceSIPUser struct {
+	// CreatedAt When the SIP user was created.
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+
+	// CredentialVersion The version `static` passwords are derived from. Revoking the user's credentials increments it, which ends every static password at once. Recreating a deleted `external_id` starts it at a higher value, so the deleted user's passwords stay refused.
+	CredentialVersion *int `json:"credential_version,omitempty"`
+
+	// DisplayName The name shown for this user, or null when it has none. A device's REGISTER that adds or refreshes its registration with a non-empty `From` display name replaces this value; phones with different names can alternate it on refresh.
+	DisplayName *string `json:"display_name"`
+
+	// Enabled Whether the user is enabled. Disabled users cannot register.
+	Enabled bool `json:"enabled"`
+
+	// ExternalId Your own reference for this user, unique in the workspace. It is the user part of its SIP address and the subject your signed credentials name, and it cannot be changed. The address host and Digest realm are the chosen workspace SIP trunk's domain. Register on that domain; no separate outbound proxy is needed. A trunk's `sip_trunking_enabled`, `did_delivery_enabled` and `ip_acls` do not restrict registration.
+	ExternalId *string        `json:"external_id,omitempty"`
+	Id         VoiceSIPUserID `json:"id"`
+
+	// NotBefore Cutoff for `token` credentials, set when you revoke the user's credentials or recreate a deleted external ID. Null until then. Wait at least six seconds after `not_before` before signing a replacement token; Bird refuses a token issued too soon after the cutoff.
+	NotBefore *time.Time `json:"not_before,omitempty"`
+
+	// RoutingData Values your trunk's routing rules read as `caller.data.<key>` for calls this SIP user makes.
+	//
+	// Up to 20 keys of 1 to 32 lowercase letters, digits and underscores, starting
+	// with a letter. Each value is a string, a number or a boolean. A string is 1 to
+	// 64 SIP user characters: letters, digits and `-_.!~*'()&=+$,;?/%#`. A number
+	// lies between -(2^53-1) and 2^53-1.
+	RoutingData VoiceSIPUserRoutingData `json:"routing_data"`
+
+	// UpdatedAt When the SIP user last changed.
+	UpdatedAt *time.Time `json:"updated_at,omitempty"`
+}
+
+// VoiceSIPUserCreate defines model for VoiceSIPUserCreate.
+type VoiceSIPUserCreate struct {
+	// DisplayName The name shown for this user. Leading and trailing whitespace is removed; a blank name is stored as absent. A device's REGISTER that adds or refreshes its registration with a non-empty `From` display name replaces it.
+	DisplayName *string `json:"display_name,omitempty"`
+
+	// ExternalId Your own reference for this user, used as the user part of its SIP address: 1 to 64 lowercase letters, digits, dots, hyphens or underscores, starting with a letter or digit. It cannot be an emergency number, such as `112`, because a call to it would reach the emergency number instead. It cannot have the form of a Bird ID, a prefix, `_` and a 26-character suffix such as a `vsu_` ID, which is reserved for Bird's own IDs. It is unique in the workspace and cannot be changed later.
+	ExternalId string `json:"external_id"`
+
+	// RoutingData Values your trunk's routing rules read as `caller.data.<key>` for calls this SIP user makes.
+	//
+	// Up to 20 keys of 1 to 32 lowercase letters, digits and underscores, starting
+	// with a letter. Each value is a string, a number or a boolean. A string is 1 to
+	// 64 SIP user characters: letters, digits and `-_.!~*'()&=+$,;?/%#`. A number
+	// lies between -(2^53-1) and 2^53-1.
+	RoutingData *VoiceSIPUserRoutingData `json:"routing_data,omitempty"`
+}
+
+// VoiceSIPUserCredential A Digest credential for a SIP user's phone or app, with fields named as phones label them.
+type VoiceSIPUserCredential struct {
+	// AuthUsername A `token` credential's Digest username, which the client sends as its Auth ID. Null for a `static` credential.
+	AuthUsername *string `json:"auth_username"`
+
+	// Domain The SIP domain, which is also the registrar, the outbound proxy and the Digest realm.
+	Domain string `json:"domain"`
+
+	// ExpiresAt When a `token` credential stops registering and calling; revoking the user's credentials, disabling or deleting the user, or revoking its signing key in the dashboard ends it earlier; disabling the user suspends it until the user is enabled again, so revoke the user's credentials when a token may be compromised. Null for a `static` credential, which has no scheduled expiry; revoking the user's credentials or deleting the user ends it, and disabling the user suspends it.
+	ExpiresAt *time.Time `json:"expires_at"`
+
+	// HandshakeToken Token a `token` credential's app presents to open a WebSocket to the WebRTC edge, at `wss://<edge host>/t/<handshake_token>`. The edge host is `webrtc.<datacenter>.sip.bird.com` in the trunk's region, not `domain`. It expires with the credential and authorizes the connection only; registering and each call still authenticate with `password`. Absent for a `static` credential, and where the region's WebRTC edge does not admit SIP users.
+	HandshakeToken *string `json:"handshake_token,omitempty" pii:"true"`
+
+	// IssuedAt When the credential was issued.
+	IssuedAt time.Time `json:"issued_at"`
+
+	// Password The Digest password. Returned only here; Bird does not store it. Issuing a `static` credential again on the same trunk returns the same password while the user's credentials are unchanged.
+	Password string `json:"password" pii:"true"`
+
+	// SigningKeyId The signing key a `token` credential was derived from. Null for a `static` credential, which Bird derives from a key only Bird holds.
+	SigningKeyId *VoiceSIPSigningKeyID `json:"signing_key_id"`
+	TrunkId      SIPTrunkID            `json:"trunk_id"`
+
+	// Type `static` is for a phone: the username is the user's `external_id` and the
+	// password lasts until you revoke the user's credentials. `token` is for an
+	// app: a signed username that expires after `lifetime`.
+	Type VoiceSIPUserCredentialType `json:"type"`
+
+	// Username The SIP username, the SIP user's `external_id`. For a `static` credential it is also the Digest username, so leave the phone's Auth ID (Authentication username, Authorization user) blank.
+	Username string `json:"username"`
+}
+
+// VoiceSIPUserCredentialIssue The credential type, and the trunk it registers on. Name exactly one of `trunk_id` or `signing_key_id`.
+type VoiceSIPUserCredentialIssue struct {
+	// Lifetime Required for a `token` credential and refused for a `static` one: how long
+	// it can register and call, as a duration string from `5m` to `168h`. A
+	// credential from a rotating key expires with the key at the latest.
+	Lifetime     *string               `json:"lifetime,omitempty"`
+	SigningKeyId *VoiceSIPSigningKeyID `json:"signing_key_id,omitempty"`
+	TrunkId      *SIPTrunkID           `json:"trunk_id,omitempty"`
+
+	// Type `static` is for a phone: the username is the user's `external_id` and the
+	// password lasts until you revoke the user's credentials. `token` is for an
+	// app: a signed username that expires after `lifetime`.
+	Type  VoiceSIPUserCredentialType `json:"type"`
+	union json.RawMessage
+}
+
+// VoiceSIPUserCredentialIssue0 defines model for .
+type VoiceSIPUserCredentialIssue0 = interface{}
+
+// VoiceSIPUserCredentialIssue1 defines model for .
+type VoiceSIPUserCredentialIssue1 = interface{}
+
+// VoiceSIPUserCredentialType `static` is for a phone: the username is the user's `external_id` and the
+// password lasts until you revoke the user's credentials. `token` is for an
+// app: a signed username that expires after `lifetime`.
+type VoiceSIPUserCredentialType string
+
+// VoiceSIPUserID defines model for VoiceSIPUserID.
+type VoiceSIPUserID = string
+
+// VoiceSIPUserList defines model for VoiceSIPUserList.
+type VoiceSIPUserList struct {
+	Data []VoiceSIPUser `json:"data"`
+
+	// NextCursor Cursor for the next page. Pass back as `starting_after` to advance forward. `null` when no next page exists.
+	NextCursor *string `json:"next_cursor"`
+
+	// PrevCursor Cursor for the previous page. Pass back as `ending_before` to step backward. `null` when no previous page exists.
+	PrevCursor *string `json:"prev_cursor"`
+
+	// RefreshCursor Refresh anchor, the first row of this response. Pass back as `ending_before` to fetch what precedes it in the current sort order. On a newest-first sort those are the items that have appeared since; on any other sort they are the items that sort earlier, so refreshing such a list means re-fetching it instead. Non-`null` whenever `data` is non-empty; `null` only on an empty page. Distinct from `prev_cursor`.
+	RefreshCursor *string `json:"refresh_cursor"`
+}
+
+// VoiceSIPUserRegistration defines model for VoiceSIPUserRegistration.
+type VoiceSIPUserRegistration struct {
+	// Connected Whether the registration is live. False once `expires_at` passes without the device refreshing it; calls do not ring it then.
+	Connected bool `json:"connected"`
+
+	// CreatedAt When the registration was created.
+	CreatedAt time.Time `json:"created_at"`
+
+	// CredentialExpiresAt When the credential used for this registration expires. For a static credential, which has no expiry, this is the registration's own `expires_at` as of its last refresh.
+	CredentialExpiresAt time.Time `json:"credential_expires_at"`
+
+	// DeliverableUntil Latest time the registration and its credentials allow calls to this device. Bird omits this field when the registration or its credentials no longer allow calls. A disconnect can make the device unreachable before this time.
+	DeliverableUntil *time.Time `json:"deliverable_until,omitempty"`
+
+	// ExpiresAt When the registration lapses unless the device refreshes it.
+	ExpiresAt time.Time           `json:"expires_at"`
+	Id        VoiceRegistrationID `json:"id"`
+
+	// RingGroups The ring groups the registration's user or SIP user is a member of, in the ring group list's order: the default group first while a user's registration is connected, then the others, oldest first. The default group never rings SIP users.
+	RingGroups []VoiceRingGroupSummary `json:"ring_groups"`
+	SipUserId  VoiceSIPUserID          `json:"sip_user_id"`
+
+	// Transport Transport used by the device. `ws` is a WebSocket to the WebRTC edge.
+	Transport VoiceSIPUserRegistrationTransport `json:"transport"`
+	TrunkId   SIPTrunkID                        `json:"trunk_id"`
+	Type      VoiceSIPUserRegistrationType      `json:"type"`
+}
+
+// VoiceSIPUserRegistrationType defines model for VoiceSIPUserRegistration.Type.
+type VoiceSIPUserRegistrationType string
+
+// VoiceSIPUserRegistrationTransport Transport used by the device. `ws` is a WebSocket to the WebRTC edge.
+type VoiceSIPUserRegistrationTransport string
+
+// VoiceSIPUserRoutingData Values your trunk's routing rules read as `caller.data.<key>` for calls this SIP user makes.
+//
+// Up to 20 keys of 1 to 32 lowercase letters, digits and underscores, starting
+// with a letter. Each value is a string, a number or a boolean. A string is 1 to
+// 64 SIP user characters: letters, digits and `-_.!~*'()&=+$,;?/%#`. A number
+// lies between -(2^53-1) and 2^53-1.
+type VoiceSIPUserRoutingData map[string]VoiceSIPUserRoutingData_AdditionalProperties
+
+// VoiceSIPUserRoutingData0 defines model for .
+type VoiceSIPUserRoutingData0 = string
+
+// VoiceSIPUserRoutingData1 defines model for .
+type VoiceSIPUserRoutingData1 = float32
+
+// VoiceSIPUserRoutingData2 defines model for .
+type VoiceSIPUserRoutingData2 = bool
+
+// VoiceSIPUserRoutingData_AdditionalProperties defines model for VoiceSIPUserRoutingData.AdditionalProperties.
+type VoiceSIPUserRoutingData_AdditionalProperties struct {
+	union json.RawMessage
+}
+
+// VoiceSIPUserSortField Field used to sort the list.
+type VoiceSIPUserSortField string
+
+// VoiceSIPUserUpdate defines model for VoiceSIPUserUpdate.
+type VoiceSIPUserUpdate struct {
+	// DisplayName The name shown for this user. Leading and trailing whitespace is removed; send null or a blank name to remove it, or omit it to leave it alone. A device's REGISTER that adds or refreshes its registration with a non-empty `From` display name replaces an edit or restores a cleared name.
+	DisplayName nullable.Nullable[string] `json:"display_name,omitempty"`
+
+	// Enabled Set to false to disable the user, or true to enable it. Omit it to leave it unchanged. Disabling a user refuses registration, removes its registrations and, within a few seconds, ends its calls in progress over WebRTC, except emergency calls.
+	Enabled *bool `json:"enabled,omitempty"`
+
+	// RoutingData Replace the map. Send null or an empty map to clear it, or omit it to leave it unchanged.
+	RoutingData nullable.Nullable[VoiceSIPUserRoutingData] `json:"routing_data,omitempty"`
+}
 
 // VoiceSequenceCompletionSample defines model for VoiceSequenceCompletionSample.
 type VoiceSequenceCompletionSample struct {
@@ -40008,6 +40462,42 @@ type VoiceTrunkUpdate struct {
 	// WorkspaceUsersEnabled Whether people in this workspace may place calls through this trunk with a session credential, from the dashboard phone, the CLI or MCP. Turning it off stops those calls at the next call setup without re-issuing anything. Omit the field to leave it unchanged.
 	WorkspaceUsersEnabled *bool `json:"workspace_users_enabled,omitempty"`
 }
+
+// VoiceUserRegistration defines model for VoiceUserRegistration.
+type VoiceUserRegistration struct {
+	// AcceptingCalls Whether the user accepts calls. False when `not_accepting_reason` is set: `busy` or `not_responding`. Calls do not ring them until they set it back to true or go offline and online again. A call already on its way when they set `busy` can still ring.
+	AcceptingCalls bool `json:"accepting_calls"`
+
+	// ActiveCallId A call the user is on. Calls do not ring them while it is set. Null when they are on no call.
+	ActiveCallId *VoiceCallID `json:"active_call_id"`
+
+	// Connected Whether the registration is live. False once `expires_at` passes without the device refreshing it; calls do not ring it then.
+	Connected bool `json:"connected"`
+
+	// CreatedAt When the registration was created.
+	CreatedAt time.Time `json:"created_at"`
+
+	// Device The device that holds the registration. Calls ring only that device.
+	Device VoiceRegistrationDevice `json:"device"`
+
+	// ExpiresAt When the registration lapses unless the device refreshes it.
+	ExpiresAt time.Time           `json:"expires_at"`
+	Id        VoiceRegistrationID `json:"id"`
+
+	// MissedCalls How many calls in a row the user missed or declined. Answering any call sets it back to 0. Setting `accepting_calls` to true resets it only after three consecutive misses or declines.
+	MissedCalls int `json:"missed_calls"`
+
+	// NotAcceptingReason Why the user is not accepting calls, or null when they are accepting calls. Busy takes precedence when both reasons apply.
+	NotAcceptingReason *VoiceRegistrationNotAcceptingReason `json:"not_accepting_reason"`
+
+	// RingGroups The ring groups the registration's user or SIP user is a member of, in the ring group list's order: the default group first while a user's registration is connected, then the others, oldest first. The default group never rings SIP users.
+	RingGroups []VoiceRingGroupSummary   `json:"ring_groups"`
+	Type       VoiceUserRegistrationType `json:"type"`
+	UserId     UserID                    `json:"user_id"`
+}
+
+// VoiceUserRegistrationType defines model for VoiceUserRegistration.Type.
+type VoiceUserRegistrationType string
 
 // VoiceVerifiedNumber defines model for VoiceVerifiedNumber.
 type VoiceVerifiedNumber struct {
@@ -43615,13 +44105,13 @@ type WhatsAppStatsByPhoneNumberResponse struct {
 
 // WhatsAppStatsByTagResponse Per-tag breakdown for the requested period, ranked by accepted volume descending and capped at the requested `limit` (default 50, max 200).
 type WhatsAppStatsByTagResponse struct {
-	// Data Tag rows ranked by accepted volume descending.
+	// Data Retained tag rows ranked by accepted volume descending. A missing pair does not prove zero activity because monthly tag cardinality limits may omit high-cardinality values.
 	Data *[]WhatsAppTagStatsPoint `json:"data,omitempty"`
 
 	// Period The window the server actually computed against. The summary serves two window grains: calendar days (bounds are YYYY-MM-DD) and hours (bounds are RFC 3339 instants on the hour). The grain of `from` and `to` mirrors the grain of the request's bounds.
 	Period WhatsAppStatsSummaryPeriod `json:"period"`
 
-	// Total Total distinct tags with activity in the period, regardless of `limit`.
+	// Total Total distinct retained tag pairs with activity in the period before `limit`, subject to monthly tag cardinality limits.
 	Total *int `json:"total,omitempty"`
 }
 
@@ -56490,6 +56980,76 @@ type UpdateVoiceNumberParams struct {
 	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
 }
 
+// ListVoiceRegistrationsParams defines parameters for ListVoiceRegistrations.
+type ListVoiceRegistrationsParams struct {
+	// UserId Return only this user's registration. An empty list means they are offline.
+	UserId *UserID `form:"user_id,omitempty" json:"user_id,omitempty"`
+
+	// SipUserId Return only this SIP user's registrations. An empty list means none of their devices is registered.
+	SipUserId *VoiceSIPUserID `form:"sip_user_id,omitempty" json:"sip_user_id,omitempty"`
+
+	// Sort Field to sort by.
+	Sort *VoiceRegistrationSortField `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Order Sort direction. Defaults to `asc`, which sorts alphabetically or from oldest to newest, depending on the selected sort field.
+	Order *OrderAsc `form:"order,omitempty" json:"order,omitempty"`
+
+	// Limit Maximum number of items to return per page.
+	Limit *PaginationLimit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// StartingAfter Cursor from the `next_cursor` field of a previous list response. Returns items immediately after the cursor position in the current sort order.
+	StartingAfter *StartingAfter `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+
+	// EndingBefore Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
+	EndingBefore *EndingBefore `form:"ending_before,omitempty" json:"ending_before,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// GetVoiceRegistrationParams defines parameters for GetVoiceRegistration.
+type GetVoiceRegistrationParams struct {
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// UpdateVoiceRegistrationParams defines parameters for UpdateVoiceRegistration.
+type UpdateVoiceRegistrationParams struct {
+	// IdempotencyKey Client-supplied key. On operations supporting request deduplication, a retained
+	// response is replayed for duplicate requests with the same key within the
+	// idempotency window (3 hours by default). This protection requires a workspace,
+	// organization, or staff-account scope. User-only and unscoped unauthenticated operations,
+	// streams, and operations with a separate replay contract do not use this
+	// response replay.
+	//
+	// On a supported operation, if idempotency protection is unavailable before execution, the API returns
+	// `503 IdempotencyUnavailable` (E01033) without executing this attempt. Retry with
+	// backoff using the same key and request. An operation that takes effect before
+	// its response is retained can still execute again on retry.
+	//
+	// Two distinct 409 errors signal misuse:
+	//
+	// - `request_in_progress` (E01004): The same key is currently being
+	//   processed by a concurrent request. Wait briefly and retry. The lock expires within 30 seconds.
+	// - `idempotency_key_reuse` (E01005): The same key has already completed
+	//   against a different request body or method. Generate a new key.
+	//
+	// Recommended key format is `<event-type>/<entity-id>` (for example `welcome-user/usr_abc123`).
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
 // ListVoiceRingGroupsParams defines parameters for ListVoiceRingGroups.
 type ListVoiceRingGroupsParams struct {
 	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
@@ -56716,6 +57276,178 @@ type UpdateVoiceSettingsParams struct {
 	//
 	// Recommended key format is `<event-type>/<entity-id>` (for example `welcome-user/usr_abc123`).
 	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// ListVoiceSIPUsersParams defines parameters for ListVoiceSIPUsers.
+type ListVoiceSIPUsersParams struct {
+	// ExternalId Return only the user with this external ID.
+	ExternalId *string `form:"external_id,omitempty" json:"external_id,omitempty"`
+
+	// Sort Field to sort by.
+	Sort *VoiceSIPUserSortField `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Order Sort direction. Defaults to `asc`, which sorts alphabetically or from oldest to newest, depending on the selected sort field.
+	Order *OrderAsc `form:"order,omitempty" json:"order,omitempty"`
+
+	// Limit Maximum number of items to return per page.
+	Limit *PaginationLimit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// StartingAfter Cursor from the `next_cursor` field of a previous list response. Returns items immediately after the cursor position in the current sort order.
+	StartingAfter *StartingAfter `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+
+	// EndingBefore Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
+	EndingBefore *EndingBefore `form:"ending_before,omitempty" json:"ending_before,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// CreateVoiceSIPUserParams defines parameters for CreateVoiceSIPUser.
+type CreateVoiceSIPUserParams struct {
+	// IdempotencyKey Client-supplied key. On operations supporting request deduplication, a retained
+	// response is replayed for duplicate requests with the same key within the
+	// idempotency window (3 hours by default). This protection requires a workspace,
+	// organization, or staff-account scope. User-only and unscoped unauthenticated operations,
+	// streams, and operations with a separate replay contract do not use this
+	// response replay.
+	//
+	// On a supported operation, if idempotency protection is unavailable before execution, the API returns
+	// `503 IdempotencyUnavailable` (E01033) without executing this attempt. Retry with
+	// backoff using the same key and request. An operation that takes effect before
+	// its response is retained can still execute again on retry.
+	//
+	// Two distinct 409 errors signal misuse:
+	//
+	// - `request_in_progress` (E01004): The same key is currently being
+	//   processed by a concurrent request. Wait briefly and retry. The lock expires within 30 seconds.
+	// - `idempotency_key_reuse` (E01005): The same key has already completed
+	//   against a different request body or method. Generate a new key.
+	//
+	// Recommended key format is `<event-type>/<entity-id>` (for example `welcome-user/usr_abc123`).
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// DeleteVoiceSIPUserParams defines parameters for DeleteVoiceSIPUser.
+type DeleteVoiceSIPUserParams struct {
+	// IdempotencyKey Client-supplied key. On operations supporting request deduplication, a retained
+	// response is replayed for duplicate requests with the same key within the
+	// idempotency window (3 hours by default). This protection requires a workspace,
+	// organization, or staff-account scope. User-only and unscoped unauthenticated operations,
+	// streams, and operations with a separate replay contract do not use this
+	// response replay.
+	//
+	// On a supported operation, if idempotency protection is unavailable before execution, the API returns
+	// `503 IdempotencyUnavailable` (E01033) without executing this attempt. Retry with
+	// backoff using the same key and request. An operation that takes effect before
+	// its response is retained can still execute again on retry.
+	//
+	// Two distinct 409 errors signal misuse:
+	//
+	// - `request_in_progress` (E01004): The same key is currently being
+	//   processed by a concurrent request. Wait briefly and retry. The lock expires within 30 seconds.
+	// - `idempotency_key_reuse` (E01005): The same key has already completed
+	//   against a different request body or method. Generate a new key.
+	//
+	// Recommended key format is `<event-type>/<entity-id>` (for example `welcome-user/usr_abc123`).
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// GetVoiceSIPUserParams defines parameters for GetVoiceSIPUser.
+type GetVoiceSIPUserParams struct {
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// UpdateVoiceSIPUserParams defines parameters for UpdateVoiceSIPUser.
+type UpdateVoiceSIPUserParams struct {
+	// IdempotencyKey Client-supplied key. On operations supporting request deduplication, a retained
+	// response is replayed for duplicate requests with the same key within the
+	// idempotency window (3 hours by default). This protection requires a workspace,
+	// organization, or staff-account scope. User-only and unscoped unauthenticated operations,
+	// streams, and operations with a separate replay contract do not use this
+	// response replay.
+	//
+	// On a supported operation, if idempotency protection is unavailable before execution, the API returns
+	// `503 IdempotencyUnavailable` (E01033) without executing this attempt. Retry with
+	// backoff using the same key and request. An operation that takes effect before
+	// its response is retained can still execute again on retry.
+	//
+	// Two distinct 409 errors signal misuse:
+	//
+	// - `request_in_progress` (E01004): The same key is currently being
+	//   processed by a concurrent request. Wait briefly and retry. The lock expires within 30 seconds.
+	// - `idempotency_key_reuse` (E01005): The same key has already completed
+	//   against a different request body or method. Generate a new key.
+	//
+	// Recommended key format is `<event-type>/<entity-id>` (for example `welcome-user/usr_abc123`).
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// IssueVoiceSIPUserCredentialParams defines parameters for IssueVoiceSIPUserCredential.
+type IssueVoiceSIPUserCredentialParams struct {
+	// IdempotencyKey Client-supplied key. On operations supporting request deduplication, a retained
+	// response is replayed for duplicate requests with the same key within the
+	// idempotency window (3 hours by default). This protection requires a workspace,
+	// organization, or staff-account scope. User-only and unscoped unauthenticated operations,
+	// streams, and operations with a separate replay contract do not use this
+	// response replay.
+	//
+	// On a supported operation, if idempotency protection is unavailable before execution, the API returns
+	// `503 IdempotencyUnavailable` (E01033) without executing this attempt. Retry with
+	// backoff using the same key and request. An operation that takes effect before
+	// its response is retained can still execute again on retry.
+	//
+	// Two distinct 409 errors signal misuse:
+	//
+	// - `request_in_progress` (E01004): The same key is currently being
+	//   processed by a concurrent request. Wait briefly and retry. The lock expires within 30 seconds.
+	// - `idempotency_key_reuse` (E01005): The same key has already completed
+	//   against a different request body or method. Generate a new key.
+	//
+	// Recommended key format is `<event-type>/<entity-id>` (for example `welcome-user/usr_abc123`).
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// RevokeVoiceSIPUserCredentialsParams defines parameters for RevokeVoiceSIPUserCredentials.
+type RevokeVoiceSIPUserCredentialsParams struct {
+	// IdempotencyKey Required client-supplied deduplication key for this write. Reuse it for retries of the same intent. Successful results replay within the configured idempotency window (three hours by default); selected connected-app writes also replay uncertain-write conflicts. Use a new key only after confirming the prior result and beginning a different action.
+	IdempotencyKey RequiredIdempotencyKey `json:"Idempotency-Key"`
 
 	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
 	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
@@ -60021,6 +60753,9 @@ type UpdateVoiceDestinationsJSONRequestBody = VoiceDestinationsUpdate
 // UpdateVoiceNumberJSONRequestBody defines body for UpdateVoiceNumber for application/json ContentType.
 type UpdateVoiceNumberJSONRequestBody = VoiceNumberUpdate
 
+// UpdateVoiceRegistrationJSONRequestBody defines body for UpdateVoiceRegistration for application/json ContentType.
+type UpdateVoiceRegistrationJSONRequestBody = VoiceRegistrationUpdate
+
 // CreateVoiceRingGroupJSONRequestBody defines body for CreateVoiceRingGroup for application/json ContentType.
 type CreateVoiceRingGroupJSONRequestBody = VoiceRingGroupCreate
 
@@ -60032,6 +60767,15 @@ type CreateVoiceRingGroupMemberJSONRequestBody = VoiceRingGroupMemberCreate
 
 // UpdateVoiceSettingsJSONRequestBody defines body for UpdateVoiceSettings for application/json ContentType.
 type UpdateVoiceSettingsJSONRequestBody = VoiceSettingsUpdate
+
+// CreateVoiceSIPUserJSONRequestBody defines body for CreateVoiceSIPUser for application/json ContentType.
+type CreateVoiceSIPUserJSONRequestBody = VoiceSIPUserCreate
+
+// UpdateVoiceSIPUserJSONRequestBody defines body for UpdateVoiceSIPUser for application/json ContentType.
+type UpdateVoiceSIPUserJSONRequestBody = VoiceSIPUserUpdate
+
+// IssueVoiceSIPUserCredentialJSONRequestBody defines body for IssueVoiceSIPUserCredential for application/json ContentType.
+type IssueVoiceSIPUserCredentialJSONRequestBody = VoiceSIPUserCredentialIssue
 
 // CreateVoiceTrunkJSONRequestBody defines body for CreateVoiceTrunk for application/json ContentType.
 type CreateVoiceTrunkJSONRequestBody = VoiceTrunkCreate
@@ -65193,6 +65937,95 @@ func (t *VoiceNumberProvider) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsVoiceUserRegistration returns the union data inside the VoiceRegistration as a VoiceUserRegistration
+func (t VoiceRegistration) AsVoiceUserRegistration() (VoiceUserRegistration, error) {
+	var body VoiceUserRegistration
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromVoiceUserRegistration overwrites any union data inside the VoiceRegistration as the provided VoiceUserRegistration
+func (t *VoiceRegistration) FromVoiceUserRegistration(v VoiceUserRegistration) error {
+	v.Type = "user"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeVoiceUserRegistration performs a merge with any union data inside the VoiceRegistration, using the provided VoiceUserRegistration
+func (t *VoiceRegistration) MergeVoiceUserRegistration(v VoiceUserRegistration) error {
+	v.Type = "user"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsVoiceSIPUserRegistration returns the union data inside the VoiceRegistration as a VoiceSIPUserRegistration
+func (t VoiceRegistration) AsVoiceSIPUserRegistration() (VoiceSIPUserRegistration, error) {
+	var body VoiceSIPUserRegistration
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromVoiceSIPUserRegistration overwrites any union data inside the VoiceRegistration as the provided VoiceSIPUserRegistration
+func (t *VoiceRegistration) FromVoiceSIPUserRegistration(v VoiceSIPUserRegistration) error {
+	v.Type = "sip_user"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeVoiceSIPUserRegistration performs a merge with any union data inside the VoiceRegistration, using the provided VoiceSIPUserRegistration
+func (t *VoiceRegistration) MergeVoiceSIPUserRegistration(v VoiceSIPUserRegistration) error {
+	v.Type = "sip_user"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t VoiceRegistration) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t VoiceRegistration) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "sip_user":
+		return t.AsVoiceSIPUserRegistration()
+	case "user":
+		return t.AsVoiceUserRegistration()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t VoiceRegistration) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *VoiceRegistration) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsVoiceRingGroupUserMember returns the union data inside the VoiceRingGroupMember as a VoiceRingGroupUserMember
 func (t VoiceRingGroupMember) AsVoiceRingGroupUserMember() (VoiceRingGroupUserMember, error) {
 	var body VoiceRingGroupUserMember
@@ -65248,6 +66081,231 @@ func (t VoiceRingGroupMember) MarshalJSON() ([]byte, error) {
 }
 
 func (t *VoiceRingGroupMember) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsVoiceSIPUserCredentialIssue0 returns the union data inside the VoiceSIPUserCredentialIssue as a VoiceSIPUserCredentialIssue0
+func (t VoiceSIPUserCredentialIssue) AsVoiceSIPUserCredentialIssue0() (VoiceSIPUserCredentialIssue0, error) {
+	var body VoiceSIPUserCredentialIssue0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromVoiceSIPUserCredentialIssue0 overwrites any union data inside the VoiceSIPUserCredentialIssue as the provided VoiceSIPUserCredentialIssue0
+func (t *VoiceSIPUserCredentialIssue) FromVoiceSIPUserCredentialIssue0(v VoiceSIPUserCredentialIssue0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeVoiceSIPUserCredentialIssue0 performs a merge with any union data inside the VoiceSIPUserCredentialIssue, using the provided VoiceSIPUserCredentialIssue0
+func (t *VoiceSIPUserCredentialIssue) MergeVoiceSIPUserCredentialIssue0(v VoiceSIPUserCredentialIssue0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsVoiceSIPUserCredentialIssue1 returns the union data inside the VoiceSIPUserCredentialIssue as a VoiceSIPUserCredentialIssue1
+func (t VoiceSIPUserCredentialIssue) AsVoiceSIPUserCredentialIssue1() (VoiceSIPUserCredentialIssue1, error) {
+	var body VoiceSIPUserCredentialIssue1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromVoiceSIPUserCredentialIssue1 overwrites any union data inside the VoiceSIPUserCredentialIssue as the provided VoiceSIPUserCredentialIssue1
+func (t *VoiceSIPUserCredentialIssue) FromVoiceSIPUserCredentialIssue1(v VoiceSIPUserCredentialIssue1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeVoiceSIPUserCredentialIssue1 performs a merge with any union data inside the VoiceSIPUserCredentialIssue, using the provided VoiceSIPUserCredentialIssue1
+func (t *VoiceSIPUserCredentialIssue) MergeVoiceSIPUserCredentialIssue1(v VoiceSIPUserCredentialIssue1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t VoiceSIPUserCredentialIssue) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	object := make(map[string]json.RawMessage)
+	if t.union != nil {
+		err = json.Unmarshal(b, &object)
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	if t.Lifetime != nil {
+		object["lifetime"], err = json.Marshal(t.Lifetime)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'lifetime': %w", err)
+		}
+	}
+
+	if t.SigningKeyId != nil {
+		object["signing_key_id"], err = json.Marshal(t.SigningKeyId)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'signing_key_id': %w", err)
+		}
+	}
+
+	if t.TrunkId != nil {
+		object["trunk_id"], err = json.Marshal(t.TrunkId)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'trunk_id': %w", err)
+		}
+	}
+
+	object["type"], err = json.Marshal(t.Type)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'type': %w", err)
+	}
+
+	b, err = json.Marshal(object)
+	return b, err
+}
+
+func (t *VoiceSIPUserCredentialIssue) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	if err != nil {
+		return err
+	}
+	object := make(map[string]json.RawMessage)
+	err = json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["lifetime"]; found {
+		err = json.Unmarshal(raw, &t.Lifetime)
+		if err != nil {
+			return fmt.Errorf("error reading 'lifetime': %w", err)
+		}
+	}
+
+	if raw, found := object["signing_key_id"]; found {
+		err = json.Unmarshal(raw, &t.SigningKeyId)
+		if err != nil {
+			return fmt.Errorf("error reading 'signing_key_id': %w", err)
+		}
+	}
+
+	if raw, found := object["trunk_id"]; found {
+		err = json.Unmarshal(raw, &t.TrunkId)
+		if err != nil {
+			return fmt.Errorf("error reading 'trunk_id': %w", err)
+		}
+	}
+
+	if raw, found := object["type"]; found {
+		err = json.Unmarshal(raw, &t.Type)
+		if err != nil {
+			return fmt.Errorf("error reading 'type': %w", err)
+		}
+	}
+
+	return err
+}
+
+// AsVoiceSIPUserRoutingData0 returns the union data inside the VoiceSIPUserRoutingData_AdditionalProperties as a VoiceSIPUserRoutingData0
+func (t VoiceSIPUserRoutingData_AdditionalProperties) AsVoiceSIPUserRoutingData0() (VoiceSIPUserRoutingData0, error) {
+	var body VoiceSIPUserRoutingData0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromVoiceSIPUserRoutingData0 overwrites any union data inside the VoiceSIPUserRoutingData_AdditionalProperties as the provided VoiceSIPUserRoutingData0
+func (t *VoiceSIPUserRoutingData_AdditionalProperties) FromVoiceSIPUserRoutingData0(v VoiceSIPUserRoutingData0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeVoiceSIPUserRoutingData0 performs a merge with any union data inside the VoiceSIPUserRoutingData_AdditionalProperties, using the provided VoiceSIPUserRoutingData0
+func (t *VoiceSIPUserRoutingData_AdditionalProperties) MergeVoiceSIPUserRoutingData0(v VoiceSIPUserRoutingData0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsVoiceSIPUserRoutingData1 returns the union data inside the VoiceSIPUserRoutingData_AdditionalProperties as a VoiceSIPUserRoutingData1
+func (t VoiceSIPUserRoutingData_AdditionalProperties) AsVoiceSIPUserRoutingData1() (VoiceSIPUserRoutingData1, error) {
+	var body VoiceSIPUserRoutingData1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromVoiceSIPUserRoutingData1 overwrites any union data inside the VoiceSIPUserRoutingData_AdditionalProperties as the provided VoiceSIPUserRoutingData1
+func (t *VoiceSIPUserRoutingData_AdditionalProperties) FromVoiceSIPUserRoutingData1(v VoiceSIPUserRoutingData1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeVoiceSIPUserRoutingData1 performs a merge with any union data inside the VoiceSIPUserRoutingData_AdditionalProperties, using the provided VoiceSIPUserRoutingData1
+func (t *VoiceSIPUserRoutingData_AdditionalProperties) MergeVoiceSIPUserRoutingData1(v VoiceSIPUserRoutingData1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsVoiceSIPUserRoutingData2 returns the union data inside the VoiceSIPUserRoutingData_AdditionalProperties as a VoiceSIPUserRoutingData2
+func (t VoiceSIPUserRoutingData_AdditionalProperties) AsVoiceSIPUserRoutingData2() (VoiceSIPUserRoutingData2, error) {
+	var body VoiceSIPUserRoutingData2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromVoiceSIPUserRoutingData2 overwrites any union data inside the VoiceSIPUserRoutingData_AdditionalProperties as the provided VoiceSIPUserRoutingData2
+func (t *VoiceSIPUserRoutingData_AdditionalProperties) FromVoiceSIPUserRoutingData2(v VoiceSIPUserRoutingData2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeVoiceSIPUserRoutingData2 performs a merge with any union data inside the VoiceSIPUserRoutingData_AdditionalProperties, using the provided VoiceSIPUserRoutingData2
+func (t *VoiceSIPUserRoutingData_AdditionalProperties) MergeVoiceSIPUserRoutingData2(v VoiceSIPUserRoutingData2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t VoiceSIPUserRoutingData_AdditionalProperties) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *VoiceSIPUserRoutingData_AdditionalProperties) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -70299,6 +71357,17 @@ type ClientInterface interface {
 
 	UpdateVoiceNumber(ctx context.Context, numberId VoiceNumberID, params *UpdateVoiceNumberParams, body UpdateVoiceNumberJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListVoiceRegistrations request
+	ListVoiceRegistrations(ctx context.Context, params *ListVoiceRegistrationsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetVoiceRegistration request
+	GetVoiceRegistration(ctx context.Context, registrationId VoiceRegistrationID, params *GetVoiceRegistrationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateVoiceRegistrationWithBody request with any body
+	UpdateVoiceRegistrationWithBody(ctx context.Context, registrationId VoiceRegistrationID, params *UpdateVoiceRegistrationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	UpdateVoiceRegistration(ctx context.Context, registrationId VoiceRegistrationID, params *UpdateVoiceRegistrationParams, body UpdateVoiceRegistrationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListVoiceRingGroups request
 	ListVoiceRingGroups(ctx context.Context, params *ListVoiceRingGroupsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -70339,6 +71408,33 @@ type ClientInterface interface {
 	UpdateVoiceSettingsWithBody(ctx context.Context, params *UpdateVoiceSettingsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	UpdateVoiceSettings(ctx context.Context, params *UpdateVoiceSettingsParams, body UpdateVoiceSettingsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListVoiceSIPUsers request
+	ListVoiceSIPUsers(ctx context.Context, params *ListVoiceSIPUsersParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateVoiceSIPUserWithBody request with any body
+	CreateVoiceSIPUserWithBody(ctx context.Context, params *CreateVoiceSIPUserParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CreateVoiceSIPUser(ctx context.Context, params *CreateVoiceSIPUserParams, body CreateVoiceSIPUserJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteVoiceSIPUser request
+	DeleteVoiceSIPUser(ctx context.Context, sipUserId VoiceSIPUserID, params *DeleteVoiceSIPUserParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetVoiceSIPUser request
+	GetVoiceSIPUser(ctx context.Context, sipUserId VoiceSIPUserID, params *GetVoiceSIPUserParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateVoiceSIPUserWithBody request with any body
+	UpdateVoiceSIPUserWithBody(ctx context.Context, sipUserId VoiceSIPUserID, params *UpdateVoiceSIPUserParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	UpdateVoiceSIPUser(ctx context.Context, sipUserId VoiceSIPUserID, params *UpdateVoiceSIPUserParams, body UpdateVoiceSIPUserJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// IssueVoiceSIPUserCredentialWithBody request with any body
+	IssueVoiceSIPUserCredentialWithBody(ctx context.Context, sipUserId VoiceSIPUserID, params *IssueVoiceSIPUserCredentialParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	IssueVoiceSIPUserCredential(ctx context.Context, sipUserId VoiceSIPUserID, params *IssueVoiceSIPUserCredentialParams, body IssueVoiceSIPUserCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RevokeVoiceSIPUserCredentials request
+	RevokeVoiceSIPUserCredentials(ctx context.Context, sipUserId VoiceSIPUserID, params *RevokeVoiceSIPUserCredentialsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListVoiceTrunks request
 	ListVoiceTrunks(ctx context.Context, params *ListVoiceTrunksParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -77281,6 +78377,54 @@ func (c *Client) UpdateVoiceNumber(ctx context.Context, numberId VoiceNumberID, 
 	return c.Client.Do(req)
 }
 
+func (c *Client) ListVoiceRegistrations(ctx context.Context, params *ListVoiceRegistrationsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListVoiceRegistrationsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetVoiceRegistration(ctx context.Context, registrationId VoiceRegistrationID, params *GetVoiceRegistrationParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetVoiceRegistrationRequest(c.Server, registrationId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateVoiceRegistrationWithBody(ctx context.Context, registrationId VoiceRegistrationID, params *UpdateVoiceRegistrationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateVoiceRegistrationRequestWithBody(c.Server, registrationId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateVoiceRegistration(ctx context.Context, registrationId VoiceRegistrationID, params *UpdateVoiceRegistrationParams, body UpdateVoiceRegistrationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateVoiceRegistrationRequest(c.Server, registrationId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) ListVoiceRingGroups(ctx context.Context, params *ListVoiceRingGroupsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListVoiceRingGroupsRequest(c.Server, params)
 	if err != nil {
@@ -77451,6 +78595,126 @@ func (c *Client) UpdateVoiceSettingsWithBody(ctx context.Context, params *Update
 
 func (c *Client) UpdateVoiceSettings(ctx context.Context, params *UpdateVoiceSettingsParams, body UpdateVoiceSettingsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateVoiceSettingsRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListVoiceSIPUsers(ctx context.Context, params *ListVoiceSIPUsersParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListVoiceSIPUsersRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateVoiceSIPUserWithBody(ctx context.Context, params *CreateVoiceSIPUserParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateVoiceSIPUserRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateVoiceSIPUser(ctx context.Context, params *CreateVoiceSIPUserParams, body CreateVoiceSIPUserJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateVoiceSIPUserRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) DeleteVoiceSIPUser(ctx context.Context, sipUserId VoiceSIPUserID, params *DeleteVoiceSIPUserParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteVoiceSIPUserRequest(c.Server, sipUserId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetVoiceSIPUser(ctx context.Context, sipUserId VoiceSIPUserID, params *GetVoiceSIPUserParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetVoiceSIPUserRequest(c.Server, sipUserId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateVoiceSIPUserWithBody(ctx context.Context, sipUserId VoiceSIPUserID, params *UpdateVoiceSIPUserParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateVoiceSIPUserRequestWithBody(c.Server, sipUserId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateVoiceSIPUser(ctx context.Context, sipUserId VoiceSIPUserID, params *UpdateVoiceSIPUserParams, body UpdateVoiceSIPUserJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateVoiceSIPUserRequest(c.Server, sipUserId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) IssueVoiceSIPUserCredentialWithBody(ctx context.Context, sipUserId VoiceSIPUserID, params *IssueVoiceSIPUserCredentialParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewIssueVoiceSIPUserCredentialRequestWithBody(c.Server, sipUserId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) IssueVoiceSIPUserCredential(ctx context.Context, sipUserId VoiceSIPUserID, params *IssueVoiceSIPUserCredentialParams, body IssueVoiceSIPUserCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewIssueVoiceSIPUserCredentialRequest(c.Server, sipUserId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) RevokeVoiceSIPUserCredentials(ctx context.Context, sipUserId VoiceSIPUserID, params *RevokeVoiceSIPUserCredentialsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRevokeVoiceSIPUserCredentialsRequest(c.Server, sipUserId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -123250,6 +124514,302 @@ func NewUpdateVoiceNumberRequestWithBody(server string, numberId VoiceNumberID, 
 	return req, nil
 }
 
+// NewListVoiceRegistrationsRequest generates requests for ListVoiceRegistrations
+func NewListVoiceRegistrationsRequest(server string, params *ListVoiceRegistrationsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/voice/registrations")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.UserId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_id", *params.UserId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SipUserId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sip_user_id", *params.SipUserId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Order != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "order", *params.Order, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StartingAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "starting_after", *params.StartingAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndingBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ending_before", *params.EndingBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetVoiceRegistrationRequest generates requests for GetVoiceRegistration
+func NewGetVoiceRegistrationRequest(server string, registrationId VoiceRegistrationID, params *GetVoiceRegistrationParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "registration_id", registrationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/voice/registrations/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewUpdateVoiceRegistrationRequest calls the generic UpdateVoiceRegistration builder with application/json body
+func NewUpdateVoiceRegistrationRequest(server string, registrationId VoiceRegistrationID, params *UpdateVoiceRegistrationParams, body UpdateVoiceRegistrationJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateVoiceRegistrationRequestWithBody(server, registrationId, params, "application/json", bodyReader)
+}
+
+// NewUpdateVoiceRegistrationRequestWithBody generates requests for UpdateVoiceRegistration with any type of body
+func NewUpdateVoiceRegistrationRequestWithBody(server string, registrationId VoiceRegistrationID, params *UpdateVoiceRegistrationParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "registration_id", registrationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/voice/registrations/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.XWorkspaceId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam1)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam2 string
+
+			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam2)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewListVoiceRingGroupsRequest generates requests for ListVoiceRingGroups
 func NewListVoiceRingGroupsRequest(server string, params *ListVoiceRingGroupsParams) (*http.Request, error) {
 	var err error
@@ -123983,6 +125543,591 @@ func NewUpdateVoiceSettingsRequestWithBody(server string, params *UpdateVoiceSet
 
 			req.Header.Set("Idempotency-Key", headerParam0)
 		}
+
+		if params.XWorkspaceId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam1)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam2 string
+
+			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam2)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListVoiceSIPUsersRequest generates requests for ListVoiceSIPUsers
+func NewListVoiceSIPUsersRequest(server string, params *ListVoiceSIPUsersParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/voice/sip-users")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.ExternalId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "external_id", *params.ExternalId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Order != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "order", *params.Order, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StartingAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "starting_after", *params.StartingAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndingBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ending_before", *params.EndingBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewCreateVoiceSIPUserRequest calls the generic CreateVoiceSIPUser builder with application/json body
+func NewCreateVoiceSIPUserRequest(server string, params *CreateVoiceSIPUserParams, body CreateVoiceSIPUserJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateVoiceSIPUserRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewCreateVoiceSIPUserRequestWithBody generates requests for CreateVoiceSIPUser with any type of body
+func NewCreateVoiceSIPUserRequestWithBody(server string, params *CreateVoiceSIPUserParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/voice/sip-users")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.XWorkspaceId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam1)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam2 string
+
+			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam2)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDeleteVoiceSIPUserRequest generates requests for DeleteVoiceSIPUser
+func NewDeleteVoiceSIPUserRequest(server string, sipUserId VoiceSIPUserID, params *DeleteVoiceSIPUserParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "sip_user_id", sipUserId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/voice/sip-users/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.XWorkspaceId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam1)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam2 string
+
+			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam2)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetVoiceSIPUserRequest generates requests for GetVoiceSIPUser
+func NewGetVoiceSIPUserRequest(server string, sipUserId VoiceSIPUserID, params *GetVoiceSIPUserParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "sip_user_id", sipUserId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/voice/sip-users/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewUpdateVoiceSIPUserRequest calls the generic UpdateVoiceSIPUser builder with application/json body
+func NewUpdateVoiceSIPUserRequest(server string, sipUserId VoiceSIPUserID, params *UpdateVoiceSIPUserParams, body UpdateVoiceSIPUserJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateVoiceSIPUserRequestWithBody(server, sipUserId, params, "application/json", bodyReader)
+}
+
+// NewUpdateVoiceSIPUserRequestWithBody generates requests for UpdateVoiceSIPUser with any type of body
+func NewUpdateVoiceSIPUserRequestWithBody(server string, sipUserId VoiceSIPUserID, params *UpdateVoiceSIPUserParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "sip_user_id", sipUserId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/voice/sip-users/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.XWorkspaceId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam1)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam2 string
+
+			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam2)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewIssueVoiceSIPUserCredentialRequest calls the generic IssueVoiceSIPUserCredential builder with application/json body
+func NewIssueVoiceSIPUserCredentialRequest(server string, sipUserId VoiceSIPUserID, params *IssueVoiceSIPUserCredentialParams, body IssueVoiceSIPUserCredentialJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewIssueVoiceSIPUserCredentialRequestWithBody(server, sipUserId, params, "application/json", bodyReader)
+}
+
+// NewIssueVoiceSIPUserCredentialRequestWithBody generates requests for IssueVoiceSIPUserCredential with any type of body
+func NewIssueVoiceSIPUserCredentialRequestWithBody(server string, sipUserId VoiceSIPUserID, params *IssueVoiceSIPUserCredentialParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "sip_user_id", sipUserId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/voice/sip-users/%s/issue-credential", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.XWorkspaceId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam1)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam2 string
+
+			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam2)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewRevokeVoiceSIPUserCredentialsRequest generates requests for RevokeVoiceSIPUserCredentials
+func NewRevokeVoiceSIPUserCredentialsRequest(server string, sipUserId VoiceSIPUserID, params *RevokeVoiceSIPUserCredentialsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "sip_user_id", sipUserId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/voice/sip-users/%s/revoke-credentials", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		var headerParam0 string
+
+		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		if err != nil {
+			return nil, err
+		}
+
+		req.Header.Set("Idempotency-Key", headerParam0)
 
 		if params.XWorkspaceId != nil {
 			var headerParam1 string
@@ -136974,6 +139119,17 @@ type ClientWithResponsesInterface interface {
 
 	UpdateVoiceNumberWithResponse(ctx context.Context, numberId VoiceNumberID, params *UpdateVoiceNumberParams, body UpdateVoiceNumberJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateVoiceNumberResponse, error)
 
+	// ListVoiceRegistrationsWithResponse request
+	ListVoiceRegistrationsWithResponse(ctx context.Context, params *ListVoiceRegistrationsParams, reqEditors ...RequestEditorFn) (*ListVoiceRegistrationsResponse, error)
+
+	// GetVoiceRegistrationWithResponse request
+	GetVoiceRegistrationWithResponse(ctx context.Context, registrationId VoiceRegistrationID, params *GetVoiceRegistrationParams, reqEditors ...RequestEditorFn) (*GetVoiceRegistrationResponse, error)
+
+	// UpdateVoiceRegistrationWithBodyWithResponse request with any body
+	UpdateVoiceRegistrationWithBodyWithResponse(ctx context.Context, registrationId VoiceRegistrationID, params *UpdateVoiceRegistrationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateVoiceRegistrationResponse, error)
+
+	UpdateVoiceRegistrationWithResponse(ctx context.Context, registrationId VoiceRegistrationID, params *UpdateVoiceRegistrationParams, body UpdateVoiceRegistrationJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateVoiceRegistrationResponse, error)
+
 	// ListVoiceRingGroupsWithResponse request
 	ListVoiceRingGroupsWithResponse(ctx context.Context, params *ListVoiceRingGroupsParams, reqEditors ...RequestEditorFn) (*ListVoiceRingGroupsResponse, error)
 
@@ -137014,6 +139170,33 @@ type ClientWithResponsesInterface interface {
 	UpdateVoiceSettingsWithBodyWithResponse(ctx context.Context, params *UpdateVoiceSettingsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateVoiceSettingsResponse, error)
 
 	UpdateVoiceSettingsWithResponse(ctx context.Context, params *UpdateVoiceSettingsParams, body UpdateVoiceSettingsJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateVoiceSettingsResponse, error)
+
+	// ListVoiceSIPUsersWithResponse request
+	ListVoiceSIPUsersWithResponse(ctx context.Context, params *ListVoiceSIPUsersParams, reqEditors ...RequestEditorFn) (*ListVoiceSIPUsersResponse, error)
+
+	// CreateVoiceSIPUserWithBodyWithResponse request with any body
+	CreateVoiceSIPUserWithBodyWithResponse(ctx context.Context, params *CreateVoiceSIPUserParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateVoiceSIPUserResponse, error)
+
+	CreateVoiceSIPUserWithResponse(ctx context.Context, params *CreateVoiceSIPUserParams, body CreateVoiceSIPUserJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateVoiceSIPUserResponse, error)
+
+	// DeleteVoiceSIPUserWithResponse request
+	DeleteVoiceSIPUserWithResponse(ctx context.Context, sipUserId VoiceSIPUserID, params *DeleteVoiceSIPUserParams, reqEditors ...RequestEditorFn) (*DeleteVoiceSIPUserResponse, error)
+
+	// GetVoiceSIPUserWithResponse request
+	GetVoiceSIPUserWithResponse(ctx context.Context, sipUserId VoiceSIPUserID, params *GetVoiceSIPUserParams, reqEditors ...RequestEditorFn) (*GetVoiceSIPUserResponse, error)
+
+	// UpdateVoiceSIPUserWithBodyWithResponse request with any body
+	UpdateVoiceSIPUserWithBodyWithResponse(ctx context.Context, sipUserId VoiceSIPUserID, params *UpdateVoiceSIPUserParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateVoiceSIPUserResponse, error)
+
+	UpdateVoiceSIPUserWithResponse(ctx context.Context, sipUserId VoiceSIPUserID, params *UpdateVoiceSIPUserParams, body UpdateVoiceSIPUserJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateVoiceSIPUserResponse, error)
+
+	// IssueVoiceSIPUserCredentialWithBodyWithResponse request with any body
+	IssueVoiceSIPUserCredentialWithBodyWithResponse(ctx context.Context, sipUserId VoiceSIPUserID, params *IssueVoiceSIPUserCredentialParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*IssueVoiceSIPUserCredentialResponse, error)
+
+	IssueVoiceSIPUserCredentialWithResponse(ctx context.Context, sipUserId VoiceSIPUserID, params *IssueVoiceSIPUserCredentialParams, body IssueVoiceSIPUserCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*IssueVoiceSIPUserCredentialResponse, error)
+
+	// RevokeVoiceSIPUserCredentialsWithResponse request
+	RevokeVoiceSIPUserCredentialsWithResponse(ctx context.Context, sipUserId VoiceSIPUserID, params *RevokeVoiceSIPUserCredentialsParams, reqEditors ...RequestEditorFn) (*RevokeVoiceSIPUserCredentialsResponse, error)
 
 	// ListVoiceTrunksWithResponse request
 	ListVoiceTrunksWithResponse(ctx context.Context, params *ListVoiceTrunksParams, reqEditors ...RequestEditorFn) (*ListVoiceTrunksResponse, error)
@@ -154063,6 +156246,119 @@ func (r UpdateVoiceNumberResponse) ContentType() string {
 	return ""
 }
 
+type ListVoiceRegistrationsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *VoiceRegistrationList
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+}
+
+// Status returns HTTPResponse.Status
+func (r ListVoiceRegistrationsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListVoiceRegistrationsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListVoiceRegistrationsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetVoiceRegistrationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *VoiceRegistration
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+}
+
+// Status returns HTTPResponse.Status
+func (r GetVoiceRegistrationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetVoiceRegistrationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetVoiceRegistrationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateVoiceRegistrationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *VoiceRegistration
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON409      *Conflict
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateVoiceRegistrationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateVoiceRegistrationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateVoiceRegistrationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListVoiceRingGroupsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -154477,6 +156773,274 @@ func (r UpdateVoiceSettingsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UpdateVoiceSettingsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListVoiceSIPUsersResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *VoiceSIPUserList
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+}
+
+// Status returns HTTPResponse.Status
+func (r ListVoiceSIPUsersResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListVoiceSIPUsersResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListVoiceSIPUsersResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateVoiceSIPUserResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *VoiceSIPUser
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON409      *Conflict
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateVoiceSIPUserResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateVoiceSIPUserResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateVoiceSIPUserResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteVoiceSIPUserResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON409      *Conflict
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteVoiceSIPUserResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteVoiceSIPUserResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteVoiceSIPUserResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetVoiceSIPUserResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *VoiceSIPUser
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+}
+
+// Status returns HTTPResponse.Status
+func (r GetVoiceSIPUserResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetVoiceSIPUserResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetVoiceSIPUserResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateVoiceSIPUserResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *VoiceSIPUser
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON409      *Conflict
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateVoiceSIPUserResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateVoiceSIPUserResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateVoiceSIPUserResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type IssueVoiceSIPUserCredentialResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *VoiceSIPUserCredential
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON409      *Conflict
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r IssueVoiceSIPUserCredentialResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r IssueVoiceSIPUserCredentialResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r IssueVoiceSIPUserCredentialResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RevokeVoiceSIPUserCredentialsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *VoiceSIPUser
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON409      *Conflict
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r RevokeVoiceSIPUserCredentialsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RevokeVoiceSIPUserCredentialsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RevokeVoiceSIPUserCredentialsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -163898,6 +166462,41 @@ func (c *ClientWithResponses) UpdateVoiceNumberWithResponse(ctx context.Context,
 	return ParseUpdateVoiceNumberResponse(rsp)
 }
 
+// ListVoiceRegistrationsWithResponse request returning *ListVoiceRegistrationsResponse
+func (c *ClientWithResponses) ListVoiceRegistrationsWithResponse(ctx context.Context, params *ListVoiceRegistrationsParams, reqEditors ...RequestEditorFn) (*ListVoiceRegistrationsResponse, error) {
+	rsp, err := c.ListVoiceRegistrations(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListVoiceRegistrationsResponse(rsp)
+}
+
+// GetVoiceRegistrationWithResponse request returning *GetVoiceRegistrationResponse
+func (c *ClientWithResponses) GetVoiceRegistrationWithResponse(ctx context.Context, registrationId VoiceRegistrationID, params *GetVoiceRegistrationParams, reqEditors ...RequestEditorFn) (*GetVoiceRegistrationResponse, error) {
+	rsp, err := c.GetVoiceRegistration(ctx, registrationId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetVoiceRegistrationResponse(rsp)
+}
+
+// UpdateVoiceRegistrationWithBodyWithResponse request with arbitrary body returning *UpdateVoiceRegistrationResponse
+func (c *ClientWithResponses) UpdateVoiceRegistrationWithBodyWithResponse(ctx context.Context, registrationId VoiceRegistrationID, params *UpdateVoiceRegistrationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateVoiceRegistrationResponse, error) {
+	rsp, err := c.UpdateVoiceRegistrationWithBody(ctx, registrationId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateVoiceRegistrationResponse(rsp)
+}
+
+func (c *ClientWithResponses) UpdateVoiceRegistrationWithResponse(ctx context.Context, registrationId VoiceRegistrationID, params *UpdateVoiceRegistrationParams, body UpdateVoiceRegistrationJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateVoiceRegistrationResponse, error) {
+	rsp, err := c.UpdateVoiceRegistration(ctx, registrationId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateVoiceRegistrationResponse(rsp)
+}
+
 // ListVoiceRingGroupsWithResponse request returning *ListVoiceRingGroupsResponse
 func (c *ClientWithResponses) ListVoiceRingGroupsWithResponse(ctx context.Context, params *ListVoiceRingGroupsParams, reqEditors ...RequestEditorFn) (*ListVoiceRingGroupsResponse, error) {
 	rsp, err := c.ListVoiceRingGroups(ctx, params, reqEditors...)
@@ -164027,6 +166626,93 @@ func (c *ClientWithResponses) UpdateVoiceSettingsWithResponse(ctx context.Contex
 		return nil, err
 	}
 	return ParseUpdateVoiceSettingsResponse(rsp)
+}
+
+// ListVoiceSIPUsersWithResponse request returning *ListVoiceSIPUsersResponse
+func (c *ClientWithResponses) ListVoiceSIPUsersWithResponse(ctx context.Context, params *ListVoiceSIPUsersParams, reqEditors ...RequestEditorFn) (*ListVoiceSIPUsersResponse, error) {
+	rsp, err := c.ListVoiceSIPUsers(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListVoiceSIPUsersResponse(rsp)
+}
+
+// CreateVoiceSIPUserWithBodyWithResponse request with arbitrary body returning *CreateVoiceSIPUserResponse
+func (c *ClientWithResponses) CreateVoiceSIPUserWithBodyWithResponse(ctx context.Context, params *CreateVoiceSIPUserParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateVoiceSIPUserResponse, error) {
+	rsp, err := c.CreateVoiceSIPUserWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateVoiceSIPUserResponse(rsp)
+}
+
+func (c *ClientWithResponses) CreateVoiceSIPUserWithResponse(ctx context.Context, params *CreateVoiceSIPUserParams, body CreateVoiceSIPUserJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateVoiceSIPUserResponse, error) {
+	rsp, err := c.CreateVoiceSIPUser(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateVoiceSIPUserResponse(rsp)
+}
+
+// DeleteVoiceSIPUserWithResponse request returning *DeleteVoiceSIPUserResponse
+func (c *ClientWithResponses) DeleteVoiceSIPUserWithResponse(ctx context.Context, sipUserId VoiceSIPUserID, params *DeleteVoiceSIPUserParams, reqEditors ...RequestEditorFn) (*DeleteVoiceSIPUserResponse, error) {
+	rsp, err := c.DeleteVoiceSIPUser(ctx, sipUserId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteVoiceSIPUserResponse(rsp)
+}
+
+// GetVoiceSIPUserWithResponse request returning *GetVoiceSIPUserResponse
+func (c *ClientWithResponses) GetVoiceSIPUserWithResponse(ctx context.Context, sipUserId VoiceSIPUserID, params *GetVoiceSIPUserParams, reqEditors ...RequestEditorFn) (*GetVoiceSIPUserResponse, error) {
+	rsp, err := c.GetVoiceSIPUser(ctx, sipUserId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetVoiceSIPUserResponse(rsp)
+}
+
+// UpdateVoiceSIPUserWithBodyWithResponse request with arbitrary body returning *UpdateVoiceSIPUserResponse
+func (c *ClientWithResponses) UpdateVoiceSIPUserWithBodyWithResponse(ctx context.Context, sipUserId VoiceSIPUserID, params *UpdateVoiceSIPUserParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateVoiceSIPUserResponse, error) {
+	rsp, err := c.UpdateVoiceSIPUserWithBody(ctx, sipUserId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateVoiceSIPUserResponse(rsp)
+}
+
+func (c *ClientWithResponses) UpdateVoiceSIPUserWithResponse(ctx context.Context, sipUserId VoiceSIPUserID, params *UpdateVoiceSIPUserParams, body UpdateVoiceSIPUserJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateVoiceSIPUserResponse, error) {
+	rsp, err := c.UpdateVoiceSIPUser(ctx, sipUserId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateVoiceSIPUserResponse(rsp)
+}
+
+// IssueVoiceSIPUserCredentialWithBodyWithResponse request with arbitrary body returning *IssueVoiceSIPUserCredentialResponse
+func (c *ClientWithResponses) IssueVoiceSIPUserCredentialWithBodyWithResponse(ctx context.Context, sipUserId VoiceSIPUserID, params *IssueVoiceSIPUserCredentialParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*IssueVoiceSIPUserCredentialResponse, error) {
+	rsp, err := c.IssueVoiceSIPUserCredentialWithBody(ctx, sipUserId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseIssueVoiceSIPUserCredentialResponse(rsp)
+}
+
+func (c *ClientWithResponses) IssueVoiceSIPUserCredentialWithResponse(ctx context.Context, sipUserId VoiceSIPUserID, params *IssueVoiceSIPUserCredentialParams, body IssueVoiceSIPUserCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*IssueVoiceSIPUserCredentialResponse, error) {
+	rsp, err := c.IssueVoiceSIPUserCredential(ctx, sipUserId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseIssueVoiceSIPUserCredentialResponse(rsp)
+}
+
+// RevokeVoiceSIPUserCredentialsWithResponse request returning *RevokeVoiceSIPUserCredentialsResponse
+func (c *ClientWithResponses) RevokeVoiceSIPUserCredentialsWithResponse(ctx context.Context, sipUserId VoiceSIPUserID, params *RevokeVoiceSIPUserCredentialsParams, reqEditors ...RequestEditorFn) (*RevokeVoiceSIPUserCredentialsResponse, error) {
+	rsp, err := c.RevokeVoiceSIPUserCredentials(ctx, sipUserId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRevokeVoiceSIPUserCredentialsResponse(rsp)
 }
 
 // ListVoiceTrunksWithResponse request returning *ListVoiceTrunksResponse
@@ -202012,6 +204698,245 @@ func ParseUpdateVoiceNumberResponse(rsp *http.Response) (*UpdateVoiceNumberRespo
 	return response, nil
 }
 
+// ParseListVoiceRegistrationsResponse parses an HTTP response from a ListVoiceRegistrationsWithResponse call
+func ParseListVoiceRegistrationsResponse(rsp *http.Response) (*ListVoiceRegistrationsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListVoiceRegistrationsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest VoiceRegistrationList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetVoiceRegistrationResponse parses an HTTP response from a GetVoiceRegistrationWithResponse call
+func ParseGetVoiceRegistrationResponse(rsp *http.Response) (*GetVoiceRegistrationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetVoiceRegistrationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest VoiceRegistration
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateVoiceRegistrationResponse parses an HTTP response from a UpdateVoiceRegistrationWithResponse call
+func ParseUpdateVoiceRegistrationResponse(rsp *http.Response) (*UpdateVoiceRegistrationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateVoiceRegistrationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest VoiceRegistration
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListVoiceRingGroupsResponse parses an HTTP response from a ListVoiceRingGroupsWithResponse call
 func ParseListVoiceRingGroupsResponse(rsp *http.Response) (*ListVoiceRingGroupsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -202894,6 +205819,594 @@ func ParseUpdateVoiceSettingsResponse(rsp *http.Response) (*UpdateVoiceSettingsR
 			return nil, err
 		}
 		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListVoiceSIPUsersResponse parses an HTTP response from a ListVoiceSIPUsersWithResponse call
+func ParseListVoiceSIPUsersResponse(rsp *http.Response) (*ListVoiceSIPUsersResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListVoiceSIPUsersResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest VoiceSIPUserList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateVoiceSIPUserResponse parses an HTTP response from a CreateVoiceSIPUserWithResponse call
+func ParseCreateVoiceSIPUserResponse(rsp *http.Response) (*CreateVoiceSIPUserResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateVoiceSIPUserResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest VoiceSIPUser
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteVoiceSIPUserResponse parses an HTTP response from a DeleteVoiceSIPUserWithResponse call
+func ParseDeleteVoiceSIPUserResponse(rsp *http.Response) (*DeleteVoiceSIPUserResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteVoiceSIPUserResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetVoiceSIPUserResponse parses an HTTP response from a GetVoiceSIPUserWithResponse call
+func ParseGetVoiceSIPUserResponse(rsp *http.Response) (*GetVoiceSIPUserResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetVoiceSIPUserResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest VoiceSIPUser
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateVoiceSIPUserResponse parses an HTTP response from a UpdateVoiceSIPUserWithResponse call
+func ParseUpdateVoiceSIPUserResponse(rsp *http.Response) (*UpdateVoiceSIPUserResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateVoiceSIPUserResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest VoiceSIPUser
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseIssueVoiceSIPUserCredentialResponse parses an HTTP response from a IssueVoiceSIPUserCredentialWithResponse call
+func ParseIssueVoiceSIPUserCredentialResponse(rsp *http.Response) (*IssueVoiceSIPUserCredentialResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &IssueVoiceSIPUserCredentialResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest VoiceSIPUserCredential
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRevokeVoiceSIPUserCredentialsResponse parses an HTTP response from a RevokeVoiceSIPUserCredentialsWithResponse call
+func ParseRevokeVoiceSIPUserCredentialsResponse(rsp *http.Response) (*RevokeVoiceSIPUserCredentialsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RevokeVoiceSIPUserCredentialsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest VoiceSIPUser
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Unprocessable

@@ -76,6 +76,9 @@ type APIError struct {
 	// Quota identifies the refusing organization or workspace limit; nil means the
 	// request was refused for another reason.
 	Quota *QuotaContext
+	// IncompletePeriod identifies the incomplete sub-range when per-value tag
+	// statistics are unavailable; nil on every other error.
+	IncompletePeriod *IncompletePeriodContext
 }
 
 // RateLimitContext is the policy limit that refused a request. Scope is
@@ -95,6 +98,16 @@ type QuotaContext struct {
 	Limit    *int64  `json:"limit,omitempty"`
 	Usage    *int64  `json:"usage,omitempty"`
 	ResetsAt *string `json:"resets_at,omitempty"`
+}
+
+// IncompletePeriodContext identifies the incomplete sub-range when per-value
+// tag statistics are unavailable (E01038).
+type IncompletePeriodContext struct {
+	TagName string    `json:"tag_name,omitempty"`
+	From    time.Time `json:"from"`
+	To      time.Time `json:"to"`
+	Reason  string    `json:"reason"`
+	Window  string    `json:"window"`
 }
 
 func (e *APIError) Error() string {
@@ -176,19 +189,20 @@ func (e *WebhookVerificationError) Error() string {
 
 // wireError is the on-the-wire error body (snake_case as sent).
 type wireError struct {
-	Type        string            `json:"type"`
-	Code        string            `json:"code"`
-	Name        string            `json:"name"`
-	Message     string            `json:"message"`
-	DocURL      string            `json:"doc_url"`
-	RequestID   string            `json:"request_id"`
-	Param       string            `json:"param"`
-	VendorCode  string            `json:"vendor_code"`
-	Details     []ErrorDetail     `json:"details"`
-	Remediation string            `json:"remediation"`
-	Next        []NextAction      `json:"next"`
-	RateLimit   *RateLimitContext `json:"rate_limit"`
-	Quota       *QuotaContext     `json:"quota"`
+	Type             string                   `json:"type"`
+	Code             string                   `json:"code"`
+	Name             string                   `json:"name"`
+	Message          string                   `json:"message"`
+	DocURL           string                   `json:"doc_url"`
+	RequestID        string                   `json:"request_id"`
+	Param            string                   `json:"param"`
+	VendorCode       string                   `json:"vendor_code"`
+	Details          []ErrorDetail            `json:"details"`
+	Remediation      string                   `json:"remediation"`
+	Next             []NextAction             `json:"next"`
+	RateLimit        *RateLimitContext        `json:"rate_limit"`
+	Quota            *QuotaContext            `json:"quota"`
+	IncompletePeriod *IncompletePeriodContext `json:"incomplete_period"`
 }
 
 // errorEnvelope is the wire wrapper: the API sends every error as
@@ -224,20 +238,21 @@ func FromResponse(status int, body []byte, header http.Header) error {
 
 	retryAfter, _ := ParseRetryAfter(header)
 	base := &APIError{
-		RetryAfter:  retryAfter,
-		StatusCode:  status,
-		Type:        typ,
-		Code:        w.Code,
-		Name:        w.Name,
-		Message:     message,
-		DocURL:      w.DocURL,
-		RequestID:   requestID,
-		Param:       w.Param,
-		VendorCode:  w.VendorCode,
-		Remediation: w.Remediation,
-		Next:        w.Next,
-		RateLimit:   w.RateLimit,
-		Quota:       w.Quota,
+		RetryAfter:       retryAfter,
+		StatusCode:       status,
+		Type:             typ,
+		Code:             w.Code,
+		Name:             w.Name,
+		Message:          message,
+		DocURL:           w.DocURL,
+		RequestID:        requestID,
+		Param:            w.Param,
+		VendorCode:       w.VendorCode,
+		Remediation:      w.Remediation,
+		Next:             w.Next,
+		RateLimit:        w.RateLimit,
+		Quota:            w.Quota,
+		IncompletePeriod: w.IncompletePeriod,
 	}
 
 	switch typ {

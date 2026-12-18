@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.179.0
+
+- API error responses and client error types support E01038 (`incomplete_period`, with `from`, `to`, `reason`, `window`, and optional `tag_name`) when tag-value statistics have incomplete per-value coverage.
+- Add SIP user methods under voice (list, get, create, update, delete, issue credential, revoke credentials) and registration methods (list, get, update) to manage SIP users and their credentials and read the browser phones and devices registered to receive calls. Updating a registration works only for a signed-in user changing their own browser phone; an API key gets 403.
+
 ## 0.178.0
 
 - Add an optional `code` to each validation error detail for fields that can be refused for several reasons.

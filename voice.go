@@ -47,6 +47,21 @@ type (
 	VoiceRingGroupMemberList      = oapi.VoiceRingGroupMemberList
 )
 
+type (
+	VoiceSIPUser                      = oapi.VoiceSIPUser
+	VoiceSIPUserList                  = oapi.VoiceSIPUserList
+	VoiceSIPUserSortField             = oapi.VoiceSIPUserSortField
+	VoiceSIPUserRoutingDataValue      = oapi.VoiceSIPUserRoutingData_AdditionalProperties
+	VoiceSIPUserCredential            = oapi.VoiceSIPUserCredential
+	VoiceRegistration                 = oapi.VoiceRegistration
+	VoiceRegistrationList             = oapi.VoiceRegistrationList
+	VoiceRegistrationSortField        = oapi.VoiceRegistrationSortField
+	VoiceUserRegistration             = oapi.VoiceUserRegistration
+	VoiceSIPUserRegistration          = oapi.VoiceSIPUserRegistration
+	VoiceRegistrationDevice           = oapi.VoiceRegistrationDevice
+	VoiceSIPUserRegistrationTransport = oapi.VoiceSIPUserRegistrationTransport
+)
+
 // A recording's audio is downloadable only while its media is available; open
 // means the leg is still recording, so Audio answers 425 until it closes.
 const (
@@ -81,6 +96,8 @@ type VoiceService struct {
 	SessionCredentials *VoiceSessionCredentialsService
 	Calls              *VoiceCallsService
 	RingGroups         *VoiceRingGroupsService
+	SipUsers           *VoiceSipUsersService
+	Registrations      *VoiceRegistrationsService
 }
 
 type VoiceLegsService struct {
@@ -118,3 +135,7 @@ type VoiceRingGroupsService struct {
 }
 
 type VoiceRingGroupsMembersService struct{ resource }
+
+type VoiceSipUsersService struct{ resource }
+
+type VoiceRegistrationsService struct{ resource }

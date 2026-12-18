@@ -311,6 +311,16 @@ func TestSurfaceConformance(t *testing.T) {
 	_ = c.Voice.RingGroups.Members.List
 	_ = c.Voice.RingGroups.Members.Create
 	_ = c.Voice.RingGroups.Members.Delete
+	_ = c.Voice.SipUsers.List
+	_ = c.Voice.SipUsers.Get
+	_ = c.Voice.SipUsers.Create
+	_ = c.Voice.SipUsers.Update
+	_ = c.Voice.SipUsers.Delete
+	_ = c.Voice.SipUsers.IssueCredential
+	_ = c.Voice.SipUsers.RevokeCredentials
+	_ = c.Voice.Registrations.List
+	_ = c.Voice.Registrations.Get
+	_ = c.Voice.Registrations.Update
 	_ = c.Voice.VerifiedNumbers.List
 	_ = c.Voice.VerifiedNumbers.Get
 	_ = c.Voice.VerifiedNumbers.Verify

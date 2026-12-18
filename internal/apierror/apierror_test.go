@@ -177,6 +177,23 @@ func TestFromResponseSurfacesQuotaContext(t *testing.T) {
 	}
 }
 
+func TestFromResponseSurfacesIncompletePeriodContext(t *testing.T) {
+	t.Parallel()
+	body := `{"error":{"type":"validation_error","code":"E01038","message":"x","incomplete_period":{"tag_name":"campaign","from":"2026-05-01T00:00:00Z","to":"2026-05-02T00:00:00Z","reason":"value_limit_exceeded","window":"current"}}}`
+	err := FromResponse(http.StatusUnprocessableEntity, []byte(body), http.Header{})
+	var refused *ValidationError
+	if !errors.As(err, &refused) {
+		t.Fatalf("got %T, want *ValidationError", err)
+	}
+	if refused.IncompletePeriod == nil || refused.IncompletePeriod.TagName != "campaign" || refused.IncompletePeriod.Reason != "value_limit_exceeded" || refused.IncompletePeriod.Window != "current" {
+		t.Fatalf("IncompletePeriod = %+v", refused.IncompletePeriod)
+	}
+	bare := FromResponse(http.StatusUnprocessableEntity, []byte(`{"error":{"type":"validation_error","code":"E01038","message":"x"}}`), http.Header{})
+	if !errors.As(bare, &refused) || refused.IncompletePeriod != nil {
+		t.Fatalf("got %+v, want a ValidationError without IncompletePeriod", bare)
+	}
+}
+
 // ErrorType is hand-listed, so a type the spec adds to ErrorBody.type reaches
 // callers only as an unnamed string; too_early_error shipped that way.
 func TestErrorTypeCoversTheWireEnum(t *testing.T) {

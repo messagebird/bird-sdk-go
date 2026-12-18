@@ -149,7 +149,7 @@ func (s *WebhooksOauthService) Get(ctx context.Context, oauthProfileId string, o
 	return &out, nil
 }
 
-// Create Store a reusable OAuth 2.0 client_credentials profile in this workspace for authenticating outbound webhook endpoints or allowlisted direct callback hosts. Saving makes no outbound network call; run the test operation to verify credentials against the token endpoint.
+// Create Store a reusable OAuth 2.0 client_credentials profile in this workspace for authenticating outbound webhook endpoints or allowlisted callback hosts. Creating the profile sends no request to the token endpoint. Bird encrypts the client secret and never returns it. Enter secrets outside chat.
 func (s *WebhooksOauthService) Create(ctx context.Context, params WebhooksOauthCreateParams, opts ...option.RequestOption) (*WebhookOAuthProfile, error) {
 	body, err := s.post(ctx, opts, func(ctx context.Context, idempotencyKey string, cfg requestConfig) (*http.Response, error) {
 		op := &oapi.CreateWebhookOAuthProfileParams{}
@@ -168,7 +168,7 @@ func (s *WebhooksOauthService) Create(ctx context.Context, params WebhooksOauthC
 	return &out, nil
 }
 
-// Update Update a webhook OAuth profile's fields. Omitted fields remain unchanged; changing `token_url` requires resending `client_secret`. Material credential changes rotate the profile generation and clear degraded status on active linked endpoints.
+// Update Update a webhook OAuth profile's fields. Omitted fields remain unchanged; changing `token_url` requires resending `client_secret`. Material credential changes rotate the profile generation and clear degraded status on active linked endpoints. Saving does not test the credentials. Bird never returns the old secret. Enter any replacement outside chat.
 func (s *WebhooksOauthService) Update(ctx context.Context, oauthProfileId string, params WebhooksOauthUpdateParams, opts ...option.RequestOption) (*WebhookOAuthProfile, error) {
 	body, err := s.post(ctx, opts, func(ctx context.Context, idempotencyKey string, cfg requestConfig) (*http.Response, error) {
 		op := &oapi.UpdateWebhookOAuthProfileParams{}

@@ -311,6 +311,16 @@ output-options:
     - listVoiceRingGroupMembers
     - createVoiceRingGroupMember
     - deleteVoiceRingGroupMember
+    - listVoiceSIPUsers
+    - getVoiceSIPUser
+    - createVoiceSIPUser
+    - updateVoiceSIPUser
+    - deleteVoiceSIPUser
+    - issueVoiceSIPUserCredential
+    - revokeVoiceSIPUserCredentials
+    - listVoiceRegistrations
+    - getVoiceRegistration
+    - updateVoiceRegistration
     - listVoiceVerifiedNumbers
     - getVoiceVerifiedNumber
     - verifyVoiceVerifiedNumber

@@ -1186,6 +1186,16 @@ const (
 	VoicePartyEndpointTypeWebhook    = oapi.VoicePartyEndpointTypeWebhook
 )
 
+// VoiceRegistrationNotAcceptingReason is an open string on the wire: a value added by a newer server
+// deserializes unchanged, so compare against the VoiceRegistrationNotAcceptingReason* constants with a
+// default branch rather than treating the set as closed.
+type VoiceRegistrationNotAcceptingReason = oapi.VoiceRegistrationNotAcceptingReason
+
+const (
+	VoiceRegistrationNotAcceptingReasonBusy          = oapi.VoiceRegistrationNotAcceptingReasonBusy
+	VoiceRegistrationNotAcceptingReasonNotResponding = oapi.VoiceRegistrationNotAcceptingReasonNotResponding
+)
+
 // VoiceVerifiedNumberStatus is an open string on the wire: a value added by a newer server
 // deserializes unchanged, so compare against the VoiceVerifiedNumberStatus* constants with a
 // default branch rather than treating the set as closed.

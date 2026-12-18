@@ -37,7 +37,7 @@ import (
 )
 
 const (
-	version = "0.178.0"
+	version = "0.179.0"
 	// userAgent is human-readable only; the API attributes the SDK from the
 	// Bird-* headers set in callEditors, not the UA.
 	userAgent = "bird-sdk-go/" + version
@@ -293,6 +293,8 @@ func NewClient(opts ...option.RequestOption) (*Client, error) {
 			resource: resource{client: c},
 			Members:  &VoiceRingGroupsMembersService{resource{client: c}},
 		},
+		SipUsers:      &VoiceSipUsersService{resource{client: c}},
+		Registrations: &VoiceRegistrationsService{resource{client: c}},
 	}
 	c.Verify = &VerifyService{
 		Verifications: &VerifyVerificationsService{resource{client: c}},

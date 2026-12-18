@@ -20,6 +20,7 @@ type (
 	NextAction               = apierror.NextAction
 	RateLimitContext         = apierror.RateLimitContext
 	QuotaContext             = apierror.QuotaContext
+	IncompletePeriodContext  = apierror.IncompletePeriodContext
 	ErrorType                = apierror.ErrorType
 )
 

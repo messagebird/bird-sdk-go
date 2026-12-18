@@ -560,6 +560,9 @@ type (
 	WhatsAppSentEventType                                  = oapi.EventWhatsAppSentType
 	WhatsAppSuppressionCreatedEvent                        = oapi.EventWhatsAppSuppressionCreated
 	WhatsAppSuppressionCreatedEventData                    = oapi.EventWhatsAppSuppressionCreatedData
+	IncompletePeriodErrorContext                           = oapi.IncompletePeriodErrorContext
+	IncompletePeriodReason                                 = oapi.IncompletePeriodReason
+	IncompletePeriodWindow                                 = oapi.IncompletePeriodWindow
 	LookupClassification                                   = oapi.LookupClassification
 	LookupClassificationValue                              = oapi.LookupClassificationValue
 	LookupLineType                                         = oapi.LookupLineType
@@ -673,8 +676,10 @@ type (
 	VoiceNumberProvider                                    = oapi.VoiceNumberProvider
 	VoiceNumberProviderAllocation                          = oapi.VoiceNumberProviderAllocation
 	VoiceNumberProviderVerifiedNumber                      = oapi.VoiceNumberProviderVerifiedNumber
+	VoiceRingGroupSummary                                  = oapi.VoiceRingGroupSummary
 	VoiceRingGroupUserMember                               = oapi.VoiceRingGroupUserMember
 	VoiceRingGroupUserMemberType                           = oapi.VoiceRingGroupUserMemberType
+	VoiceSIPUserRegistrationType                           = oapi.VoiceSIPUserRegistrationType
 	VoiceSequenceCompletionSample                          = oapi.VoiceSequenceCompletionSample
 	VoiceSequenceCompletionSampleCompletion                = oapi.VoiceSequenceCompletionSampleCompletion
 	VoiceSequenceDefinition                                = oapi.VoiceSequenceDefinition
@@ -690,6 +695,7 @@ type (
 	VoiceTrunkIPACL                                        = oapi.VoiceTrunkIPACL
 	VoiceTrunkMedia                                        = oapi.VoiceTrunkMedia
 	VoiceTrunkMediaSite                                    = oapi.VoiceTrunkMediaSite
+	VoiceUserRegistrationType                              = oapi.VoiceUserRegistrationType
 	WebhookAttemptStatus                                   = oapi.WebhookAttemptStatus
 	WebhookConnectorDestinationCreateType                  = oapi.WebhookConnectorDestinationCreateType
 	WebhookConnectorDestinationType                        = oapi.WebhookConnectorDestinationType
@@ -2318,6 +2324,17 @@ const (
 )
 
 const (
+	IncompletePeriodReasonPairBudgetExceeded IncompletePeriodReason = "pair_budget_exceeded"
+	IncompletePeriodReasonValueLimitExceeded IncompletePeriodReason = "value_limit_exceeded"
+	IncompletePeriodReasonWindowIncomplete   IncompletePeriodReason = "window_incomplete"
+)
+
+const (
+	IncompletePeriodWindowCurrent            IncompletePeriodWindow = "current"
+	IncompletePeriodWindowPreviousComparison IncompletePeriodWindow = "previous_comparison"
+)
+
+const (
 	LookupClassificationValueCallingCards      LookupClassificationValue = "calling_cards"
 	LookupClassificationValueFixedLine         LookupClassificationValue = "fixed_line"
 	LookupClassificationValueFixedLineOrMobile LookupClassificationValue = "fixed_line_or_mobile"
@@ -2784,12 +2801,36 @@ const (
 )
 
 const (
+	VoiceRegistrationSortFieldCreatedAt VoiceRegistrationSortField = "created_at"
+)
+
+const (
 	VoiceRingGroupUserMemberTypeUser VoiceRingGroupUserMemberType = "user"
 )
 
 const (
 	VoiceSIPDigestAlgorithmMD5    VoiceSIPDigestAlgorithm = "MD5"
 	VoiceSIPDigestAlgorithmSHA256 VoiceSIPDigestAlgorithm = "SHA-256"
+)
+
+const (
+	VoiceSIPUserCredentialTypeStatic VoiceSIPUserCredentialType = "static"
+	VoiceSIPUserCredentialTypeToken  VoiceSIPUserCredentialType = "token"
+)
+
+const (
+	VoiceSIPUserRegistrationTransportTcp VoiceSIPUserRegistrationTransport = "tcp"
+	VoiceSIPUserRegistrationTransportTls VoiceSIPUserRegistrationTransport = "tls"
+	VoiceSIPUserRegistrationTransportUdp VoiceSIPUserRegistrationTransport = "udp"
+	VoiceSIPUserRegistrationTransportWs  VoiceSIPUserRegistrationTransport = "ws"
+)
+
+const (
+	VoiceSIPUserRegistrationTypeSipUser VoiceSIPUserRegistrationType = "sip_user"
+)
+
+const (
+	VoiceSIPUserSortFieldCreatedAt VoiceSIPUserSortField = "created_at"
 )
 
 const (
@@ -2804,6 +2845,10 @@ const (
 
 const (
 	VoiceTrunkSortFieldCreatedAt VoiceTrunkSortField = "created_at"
+)
+
+const (
+	VoiceUserRegistrationTypeUser VoiceUserRegistrationType = "user"
 )
 
 const (

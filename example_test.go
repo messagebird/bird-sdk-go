@@ -8162,3 +8162,151 @@ func ExampleVerifyFlashCallsSettingsService_Update() {
 	}
 	fmt.Println(settings.AllowedCountries, settings.WorkspaceSpendLimit)
 }
+
+func ExampleVoiceSipUsersService_List() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	for user, err := range client.Voice.SipUsers.List(context.Background(), bird.VoiceSipUsersListParams{ExternalID: "agent-1042"}) {
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Println(user.Id, user.ExternalId, user.Enabled)
+	}
+}
+
+func ExampleVoiceSipUsersService_Get() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	user, err := client.Voice.SipUsers.Get(context.Background(), "vsu_01krdgeqcxet5s7t44vh8rt9mg")
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(user.ExternalId, user.Enabled, user.CredentialVersion)
+}
+
+func ExampleVoiceSipUsersService_Create() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	user, err := client.Voice.SipUsers.Create(context.Background(), bird.VoiceSipUsersCreateParams{
+		ExternalID:  "agent-1042",
+		DisplayName: bird.String("Ada Lovelace"),
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(user.Id, user.ExternalId)
+}
+
+func ExampleVoiceSipUsersService_Update() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	// Disabling refuses registration and removes the user's current registrations.
+	user, err := client.Voice.SipUsers.Update(context.Background(), "vsu_01krdgeqcxet5s7t44vh8rt9mg", bird.VoiceSipUsersUpdateParams{
+		Enabled: bird.Bool(false),
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(user.Id, user.Enabled)
+}
+
+func ExampleVoiceSipUsersService_Delete() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	// Remove the user from its ring groups in the dashboard first.
+	if err := client.Voice.SipUsers.Delete(context.Background(), "vsu_01krdgeqcxet5s7t44vh8rt9mg"); err != nil {
+		log.Fatal(err)
+	}
+}
+
+func ExampleVoiceSipUsersService_IssueCredential() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	// A static credential is for a phone: enter username, password and domain, and leave its Auth ID blank.
+	credential, err := client.Voice.SipUsers.IssueCredential(context.Background(), "vsu_01krdgeqcxet5s7t44vh8rt9mg", bird.VoiceSipUsersIssueCredentialParams{
+		Type:    "static",
+		TrunkID: bird.String("spt_01kxp5bb9qf878642atrf0xy5r"),
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	// The password is returned once: hand it to the phone's owner privately, never in logs.
+	fmt.Println(credential.Username, credential.Domain)
+}
+
+func ExampleVoiceSipUsersService_RevokeCredentials() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	// Every static password stops working; issue a new one for the user's phones.
+	user, err := client.Voice.SipUsers.RevokeCredentials(context.Background(), "vsu_01krdgeqcxet5s7t44vh8rt9mg")
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(user.CredentialVersion, user.NotBefore)
+}
+
+func ExampleVoiceRegistrationsService_List() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	for registration, err := range client.Voice.Registrations.List(context.Background(), bird.VoiceRegistrationsListParams{SipUserID: "vsu_01krdgeqcxet5s7t44vh8rt9mg"}) {
+		if err != nil {
+			log.Fatal(err)
+		}
+		device, err := registration.AsVoiceSIPUserRegistration()
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Println(device.Id, device.TrunkId, device.Transport, device.Connected)
+	}
+}
+
+func ExampleVoiceRegistrationsService_Get() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	registration, err := client.Voice.Registrations.Get(context.Background(), "vur_01krdgeqcxet5s7t44vh8rt9mg")
+	if err != nil {
+		log.Fatal(err)
+	}
+	kind, err := registration.Discriminator()
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(kind)
+}
+
+func ExampleVoiceRegistrationsService_Update() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	// Only a signed-in user can change their own browser-phone registration; an API key acts for no user and gets 403 Forbidden.
+	registration, err := client.Voice.Registrations.Update(context.Background(), "vur_01krdgeqcxet5s7t44vh8rt9mg", bird.VoiceRegistrationsUpdateParams{
+		AcceptingCalls: bird.Bool(false),
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	user, err := registration.AsVoiceUserRegistration()
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(user.AcceptingCalls, user.NotAcceptingReason)
+}
