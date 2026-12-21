@@ -13,15 +13,18 @@ import (
 type EmailInboxInsightsSeedTestsConfigurationGetParams struct {
 	// The sending domain a test would be registered for: one of the workspace's verified sending domains, exactly as it appears there. A domain that is not verified in this workspace answers not-found.
 	SendingDomain string
+	// Include region types and example mailbox providers where known. Omit this parameter for value-only regions. The Go SDK sends this only when true; false is the same as leaving it out.
+	IncludeRegionDetails bool
 }
 
 func (p EmailInboxInsightsSeedTestsConfigurationGetParams) toWire() *oapi.GetEmailInboxInsightsSeedTestConfigurationParams {
 	return &oapi.GetEmailInboxInsightsSeedTestConfigurationParams{
-		SendingDomain: p.SendingDomain,
+		SendingDomain:        p.SendingDomain,
+		IncludeRegionDetails: optBool(p.IncludeRegionDetails),
 	}
 }
 
-// Get Read available seed pools, regions and engagement profiles for an owned sending domain before `email.inbox_insights.seed_tests.create`. Use only available pools and preserve region strings exactly. Regions include mailbox-provider groups such as Primary Webmail; check providers with `email.inbox_insights.seed_tests.preview`.
+// Get Set include_region_details=true to search regions by example_providers (Primary Webmail for Gmail, B2B for Office 365). Pass regions[].value unchanged to `email.inbox_insights.seed_tests.preview` to verify coverage before registration or automatic seeding. Examples do not guarantee availability.
 func (s *EmailInboxInsightsSeedTestsConfigurationService) Get(ctx context.Context, params EmailInboxInsightsSeedTestsConfigurationGetParams, opts ...option.RequestOption) (*EmailInboxInsightsSeedTestConfiguration, error) {
 	body, err := s.get(ctx, opts, func(ctx context.Context, cfg requestConfig) (*http.Response, error) {
 		return s.client.oapi.GetEmailInboxInsightsSeedTestConfiguration(ctx, params.toWire(), cfg...)

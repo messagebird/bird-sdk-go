@@ -299,6 +299,7 @@ type (
 	EmailInboxInsightsSeedEngagementSplitRow               = oapi.EmailInboxInsightsSeedEngagementSplitRow
 	EmailInboxInsightsSeedListTypeOption                   = oapi.EmailInboxInsightsSeedListTypeOption
 	EmailInboxInsightsSeedRegionOption                     = oapi.EmailInboxInsightsSeedRegionOption
+	EmailInboxInsightsSeedRegionOptionType                 = oapi.EmailInboxInsightsSeedRegionOptionType
 	EmailInboxInsightsSeedTestAuth                         = oapi.EmailInboxInsightsSeedTestAuth
 	EmailInboxInsightsSeedTestDetail                       = oapi.EmailInboxInsightsSeedTestDetail
 	EmailInboxInsightsSeedTestList                         = oapi.EmailInboxInsightsSeedTestList
@@ -1680,6 +1681,11 @@ const (
 	EmailInboxInsightsSectionStatusNotConfigured EmailInboxInsightsSectionStatus = "not_configured"
 	EmailInboxInsightsSectionStatusOk            EmailInboxInsightsSectionStatus = "ok"
 	EmailInboxInsightsSectionStatusUnavailable   EmailInboxInsightsSectionStatus = "unavailable"
+)
+
+const (
+	EmailInboxInsightsSeedRegionOptionTypeGeographic    EmailInboxInsightsSeedRegionOptionType = "geographic"
+	EmailInboxInsightsSeedRegionOptionTypeProviderGroup EmailInboxInsightsSeedRegionOptionType = "provider_group"
 )
 
 const (

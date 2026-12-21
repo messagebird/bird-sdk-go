@@ -4686,6 +4686,24 @@ func (e EmailInboxInsightsSeedListType) Valid() bool {
 	}
 }
 
+// Defines values for EmailInboxInsightsSeedRegionOptionType.
+const (
+	Geographic    EmailInboxInsightsSeedRegionOptionType = "geographic"
+	ProviderGroup EmailInboxInsightsSeedRegionOptionType = "provider_group"
+)
+
+// Valid indicates whether the value is a known member of the EmailInboxInsightsSeedRegionOptionType enum.
+func (e EmailInboxInsightsSeedRegionOptionType) Valid() bool {
+	switch e {
+	case Geographic:
+		return true
+	case ProviderGroup:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EmailInboxInsightsTrapSource.
 const (
 	EmailInboxInsightsTrapSourceAbusix    EmailInboxInsightsTrapSource = "abusix"
@@ -19476,7 +19494,7 @@ type BillingWalletList struct {
 	Data []BillingWallet `json:"data"`
 }
 
-// BillingWalletPaymentUnderReview A payment Bird is reviewing before adding it to the wallet balance.
+// BillingWalletPaymentUnderReview A payment Bird is reviewing before adding it to the wallet balance or applying it to a plan payment.
 type BillingWalletPaymentUnderReview struct {
 	// Amount Amount paid, as a decimal string.
 	Amount string `json:"amount"`
@@ -19490,9 +19508,10 @@ type BillingWalletPaymentUnderReview struct {
 	// CurrencyCode ISO 4217 three-letter currency code.
 	CurrencyCode CurrencyCode `json:"currency_code"`
 
-	// DecidesBy The latest time Bird finishes reviewing the payment.
-	DecidesBy       time.Time       `json:"decides_by"`
-	PaymentIntentId PaymentIntentID `json:"payment_intent_id"`
+	// DecidesBy When Bird expects to finish reviewing the payment. A review can stay open longer if it needs more checks.
+	DecidesBy       time.Time                       `json:"decides_by"`
+	PaymentIntentId PaymentIntentID                 `json:"payment_intent_id"`
+	PlanPaymentId   *ProductPlanPaymentObligationID `json:"plan_payment_id,omitempty"`
 }
 
 // BillingWhatsAppCallingInboundRate What your organization pays per minute to receive an inbound (user-initiated) WhatsApp call, whatever the caller's country. Meta charges no fee for inbound WhatsApp calls. This rate does not include the voice call handling fee or any other voice feature, which are charged separately.
@@ -26167,11 +26186,20 @@ type EmailInboxInsightsSeedProviderCoverage struct {
 	SeedCount int `json:"seed_count"`
 }
 
-// EmailInboxInsightsSeedRegionOption One region seeds can be placed in.
+// EmailInboxInsightsSeedRegionOption A geographic region or mailbox provider group for a seed test.
 type EmailInboxInsightsSeedRegionOption struct {
-	// Value The value to send when registering a test against this region. Free text rather than an enumeration: the set belongs to the measurement and is wider than the continents it looks like, so send one of these back verbatim rather than composing your own. Some values are mailbox-provider groups rather than places: Gmail belongs to Primary Webmail, not to North America - US.
+	// ExampleProviders Example mailbox provider names in coverage response format. Preview your selection to check current availability.
+	ExampleProviders *[]string `json:"example_providers,omitempty"`
+
+	// Type How to group this choice. Keep choices without a type selectable.
+	Type *EmailInboxInsightsSeedRegionOptionType `json:"type,omitempty"`
+
+	// Value Use this exact name in the regions list for preview, registration or automatic seeding.
 	Value *string `json:"value,omitempty"`
 }
+
+// EmailInboxInsightsSeedRegionOptionType How to group this choice. Keep choices without a type selectable.
+type EmailInboxInsightsSeedRegionOptionType string
 
 // EmailInboxInsightsSeedRegions Region names exactly as returned by the seed-test configuration.
 type EmailInboxInsightsSeedRegions = []string
@@ -26207,8 +26235,9 @@ type EmailInboxInsightsSeedTestAuth struct {
 // pools the account can use, which regions seeds can be placed in, and which
 // engagement behaviours the seeds can simulate.
 //
-// This is reference data rather than a measurement, so it carries no period and
-// no measurement detail. It changes only when an account's provisioning does.
+// Account provisioning determines the available choices. Bird maintains region
+// types and provider examples separately. These details can change even when
+// the available choices stay the same.
 type EmailInboxInsightsSeedTestConfiguration struct {
 	// Domain The sending domain these choices apply to.
 	Domain *string `json:"domain,omitempty"`
@@ -26219,7 +26248,7 @@ type EmailInboxInsightsSeedTestConfiguration struct {
 	// ListTypes The seed pools, each flagged with whether the account can use it.
 	ListTypes *[]EmailInboxInsightsSeedListTypeOption `json:"list_types,omitempty"`
 
-	// Regions The regions seeds can be placed in. Objects rather than bare strings, to match the two lists beside it: the measurement reports no availability for a region today, and an object can carry one later without a second array.
+	// Regions Geographic regions and mailbox provider groups. Use each selected value exactly as returned.
 	Regions *[]EmailInboxInsightsSeedRegionOption `json:"regions,omitempty"`
 
 	// Resource Which resource this response is, echoed for self-description.
@@ -29954,7 +29983,7 @@ type Esim struct {
 	// ActivatedAt When the eSIM first used a mobile network. Null until then.
 	ActivatedAt *time.Time `json:"activated_at,omitempty"`
 
-	// ActiveUntil When the eSIM's service period ends. The period starts at activation and data packages cannot outlive it. Null until activated.
+	// ActiveUntil When the eSIM's service period ends. The period starts at activation and data packages cannot outlive it. Null before activation or when the service end is unknown.
 	ActiveUntil *time.Time `json:"active_until,omitempty"`
 
 	// AvailableActions Actions currently available to you on this eSIM, with reasons for unavailable actions. Returned by the individual eSIM read. Use this to display controls and explain restrictions. Each action rechecks permissions and state when submitted, so availability is not a guarantee of success.
@@ -31072,7 +31101,7 @@ type EsimSpeed string
 // - `provisioning`: the initial data package is being applied; install credentials may already be available.
 // - `ready`: installable and usable, waiting for first network use; allows top-up orders and release. Activate before `ready_until`, when known, to stay within the guaranteed activation window.
 // - `activating`: an activation is being applied.
-// - `active`: in service; the service period ends at `active_until`. Allows top-up orders, suspend, resync, and release.
+// - `active`: in service; the service period ends at `active_until` when known. A null end does not mean activation is pending. Allows top-up orders, suspend, resync, and release.
 // - `suspending`: a suspension was requested and is being applied.
 // - `suspended`: data service is paused; allows resume and release.
 // - `resuming`: a resume was requested and is being applied.
@@ -35401,6 +35430,9 @@ type PreferenceWriteResult struct {
 
 // ProductID defines model for ProductID.
 type ProductID = string
+
+// ProductPlanPaymentObligationID defines model for ProductPlanPaymentObligationID.
+type ProductPlanPaymentObligationID = string
 
 // QuotaErrorContext The quota limit that refused a resource change. A change in a workspace is checked against its organization's limit and its workspace's limit, whether set manually or derived from the organization's automatic allocation; the organization limit is reported when both refuse. When scope is workspace, follow the response remediation instead of the error code's organization-wide recovery guidance. An organization administrator can adjust the workspace limit or the automatic allocation; the shared organization limit still applies. Bird sets the mTLS limits, so for those, contact your Bird representative.
 type QuotaErrorContext struct {
@@ -51505,6 +51537,9 @@ type CreateEmailInboxInsightsSeedTestParams struct {
 type GetEmailInboxInsightsSeedTestConfigurationParams struct {
 	// SendingDomain The sending domain a test would be registered for: one of the workspace's verified sending domains, exactly as it appears there. A domain that is not verified in this workspace answers not-found.
 	SendingDomain string `form:"sending_domain" json:"sending_domain"`
+
+	// IncludeRegionDetails Include region types and example mailbox providers where known. Omit this parameter for value-only regions.
+	IncludeRegionDetails *bool `form:"include_region_details,omitempty" json:"include_region_details,omitempty"`
 
 	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
 	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
@@ -102585,6 +102620,18 @@ func NewGetEmailInboxInsightsSeedTestConfigurationRequest(server string, params 
 			for _, qp := range strings.Split(queryFrag, "&") {
 				rawQueryFragments = append(rawQueryFragments, qp)
 			}
+		}
+
+		if params.IncludeRegionDetails != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "include_region_details", *params.IncludeRegionDetails, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
 		}
 
 		if encoded := queryValues.Encode(); encoded != "" {

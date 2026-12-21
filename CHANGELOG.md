@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.180.0
+
+- Add `plan_payment_id` to wallet `payments_under_review`: the plan payment a held payment was made for, when it was made for one.
+- Request region types and example mailbox providers with `include_region_details` when reading seed test configuration. Update saved response schemas before opting in. Existing requests still return only the region value.
+- Clarify that an activated eSIM can have an unknown service end when its supplier lifetime is unspecified.
+- Hosted MCP now skips Bird’s automatic retries for overlap, competing audiences and bulk domain research refreshes. An HTTP resend can still incur another charge even with the same idempotency key. Disable SDK retries before the first paid read. If a refresh result is uncertain, retry only if another charge is authorized. Clear `refresh` and keep SDK retries disabled. Hosted MCP can retry automatically without `refresh`. If only one send is authorized, use a client that rules out both retries and HTTP resends.
+
 ## 0.179.0
 
 - API error responses and client error types support E01038 (`incomplete_period`, with `from`, `to`, `reason`, `window`, and optional `tag_name`) when tag-value statistics have incomplete per-value coverage.
