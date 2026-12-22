@@ -300,6 +300,7 @@ type (
 	EmailInboxInsightsSeedListTypeOption                   = oapi.EmailInboxInsightsSeedListTypeOption
 	EmailInboxInsightsSeedRegionOption                     = oapi.EmailInboxInsightsSeedRegionOption
 	EmailInboxInsightsSeedRegionOptionType                 = oapi.EmailInboxInsightsSeedRegionOptionType
+	EmailInboxInsightsSeedSpamConcentration                = oapi.EmailInboxInsightsSeedSpamConcentration
 	EmailInboxInsightsSeedTestAuth                         = oapi.EmailInboxInsightsSeedTestAuth
 	EmailInboxInsightsSeedTestDetail                       = oapi.EmailInboxInsightsSeedTestDetail
 	EmailInboxInsightsSeedTestList                         = oapi.EmailInboxInsightsSeedTestList

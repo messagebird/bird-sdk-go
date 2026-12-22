@@ -26258,6 +26258,18 @@ type EmailInboxInsightsSeedRegionOptionType string
 // EmailInboxInsightsSeedRegions Region names exactly as returned by the seed-test configuration.
 type EmailInboxInsightsSeedRegions = []string
 
+// EmailInboxInsightsSeedSpamConcentration Where the most seed messages landed in spam in one test, by count.
+type EmailInboxInsightsSeedSpamConcentration struct {
+	// TopProviderSpamSeeds Number of spam placements at each provider in `top_providers`. Zero if no messages landed in spam.
+	TopProviderSpamSeeds int `json:"top_provider_spam_seeds"`
+
+	// TopProviders Providers with the most spam placements, sorted by identifier. Empty if no messages landed in spam.
+	TopProviders []EmailInboxInsightsMailboxProvider `json:"top_providers"`
+
+	// TotalSpamSeeds Number of seed messages that landed in spam across all providers in this test.
+	TotalSpamSeeds int `json:"total_spam_seeds"`
+}
+
 // EmailInboxInsightsSeedTestAuth Authentication measured at seed mailboxes for this test. Historical tests from before registration can include multiple sends from a recurring campaign. This status applies only to authentication. Read inbox placement independently. When status is `ok`, a zero rate is measured and a null rate is unknown. Each check can evaluate a different number of messages. The test's `seed_count` does not give those counts. A result other than pass can include a missing verdict, so the remaining percentage does not establish an explicit failure rate.
 type EmailInboxInsightsSeedTestAuth struct {
 	// DkimPassRatePercent Percentage of recorded DKIM results that passed. This count excludes null verdicts but can include explicit missing results. Use only non-null rates with status `ok`. The number of results can differ from `seed_count`.
@@ -26436,6 +26448,9 @@ type EmailInboxInsightsSeedTestProvider struct {
 type EmailInboxInsightsSeedTestProviders struct {
 	// Items One row per mailbox provider the test placed seeds at.
 	Items *[]EmailInboxInsightsSeedTestProvider `json:"items,omitempty"`
+
+	// SpamConcentration Where the most seed messages landed in spam in one test, by count.
+	SpamConcentration *EmailInboxInsightsSeedSpamConcentration `json:"spam_concentration,omitempty"`
 
 	// Status Whether a section of the response carries figures, and when it does not, why.
 	//
@@ -32629,7 +32644,7 @@ type EventSMSBase struct {
 	// CountryCode The country of the recipient's number. Absent when not known.
 	CountryCode *CountryCode `json:"country_code,omitempty"`
 
-	// Fraud Fraud risk assessment for this outbound message, frozen when Bird processed the send. Check the event type and `error.code` for delivery and enforcement outcomes. Bird currently returns `category: unknown`, `score: -1`, and `reason: null` for every outbound message while fraud scoring rolls out. Absent on replayed historical events predating fraud scoring.
+	// Fraud Fraud risk assessment for this outbound message, frozen when Bird processed the send. Authentication messages are assessed during processing. Non-authentication messages return `category: unknown`, `score: -1`, and `reason: null`. Check the event type and `error.code` for delivery and enforcement outcomes. Absent on replayed historical events predating fraud scoring.
 	Fraud *SMSFraud `json:"fraud,omitempty"`
 
 	// From The sender you sent the message from: an E.164 number, an alphanumeric sender ID, or a short code.
@@ -32701,7 +32716,7 @@ type EventSMSDeliveredData struct {
 	// CountryCode The country of the recipient's number. Absent when not known.
 	CountryCode *CountryCode `json:"country_code,omitempty"`
 
-	// Fraud Fraud risk assessment for this outbound message, frozen when Bird processed the send. Check the event type and `error.code` for delivery and enforcement outcomes. Bird currently returns `category: unknown`, `score: -1`, and `reason: null` for every outbound message while fraud scoring rolls out. Absent on replayed historical events predating fraud scoring.
+	// Fraud Fraud risk assessment for this outbound message, frozen when Bird processed the send. Authentication messages are assessed during processing. Non-authentication messages return `category: unknown`, `score: -1`, and `reason: null`. Check the event type and `error.code` for delivery and enforcement outcomes. Absent on replayed historical events predating fraud scoring.
 	Fraud *SMSFraud `json:"fraud,omitempty"`
 
 	// From The sender you sent the message from: an E.164 number, an alphanumeric sender ID, or a short code.
@@ -32779,7 +32794,7 @@ type EventSMSExpiredData struct {
 	// Error Failure detail for a message that could not be delivered or was rejected.
 	Error *SMSError `json:"error,omitempty"`
 
-	// Fraud Fraud risk assessment for this outbound message, frozen when Bird processed the send. Check the event type and `error.code` for delivery and enforcement outcomes. Bird currently returns `category: unknown`, `score: -1`, and `reason: null` for every outbound message while fraud scoring rolls out. Absent on replayed historical events predating fraud scoring.
+	// Fraud Fraud risk assessment for this outbound message, frozen when Bird processed the send. Authentication messages are assessed during processing. Non-authentication messages return `category: unknown`, `score: -1`, and `reason: null`. Check the event type and `error.code` for delivery and enforcement outcomes. Absent on replayed historical events predating fraud scoring.
 	Fraud *SMSFraud `json:"fraud,omitempty"`
 
 	// From The sender you sent the message from: an E.164 number, an alphanumeric sender ID, or a short code.
@@ -32857,7 +32872,7 @@ type EventSMSFailedData struct {
 	// Error Failure detail for a message that could not be delivered or was rejected.
 	Error *SMSError `json:"error,omitempty"`
 
-	// Fraud Fraud risk assessment for this outbound message, frozen when Bird processed the send. Check the event type and `error.code` for delivery and enforcement outcomes. Bird currently returns `category: unknown`, `score: -1`, and `reason: null` for every outbound message while fraud scoring rolls out. Absent on replayed historical events predating fraud scoring.
+	// Fraud Fraud risk assessment for this outbound message, frozen when Bird processed the send. Authentication messages are assessed during processing. Non-authentication messages return `category: unknown`, `score: -1`, and `reason: null`. Check the event type and `error.code` for delivery and enforcement outcomes. Absent on replayed historical events predating fraud scoring.
 	Fraud *SMSFraud `json:"fraud,omitempty"`
 
 	// From The sender you sent the message from: an E.164 number, an alphanumeric sender ID, or a short code.
@@ -32999,7 +33014,7 @@ type EventSMSRejectedData struct {
 	// Error Failure detail for a message that could not be delivered or was rejected.
 	Error *SMSError `json:"error,omitempty"`
 
-	// Fraud Fraud risk assessment for this outbound message, frozen when Bird processed the send. Check the event type and `error.code` for delivery and enforcement outcomes. Bird currently returns `category: unknown`, `score: -1`, and `reason: null` for every outbound message while fraud scoring rolls out. Absent on replayed historical events predating fraud scoring.
+	// Fraud Fraud risk assessment for this outbound message, frozen when Bird processed the send. Authentication messages are assessed during processing. Non-authentication messages return `category: unknown`, `score: -1`, and `reason: null`. Check the event type and `error.code` for delivery and enforcement outcomes. Absent on replayed historical events predating fraud scoring.
 	Fraud *SMSFraud `json:"fraud,omitempty"`
 
 	// From The sender you sent the message from: an E.164 number, an alphanumeric sender ID, or a short code.
@@ -33074,7 +33089,7 @@ type EventSMSSentData struct {
 	// CountryCode The country of the recipient's number. Absent when not known.
 	CountryCode *CountryCode `json:"country_code,omitempty"`
 
-	// Fraud Fraud risk assessment for this outbound message, frozen when Bird processed the send. Check the event type and `error.code` for delivery and enforcement outcomes. Bird currently returns `category: unknown`, `score: -1`, and `reason: null` for every outbound message while fraud scoring rolls out. Absent on replayed historical events predating fraud scoring.
+	// Fraud Fraud risk assessment for this outbound message, frozen when Bird processed the send. Authentication messages are assessed during processing. Non-authentication messages return `category: unknown`, `score: -1`, and `reason: null`. Check the event type and `error.code` for delivery and enforcement outcomes. Absent on replayed historical events predating fraud scoring.
 	Fraud *SMSFraud `json:"fraud,omitempty"`
 
 	// From The sender you sent the message from: an E.164 number, an alphanumeric sender ID, or a short code.
@@ -33176,7 +33191,7 @@ type EventSMSUndeliveredData struct {
 	// Error Failure detail for a message that could not be delivered or was rejected.
 	Error *SMSError `json:"error,omitempty"`
 
-	// Fraud Fraud risk assessment for this outbound message, frozen when Bird processed the send. Check the event type and `error.code` for delivery and enforcement outcomes. Bird currently returns `category: unknown`, `score: -1`, and `reason: null` for every outbound message while fraud scoring rolls out. Absent on replayed historical events predating fraud scoring.
+	// Fraud Fraud risk assessment for this outbound message, frozen when Bird processed the send. Authentication messages are assessed during processing. Non-authentication messages return `category: unknown`, `score: -1`, and `reason: null`. Check the event type and `error.code` for delivery and enforcement outcomes. Absent on replayed historical events predating fraud scoring.
 	Fraud *SMSFraud `json:"fraud,omitempty"`
 
 	// From The sender you sent the message from: an E.164 number, an alphanumeric sender ID, or a short code.
@@ -36299,14 +36314,14 @@ type SMSEventList struct {
 // SMSFileID defines model for SMSFileID.
 type SMSFileID = string
 
-// SMSFraud Fraud risk assessment recorded for an outbound SMS message when Bird processes the send. The assessment is frozen once recorded and is independent of delivery or enforcement outcomes: check the message `status` and error code to see whether Bird rejected or delivered the send. Bird currently returns `category: unknown`, `score: -1`, and `reason: null` for every outbound message while fraud scoring rolls out. An `unknown` assessment does not establish that a message is safe.
+// SMSFraud Fraud risk assessment recorded for an outbound SMS message when Bird processes the send. Authentication messages are assessed asynchronously during processing. Synchronous `202 Accepted` responses and non-authentication messages return `category: unknown`, `score: -1`, and `reason: null`. The assessment is frozen once recorded and is independent of delivery or enforcement outcomes. Check the message `status` and error code to see whether Bird rejected or delivered the send. An `unknown` assessment does not establish that a message is safe.
 type SMSFraud struct {
 	// Category Fraud risk tier for an outbound SMS message.
 	//
 	// - `high`: Strong indicators of SMS pumping or rapid recipient velocity.
 	// - `medium`: Moderate destination risk or elevated recipient velocity.
 	// - `low`: Assessed with clean traffic or weak historical destination signals.
-	// - `unknown`: Bird could not assess the message or no assessment ran, including synchronous `202 Accepted` responses, non-authentication messages, messages predating fraud scoring, and sends where velocity evidence was unavailable and no independent destination risk signal applied. Treat an omitted `fraud` object on a replayed pre-upgrade outbound response or event the same way. An `unknown` assessment does not establish that the message is safe.
+	// - `unknown`: Bird could not assess the message or no assessment ran, including synchronous `202 Accepted` responses, non-authentication messages, messages predating fraud scoring, and sends where velocity evidence was unavailable and no independent destination risk signal applied. Treat an omitted `fraud` object on a replayed outbound response or event predating fraud scoring the same way. An `unknown` assessment does not establish that the message is safe.
 	Category SMSFraudCategory `json:"category"`
 
 	// Reason Primary coarse risk factor when `category` is `medium` or `high`, or `null` when `category` is `low` or `unknown`. Informational; branch on `category` and `score`.
@@ -36321,7 +36336,7 @@ type SMSFraud struct {
 // - `high`: Strong indicators of SMS pumping or rapid recipient velocity.
 // - `medium`: Moderate destination risk or elevated recipient velocity.
 // - `low`: Assessed with clean traffic or weak historical destination signals.
-// - `unknown`: Bird could not assess the message or no assessment ran, including synchronous `202 Accepted` responses, non-authentication messages, messages predating fraud scoring, and sends where velocity evidence was unavailable and no independent destination risk signal applied. Treat an omitted `fraud` object on a replayed pre-upgrade outbound response or event the same way. An `unknown` assessment does not establish that the message is safe.
+// - `unknown`: Bird could not assess the message or no assessment ran, including synchronous `202 Accepted` responses, non-authentication messages, messages predating fraud scoring, and sends where velocity evidence was unavailable and no independent destination risk signal applied. Treat an omitted `fraud` object on a replayed outbound response or event predating fraud scoring the same way. An `unknown` assessment does not establish that the message is safe.
 type SMSFraudCategory string
 
 // SMSInReplyToMessage The outbound message a received message was paired with. Bird pairs a reply with the latest recorded outbound message sent to this subscriber with `messaging_profile_id` naming the reply's attributed profile and from the receiving number, within the matching window captured at acceptance and counted from `sent_at`. The pairing is inferred from timing; the subscriber does not report which message they answered.
@@ -36684,7 +36699,7 @@ type SMSMessage struct {
 	// Direction Whether the message was sent from a Bird sender (`outbound`) or received from a subscriber (`inbound`).
 	Direction *SMSMessageDirection `json:"direction,omitempty"`
 
-	// Fraud Fraud risk assessment for an outbound message, frozen when Bird processes the send. Check `status` and `last_error.code` for delivery and enforcement outcomes. Bird currently returns `category: unknown`, `score: -1`, and `reason: null` for every outbound message while fraud scoring rolls out; a cached pre-upgrade idempotency replay can omit `fraud`. Absent on inbound messages.
+	// Fraud Fraud risk assessment for an outbound message, frozen when Bird processes the send. Authentication messages are assessed during processing. Synchronous `202 Accepted` responses and non-authentication messages return `category: unknown`, `score: -1`, and `reason: null`. Check `status` and `last_error.code` for delivery and enforcement outcomes. A cached idempotency replay predating fraud scoring can omit `fraud`. Absent on inbound messages.
 	Fraud *SMSFraud `json:"fraud,omitempty"`
 
 	// From Where the message came from. On an outbound message this is the sender you sent it from: an E.164 number, an alphanumeric sender ID, or a short code. On an inbound message, this is the phone number that sent it to you.
