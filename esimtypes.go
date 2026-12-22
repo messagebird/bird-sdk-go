@@ -38,3 +38,5 @@ type EsimSummary = oapi.EsimSummary
 type EsimZone = oapi.EsimZone
 type EsimZoneList = oapi.EsimZoneList
 type EsimZoneSortField = oapi.EsimZoneSortField
+
+type EsimOrderBatch = oapi.EsimOrderBatch

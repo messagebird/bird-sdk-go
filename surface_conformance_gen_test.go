@@ -543,6 +543,8 @@ func TestSurfaceConformance(t *testing.T) {
 	_ = c.Esim.Offers.Requirements
 	_ = c.Esim.Offers.CheckoutOptions
 	_ = c.Esim.Offers.Recurrence
+	_ = c.Esim.Orders.Batches.Create
+	_ = c.Esim.Orders.Batches.Get
 	_ = c.Esim.Orders.Create
 	_ = c.Esim.Orders.List
 	_ = c.Esim.Orders.Get

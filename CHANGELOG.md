@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.182.0
+
+- Purchase up to 20 new eSIMs in a batch and track each order's outcome. CLI and MCP purchases use one browser confirmation for the batch.
+- Voice leg responses now report `dialer_attempt_invalid` in `rejection_reason` when the dialer attempt is invalid and `dialer_outside_window` when local calling hours prevent the call.
+- Creating or updating a SIP trunk gateway now accepts a `sip_uri` that another gateway on the trunk uses, as long as their `name` values differ.
+
 ## 0.181.0
 
 - Add `topic_unsubscribed` and `topic_not_subscribed` as email `rejection_reason` values on email events, email recipients, and `email.rejected` webhook events.

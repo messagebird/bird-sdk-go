@@ -37,6 +37,11 @@ type EsimOffersService struct {
 
 type EsimOrdersService struct {
 	resource
+	Batches *EsimOrdersBatchesService
+}
+
+type EsimOrdersBatchesService struct {
+	resource
 }
 
 type EsimPackagesService struct {

@@ -542,6 +542,8 @@ output-options:
     - getEsimOfferRequirements
     - getEsimOfferCheckoutOptions
     - getEsimOfferRecurrence
+    - createEsimOrderBatch
+    - getEsimOrderBatch
     - createEsimOrder
     - listEsimOrders
     - getEsimOrder

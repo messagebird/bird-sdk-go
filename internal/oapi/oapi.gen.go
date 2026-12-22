@@ -30709,6 +30709,43 @@ type EsimOrder struct {
 	ZoneId *EsimZoneID `json:"zone_id,omitempty"`
 }
 
+// EsimOrderBatch A group of independently fulfilled eSIM orders. Order position is stable. Read each order for funding, provisioning and any credit; admission does not guarantee delivery.
+type EsimOrderBatch struct {
+	// CreatedAt When all orders in the batch were admitted.
+	CreatedAt time.Time        `json:"created_at"`
+	Id        EsimOrderBatchID `json:"id"`
+
+	// Orders Current individual orders, in submission order. Completed orders identify the eSIM and package; failed orders carry their failure and any credit reference.
+	Orders []EsimOrder `json:"orders"`
+}
+
+// EsimOrderBatchCreate Purchase one-time packages for up to 20 new eSIMs in one confirmed request. Each entry creates a separate order, including repeated identical entries.
+type EsimOrderBatchCreate struct {
+	// Orders Purchases in submission order. All entries are validated and admitted together; provisioning and funding outcomes remain independent.
+	Orders []EsimOrderBatchItem `json:"orders"`
+}
+
+// EsimOrderBatchID defines model for EsimOrderBatchID.
+type EsimOrderBatchID = string
+
+// EsimOrderBatchItem One new eSIM and its one-time package. Use the accepted checkout price and revision. Top-ups and recurring purchases use their existing individual operations.
+type EsimOrderBatchItem struct {
+	// DisplayName Display name for the new eSIM.
+	DisplayName   *string `json:"display_name,omitempty"`
+	ExpectedPrice Money   `json:"expected_price"`
+
+	// Metadata Your own key-value data for this eSIM. Maximum 2 KB serialized.
+	Metadata *map[string]interface{} `json:"metadata,omitempty"`
+	OfferId  EsimOfferID             `json:"offer_id"`
+
+	// OfferRevision Accepted offer revision. A changed revision rejects the entire batch before admission.
+	OfferRevision int               `json:"offer_revision"`
+	SubscriberId  *EsimSubscriberID `json:"subscriber_id,omitempty"`
+
+	// Tags Tags for the new eSIM.
+	Tags *[]Tag `json:"tags,omitempty"`
+}
+
 // EsimOrderCreate Request to purchase a data package. Without esim_id, a new eSIM is provisioned carrying the package. With esim_id, the package is added to that eSIM: a new coverage zone stacks alongside existing packages, the same zone adds a further package for it, subject to the eSIM's package_limit and speed class.
 type EsimOrderCreate struct {
 	// AcknowledgeShortenedValidity Set to true to accept a validity cut short by the eSIM's service period. Without it, an order whose package would expire early is refused with a conflict that states the effective validity.
@@ -53873,6 +53910,27 @@ type GetEsimOfferRequirementsParams struct {
 	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
 }
 
+// CreateEsimOrderBatchParams defines parameters for CreateEsimOrderBatch.
+type CreateEsimOrderBatchParams struct {
+	// IdempotencyKey Required client-supplied deduplication key for this write. Reuse it for retries of the same intent. Successful results replay within the configured idempotency window (three hours by default); selected connected-app writes also replay uncertain-write conflicts. Use a new key only after confirming the prior result and beginning a different action.
+	IdempotencyKey RequiredIdempotencyKey `json:"Idempotency-Key"`
+
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
+// GetEsimOrderBatchParams defines parameters for GetEsimOrderBatch.
+type GetEsimOrderBatchParams struct {
+	// XWorkspaceId Workspace context for the request. Required for dashboard authentication and master keys. Workspace keys and access tokens already identify their workspace; send that workspace or omit the header. A different one is rejected.
+	XWorkspaceId *XWorkspaceId `json:"X-Workspace-Id,omitempty"`
+
+	// XOrganizationId Organization context for the request. Required for dashboard authentication. An API key or access token carries its own organization, so send either that organization or no header at all; a different one is rejected.
+	XOrganizationId *XOrganizationId `json:"X-Organization-Id,omitempty"`
+}
+
 // ListEsimOrdersParams defines parameters for ListEsimOrders.
 type ListEsimOrdersParams struct {
 	// Limit Maximum number of items to return per page.
@@ -60799,6 +60857,9 @@ type UpdateEmailThreadJSONRequestBody = EmailThreadUpdateRequest
 
 // ReplyEmailThreadMessageJSONRequestBody defines body for ReplyEmailThreadMessage for application/json ContentType.
 type ReplyEmailThreadMessageJSONRequestBody = EmailThreadMessageReplyRequest
+
+// CreateEsimOrderBatchJSONRequestBody defines body for CreateEsimOrderBatch for application/json ContentType.
+type CreateEsimOrderBatchJSONRequestBody = EsimOrderBatchCreate
 
 // CreateEsimOrderJSONRequestBody defines body for CreateEsimOrder for application/json ContentType.
 type CreateEsimOrderJSONRequestBody = EsimOrderCreate
@@ -71037,6 +71098,14 @@ type ClientInterface interface {
 	// GetEsimOfferRequirements request
 	GetEsimOfferRequirements(ctx context.Context, offerId EsimOfferID, params *GetEsimOfferRequirementsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// CreateEsimOrderBatchWithBody request with any body
+	CreateEsimOrderBatchWithBody(ctx context.Context, params *CreateEsimOrderBatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CreateEsimOrderBatch(ctx context.Context, params *CreateEsimOrderBatchParams, body CreateEsimOrderBatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetEsimOrderBatch request
+	GetEsimOrderBatch(ctx context.Context, batchId EsimOrderBatchID, params *GetEsimOrderBatchParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListEsimOrders request
 	ListEsimOrders(ctx context.Context, params *ListEsimOrdersParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -76452,6 +76521,42 @@ func (c *Client) GetEsimOfferRecurrence(ctx context.Context, offerId EsimOfferID
 
 func (c *Client) GetEsimOfferRequirements(ctx context.Context, offerId EsimOfferID, params *GetEsimOfferRequirementsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetEsimOfferRequirementsRequest(c.Server, offerId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateEsimOrderBatchWithBody(ctx context.Context, params *CreateEsimOrderBatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateEsimOrderBatchRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateEsimOrderBatch(ctx context.Context, params *CreateEsimOrderBatchParams, body CreateEsimOrderBatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateEsimOrderBatchRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetEsimOrderBatch(ctx context.Context, batchId EsimOrderBatchID, params *GetEsimOrderBatchParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetEsimOrderBatchRequest(c.Server, batchId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -111692,6 +111797,141 @@ func NewGetEsimOfferRequirementsRequest(server string, offerId EsimOfferID, para
 	return req, nil
 }
 
+// NewCreateEsimOrderBatchRequest calls the generic CreateEsimOrderBatch builder with application/json body
+func NewCreateEsimOrderBatchRequest(server string, params *CreateEsimOrderBatchParams, body CreateEsimOrderBatchJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateEsimOrderBatchRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewCreateEsimOrderBatchRequestWithBody generates requests for CreateEsimOrderBatch with any type of body
+func NewCreateEsimOrderBatchRequestWithBody(server string, params *CreateEsimOrderBatchParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/esim/order-batches")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		var headerParam0 string
+
+		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		if err != nil {
+			return nil, err
+		}
+
+		req.Header.Set("Idempotency-Key", headerParam0)
+
+		if params.XWorkspaceId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam1)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam2 string
+
+			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam2)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetEsimOrderBatchRequest generates requests for GetEsimOrderBatch
+func NewGetEsimOrderBatchRequest(server string, batchId EsimOrderBatchID, params *GetEsimOrderBatchParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "batch_id", batchId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/esim/order-batches/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XWorkspaceId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Workspace-Id", *params.XWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Workspace-Id", headerParam0)
+		}
+
+		if params.XOrganizationId != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Organization-Id", *params.XOrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Organization-Id", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewListEsimOrdersRequest generates requests for ListEsimOrders
 func NewListEsimOrdersRequest(server string, params *ListEsimOrdersParams) (*http.Request, error) {
 	var err error
@@ -138811,6 +139051,14 @@ type ClientWithResponsesInterface interface {
 	// GetEsimOfferRequirementsWithResponse request
 	GetEsimOfferRequirementsWithResponse(ctx context.Context, offerId EsimOfferID, params *GetEsimOfferRequirementsParams, reqEditors ...RequestEditorFn) (*GetEsimOfferRequirementsResponse, error)
 
+	// CreateEsimOrderBatchWithBodyWithResponse request with any body
+	CreateEsimOrderBatchWithBodyWithResponse(ctx context.Context, params *CreateEsimOrderBatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateEsimOrderBatchResponse, error)
+
+	CreateEsimOrderBatchWithResponse(ctx context.Context, params *CreateEsimOrderBatchParams, body CreateEsimOrderBatchJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateEsimOrderBatchResponse, error)
+
+	// GetEsimOrderBatchWithResponse request
+	GetEsimOrderBatchWithResponse(ctx context.Context, batchId EsimOrderBatchID, params *GetEsimOrderBatchParams, reqEditors ...RequestEditorFn) (*GetEsimOrderBatchResponse, error)
+
 	// ListEsimOrdersWithResponse request
 	ListEsimOrdersWithResponse(ctx context.Context, params *ListEsimOrdersParams, reqEditors ...RequestEditorFn) (*ListEsimOrdersResponse, error)
 
@@ -151270,6 +151518,83 @@ func (r GetEsimOfferRequirementsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetEsimOfferRequirementsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateEsimOrderBatchResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON202      *EsimOrderBatch
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON409      *Conflict
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateEsimOrderBatchResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateEsimOrderBatchResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateEsimOrderBatchResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetEsimOrderBatchResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *EsimOrderBatch
+	JSON400      *BadRequest
+	JSON401      *Unauthorized
+	JSON403      *Forbidden
+	JSON404      *NotFound
+	JSON422      *Unprocessable
+	JSON429      *RateLimited
+	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
+}
+
+// Status returns HTTPResponse.Status
+func (r GetEsimOrderBatchResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetEsimOrderBatchResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetEsimOrderBatchResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -165116,6 +165441,32 @@ func (c *ClientWithResponses) GetEsimOfferRequirementsWithResponse(ctx context.C
 		return nil, err
 	}
 	return ParseGetEsimOfferRequirementsResponse(rsp)
+}
+
+// CreateEsimOrderBatchWithBodyWithResponse request with arbitrary body returning *CreateEsimOrderBatchResponse
+func (c *ClientWithResponses) CreateEsimOrderBatchWithBodyWithResponse(ctx context.Context, params *CreateEsimOrderBatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateEsimOrderBatchResponse, error) {
+	rsp, err := c.CreateEsimOrderBatchWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateEsimOrderBatchResponse(rsp)
+}
+
+func (c *ClientWithResponses) CreateEsimOrderBatchWithResponse(ctx context.Context, params *CreateEsimOrderBatchParams, body CreateEsimOrderBatchJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateEsimOrderBatchResponse, error) {
+	rsp, err := c.CreateEsimOrderBatch(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateEsimOrderBatchResponse(rsp)
+}
+
+// GetEsimOrderBatchWithResponse request returning *GetEsimOrderBatchResponse
+func (c *ClientWithResponses) GetEsimOrderBatchWithResponse(ctx context.Context, batchId EsimOrderBatchID, params *GetEsimOrderBatchParams, reqEditors ...RequestEditorFn) (*GetEsimOrderBatchResponse, error) {
+	rsp, err := c.GetEsimOrderBatch(ctx, batchId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetEsimOrderBatchResponse(rsp)
 }
 
 // ListEsimOrdersWithResponse request returning *ListEsimOrdersResponse
@@ -193706,6 +194057,177 @@ func ParseGetEsimOfferRequirementsResponse(rsp *http.Response) (*GetEsimOfferReq
 			return nil, err
 		}
 		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateEsimOrderBatchResponse parses an HTTP response from a CreateEsimOrderBatchWithResponse call
+func ParseCreateEsimOrderBatchResponse(rsp *http.Response) (*CreateEsimOrderBatchResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateEsimOrderBatchResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest EsimOrderBatch
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetEsimOrderBatchResponse parses an HTTP response from a GetEsimOrderBatchWithResponse call
+func ParseGetEsimOrderBatchResponse(rsp *http.Response) (*GetEsimOrderBatchResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetEsimOrderBatchResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EsimOrderBatch
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Unprocessable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
 
 	}
 

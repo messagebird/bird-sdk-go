@@ -8310,3 +8310,39 @@ func ExampleVoiceRegistrationsService_Update() {
 	}
 	fmt.Println(user.AcceptingCalls, user.NotAcceptingReason)
 }
+
+func ExampleEsimOrdersBatchesService_Create() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	ctx := context.Background()
+	offerID := "eof_01krdgeqcxet5s7t44vh8rt9mg"
+	quote, err := client.Esim.Offers.CheckoutOptions(ctx, offerID)
+	if err != nil {
+		log.Fatal(err)
+	}
+	orders := make([]bird.EsimOrderBatchItem, 10)
+	for i := range orders {
+		orders[i] = bird.EsimOrderBatchItem{OfferId: offerID, OfferRevision: quote.OneTime.OfferRevision, ExpectedPrice: quote.OneTime.Price, DisplayName: bird.Ptr(fmt.Sprintf("Traveler %d", i+1))}
+	}
+	batch, err := client.Esim.Orders.Batches.Create(ctx, bird.EsimOrdersBatchesCreateParams{Orders: orders}, option.WithIdempotencyKey("trip-8812-esims"))
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(batch.Id, batch.Orders)
+}
+
+func ExampleEsimOrdersBatchesService_Get() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	batch, err := client.Esim.Orders.Batches.Get(context.Background(), "eob_01krdgeqcxet5s7t44vh8rt9mg")
+	if err != nil {
+		log.Fatal(err)
+	}
+	for _, order := range batch.Orders {
+		fmt.Println(order.Id, order.Status, order.EsimId, order.Funding, order.FailureCode)
+	}
+}
