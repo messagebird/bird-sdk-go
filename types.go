@@ -1077,6 +1077,8 @@ const (
 	EmailEventRejectionReasonDomainUnverified    EmailEventRejectionReason = "domain_unverified"
 	EmailEventRejectionReasonQuotaExceeded       EmailEventRejectionReason = "quota_exceeded"
 	EmailEventRejectionReasonRecipientNotAllowed EmailEventRejectionReason = "recipient_not_allowed"
+	EmailEventRejectionReasonTopicUnsubscribed   EmailEventRejectionReason = "topic_unsubscribed"
+	EmailEventRejectionReasonTopicNotSubscribed  EmailEventRejectionReason = "topic_not_subscribed"
 	EmailEventRejectionReasonWorkspaceSuspended  EmailEventRejectionReason = "workspace_suspended"
 )
 
@@ -1088,6 +1090,8 @@ const (
 	EmailRecipientRejectionReasonDomainUnverified    EmailRecipientRejectionReason = "domain_unverified"
 	EmailRecipientRejectionReasonQuotaExceeded       EmailRecipientRejectionReason = "quota_exceeded"
 	EmailRecipientRejectionReasonRecipientNotAllowed EmailRecipientRejectionReason = "recipient_not_allowed"
+	EmailRecipientRejectionReasonTopicUnsubscribed   EmailRecipientRejectionReason = "topic_unsubscribed"
+	EmailRecipientRejectionReasonTopicNotSubscribed  EmailRecipientRejectionReason = "topic_not_subscribed"
 	EmailRecipientRejectionReasonWorkspaceSuspended  EmailRecipientRejectionReason = "workspace_suspended"
 )
 

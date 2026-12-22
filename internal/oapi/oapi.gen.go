@@ -4274,6 +4274,8 @@ const (
 	EmailEventRejectionReasonQuotaExceeded       EmailEventRejectionReason = "quota_exceeded"
 	EmailEventRejectionReasonRecipientNotAllowed EmailEventRejectionReason = "recipient_not_allowed"
 	EmailEventRejectionReasonRecipientSuppressed EmailEventRejectionReason = "recipient_suppressed"
+	EmailEventRejectionReasonTopicNotSubscribed  EmailEventRejectionReason = "topic_not_subscribed"
+	EmailEventRejectionReasonTopicUnsubscribed   EmailEventRejectionReason = "topic_unsubscribed"
 	EmailEventRejectionReasonTransmissionFailed  EmailEventRejectionReason = "transmission_failed"
 	EmailEventRejectionReasonWorkspaceSuspended  EmailEventRejectionReason = "workspace_suspended"
 )
@@ -4292,6 +4294,10 @@ func (e EmailEventRejectionReason) Valid() bool {
 	case EmailEventRejectionReasonRecipientNotAllowed:
 		return true
 	case EmailEventRejectionReasonRecipientSuppressed:
+		return true
+	case EmailEventRejectionReasonTopicNotSubscribed:
+		return true
+	case EmailEventRejectionReasonTopicUnsubscribed:
 		return true
 	case EmailEventRejectionReasonTransmissionFailed:
 		return true
@@ -5108,6 +5114,8 @@ const (
 	EmailRecipientRejectionReasonQuotaExceeded       EmailRecipientRejectionReason = "quota_exceeded"
 	EmailRecipientRejectionReasonRecipientNotAllowed EmailRecipientRejectionReason = "recipient_not_allowed"
 	EmailRecipientRejectionReasonRecipientSuppressed EmailRecipientRejectionReason = "recipient_suppressed"
+	EmailRecipientRejectionReasonTopicNotSubscribed  EmailRecipientRejectionReason = "topic_not_subscribed"
+	EmailRecipientRejectionReasonTopicUnsubscribed   EmailRecipientRejectionReason = "topic_unsubscribed"
 	EmailRecipientRejectionReasonTransmissionFailed  EmailRecipientRejectionReason = "transmission_failed"
 	EmailRecipientRejectionReasonWorkspaceSuspended  EmailRecipientRejectionReason = "workspace_suspended"
 )
@@ -5126,6 +5134,10 @@ func (e EmailRecipientRejectionReason) Valid() bool {
 	case EmailRecipientRejectionReasonRecipientNotAllowed:
 		return true
 	case EmailRecipientRejectionReasonRecipientSuppressed:
+		return true
+	case EmailRecipientRejectionReasonTopicNotSubscribed:
+		return true
+	case EmailRecipientRejectionReasonTopicUnsubscribed:
 		return true
 	case EmailRecipientRejectionReasonTransmissionFailed:
 		return true
@@ -5177,6 +5189,8 @@ const (
 	EmailRejectionReasonQuotaExceeded       EmailRejectionReason = "quota_exceeded"
 	EmailRejectionReasonRecipientNotAllowed EmailRejectionReason = "recipient_not_allowed"
 	EmailRejectionReasonRecipientSuppressed EmailRejectionReason = "recipient_suppressed"
+	EmailRejectionReasonTopicNotSubscribed  EmailRejectionReason = "topic_not_subscribed"
+	EmailRejectionReasonTopicUnsubscribed   EmailRejectionReason = "topic_unsubscribed"
 	EmailRejectionReasonTransmissionFailed  EmailRejectionReason = "transmission_failed"
 	EmailRejectionReasonWorkspaceSuspended  EmailRejectionReason = "workspace_suspended"
 )
@@ -5195,6 +5209,10 @@ func (e EmailRejectionReason) Valid() bool {
 	case EmailRejectionReasonRecipientNotAllowed:
 		return true
 	case EmailRejectionReasonRecipientSuppressed:
+		return true
+	case EmailRejectionReasonTopicNotSubscribed:
+		return true
+	case EmailRejectionReasonTopicUnsubscribed:
 		return true
 	case EmailRejectionReasonTransmissionFailed:
 		return true
@@ -8889,6 +8907,30 @@ func (e SMSErrorCode) Valid() bool {
 	}
 }
 
+// Defines values for SMSFraudCategory.
+const (
+	SMSFraudCategoryHigh    SMSFraudCategory = "high"
+	SMSFraudCategoryLow     SMSFraudCategory = "low"
+	SMSFraudCategoryMedium  SMSFraudCategory = "medium"
+	SMSFraudCategoryUnknown SMSFraudCategory = "unknown"
+)
+
+// Valid indicates whether the value is a known member of the SMSFraudCategory enum.
+func (e SMSFraudCategory) Valid() bool {
+	switch e {
+	case SMSFraudCategoryHigh:
+		return true
+	case SMSFraudCategoryLow:
+		return true
+	case SMSFraudCategoryMedium:
+		return true
+	case SMSFraudCategoryUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SMSKeywordOperation.
 const (
 	SMSKeywordOperationConfirm SMSKeywordOperation = "confirm"
@@ -10467,6 +10509,8 @@ const (
 	VoiceLegRejectionReasonDailySpendExceeded          VoiceLegRejectionReason = "daily_spend_exceeded"
 	VoiceLegRejectionReasonDestinationBlocked          VoiceLegRejectionReason = "destination_blocked"
 	VoiceLegRejectionReasonDestinationNotEnabled       VoiceLegRejectionReason = "destination_not_enabled"
+	VoiceLegRejectionReasonDialerAttemptInvalid        VoiceLegRejectionReason = "dialer_attempt_invalid"
+	VoiceLegRejectionReasonDialerOutsideWindow         VoiceLegRejectionReason = "dialer_outside_window"
 	VoiceLegRejectionReasonEmergencyCapExceeded        VoiceLegRejectionReason = "emergency_cap_exceeded"
 	VoiceLegRejectionReasonEmergencyCarrierUnavailable VoiceLegRejectionReason = "emergency_carrier_unavailable"
 	VoiceLegRejectionReasonEmergencyCountryMismatch    VoiceLegRejectionReason = "emergency_country_mismatch"
@@ -10479,6 +10523,7 @@ const (
 	VoiceLegRejectionReasonSequencePaused              VoiceLegRejectionReason = "sequence_paused"
 	VoiceLegRejectionReasonSequenceUnpublished         VoiceLegRejectionReason = "sequence_unpublished"
 	VoiceLegRejectionReasonSourceNotAllowed            VoiceLegRejectionReason = "source_not_allowed"
+	VoiceLegRejectionReasonSuppressed                  VoiceLegRejectionReason = "suppressed"
 )
 
 // Valid indicates whether the value is a known member of the VoiceLegRejectionReason enum.
@@ -10497,6 +10542,10 @@ func (e VoiceLegRejectionReason) Valid() bool {
 	case VoiceLegRejectionReasonDestinationBlocked:
 		return true
 	case VoiceLegRejectionReasonDestinationNotEnabled:
+		return true
+	case VoiceLegRejectionReasonDialerAttemptInvalid:
+		return true
+	case VoiceLegRejectionReasonDialerOutsideWindow:
 		return true
 	case VoiceLegRejectionReasonEmergencyCapExceeded:
 		return true
@@ -10521,6 +10570,8 @@ func (e VoiceLegRejectionReason) Valid() bool {
 	case VoiceLegRejectionReasonSequenceUnpublished:
 		return true
 	case VoiceLegRejectionReasonSourceNotAllowed:
+		return true
+	case VoiceLegRejectionReasonSuppressed:
 		return true
 	default:
 		return false
@@ -12719,22 +12770,22 @@ func (e WhatsAppReactedEventType) Valid() bool {
 
 // Defines values for WhatsAppReactionEventStatus.
 const (
-	WhatsAppReactionEventStatusFailed   WhatsAppReactionEventStatus = "failed"
-	WhatsAppReactionEventStatusReceived WhatsAppReactionEventStatus = "received"
-	WhatsAppReactionEventStatusRejected WhatsAppReactionEventStatus = "rejected"
-	WhatsAppReactionEventStatusSent     WhatsAppReactionEventStatus = "sent"
+	Failed   WhatsAppReactionEventStatus = "failed"
+	Received WhatsAppReactionEventStatus = "received"
+	Rejected WhatsAppReactionEventStatus = "rejected"
+	Sent     WhatsAppReactionEventStatus = "sent"
 )
 
 // Valid indicates whether the value is a known member of the WhatsAppReactionEventStatus enum.
 func (e WhatsAppReactionEventStatus) Valid() bool {
 	switch e {
-	case WhatsAppReactionEventStatusFailed:
+	case Failed:
 		return true
-	case WhatsAppReactionEventStatusReceived:
+	case Received:
 		return true
-	case WhatsAppReactionEventStatusRejected:
+	case Rejected:
 		return true
-	case WhatsAppReactionEventStatusSent:
+	case Sent:
 		return true
 	default:
 		return false
@@ -19895,7 +19946,7 @@ type ComplianceRequirement struct {
 	// ReviewPending Whether any submitted answer is awaiting or undergoing review. False after all answers have received verdicts. A closed verifier correction can remain unsatisfied with no review pending and no editable answers.
 	ReviewPending *bool `json:"review_pending,omitempty"`
 
-	// Satisfied Whether this country's requirements are met. `true` when no requirements apply, or once the submission is approved and every required requirement is approved or marked not applicable. This can remain true when an external verifier requests a correction. Once you submit that correction, it must pass review before this becomes true again, including any optional answers you change.
+	// Satisfied Whether this country's requirements are met. `true` when no requirements apply, or once the submission is approved and every required requirement is approved or marked not applicable where permitted. Provider-required values must be approved. This can remain true when an external verifier requests a correction. Once you submit that correction, it must pass review before this becomes true again, including any optional answers you change.
 	Satisfied *bool `json:"satisfied,omitempty"`
 
 	// SubjectId The registration these requirements are for, the same one you asked about. `null` when you asked without one, which is how a form read on its own says it is answering for nothing yet.
@@ -19921,7 +19972,7 @@ type ComplianceRequirementField struct {
 	// DocumentKey Stable document key within the parent field. Absent for an ordinary field.
 	DocumentKey *string `json:"document_key,omitempty"`
 
-	// EditableForVerifierRepair Whether you may replace this accepted answer to correct the submission after external verification or update an approved emergency service address. This permission does not change its `state` or `reason`. Submit only answers whose content or attachment identity you change.
+	// EditableForVerifierRepair Whether you may replace this accepted answer to correct the submission after external verification or update an approved emergency service address. This permission does not change its `state` or `reason`. Submit answers whose content or attachment identity you change. During verifier correction, also include truthful values for answers with `state: not_applicable` and this flag set, even when unchanged. Bird re-reviews required registration details and ignores other unchanged entries. At least one answer must change or need that fresh approval.
 	EditableForVerifierRepair *bool `json:"editable_for_verifier_repair,omitempty"`
 
 	// ExpiresAt When this answer goes stale and must be supplied again. `null` when it does not expire.
@@ -19939,7 +19990,7 @@ type ComplianceRequirementField struct {
 	// MaxItems How many answers this requirement takes, when it takes more than one. `null` for a requirement answered once, which is most of them. Where it is set, answer with `values` or `attachment_ids` and read your answer back from the same pair; `value` and `attachment_id` stay `null`. Order is kept as you send it, and it is part of the answer: a keyword list beginning with `STOP` is not the same declaration as one ending with it.
 	MaxItems *int `json:"max_items,omitempty"`
 
-	// Options The accepted values, already resolved, when the data type is `enum`. Empty for every other type.
+	// Options The accepted values, already resolved, when the data type is `enum`. For a restricted `country` field, lists the allowed ISO country codes. An empty list on a `country` field leaves the country picker unrestricted. Empty for other types.
 	Options *[]ComplianceRequirementFieldOption `json:"options,omitempty"`
 
 	// ParentHelpText The parent field's own description, shared by every document in the group. Each document's `help_text` describes that document alone. Absent for an ordinary field and when the parent has no description.
@@ -20064,7 +20115,7 @@ type ComplianceSubmission struct {
 	Next    *[]NextAction      `json:"next,omitempty"`
 	Program *ComplianceProgram `json:"program,omitempty"`
 
-	// Satisfied Whether this country's requirements are met. `true` once the submission is approved and every required requirement is approved or marked not applicable. This can remain true when an external verifier requests a correction. Once you submit that correction, it must pass review before this becomes true again, including any optional answers you change.
+	// Satisfied Whether this country's requirements are met. `true` once the submission is approved and every required requirement is approved or marked not applicable, except provider-required values, which must be approved. This can remain true when an external verifier requests a correction. Once you submit that correction, it must pass review before this becomes true again, including any optional answers you change.
 	Satisfied   *bool                  `json:"satisfied,omitempty"`
 	SubjectId   *ComplianceSubjectID   `json:"subject_id,omitempty"`
 	SubjectKind *ComplianceSubjectKind `json:"subject_kind,omitempty"`
@@ -20170,8 +20221,10 @@ type ComplianceSubmissionItem struct {
 //
 // When the requirements response marks an accepted answer as `editable_for_verifier_repair`,
 // you can replace it during an open correction and before its deadline, or update an
-// approved emergency service address. Accepted-answer
-// repairs must change content; unchanged accepted entries are ignored. Rejected, expired,
+// approved emergency service address. During verifier correction, include truthful values for
+// answers with `state: not_applicable` and `editable_for_verifier_repair: true`, even when unchanged.
+// Bird re-reviews values the provider requires and ignores other unchanged entries. At least one
+// answer must change or need that fresh approval. Rejected, expired,
 // or missing answers follow the ordinary resupply rules, including same-value retries
 // after a grant is withdrawn. Supplied replacements are reviewed again.
 type ComplianceSubmissionResupply struct {
@@ -25001,6 +25054,8 @@ type EmailEvent struct {
 	// - `quota_exceeded`: The organization's send quota was reached.
 	// - `recipient_not_allowed`: This recipient was not allowed for this send. For a send from the shared onboarding domain, every recipient has to be a verified member of the workspace.
 	// - `workspace_suspended`: The workspace is suspended, so sending this mail was stopped and it will not be sent after reactivation. Contact Bird support to reactivate the workspace.
+	// - `topic_unsubscribed`: The recipient unsubscribed from this email's topic.
+	// - `topic_not_subscribed`: This email's topic defaults to `unsubscribed`. The recipient has not subscribed to it.
 	RejectionReason *EmailEventRejectionReason `json:"rejection_reason,omitempty"`
 
 	// SendingIp The IP address used to send this message. Useful for spotting a deliverability problem that is tied to one specific sending IP rather than affecting all of them. Present on `email.delivered`, `email.bounced`, `email.out_of_band_bounce`, and `email.deferred` events.
@@ -25053,6 +25108,8 @@ type EmailEventBounceType string
 // - `quota_exceeded`: The organization's send quota was reached.
 // - `recipient_not_allowed`: This recipient was not allowed for this send. For a send from the shared onboarding domain, every recipient has to be a verified member of the workspace.
 // - `workspace_suspended`: The workspace is suspended, so sending this mail was stopped and it will not be sent after reactivation. Contact Bird support to reactivate the workspace.
+// - `topic_unsubscribed`: The recipient unsubscribed from this email's topic.
+// - `topic_not_subscribed`: This email's topic defaults to `unsubscribed`. The recipient has not subscribed to it.
 type EmailEventRejectionReason string
 
 // EmailEventList defines model for EmailEventList.
@@ -25158,14 +25215,12 @@ type EmailInboxInsightsAuthPassRate struct {
 	// DeltaPts How the pass rate moved against the prior period, in percentage points. Present only when the request asked for a comparison and the prior period had data; absence is not zero change.
 	DeltaPts *float32 `json:"delta_pts,omitempty"`
 
-	// PassRatePercent Share of the domain's measured mail that passed this check, as a percentage.
+	// PassRatePercent For `dmarc_rua`, the percentage of messages in aggregate reports where this check passed and the authenticated domain aligned with the From domain. A pass alone is insufficient. For `google_postmaster`, this is the average of the daily rates Google reported for this check. Use only non-null values with status `ok`.
 	PassRatePercent *float32 `json:"pass_rate_percent,omitempty"`
 
-	// Source Where this figure comes from. `dmarc_rua` is authoritative aggregate
-	// reporting and covers every sender of the domain, forwarders included;
-	// `google_postmaster` is a fallback covering only mail Google received. It
-	// can differ from the source of the DMARC figures, so surface it per check
-	// rather than once per response.
+	// Source `dmarc_rua` covers messages in aggregate reports from participating
+	// receivers. `google_postmaster` covers only mail Google received.
+	// Read the source separately for each authentication check.
 	//
 	// Null on a check that reports no figure at all, which is what a
 	// `not_configured` status means: there is no measurement, so there is no
@@ -25274,10 +25329,10 @@ type EmailInboxInsightsAuthentication struct {
 	// Spf One authentication check's pass rate over the period.
 	Spf EmailInboxInsightsAuthPassRate `json:"spf"`
 
-	// Window The period every figure in the response covers: whole UTC calendar days,
-	// inclusive on both ends. The same window convention the email statistics
-	// endpoints use, so figures from the two sources describe the same days and
-	// can be combined without adjustment.
+	// Window The requested range uses whole UTC calendar days, inclusive on both ends.
+	// Matching ranges use the same date boundaries, but each source can report
+	// different days within them. A range ending on a given day does not mean
+	// every source has reported that day.
 	Window EmailInboxInsightsWindow `json:"window"`
 }
 
@@ -25474,16 +25529,16 @@ type EmailInboxInsightsComplaints struct {
 	// Series The complaint-rate series, at the grain named in `window.group_by`. Index by date, never by position.
 	Series EmailInboxInsightsComplaintSeries `json:"series"`
 
-	// Window The period every figure in the response covers: whole UTC calendar days,
-	// inclusive on both ends. The same window convention the email statistics
-	// endpoints use, so figures from the two sources describe the same days and
-	// can be combined without adjustment.
+	// Window The requested range uses whole UTC calendar days, inclusive on both ends.
+	// Matching ranges use the same date boundaries, but each source can report
+	// different days within them. A range ending on a given day does not mean
+	// every source has reported that day.
 	Window EmailInboxInsightsWindow `json:"window"`
 }
 
 // EmailInboxInsightsDmarc The domain's DMARC standing over the period.
 type EmailInboxInsightsDmarc struct {
-	// AlignedRatePercent Share of the domain's measured mail that passed DMARC alignment, as a percentage.
+	// AlignedRatePercent DMARC alignment rate as a percentage. For `dmarc_rua`, this is the share of messages in aggregate reports that passed DMARC alignment. For `google_postmaster`, this is the average of the daily rates Google reported for this check. Use only non-null values with status `ok`.
 	AlignedRatePercent *float32 `json:"aligned_rate_percent,omitempty"`
 
 	// DeltaPts How the aligned rate moved against the prior period, in percentage points. Present only when the request asked for a comparison and the prior period had data; absence is not zero change.
@@ -25498,10 +25553,9 @@ type EmailInboxInsightsDmarc struct {
 	// ReadyForReject Whether the domain's authentication is consistent enough to move the policy to `reject` without losing legitimate mail. Deliberately conservative: false whenever the data is insufficient to be sure. Null when the measurement reached no verdict, which is what a `status` other than `ok` means here: false would read as a considered "not yet" rather than as no assessment having been made.
 	ReadyForReject *bool `json:"ready_for_reject,omitempty"`
 
-	// Source Where the DMARC figures come from. `dmarc_rua` is authoritative
-	// aggregate reporting and covers every sender of the domain, forwarders
-	// included; `google_postmaster` is a fallback covering only mail Google
-	// received. The two are not equivalent, so surface which one is shown.
+	// Source `dmarc_rua` covers messages in aggregate reports from participating
+	// receivers. `google_postmaster` covers only mail Google received.
+	// Read the source separately for each authentication check.
 	//
 	// Null when the section reports no figures, which is what a
 	// `not_configured` status means for a domain with no aggregate reporting
@@ -25617,10 +25671,10 @@ type EmailInboxInsightsEnvelope struct {
 	// Resource Which resource this response is, echoed for self-description.
 	Resource *string `json:"resource,omitempty"`
 
-	// Window The period every figure in the response covers: whole UTC calendar days,
-	// inclusive on both ends. The same window convention the email statistics
-	// endpoints use, so figures from the two sources describe the same days and
-	// can be combined without adjustment.
+	// Window The requested range uses whole UTC calendar days, inclusive on both ends.
+	// Matching ranges use the same date boundaries, but each source can report
+	// different days within them. A range ending on a given day does not mean
+	// every source has reported that day.
 	Window EmailInboxInsightsWindow `json:"window"`
 }
 
@@ -25856,10 +25910,10 @@ type EmailInboxInsightsPlacement struct {
 	// delivered volume.
 	Summary EmailInboxInsightsPlacementSummary `json:"summary"`
 
-	// Window The period every figure in the response covers: whole UTC calendar days,
-	// inclusive on both ends. The same window convention the email statistics
-	// endpoints use, so figures from the two sources describe the same days and
-	// can be combined without adjustment.
+	// Window The requested range uses whole UTC calendar days, inclusive on both ends.
+	// Matching ranges use the same date boundaries, but each source can report
+	// different days within them. A range ending on a given day does not mean
+	// every source has reported that day.
 	Window EmailInboxInsightsWindow `json:"window"`
 }
 
@@ -26117,7 +26171,7 @@ type EmailInboxInsightsSeedEngagementProfileOption struct {
 
 // EmailInboxInsightsSeedEngagementSplit Engaged against dormant placement, per provider. The status is `not_applicable` for a test run with a single-cohort engagement profile, where there is no second group to compare: hide the comparison rather than showing a zero gap.
 type EmailInboxInsightsSeedEngagementSplit struct {
-	// Items One row per provider where both cohorts placed seeds.
+	// Items One row per measured provider. A provider can have seeds in only one group.
 	Items *[]EmailInboxInsightsSeedEngagementSplitRow `json:"items,omitempty"`
 
 	// Status Whether a section of the response carries figures, and when it does not, why.
@@ -26136,7 +26190,7 @@ type EmailInboxInsightsSeedEngagementSplit struct {
 	Status EmailInboxInsightsSectionStatus `json:"status"`
 }
 
-// EmailInboxInsightsSeedEngagementSplitRow How one provider treated engaged seeds against dormant ones. A gap means the provider is sorting the same mail differently by how the recipient behaves.
+// EmailInboxInsightsSeedEngagementSplitRow Inbox placement for two groups of seed mailboxes that simulate engaged and dormant recipients at one provider. Check both seed counts alongside the rates. One message can move a small group’s rate sharply. A gap alone cannot tell you why the messages landed in different folders.
 type EmailInboxInsightsSeedEngagementSplitRow struct {
 	// DormantInboxRatePercent Inbox rate across seeds simulating dormant recipients, as a percentage.
 	DormantInboxRatePercent *float32 `json:"dormant_inbox_rate_percent,omitempty"`
@@ -26150,7 +26204,7 @@ type EmailInboxInsightsSeedEngagementSplitRow struct {
 	// EngagedSeeds Seeds simulating engaged recipients at this provider.
 	EngagedSeeds *int `json:"engaged_seeds,omitempty"`
 
-	// GapPts Engaged inbox rate minus dormant inbox rate, in percentage points. The value can be negative, which means dormant seeds placed better, and is reported as measured rather than floored at zero.
+	// GapPts Engaged inbox rate minus dormant inbox rate, in percentage points. A negative value means the dormant group had a higher inbox rate. Zero means the rates were equal. A null value means no comparison was available.
 	GapPts *float32 `json:"gap_pts,omitempty"`
 
 	// MailboxProvider A mailbox provider, as the measurement identifies it. A lowercase identifier rather than
@@ -26204,15 +26258,15 @@ type EmailInboxInsightsSeedRegionOptionType string
 // EmailInboxInsightsSeedRegions Region names exactly as returned by the seed-test configuration.
 type EmailInboxInsightsSeedRegions = []string
 
-// EmailInboxInsightsSeedTestAuth How the tested send authenticated, measured on the seed mail itself rather than on reporting from receivers.
+// EmailInboxInsightsSeedTestAuth Authentication measured at seed mailboxes for this test. Historical tests from before registration can include multiple sends from a recurring campaign. This status applies only to authentication. Read inbox placement independently. When status is `ok`, a zero rate is measured and a null rate is unknown. Each check can evaluate a different number of messages. The test's `seed_count` does not give those counts. A result other than pass can include a missing verdict, so the remaining percentage does not establish an explicit failure rate.
 type EmailInboxInsightsSeedTestAuth struct {
-	// DkimPassRatePercent Share of the test's seed mail that passed DKIM, as a percentage.
+	// DkimPassRatePercent Percentage of recorded DKIM results that passed. This count excludes null verdicts but can include explicit missing results. Use only non-null rates with status `ok`. The number of results can differ from `seed_count`.
 	DkimPassRatePercent *float32 `json:"dkim_pass_rate_percent,omitempty"`
 
-	// DmarcAlignedRatePercent Share of the test's seed mail that passed DMARC alignment, as a percentage.
+	// DmarcAlignedRatePercent Percentage of recorded DMARC alignment results that passed. This count excludes null verdicts but can include explicit missing results. Use only non-null rates with status `ok`. The number of results can differ from `seed_count`.
 	DmarcAlignedRatePercent *float32 `json:"dmarc_aligned_rate_percent,omitempty"`
 
-	// SpfPassRatePercent Share of the test's seed mail that passed SPF, as a percentage.
+	// SpfPassRatePercent Percentage of recorded SPF results that passed. This count excludes null verdicts but can include explicit missing results. Use only non-null rates with status `ok`. The number of results can differ from `seed_count`.
 	SpfPassRatePercent *float32 `json:"spf_pass_rate_percent,omitempty"`
 
 	// Status Whether a section of the response carries figures, and when it does not, why.
@@ -26290,7 +26344,7 @@ type EmailInboxInsightsSeedTestCreate struct {
 
 // EmailInboxInsightsSeedTestDetail defines model for EmailInboxInsightsSeedTestDetail.
 type EmailInboxInsightsSeedTestDetail struct {
-	// Auth How the tested send authenticated, measured on the seed mail itself rather than on reporting from receivers.
+	// Auth Authentication measured at seed mailboxes for this test. Historical tests from before registration can include multiple sends from a recurring campaign. This status applies only to authentication. Read inbox placement independently. When status is `ok`, a zero rate is measured and a null rate is unknown. Each check can evaluate a different number of messages. The test's `seed_count` does not give those counts. A result other than pass can include a missing verdict, so the remaining percentage does not establish an explicit failure rate.
 	Auth EmailInboxInsightsSeedTestAuth `json:"auth"`
 
 	// EngagementProfile The engagement behaviour the seeds simulated, or null on a test that predates the recording of it.
@@ -26317,7 +26371,7 @@ type EmailInboxInsightsSeedTestDetail struct {
 	// TestId The test's identifier. It is a string and needs to stay one: the values are long enough that any language storing every number as a floating point value will round them, and a rounded identifier matches no test.
 	TestId *string `json:"test_id,omitempty"`
 
-	// TestedAt When the tested send went out, or null while the test is still awaiting it.
+	// TestedAt The time the test was detected, or a reporting day represented as midnight UTC when only the date is available. The timestamp does not identify its precision. Display midnight UTC as a UTC date without inferring a send time. Null while the test awaits a send.
 	TestedAt *time.Time `json:"tested_at,omitempty"`
 }
 
@@ -26469,7 +26523,7 @@ type EmailInboxInsightsSeedTestRow struct {
 	// TestId The test's identifier. It is a string and needs to stay one: the values are long enough that any language storing every number as a floating point value will round them, and a rounded identifier matches no test.
 	TestId *string `json:"test_id,omitempty"`
 
-	// TestedAt When the tested send went out, or null while the test is still awaiting it.
+	// TestedAt The time the test was detected, or a reporting day represented as midnight UTC when only the date is available. The timestamp does not identify its precision. Display midnight UTC as a UTC date without inferring a send time. Null while the test awaits a send.
 	TestedAt *time.Time `json:"tested_at,omitempty"`
 }
 
@@ -26498,7 +26552,7 @@ type EmailInboxInsightsSeedTestSummary struct {
 	// TestId The test's identifier. It is a string and needs to stay one: the values are long enough that any language storing every number as a floating point value will round them, and a rounded identifier matches no test.
 	TestId *string `json:"test_id,omitempty"`
 
-	// TestedAt When the tested send went out, or null while the test is still awaiting it.
+	// TestedAt The time the test was detected, or a reporting day represented as midnight UTC when only the date is available. The timestamp does not identify its precision. Display midnight UTC as a UTC date without inferring a send time. Null while the test awaits a send.
 	TestedAt *time.Time `json:"tested_at,omitempty"`
 }
 
@@ -26534,10 +26588,10 @@ type EmailInboxInsightsSeedTests struct {
 	// Tests The domain's seed tests over the period, newest first, up to 100 of them. The list is capped rather than paged, so `truncated` says whether older tests in the period were left out.
 	Tests EmailInboxInsightsSeedTestList `json:"tests"`
 
-	// Window The period every figure in the response covers: whole UTC calendar days,
-	// inclusive on both ends. The same window convention the email statistics
-	// endpoints use, so figures from the two sources describe the same days and
-	// can be combined without adjustment.
+	// Window The requested range uses whole UTC calendar days, inclusive on both ends.
+	// Matching ranges use the same date boundaries, but each source can report
+	// different days within them. A range ending on a given day does not mean
+	// every source has reported that day.
 	Window EmailInboxInsightsWindow `json:"window"`
 }
 
@@ -26645,10 +26699,10 @@ type EmailInboxInsightsSpamTraps struct {
 	// Total Trap hits observed over the period, across every trap network. The authoritative count: `hit_rows` holds a sample of the rows behind it.
 	Total *int `json:"total,omitempty"`
 
-	// Window The period every figure in the response covers: whole UTC calendar days,
-	// inclusive on both ends. The same window convention the email statistics
-	// endpoints use, so figures from the two sources describe the same days and
-	// can be combined without adjustment.
+	// Window The requested range uses whole UTC calendar days, inclusive on both ends.
+	// Matching ranges use the same date boundaries, but each source can report
+	// different days within them. A range ending on a given day does not mean
+	// every source has reported that day.
 	Window EmailInboxInsightsWindow `json:"window"`
 }
 
@@ -26678,10 +26732,10 @@ type EmailInboxInsightsWeighting struct {
 // EmailInboxInsightsWeightingSource Where the audience mix behind the placement weighting came from: `account` when it was configured for this account, `global` when a general default was used instead.
 type EmailInboxInsightsWeightingSource string
 
-// EmailInboxInsightsWindow The period every figure in the response covers: whole UTC calendar days,
-// inclusive on both ends. The same window convention the email statistics
-// endpoints use, so figures from the two sources describe the same days and
-// can be combined without adjustment.
+// EmailInboxInsightsWindow The requested range uses whole UTC calendar days, inclusive on both ends.
+// Matching ranges use the same date boundaries, but each source can report
+// different days within them. A range ending on a given day does not mean
+// every source has reported that day.
 type EmailInboxInsightsWindow struct {
 	// End Last UTC day of the period, inclusive.
 	End *openapi_types.Date `json:"end,omitempty"`
@@ -27388,6 +27442,8 @@ type EmailRecipient struct {
 	// - `recipient_not_allowed`: A recipient was not permitted for this send (for shared
 	//   onboarding-domain sends, recipients must be verified workspace members).
 	// - `workspace_suspended`: The workspace is suspended, so sending this mail was stopped and it will not be sent after reactivation. Contact Bird support to reactivate the workspace.
+	// - `topic_unsubscribed`: The recipient unsubscribed from this email's topic.
+	// - `topic_not_subscribed`: This email's topic defaults to `unsubscribed`. The recipient has not subscribed to it.
 	RejectionReason *EmailRecipientRejectionReason `json:"rejection_reason,omitempty"`
 
 	// Role Envelope position of a recipient on an outbound email event.
@@ -27434,6 +27490,8 @@ type EmailRecipientBounceType string
 //   - `recipient_not_allowed`: A recipient was not permitted for this send (for shared
 //     onboarding-domain sends, recipients must be verified workspace members).
 //   - `workspace_suspended`: The workspace is suspended, so sending this mail was stopped and it will not be sent after reactivation. Contact Bird support to reactivate the workspace.
+//   - `topic_unsubscribed`: The recipient unsubscribed from this email's topic.
+//   - `topic_not_subscribed`: This email's topic defaults to `unsubscribed`. The recipient has not subscribed to it.
 type EmailRecipientRejectionReason string
 
 // EmailRecipientStatus Delivery status for this recipient:
@@ -27496,6 +27554,8 @@ type EmailRecipientList struct {
 //   - `recipient_not_allowed`: A recipient was not permitted for this send (for shared
 //     onboarding-domain sends, recipients must be verified workspace members).
 //   - `workspace_suspended`: The workspace is suspended, so sending this mail was stopped and it will not be sent after reactivation. Contact Bird support to reactivate the workspace.
+//   - `topic_unsubscribed`: The recipient unsubscribed from this email's topic.
+//   - `topic_not_subscribed`: This email's topic defaults to `unsubscribed`. The recipient has not subscribed to it.
 type EmailRejectionReason string
 
 // EmailSendAllowanceLimitReason What sets the monthly email limit and how to raise it.
@@ -32345,6 +32405,8 @@ type EventEmailRejectedData struct {
 	// - `recipient_not_allowed`: A recipient was not permitted for this send (for shared
 	//   onboarding-domain sends, recipients must be verified workspace members).
 	// - `workspace_suspended`: The workspace is suspended, so sending this mail was stopped and it will not be sent after reactivation. Contact Bird support to reactivate the workspace.
+	// - `topic_unsubscribed`: The recipient unsubscribed from this email's topic.
+	// - `topic_not_subscribed`: This email's topic defaults to `unsubscribed`. The recipient has not subscribed to it.
 	RejectionReason EmailRejectionReason `json:"rejection_reason"`
 
 	// Tags Tags from the send request when available. Null when no tags were supplied. On email.unsubscribed and email.list_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Correlate using workspace_id and email_id even when tags are null.
@@ -32448,7 +32510,7 @@ type EventPreferenceBase struct {
 	// SenderScope The sender the statement is limited to, or null when it covers the whole channel. On Apple Messages for Business, this is the Apple business ID used to send invitations. Present-with-null on every payload of this type: it is part of the key alongside `topic_id`, and pinning its presence keeps a subscriber from ever learning `(handle, channel)` as the unique key.
 	SenderScope *string `json:"sender_scope"`
 
-	// TopicId The topic the statement is limited to, or null when it covers every topic. Reserved: always null in v1. Present-with-null for the same reason as `sender_scope`.
+	// TopicId The topic the statement is limited to (`etp_`-prefixed ID for email topic preferences), or null when it covers every topic. Present-with-null for the same reason as `sender_scope`.
 	TopicId      *string                `json:"topic_id"`
 	TransitionId PreferenceTransitionID `json:"transition_id"`
 }
@@ -32530,6 +32592,9 @@ type EventSMSBase struct {
 	// CountryCode The country of the recipient's number. Absent when not known.
 	CountryCode *CountryCode `json:"country_code,omitempty"`
 
+	// Fraud Fraud risk assessment for this outbound message, frozen when Bird processed the send. Check the event type and `error.code` for delivery and enforcement outcomes. Bird currently returns `category: unknown`, `score: -1`, and `reason: null` for every outbound message while fraud scoring rolls out. Absent on replayed historical events predating fraud scoring.
+	Fraud *SMSFraud `json:"fraud,omitempty"`
+
 	// From The sender you sent the message from: an E.164 number, an alphanumeric sender ID, or a short code.
 	From               string                 `json:"from"`
 	MessagingProfileId *SMSMessagingProfileID `json:"messaging_profile_id,omitempty"`
@@ -32598,6 +32663,9 @@ type EventSMSDeliveredData struct {
 
 	// CountryCode The country of the recipient's number. Absent when not known.
 	CountryCode *CountryCode `json:"country_code,omitempty"`
+
+	// Fraud Fraud risk assessment for this outbound message, frozen when Bird processed the send. Check the event type and `error.code` for delivery and enforcement outcomes. Bird currently returns `category: unknown`, `score: -1`, and `reason: null` for every outbound message while fraud scoring rolls out. Absent on replayed historical events predating fraud scoring.
+	Fraud *SMSFraud `json:"fraud,omitempty"`
 
 	// From The sender you sent the message from: an E.164 number, an alphanumeric sender ID, or a short code.
 	From string `json:"from"`
@@ -32674,6 +32742,9 @@ type EventSMSExpiredData struct {
 	// Error Failure detail for a message that could not be delivered or was rejected.
 	Error *SMSError `json:"error,omitempty"`
 
+	// Fraud Fraud risk assessment for this outbound message, frozen when Bird processed the send. Check the event type and `error.code` for delivery and enforcement outcomes. Bird currently returns `category: unknown`, `score: -1`, and `reason: null` for every outbound message while fraud scoring rolls out. Absent on replayed historical events predating fraud scoring.
+	Fraud *SMSFraud `json:"fraud,omitempty"`
+
 	// From The sender you sent the message from: an E.164 number, an alphanumeric sender ID, or a short code.
 	From string `json:"from"`
 
@@ -32748,6 +32819,9 @@ type EventSMSFailedData struct {
 
 	// Error Failure detail for a message that could not be delivered or was rejected.
 	Error *SMSError `json:"error,omitempty"`
+
+	// Fraud Fraud risk assessment for this outbound message, frozen when Bird processed the send. Check the event type and `error.code` for delivery and enforcement outcomes. Bird currently returns `category: unknown`, `score: -1`, and `reason: null` for every outbound message while fraud scoring rolls out. Absent on replayed historical events predating fraud scoring.
+	Fraud *SMSFraud `json:"fraud,omitempty"`
 
 	// From The sender you sent the message from: an E.164 number, an alphanumeric sender ID, or a short code.
 	From string `json:"from"`
@@ -32888,6 +32962,9 @@ type EventSMSRejectedData struct {
 	// Error Failure detail for a message that could not be delivered or was rejected.
 	Error *SMSError `json:"error,omitempty"`
 
+	// Fraud Fraud risk assessment for this outbound message, frozen when Bird processed the send. Check the event type and `error.code` for delivery and enforcement outcomes. Bird currently returns `category: unknown`, `score: -1`, and `reason: null` for every outbound message while fraud scoring rolls out. Absent on replayed historical events predating fraud scoring.
+	Fraud *SMSFraud `json:"fraud,omitempty"`
+
 	// From The sender you sent the message from: an E.164 number, an alphanumeric sender ID, or a short code.
 	From string `json:"from"`
 
@@ -32959,6 +33036,9 @@ type EventSMSSentData struct {
 
 	// CountryCode The country of the recipient's number. Absent when not known.
 	CountryCode *CountryCode `json:"country_code,omitempty"`
+
+	// Fraud Fraud risk assessment for this outbound message, frozen when Bird processed the send. Check the event type and `error.code` for delivery and enforcement outcomes. Bird currently returns `category: unknown`, `score: -1`, and `reason: null` for every outbound message while fraud scoring rolls out. Absent on replayed historical events predating fraud scoring.
+	Fraud *SMSFraud `json:"fraud,omitempty"`
 
 	// From The sender you sent the message from: an E.164 number, an alphanumeric sender ID, or a short code.
 	From string `json:"from"`
@@ -33058,6 +33138,9 @@ type EventSMSUndeliveredData struct {
 
 	// Error Failure detail for a message that could not be delivered or was rejected.
 	Error *SMSError `json:"error,omitempty"`
+
+	// Fraud Fraud risk assessment for this outbound message, frozen when Bird processed the send. Check the event type and `error.code` for delivery and enforcement outcomes. Bird currently returns `category: unknown`, `score: -1`, and `reason: null` for every outbound message while fraud scoring rolls out. Absent on replayed historical events predating fraud scoring.
+	Fraud *SMSFraud `json:"fraud,omitempty"`
 
 	// From The sender you sent the message from: an E.164 number, an alphanumeric sender ID, or a short code.
 	From string `json:"from"`
@@ -35128,7 +35211,7 @@ type NumbersOrder struct {
 	UpdatedAt *time.Time          `json:"updated_at,omitempty"`
 }
 
-// NumbersOrderCompliance Ownership paperwork for a number being ordered, where its country requires any. Optional always: the order completes and the number is yours either way, and supplying this only decides whether it can carry traffic sooner. Read `GET /v1/compliance/requirements` for the number to learn what is asked for, or file it after the order with `POST /v1/compliance/submissions`. Filing this cannot fail your order: if it is refused, the number is still yours and you can file again. The answers are a legal representation filed under the name of the business they describe. Sending this block uses the order's existing `numbers` scope at write level.
+// NumbersOrderCompliance Optional ownership paperwork for a number being ordered. Read `GET /v1/compliance/requirements` to learn what is asked for, or file after the order with `POST /v1/compliance/submissions`. Filing is best effort: if it is refused, the number is still yours and you can file again. The answers are a legal representation filed under the name of the business they describe. Sending this block uses the order's existing `numbers` scope at write level.
 type NumbersOrderCompliance struct {
 	// Answers Every answer at once, in the same shape `POST /v1/compliance/submissions` takes. There is no draft to fill in over several calls, so send a complete set.
 	Answers []ComplianceAnswer `json:"answers"`
@@ -35139,7 +35222,7 @@ type NumbersOrderCompliance struct {
 
 // NumbersOrderCreate defines model for NumbersOrderCreate.
 type NumbersOrderCreate struct {
-	// Compliance Ownership paperwork for a number being ordered, where its country requires any. Optional always: the order completes and the number is yours either way, and supplying this only decides whether it can carry traffic sooner. Read `GET /v1/compliance/requirements` for the number to learn what is asked for, or file it after the order with `POST /v1/compliance/submissions`. Filing this cannot fail your order: if it is refused, the number is still yours and you can file again. The answers are a legal representation filed under the name of the business they describe. Sending this block uses the order's existing `numbers` scope at write level.
+	// Compliance Optional ownership paperwork for a number being ordered. Read `GET /v1/compliance/requirements` to learn what is asked for, or file after the order with `POST /v1/compliance/submissions`. Filing is best effort: if it is refused, the number is still yours and you can file again. The answers are a legal representation filed under the name of the business they describe. Sending this block uses the order's existing `numbers` scope at write level.
 	Compliance *NumbersOrderCompliance `json:"compliance,omitempty"`
 
 	// Number The number to acquire, in E.164 format, as returned by `GET /v1/numbers/available`.
@@ -36179,6 +36262,31 @@ type SMSEventList struct {
 // SMSFileID defines model for SMSFileID.
 type SMSFileID = string
 
+// SMSFraud Fraud risk assessment recorded for an outbound SMS message when Bird processes the send. The assessment is frozen once recorded and is independent of delivery or enforcement outcomes: check the message `status` and error code to see whether Bird rejected or delivered the send. Bird currently returns `category: unknown`, `score: -1`, and `reason: null` for every outbound message while fraud scoring rolls out. An `unknown` assessment does not establish that a message is safe.
+type SMSFraud struct {
+	// Category Fraud risk tier for an outbound SMS message.
+	//
+	// - `high`: Strong indicators of SMS pumping or rapid recipient velocity.
+	// - `medium`: Moderate destination risk or elevated recipient velocity.
+	// - `low`: Assessed with clean traffic or weak historical destination signals.
+	// - `unknown`: Bird could not assess the message or no assessment ran, including synchronous `202 Accepted` responses, non-authentication messages, messages predating fraud scoring, and sends where velocity evidence was unavailable and no independent destination risk signal applied. Treat an omitted `fraud` object on a replayed pre-upgrade outbound response or event the same way. An `unknown` assessment does not establish that the message is safe.
+	Category SMSFraudCategory `json:"category"`
+
+	// Reason Primary coarse risk factor when `category` is `medium` or `high`, or `null` when `category` is `low` or `unknown`. Informational; branch on `category` and `score`.
+	Reason *string `json:"reason"`
+
+	// Score Numeric fraud score. `-1` when `category` is `unknown`; otherwise an integer from `0` to `100` where higher values indicate higher risk (`0` to `39` for `low`, `40` to `79` for `medium`, `80` to `100` for `high`).
+	Score int `json:"score"`
+}
+
+// SMSFraudCategory Fraud risk tier for an outbound SMS message.
+//
+// - `high`: Strong indicators of SMS pumping or rapid recipient velocity.
+// - `medium`: Moderate destination risk or elevated recipient velocity.
+// - `low`: Assessed with clean traffic or weak historical destination signals.
+// - `unknown`: Bird could not assess the message or no assessment ran, including synchronous `202 Accepted` responses, non-authentication messages, messages predating fraud scoring, and sends where velocity evidence was unavailable and no independent destination risk signal applied. Treat an omitted `fraud` object on a replayed pre-upgrade outbound response or event the same way. An `unknown` assessment does not establish that the message is safe.
+type SMSFraudCategory string
+
 // SMSInReplyToMessage The outbound message a received message was paired with. Bird pairs a reply with the latest recorded outbound message sent to this subscriber with `messaging_profile_id` naming the reply's attributed profile and from the receiving number, within the matching window captured at acceptance and counted from `sent_at`. The pairing is inferred from timing; the subscriber does not report which message they answered.
 type SMSInReplyToMessage struct {
 	Id SMSMessageID `json:"id"`
@@ -36538,6 +36646,9 @@ type SMSMessage struct {
 
 	// Direction Whether the message was sent from a Bird sender (`outbound`) or received from a subscriber (`inbound`).
 	Direction *SMSMessageDirection `json:"direction,omitempty"`
+
+	// Fraud Fraud risk assessment for an outbound message, frozen when Bird processes the send. Check `status` and `last_error.code` for delivery and enforcement outcomes. Bird currently returns `category: unknown`, `score: -1`, and `reason: null` for every outbound message while fraud scoring rolls out; a cached pre-upgrade idempotency replay can omit `fraud`. Absent on inbound messages.
+	Fraud *SMSFraud `json:"fraud,omitempty"`
 
 	// From Where the message came from. On an outbound message this is the sender you sent it from: an E.164 number, an alphanumeric sender ID, or a short code. On an inbound message, this is the phone number that sent it to you.
 	From string       `json:"from"`
@@ -38956,6 +39067,8 @@ type VoiceLeg struct {
 	// Also absent on connected legs and legs rejected
 	// by the carrier or recipient. For carrier or recipient rejections, see
 	// `sip_response_code`; a `6xx` decline gives the leg a `rejected` status.
+	// An absent reason alone does not prove the call reached the carrier,
+	// because we do not publish a reason for every refusal.
 	//
 	// Read alongside `route` when present. A number's own configured rejection
 	// has no rejection reason; the route records that configuration. An
@@ -39278,6 +39391,11 @@ type VoiceLegRecordings struct {
 //   - `sequence_unpublished`: The sequence receiving this call has no active
 //     publication. Publish it to receive calls.
 //
+//   - `suppressed`: The destination number is on your workspace's voice
+//     Do-Not-Call list, or the person asked not to be called. Bird refuses
+//     legs it would place to the phone network for this number. Emergency
+//     calls and legs to your own trunk gateways are not checked.
+//
 //   - `emergency_number_inactive`: The trunk's emergency number is not active, or
 //     the workspace has no active emergency site for a browser call. Set up an
 //     emergency site if needed. If the service is pending, wait for activation.
@@ -39290,6 +39408,14 @@ type VoiceLegRecordings struct {
 //
 //   - `emergency_cap_exceeded`: The trunk already carries 10 emergency calls.
 //     The 11th is refused until one ends.
+//
+//   - `dialer_attempt_invalid`: The power dialer card this call was placed for
+//     is no longer valid: it expired, its list was paused or archived, the entry
+//     was withdrawn, or the call was not a dial to the card's number from its
+//     caller ID. Move on to the next card.
+//
+//   - `dialer_outside_window`: The prospect's local time is outside the list's
+//     calling window. Skip the card, or call again when the window opens.
 //
 // For all other reasons, contact support and provide the leg `id`:
 //
@@ -144107,9 +144233,11 @@ type GetWorkspaceComplianceRequirementsResponse struct {
 	JSON401      *Unauthorized
 	JSON403      *Forbidden
 	JSON404      *NotFound
+	JSON409      *Conflict
 	JSON422      *Unprocessable
 	JSON429      *RateLimited
 	JSON500      *InternalError
+	JSON503      *ServiceUnavailable
 }
 
 // Status returns HTTPResponse.Status
@@ -177948,6 +178076,13 @@ func ParseGetWorkspaceComplianceRequirementsResponse(rsp *http.Response) (*GetWo
 		}
 		response.JSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Unprocessable
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -177968,6 +178103,13 @@ func ParseGetWorkspaceComplianceRequirementsResponse(rsp *http.Response) (*GetWo
 			return nil, err
 		}
 		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
 
 	}
 

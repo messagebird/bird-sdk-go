@@ -611,6 +611,8 @@ type (
 	SMSError                                               = oapi.SMSError
 	SMSErrorCodeStatsPoint                                 = oapi.SMSErrorCodeStatsPoint
 	SMSEvent                                               = oapi.SMSEvent
+	SMSFraud                                               = oapi.SMSFraud
+	SMSFraudCategory                                       = oapi.SMSFraudCategory
 	SMSInReplyToMessage                                    = oapi.SMSInReplyToMessage
 	SMSInboundContentTypeStatsPoint                        = oapi.SMSInboundContentTypeStatsPoint
 	SMSInboundCountryStatsPoint                            = oapi.SMSInboundCountryStatsPoint
@@ -2515,6 +2517,13 @@ const (
 const (
 	SMSContentTypeMms SMSContentType = "mms"
 	SMSContentTypeSms SMSContentType = "sms"
+)
+
+const (
+	SMSFraudCategoryHigh    SMSFraudCategory = "high"
+	SMSFraudCategoryLow     SMSFraudCategory = "low"
+	SMSFraudCategoryMedium  SMSFraudCategory = "medium"
+	SMSFraudCategoryUnknown SMSFraudCategory = "unknown"
 )
 
 const (

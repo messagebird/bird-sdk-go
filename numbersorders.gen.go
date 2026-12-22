@@ -18,7 +18,7 @@ type NumbersOrdersCreateParams struct {
 	Number string
 	// Your own reference to set on the number when this purchase completes. Leading and trailing whitespace is removed. A pending order keeps the reference until the number is allocated.
 	Reference *string
-	// Ownership paperwork for a number being ordered, where its country requires any. Optional always: the order completes and the number is yours either way, and supplying this only decides whether it can carry traffic sooner. Read `GET /v1/compliance/requirements` for the number to learn what is asked for, or file it after the order with `POST /v1/compliance/submissions`. Filing this cannot fail your order: if it is refused, the number is still yours and you can file again. The answers are a legal representation filed under the name of the business they describe. Sending this block uses the order's existing `numbers` scope at write level.
+	// Optional ownership paperwork for a number being ordered. Read `GET /v1/compliance/requirements` to learn what is asked for, or file after the order with `POST /v1/compliance/submissions`. Filing is best effort: if it is refused, the number is still yours and you can file again. The answers are a legal representation filed under the name of the business they describe. Sending this block uses the order's existing `numbers` scope at write level.
 	Compliance *NumbersOrderCompliance
 }
 

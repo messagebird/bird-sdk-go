@@ -665,6 +665,8 @@ const (
 	EmailRejectionReasonQuotaExceeded       = oapi.EmailRejectionReasonQuotaExceeded
 	EmailRejectionReasonRecipientNotAllowed = oapi.EmailRejectionReasonRecipientNotAllowed
 	EmailRejectionReasonRecipientSuppressed = oapi.EmailRejectionReasonRecipientSuppressed
+	EmailRejectionReasonTopicNotSubscribed  = oapi.EmailRejectionReasonTopicNotSubscribed
+	EmailRejectionReasonTopicUnsubscribed   = oapi.EmailRejectionReasonTopicUnsubscribed
 	EmailRejectionReasonTransmissionFailed  = oapi.EmailRejectionReasonTransmissionFailed
 	EmailRejectionReasonWorkspaceSuspended  = oapi.EmailRejectionReasonWorkspaceSuspended
 )
@@ -1147,6 +1149,8 @@ const (
 	VoiceLegRejectionReasonDailySpendExceeded          = oapi.VoiceLegRejectionReasonDailySpendExceeded
 	VoiceLegRejectionReasonDestinationBlocked          = oapi.VoiceLegRejectionReasonDestinationBlocked
 	VoiceLegRejectionReasonDestinationNotEnabled       = oapi.VoiceLegRejectionReasonDestinationNotEnabled
+	VoiceLegRejectionReasonDialerAttemptInvalid        = oapi.VoiceLegRejectionReasonDialerAttemptInvalid
+	VoiceLegRejectionReasonDialerOutsideWindow         = oapi.VoiceLegRejectionReasonDialerOutsideWindow
 	VoiceLegRejectionReasonEmergencyCapExceeded        = oapi.VoiceLegRejectionReasonEmergencyCapExceeded
 	VoiceLegRejectionReasonEmergencyCarrierUnavailable = oapi.VoiceLegRejectionReasonEmergencyCarrierUnavailable
 	VoiceLegRejectionReasonEmergencyCountryMismatch    = oapi.VoiceLegRejectionReasonEmergencyCountryMismatch
@@ -1159,6 +1163,7 @@ const (
 	VoiceLegRejectionReasonSequencePaused              = oapi.VoiceLegRejectionReasonSequencePaused
 	VoiceLegRejectionReasonSequenceUnpublished         = oapi.VoiceLegRejectionReasonSequenceUnpublished
 	VoiceLegRejectionReasonSourceNotAllowed            = oapi.VoiceLegRejectionReasonSourceNotAllowed
+	VoiceLegRejectionReasonSuppressed                  = oapi.VoiceLegRejectionReasonSuppressed
 )
 
 // VoiceLegTranscriptSource is an open string on the wire: a value added by a newer server
