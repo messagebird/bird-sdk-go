@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.184.0
+
+- Add `is_prefetched` to the `email.opened` webhook event so you can filter known automated pixel fetches without calling the events API. The field is `true` for automated loads such as Apple Mail Privacy Protection or Gmail pre-display prefetching, `false` when not identified as automated (including standard Gmail image-proxy opens), and `null` when unclassified. `false` does not prove a person opened the message, and events recorded before the field existed omit it on retry or replay.
+- Add `esim_id` and `acknowledge_shortened_validity` to eSIM batch purchase items to top up existing profiles alongside new purchases.
+- Inbox Insights seed-test descriptions now clarify that `share_percent` on `gmail_category` covers messages with category data across inbox and spam, so use `inbox_rate_percent` on the Gmail row to measure inbox placement.
+
 ## 0.183.0
 
 - Seed-test results now include `spam_concentration` when provider measurements are available. It shows which providers account for the most spam placements and how many occurred across the test. If you validate responses against a saved schema that rejects new fields, update it before processing these results.

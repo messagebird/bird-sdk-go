@@ -481,6 +481,54 @@ func TestWebhookUnwrap(t *testing.T) {
 	}
 }
 
+// Retries and replays resend the stored body, so an email.opened recorded
+// before is_prefetched existed arrives without the key and must still unwrap.
+func TestWebhookUnwrapEmailOpenedIsPrefetched(t *testing.T) {
+	client, err := bird.NewClient(option.WithAPIKey("bk_eu1_x"), option.WithWebhookSecret(webhookSecret))
+	if err != nil {
+		t.Fatalf("NewClient: %v", err)
+	}
+	const data = `"email_id":"em_01m9xfg591e7pa79ftk1fz736a","recipient_id":"er_01ky7qc398fmwsc96nt6anrbqs",` +
+		`"workspace_id":"ws_01krdgeqcxet5s7t44vh8rt9mg","recipient":"alice@example.com","recipient_role":"to",` +
+		`"tags":null,"metadata":null,"broadcast_id":null,"ip_address":"203.0.113.9","user_agent":"Mozilla/5.0"`
+	for _, tc := range []struct {
+		name, field string
+		want        *bool
+	}{
+		{name: "recorded before the field", field: ""},
+		{name: "true", field: `,"is_prefetched":true`, want: bird.Bool(true)},
+		{name: "false", field: `,"is_prefetched":false`, want: bird.Bool(false)},
+		{name: "null", field: `,"is_prefetched":null`},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			payload := []byte(`{"type":"email.opened","timestamp":"2026-06-01T17:00:12Z","data":{` + data + tc.field + `}}`)
+			id := "msg_2KWPBgLlAfxdpx2AI54pPJ85f4W"
+			ts := strconv.FormatInt(time.Now().Unix(), 10)
+			headers := http.Header{}
+			headers.Set("webhook-id", id)
+			headers.Set("webhook-timestamp", ts)
+			headers.Set("webhook-signature", sign(t, id, ts, payload))
+
+			event, err := client.Webhooks.Unwrap(payload, headers)
+			if err != nil {
+				t.Fatalf("Unwrap: %v", err)
+			}
+			payloadAny, err := event.AsAny()
+			if err != nil {
+				t.Fatalf("AsAny: %v", err)
+			}
+			opened, ok := payloadAny.(bird.EmailOpenedEvent)
+			if !ok {
+				t.Fatalf("AsAny returned %T, want EmailOpenedEvent", payloadAny)
+			}
+			got := opened.Data.IsPrefetched
+			if (got == nil) != (tc.want == nil) || (got != nil && *got != *tc.want) {
+				t.Errorf("is_prefetched = %v, want %v", got, tc.want)
+			}
+		})
+	}
+}
+
 func TestSDKHeadersWinOverCallerHeaders(t *testing.T) {
 	var gotAuth, gotIdem, gotUA, gotCustom string
 	server := newServer(t, func(w http.ResponseWriter, r *http.Request) {

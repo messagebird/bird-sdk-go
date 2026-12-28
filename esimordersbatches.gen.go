@@ -23,7 +23,7 @@ func (p EsimOrdersBatchesCreateParams) toWire() oapi.EsimOrderBatchCreate {
 	return body
 }
 
-// Create Buy up to 20 new eSIMs with one browser confirmation. Quote every item with `esim.offers.checkout_options`, include its accepted offer_revision and expected_price, and use one stable idempotency key for the batch. All items are admitted together; each funds and provisions independently. A 202 is acceptance only. Read `esim.orders.batches.get` until every order is completed or failed, then deliver installation links for completed orders. Repeating the same offer creates distinct eSIMs. Top-ups and recurrence use individual orders.
+// Create Buy up to 20 one-time packages with one browser confirmation. Set esim_id for a top-up and first select an offer from `esim.compatible_offers` for that profile. Omit esim_id to buy a new eSIM. Quote each item with `esim.offers.checkout_options`, include its accepted offer_revision and expected_price, and use one stable idempotency key for the batch. All items are admitted together; each funds and provisions independently. A 202 is acceptance only. Read `esim.orders.batches.get` until every order is completed or failed, then deliver installation links for completed new-eSIM orders. Top-ups keep the existing profile. Include acknowledge_shortened_validity when the buyer accepts a shorter service period. Recurrence uses individual orders.
 func (s *EsimOrdersBatchesService) Create(ctx context.Context, params EsimOrdersBatchesCreateParams, opts ...option.RequestOption) (*EsimOrderBatch, error) {
 	body, err := s.post(ctx, opts, func(ctx context.Context, idempotencyKey string, cfg requestConfig) (*http.Response, error) {
 		op := &oapi.CreateEsimOrderBatchParams{}

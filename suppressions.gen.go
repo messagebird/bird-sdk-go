@@ -97,7 +97,7 @@ func (s *SuppressionsService) Get(ctx context.Context, suppressionId string, opt
 	return &out, nil
 }
 
-// Add Add an email address to the workspace suppression list to stop delivery to it. The record is created with reason `manual`, which blocks every message category, transactional mail included. Adding is idempotent, so an address that already carries a manual suppression comes back unchanged.
+// Add Add an email address to the workspace suppression list to stop delivery to it. The record is created with reason `manual`, which blocks every message category, transactional mail such as receipts and password resets included. To stop only marketing to an address, record a preference with `preferences.create` (status `revoked`, coverage `non_transactional`) instead, one per Brand: a preference without `brand_id` covers only the original Brand. Adding is idempotent, so an address that already carries a manual suppression comes back unchanged.
 func (s *SuppressionsService) Add(ctx context.Context, params SuppressionsAddParams, opts ...option.RequestOption) (*Suppression, error) {
 	body, err := s.post(ctx, opts, func(ctx context.Context, idempotencyKey string, cfg requestConfig) (*http.Response, error) {
 		op := &oapi.CreateSuppressionParams{}

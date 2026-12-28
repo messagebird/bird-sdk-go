@@ -21712,7 +21712,7 @@ type EmailBroadcast struct {
 	// UniqueClicks How many distinct recipients clicked a link in the message at least once. A recipient who clicked several times counts once. Absent when `sent_count` is.
 	UniqueClicks *int64 `json:"unique_clicks,omitempty"`
 
-	// UniqueOpensNonPrefetched How many distinct recipients opened the message at least once, excluding opens auto-fetched by inbox privacy features (such as Apple Mail Privacy Protection and the Gmail image proxy). A recipient who opened several times, or whose inbox prefetched the message, counts once. Absent when `sent_count` is.
+	// UniqueOpensNonPrefetched How many distinct recipients opened the message at least once, excluding opens auto-fetched by inbox privacy features such as Apple Mail Privacy Protection. Gmail image proxy opens happen when the message is opened, so they count. Opens identified as Gmail prefetching images before the message is displayed do not. A recipient with at least one open that was not auto-fetched counts once, however many times they opened. A recipient whose only opens were auto-fetched is not counted. Absent when `sent_count` is.
 	UniqueOpensNonPrefetched *int64 `json:"unique_opens_non_prefetched,omitempty"`
 }
 
@@ -24943,7 +24943,7 @@ type EmailEngagementCounts struct {
 	// Clicks Distinct click events, counting repeat clicks from the same recipient.
 	Clicks *int `json:"clicks,omitempty"`
 
-	// Opens Distinct open events, counting repeat opens from the same recipient and opens auto-fetched by inbox privacy features (such as Apple Mail Privacy Protection and the Gmail image proxy).
+	// Opens Distinct open events, counting repeat opens from the same recipient and opens auto-fetched by inbox privacy features such as Apple Mail Privacy Protection.
 	Opens *int `json:"opens,omitempty"`
 
 	// OpensNonPrefetched Distinct open events excluding those auto-fetched by inbox privacy features. Same event-counting semantics as `opens`, with prefetched opens removed.
@@ -24962,7 +24962,7 @@ type EmailEngagementCounts struct {
 // EmailEngagementSortMetric Metric to rank rows by, applied descending. Shared by the engagement-only breakdowns (locations, email clients), which report open and click counts but no rates because delivery events provide no per-dimension denominator.
 type EmailEngagementSortMetric string
 
-// EmailEngagementStats Engagement counts and rates for the scope of the containing row (a time bucket, a breakdown dimension, or the whole period). `opens`, `opens_non_prefetched` and `clicks` count distinct engagement events (deduplicated occurrences). The `unique_*` fields count distinct recipients. `unsubscribes` counts distinct unsubscribe events. An event counts in the time bucket when it occurs, even if the message was sent in an earlier bucket. Counts are deduplicated with a scalable approximate counting method, so very large counts are close estimates rather than exact tallies. Each rate divides the counts in this scope and is null when its denominator is zero.
+// EmailEngagementStats Engagement counts and rates for the scope of the containing row (a time bucket, a breakdown dimension, or the whole period). `opens`, `opens_non_prefetched` and `clicks` count distinct engagement events (deduplicated occurrences). The `unique_*` fields count distinct recipients. `unsubscribes` counts each recipient who unsubscribed once per email. An event counts in the time bucket when it occurs, even if the message was sent in an earlier bucket. Counts are deduplicated with a scalable approximate counting method, so very large counts are close estimates rather than exact tallies. Each rate divides the counts in this scope and is null when its denominator is zero.
 type EmailEngagementStats struct {
 	// ClickRate Distinct clickers relative to effectively delivered recipients in the same scope, computed as `unique_clicks / delivery.effective_delivered` (`delivery.delivered` on rows without an `effective_delivered` field). Clicks are attributed by event time, so engagement earned by earlier deliveries can push the rate above 1. Null when the denominator is zero.
 	ClickRate *float32 `json:"click_rate,omitempty"`
@@ -24973,7 +24973,7 @@ type EmailEngagementStats struct {
 	// OpenRate Distinct non-prefetched openers relative to effectively delivered recipients in the same scope, computed as `unique_opens_non_prefetched / delivery.effective_delivered`; on rows without an `effective_delivered` field (the mailbox-provider breakdowns) the denominator equals `delivery.delivered`. The numerator excludes opens auto-fetched by inbox privacy features. Opens are attributed by event time, so engagement earned by earlier deliveries can push the rate above 1. Null when the denominator is zero.
 	OpenRate *float32 `json:"open_rate,omitempty"`
 
-	// Opens Distinct open events, counting repeat opens from the same recipient and opens auto-fetched by inbox privacy features (such as Apple Mail Privacy Protection and the Gmail image proxy).
+	// Opens Distinct open events, counting repeat opens from the same recipient and opens auto-fetched by inbox privacy features such as Apple Mail Privacy Protection.
 	Opens *int `json:"opens,omitempty"`
 
 	// OpensNonPrefetched Distinct open events excluding those auto-fetched by inbox privacy features. Same event-counting semantics as `opens` (repeat opens from the same recipient count separately), with prefetched opens removed.
@@ -24988,10 +24988,10 @@ type EmailEngagementStats struct {
 	// UniqueOpensNonPrefetched Distinct recipients who opened at least once, excluding opens auto-fetched by inbox privacy features. This is the numerator used for open rate, so iOS-heavy audiences (Apple Mail Privacy Protection and similar) do not inflate it.
 	UniqueOpensNonPrefetched *int `json:"unique_opens_non_prefetched,omitempty"`
 
-	// UnsubscribeRate Unsubscribe events relative to effectively delivered recipients in the same scope, computed as `unsubscribes / delivery.effective_delivered` (`delivery.delivered` on rows without an `effective_delivered` field). Unsubscribes are attributed by event time, so the rate can exceed 1. Null when the denominator is zero.
+	// UnsubscribeRate Recipients who unsubscribed relative to effectively delivered recipients in the same scope, computed as `unsubscribes / delivery.effective_delivered` (`delivery.delivered` on rows without an `effective_delivered` field). Unsubscribes are attributed by event time, so the rate can exceed 1. Null when the denominator is zero.
 	UnsubscribeRate *float32 `json:"unsubscribe_rate,omitempty"`
 
-	// Unsubscribes Distinct unsubscribe events, recorded via the list-unsubscribe header or the footer link.
+	// Unsubscribes Recipients who unsubscribed using their mailbox provider's unsubscribe button or the link in the email. Each recipient counts once per email.
 	Unsubscribes *int `json:"unsubscribes,omitempty"`
 }
 
@@ -25028,7 +25028,7 @@ type EmailEvent struct {
 	// IpAddress Client IP address (IPv4 or IPv6). Present on `email.opened` and `email.clicked` events when available.
 	IpAddress *string `json:"ip_address,omitempty"`
 
-	// IsPrefetched True when the open was auto-fetched by an inbox privacy feature (Apple Mail Privacy Protection, the Gmail image proxy) rather than a person actually opening the message. Use it to calculate open rate accurately. Present on `email.opened` events only.
+	// IsPrefetched True when an inbox privacy feature such as Apple Mail Privacy Protection fetched the tracking pixel automatically rather than a person opening the message. Gmail usually loads images through its image proxy when the message is opened, and those opens report false. Gmail can also prefetch images before the message is displayed, and those opens report true when identified. Present on `email.opened` events only, and absent when the open was not classified; the `email.opened` webhook sends null for the same open. Skipping opens where this is true excludes known automated fetches only: an open without this field passes that filter, and false does not prove a person opened the message. To match Bird's open rate, drop opens where this is true, then count distinct recipients.
 	IsPrefetched *bool `json:"is_prefetched,omitempty"`
 
 	// LinkName The clicked link's own name, when the link in the message carried one, so a click can be reported by what the link said rather than where it pointed. Absent when the link had no name. Appears alongside `url` on `email.clicked` events, and on `email.unsubscribed` events when the recipient unsubscribed through a link.
@@ -25714,7 +25714,7 @@ type EmailInboxInsightsFreshness struct {
 	LagHint *string `json:"lag_hint,omitempty"`
 }
 
-// EmailInboxInsightsGmailCategory Which Gmail tab the test's Gmail seeds mostly landed under.
+// EmailInboxInsightsGmailCategory The most common Gmail category among messages with category data.
 type EmailInboxInsightsGmailCategory struct {
 	// Category A Gmail tab, as the measurement identifies it. A lowercase identifier rather than a
 	// display name, so pick your own label for it, and treat the set as open: these are
@@ -25724,7 +25724,7 @@ type EmailInboxInsightsGmailCategory struct {
 	// which is an ordinary outcome and not a gap in the measurement.
 	Category *EmailInboxInsightsGmailTab `json:"category,omitempty"`
 
-	// SharePercent Share of the test's Gmail seeds that landed under this tab, as a percentage.
+	// SharePercent Percentage of Gmail messages with category data in this category, across inbox and spam. A null value means the share is unavailable.
 	SharePercent *float32 `json:"share_percent,omitempty"`
 }
 
@@ -26413,7 +26413,7 @@ type EmailInboxInsightsSeedTestList struct {
 
 // EmailInboxInsightsSeedTestProvider How one mailbox provider treated the test, with the seed counts behind the rates. Seed counts are small by nature, so a single seed moves a rate noticeably.
 type EmailInboxInsightsSeedTestProvider struct {
-	// GmailCategory Which Gmail tab the test's Gmail seeds mostly landed under.
+	// GmailCategory The most common Gmail category among messages with category data.
 	GmailCategory *EmailInboxInsightsGmailCategory `json:"gmail_category,omitempty"`
 
 	// InboxRatePercent Share of this provider's seeds that received the message in the inbox, as a percentage.
@@ -28403,10 +28403,10 @@ type EmailStatsQueryMetrics struct {
 	// UniqueOpensNonPrefetched Distinct message recipients with a non-prefetched open event.
 	UniqueOpensNonPrefetched *int64 `json:"unique_opens_non_prefetched,omitempty"`
 
-	// UnsubscribeRate Ratio of `unsubscribes / effective_delivered`, using distinct unsubscribe events as the numerator. Uncapped and can exceed 1. Null when `effective_delivered` is zero.
+	// UnsubscribeRate Ratio of `unsubscribes / effective_delivered`. Uncapped and can exceed 1. Null when `effective_delivered` is zero.
 	UnsubscribeRate *float64 `json:"unsubscribe_rate,omitempty"`
 
-	// Unsubscribes Distinct unsubscribe events.
+	// Unsubscribes Recipients who unsubscribed, counted once per email.
 	Unsubscribes *int64 `json:"unsubscribes,omitempty"`
 }
 
@@ -28473,7 +28473,7 @@ type EmailStatsQueryRequest struct {
 	// Limit Grouped requests only. Maximum groups per page; defaults to 25. Each group retains its complete series.
 	Limit *int `json:"limit,omitempty"`
 
-	// Metrics Distinct metrics to return. Unselected metrics are absent. delivered and unique engagement counts estimate distinct message recipients. opens, opens_non_prefetched, clicks, unsubscribes, and oob_bounces estimate deduplicated events. effective_delivered and all_bounces are derived counts. Counts need not add up across buckets or groups. unique_opens and unique_clicks count message recipients, not distinct people across messages. Use returned period metrics; do not reconstruct totals from buckets or average rates or percentiles.
+	// Metrics Distinct metrics to return. Unselected metrics are absent. delivered and unique engagement counts estimate distinct message recipients. opens, opens_non_prefetched, clicks, and oob_bounces estimate deduplicated events. unsubscribes counts each recipient who unsubscribed once per email. effective_delivered and all_bounces are derived counts. Counts need not add up across buckets or groups. unique_opens, unique_clicks, and unsubscribes count message recipients, not distinct people across messages. Use returned period metrics; do not reconstruct totals from buckets or average rates or percentiles.
 	//
 	// delivered counts message recipients with a delivery event without subtracting later bounces. effective_delivered is max(delivered - oob_bounces, 0). open_rate uses unique_opens_non_prefetched divided by effective_delivered; click_rate uses unique_clicks divided by effective_delivered. bounce_rate uses min(bounced + oob_bounces, delivered + bounced) divided by (delivered + bounced). complaint_rate and unsubscribe_rate use complained and unsubscribes, respectively, divided by effective_delivered. Undefined rates are null. Engagement rates can exceed 1 across event-time windows.
 	//
@@ -30734,7 +30734,7 @@ type EsimOrderBatch struct {
 	Orders []EsimOrder `json:"orders"`
 }
 
-// EsimOrderBatchCreate Purchase one-time packages for up to 20 new eSIMs in one confirmed request. Each entry creates a separate order, including repeated identical entries.
+// EsimOrderBatchCreate Purchase up to 20 one-time packages for new or existing eSIMs in one confirmed request. Each entry creates a separate order, including repeated identical entries.
 type EsimOrderBatchCreate struct {
 	// Orders Purchases in submission order. All entries are validated and admitted together; provisioning and funding outcomes remain independent.
 	Orders []EsimOrderBatchItem `json:"orders"`
@@ -30743,13 +30743,17 @@ type EsimOrderBatchCreate struct {
 // EsimOrderBatchID defines model for EsimOrderBatchID.
 type EsimOrderBatchID = string
 
-// EsimOrderBatchItem One new eSIM and its one-time package. Use the accepted checkout price and revision. Top-ups and recurring purchases use their existing individual operations.
+// EsimOrderBatchItem One one-time data package for a new or existing eSIM. Set esim_id to top up an existing profile. Use the accepted price and revision. Recurring purchases use their individual operations.
 type EsimOrderBatchItem struct {
-	// DisplayName Display name for the new eSIM.
+	// AcknowledgeShortenedValidity Set to true to accept package validity shortened by the existing eSIM's service period. Without acknowledgment, a shortened top-up rejects the batch before admission.
+	AcknowledgeShortenedValidity *bool `json:"acknowledge_shortened_validity,omitempty"`
+
+	// DisplayName Display name for a new eSIM. Ignored for a top-up.
 	DisplayName   *string `json:"display_name,omitempty"`
+	EsimId        *EsimID `json:"esim_id,omitempty"`
 	ExpectedPrice Money   `json:"expected_price"`
 
-	// Metadata Your own key-value data for this eSIM. Maximum 2 KB serialized.
+	// Metadata Your own key-value data for this purchase, also copied to a new eSIM. A top-up does not change the existing profile metadata. Maximum 2 KB serialized.
 	Metadata *map[string]interface{} `json:"metadata,omitempty"`
 	OfferId  EsimOfferID             `json:"offer_id"`
 
@@ -30757,7 +30761,7 @@ type EsimOrderBatchItem struct {
 	OfferRevision int               `json:"offer_revision"`
 	SubscriberId  *EsimSubscriberID `json:"subscriber_id,omitempty"`
 
-	// Tags Tags for the new eSIM.
+	// Tags Tags for a new eSIM. Ignored for a top-up.
 	Tags *[]Tag `json:"tags,omitempty"`
 }
 
@@ -32240,6 +32244,9 @@ type EventEmailOpenedData struct {
 	// IpAddress IP address of the client that opened the email, or null when it is not known.
 	IpAddress *string `json:"ip_address"`
 
+	// IsPrefetched True when an inbox privacy feature such as Apple Mail Privacy Protection fetched the tracking pixel automatically, false when the open was not identified as such a fetch, and null when the open was not classified. Gmail usually loads images through its image proxy when the message is opened, and those opens report false. Gmail can also prefetch images before the message is displayed, and those opens report true when identified. Skipping opens where this is true excludes known automated fetches only: a null open passes that filter, and false does not prove a person opened the message. To match Bird's open rate, drop opens where this is true, then count distinct recipients. Bird sends it on every new event; events recorded before the field existed omit it, including when a retry or replay resends them.
+	IsPrefetched *bool `json:"is_prefetched,omitempty"`
+
 	// Metadata Metadata from the send request when available. Null when no metadata was supplied. On email.unsubscribed and email.list_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Keep a mapping from workspace_id and email_id to your own records for correlation.
 	Metadata *map[string]interface{} `json:"metadata"`
 
@@ -32378,7 +32385,10 @@ type EventEmailReceivedData struct {
 	From openapi_types.Email `json:"from"`
 
 	// InReplyTo `In-Reply-To` header containing the `Message-ID` this message replies to, or null when it is not a reply.
-	InReplyTo        *string               `json:"in_reply_to,omitempty"`
+	InReplyTo *string `json:"in_reply_to,omitempty"`
+
+	// InboundAddressId ID of the registered Bird inbound address that received this delivery, or null when the delivery did not match a registered inbound address.
+	InboundAddressId *InboundAddressID     `json:"inbound_address_id,omitempty"`
 	InboundMessageId InboundEmailMessageID `json:"inbound_message_id"`
 
 	// MessageId RFC 5322 Message-ID header from the sender, or null when the sender did not include one.
@@ -34922,11 +34932,11 @@ type MailboxStatsResponse struct {
 	// Period The window and bucket grain the response covers, echoed from the request, plus the freshness boundary the data is current to.
 	Period EmailStatsSeriesPeriod `json:"period"`
 
-	// Summary Single-row aggregate of the mailbox's email activity across the full requested period. Counts use each field's message, recipient, or event identity across the whole window. Repeat opens, clicks, and unsubscribes from the same recipient contribute as separate events; unique engagement fields count distinct recipients. Adding per-bucket distinct counts can overstate the summary. Latency percentiles are computed across the whole period. Rates are `null` when their denominator is zero.
+	// Summary Single-row aggregate of the mailbox's email activity across the full requested period. Counts use each field's message, recipient, or event identity across the whole window. Repeat opens and clicks from the same recipient count as separate events. Unique engagement fields count distinct recipients, and `unsubscribes` counts each recipient once per email. Adding per-bucket distinct counts can overstate the summary. Latency percentiles are computed across the whole period. Rates are `null` when their denominator is zero.
 	Summary *MailboxStatsSummary `json:"summary,omitempty"`
 }
 
-// MailboxStatsSummary Single-row aggregate of the mailbox's email activity across the full requested period. Counts use each field's message, recipient, or event identity across the whole window. Repeat opens, clicks, and unsubscribes from the same recipient contribute as separate events; unique engagement fields count distinct recipients. Adding per-bucket distinct counts can overstate the summary. Latency percentiles are computed across the whole period. Rates are `null` when their denominator is zero.
+// MailboxStatsSummary Single-row aggregate of the mailbox's email activity across the full requested period. Counts use each field's message, recipient, or event identity across the whole window. Repeat opens and clicks from the same recipient count as separate events. Unique engagement fields count distinct recipients, and `unsubscribes` counts each recipient once per email. Adding per-bucket distinct counts can overstate the summary. Latency percentiles are computed across the whole period. Rates are `null` when their denominator is zero.
 type MailboxStatsSummary struct {
 	Delivery   *EmailDeliveryStats   `json:"delivery,omitempty"`
 	Engagement *EmailEngagementStats `json:"engagement,omitempty"`
@@ -39089,7 +39099,7 @@ type VoiceLeg struct {
 	// CallId Call identifier shared across all legs of a multi-party or transferred call. Use this to correlate related leg records. `null` when call correlation is not available for the leg.
 	CallId *VoiceSessionID `json:"call_id,omitempty"`
 
-	// Cost The rated Voice charges for a leg, split into their components. For Flash calling (coming soon), this covers only network usage and excludes the verification attempt fee. A Flash leg that rang without an answer has a total of zero and a null `outbound_amount` because there was no connected usage to charge. The Verify attempt cost includes both charges.
+	// Cost The Voice charges for a rated leg, split by component. For Flash Call, this cost covers connected usage and excludes the verification attempt fee. If the call rang without an answer, the total is zero and `outbound_amount` is null. In the Dashboard, open the verification in Verify to see the combined charge under **Recorded cost** when available. Organization billing users can check posted wallet debits in **Billing and payments** > **Spend**.
 	Cost      *VoiceLegCost       `json:"cost,omitempty"`
 	Direction *VoiceCallDirection `json:"direction,omitempty"`
 
@@ -39172,9 +39182,9 @@ type VoiceLegAnsweredByUser struct {
 // VoiceLegChannel Which direction of the leg the stream carries: `rx` for what the platform received, `tx` for what it sent.
 type VoiceLegChannel string
 
-// VoiceLegCost The rated Voice charges for a leg, split into their components. For Flash calling (coming soon), this covers only network usage and excludes the verification attempt fee. A Flash leg that rang without an answer has a total of zero and a null `outbound_amount` because there was no connected usage to charge. The Verify attempt cost includes both charges.
+// VoiceLegCost The Voice charges for a rated leg, split by component. For Flash Call, this cost covers connected usage and excludes the verification attempt fee. If the call rang without an answer, the total is zero and `outbound_amount` is null. In the Dashboard, open the verification in Verify to see the combined charge under **Recorded cost** when available. Organization billing users can check posted wallet debits in **Billing and payments** > **Spend**.
 type VoiceLegCost struct {
-	// Amount Sum of the Voice components below, as a decimal string. Net of tax, which applies to your wallet balance rather than to an individual charge. For Flash calling (coming soon), this excludes the verification attempt fee and can be `0.000000` for a rated, unanswered leg.
+	// Amount Sum of the Voice charges before tax, as a decimal string. Bird adds any applicable tax to each wallet debit. For Flash Call, this total can be `0.000000` even when you pay an attempt fee because Voice excludes that fee.
 	Amount *string `json:"amount,omitempty"`
 
 	// CallHandlingAmount What we charged for handling the call itself, as a decimal string. A call is charged for handling once, however many legs it has, so only one leg's record carries it. `null` until this component is priced.
@@ -143153,6 +143163,7 @@ type UpdateAudienceResponse struct {
 	JSON401      *Unauthorized
 	JSON403      *Forbidden
 	JSON404      *NotFound
+	JSON409      *Conflict
 	JSON422      *Unprocessable
 	JSON429      *RateLimited
 	JSON500      *InternalError
@@ -143227,6 +143238,7 @@ type AssignAudienceContactsResponse struct {
 	JSON401      *Unauthorized
 	JSON403      *Forbidden
 	JSON404      *NotFound
+	JSON409      *Conflict
 	JSON422      *Unprocessable
 	JSON429      *RateLimited
 	JSON500      *InternalError
@@ -143264,6 +143276,7 @@ type UnassignAudienceContactsResponse struct {
 	JSON401      *Unauthorized
 	JSON403      *Forbidden
 	JSON404      *NotFound
+	JSON409      *Conflict
 	JSON422      *Unprocessable
 	JSON429      *RateLimited
 	JSON500      *InternalError
@@ -143301,6 +143314,7 @@ type UnassignAudienceContactResponse struct {
 	JSON401      *Unauthorized
 	JSON403      *Forbidden
 	JSON404      *NotFound
+	JSON409      *Conflict
 	JSON422      *Unprocessable
 	JSON429      *RateLimited
 	JSON500      *InternalError
@@ -144997,6 +145011,7 @@ type CreateContactBatchResponse struct {
 	JSON401      *Unauthorized
 	JSON403      *Forbidden
 	JSON404      *NotFound
+	JSON409      *Conflict
 	JSON413      *PayloadTooLarge
 	JSON422      *Unprocessable
 	JSON429      *RateLimited
@@ -175481,6 +175496,13 @@ func ParseUpdateAudienceResponse(rsp *http.Response) (*UpdateAudienceResponse, e
 		}
 		response.JSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Unprocessable
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -175631,6 +175653,13 @@ func ParseAssignAudienceContactsResponse(rsp *http.Response) (*AssignAudienceCon
 		}
 		response.JSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Unprocessable
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -175706,6 +175735,13 @@ func ParseUnassignAudienceContactsResponse(rsp *http.Response) (*UnassignAudienc
 		}
 		response.JSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Unprocessable
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -175780,6 +175816,13 @@ func ParseUnassignAudienceContactResponse(rsp *http.Response) (*UnassignAudience
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Unprocessable
@@ -179556,6 +179599,13 @@ func ParseCreateContactBatchResponse(rsp *http.Response) (*CreateContactBatchRes
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
 		var dest PayloadTooLarge
