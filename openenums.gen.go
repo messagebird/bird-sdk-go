@@ -1189,6 +1189,7 @@ const (
 	VoicePartyEndpointTypeSip        = oapi.VoicePartyEndpointTypeSip
 	VoicePartyEndpointTypeVoicemail  = oapi.VoicePartyEndpointTypeVoicemail
 	VoicePartyEndpointTypeWebhook    = oapi.VoicePartyEndpointTypeWebhook
+	VoicePartyEndpointTypeWhatsapp   = oapi.VoicePartyEndpointTypeWhatsapp
 )
 
 // VoiceRegistrationNotAcceptingReason is an open string on the wire: a value added by a newer server

@@ -10658,6 +10658,7 @@ const (
 	VoicePartyEndpointTypeSip        VoicePartyEndpointType = "sip"
 	VoicePartyEndpointTypeVoicemail  VoicePartyEndpointType = "voicemail"
 	VoicePartyEndpointTypeWebhook    VoicePartyEndpointType = "webhook"
+	VoicePartyEndpointTypeWhatsapp   VoicePartyEndpointType = "whatsapp"
 )
 
 // Valid indicates whether the value is a known member of the VoicePartyEndpointType enum.
@@ -10674,6 +10675,8 @@ func (e VoicePartyEndpointType) Valid() bool {
 	case VoicePartyEndpointTypeVoicemail:
 		return true
 	case VoicePartyEndpointTypeWebhook:
+		return true
+	case VoicePartyEndpointTypeWhatsapp:
 		return true
 	default:
 		return false
@@ -20548,8 +20551,8 @@ type CreateBillingItemizedExportRequest struct {
 
 // CreateVoiceCallRequest defines model for CreateVoiceCallRequest.
 type CreateVoiceCallRequest struct {
-	// From Canonical E.164 phone number, with a leading plus sign and four to fifteen digits.
-	From VoiceSequencePhoneNumber `json:"from"`
+	// From A phone number in E.164 form, such as `+12025550100`, or a WhatsApp number written as `wa` followed by its E.164 form, such as `wa+12025550100`.
+	From VoiceCallAddress `json:"from"`
 
 	// RingingTimeoutSeconds Maximum ringing time for the original dialing attempt, shared across routing candidates.
 	RingingTimeoutSeconds *int `json:"ringing_timeout_seconds,omitempty"`
@@ -20557,8 +20560,8 @@ type CreateVoiceCallRequest struct {
 	// Sequence Supply exactly one of `id`, to run a saved sequence's active publication, or `definition`, to run a sequence once without saving it.
 	Sequence CreateVoiceCallSequenceRequest `json:"sequence"`
 
-	// To Canonical E.164 phone number, with a leading plus sign and four to fifteen digits.
-	To VoiceSequencePhoneNumber `json:"to"`
+	// To A phone number in E.164 form, such as `+12025550100`, or a WhatsApp number written as `wa` followed by its E.164 form, such as `wa+12025550100`.
+	To VoiceCallAddress `json:"to"`
 }
 
 // CreateVoiceCallSequenceRequest Supply exactly one of `id`, to run a saved sequence's active publication, or `definition`, to run a sequence once without saving it.
@@ -38745,6 +38748,9 @@ type VoiceCall struct {
 	WorkspaceId WorkspaceID `json:"workspace_id"`
 }
 
+// VoiceCallAddress A phone number in E.164 form, such as `+12025550100`, or a WhatsApp number written as `wa` followed by its E.164 form, such as `wa+12025550100`.
+type VoiceCallAddress = string
+
 // VoiceCallDirection Whether the call was placed from your side, by your PBX, the API, the browser or Bird dialing onward for you (outbound), or arrived from a remote party (inbound).
 type VoiceCallDirection string
 
@@ -40106,9 +40112,6 @@ type VoiceSequenceID = string
 
 // VoiceSequenceNodeID Stable identifier for a node within one sequence definition.
 type VoiceSequenceNodeID = string
-
-// VoiceSequencePhoneNumber Canonical E.164 phone number, with a leading plus sign and four to fifteen digits.
-type VoiceSequencePhoneNumber = string
 
 // VoiceSequencePortSample defines model for VoiceSequencePortSample.
 type VoiceSequencePortSample struct {

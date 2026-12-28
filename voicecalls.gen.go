@@ -19,9 +19,9 @@ const (
 
 // VoiceCallsCreateParams is the request body for create.
 type VoiceCallsCreateParams struct {
-	// Calling number that this workspace is permitted to present.
+	// Calling number that this workspace is permitted to present. For a WhatsApp call, the workspace's WhatsApp number with calling turned on, as `wa+<E.164>`.
 	From string
-	// Recipient number in canonical E.164 form.
+	// Recipient number in E.164 form. For a WhatsApp call, the WhatsApp user's number as `wa+<E.164>`. Use `wa+` on both `from` and `to`, or on neither.
 	To string
 	// Maximum ringing time for the original dialing attempt, shared across routing candidates.
 	RingingTimeoutSeconds *int
@@ -38,7 +38,7 @@ func (p VoiceCallsCreateParams) toWire() oapi.CreateVoiceCallRequest {
 	return body
 }
 
-// Create Places a real outbound call that runs a voice sequence after the recipient answers. Requires voice:write; normal calling charges apply. Set `sequence.id` to run a saved sequence's active publication, or `sequence.definition` to run a complete definition once without saving it; never both. An inline definition must pass publication checks; an invalid one is refused with a 422 naming its first problem under `/sequence/definition`. An inline run executes at most 16 commands. Supply a stable idempotency_key and reuse it with identical input for retries. The same key replays the original acceptance for three hours, and a new key places another charged call. A 202 response reserves call, leg and run IDs; it does not prove connection. Use `voice.legs.get` with `initial_leg_id` to inspect the leg outcome, and look up the sequence run by `sequence.run_id`, which also reports a run that ended before any leg existed. Never use a new key merely because an earlier result is missing.
+// Create Places a real outbound call that runs a voice sequence after the recipient answers. Requires voice:write; normal calling charges apply. For a WhatsApp call, write both `from` and `to` as `wa+<E.164>`; `from` must be a WhatsApp number of the workspace with calling turned on, and the user may need to have allowed calls from it. Set `sequence.id` to run a saved sequence's active publication, or `sequence.definition` to run a complete definition once without saving it; never both. An inline definition must pass publication checks; an invalid one is refused with a 422 naming its first problem under `/sequence/definition`. An inline run executes at most 16 commands. Supply a stable idempotency_key and reuse it with identical input for retries. The same key replays the original acceptance for three hours, and a new key places another charged call. A 202 response reserves call, leg and run IDs; it does not prove connection. Use `voice.legs.get` with `initial_leg_id` to inspect the leg outcome, and look up the sequence run by `sequence.run_id`, which also reports a run that ended before any leg existed. Never use a new key merely because an earlier result is missing.
 func (s *VoiceCallsService) Create(ctx context.Context, params VoiceCallsCreateParams, opts ...option.RequestOption) (*VoiceCall, error) {
 	body, err := s.post(ctx, opts, func(ctx context.Context, idempotencyKey string, cfg requestConfig) (*http.Response, error) {
 		op := &oapi.CreateVoiceCallParams{}
