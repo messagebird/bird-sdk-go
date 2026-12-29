@@ -21,6 +21,8 @@ type BroadcastsListParams struct {
 	Status []EmailBroadcastStatus
 	// Filter by audience. Only broadcasts that use this audience are returned.
 	AudienceID string
+	// Return only broadcasts configured with this email topic.
+	TopicID string
 	// Filter by tag. Pass `name` to match any broadcast that has that tag name, or pass `name:value` to match a specific tag pair, for example `campaign:spring_launch`.
 	Tag string
 	// Case-insensitive literal substring match against the broadcast's tags or the referenced template's name. With `email_management` read access, also matches the subject in the effective language of the template version resolved when this broadcast's execution starts. Draft and scheduled broadcasts have no execution subject to search. Percent signs, underscores, and backslashes are literal characters.
@@ -37,6 +39,7 @@ func (p BroadcastsListParams) toWire(startingAfter string) *oapi.ListEmailBroadc
 		EndingBefore:  optStr(p.EndingBefore),
 		Status:        optSlice(p.Status),
 		AudienceId:    optZero(p.AudienceID),
+		TopicId:       optZero(p.TopicID),
 		Tag:           optStr(p.Tag),
 		Q:             optStr(p.Q),
 		CreatedAfter:  optTime(p.CreatedAfter),

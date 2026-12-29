@@ -345,6 +345,15 @@ type (
 	EmailThreadMessageRecipientStatus                      = oapi.EmailThreadMessageRecipientStatus
 	EmailThreadMessageSource                               = oapi.EmailThreadMessageSource
 	EmailThreadParticipantName                             = oapi.EmailThreadParticipantName
+	EmailTopicArchivedEventType                            = oapi.EmailTopicArchivedEventType
+	EmailTopicCreatedEventType                             = oapi.EmailTopicCreatedEventType
+	EmailTopicDefault                                      = oapi.EmailTopicDefault
+	EmailTopicOneClick                                     = oapi.EmailTopicOneClick
+	EmailTopicRestoredEventType                            = oapi.EmailTopicRestoredEventType
+	EmailTopicUnsubscribeMethod                            = oapi.EmailTopicUnsubscribeMethod
+	EmailTopicUnsubscribedEventType                        = oapi.EmailTopicUnsubscribedEventType
+	EmailTopicUpdatedEventType                             = oapi.EmailTopicUpdatedEventType
+	EmailTopicVisibility                                   = oapi.EmailTopicVisibility
 	ErrorBody                                              = oapi.ErrorBody
 	ErrorBodyType                                          = oapi.ErrorBodyType
 	EsimAvailableAction                                    = oapi.EsimAvailableAction
@@ -462,6 +471,17 @@ type (
 	EmailScheduledEventType                                = oapi.EventEmailScheduledType
 	EmailSuppressionCreatedEventData                       = oapi.EventEmailSuppressionCreatedData
 	EmailSuppressionCreatedEventType                       = oapi.EventEmailSuppressionCreatedType
+	EmailTopicArchivedEvent                                = oapi.EventEmailTopicArchived
+	EmailTopicArchivedEventData                            = oapi.EventEmailTopicArchivedData
+	EmailTopicEventBase                                    = oapi.EventEmailTopicBase
+	EmailTopicCreatedEvent                                 = oapi.EventEmailTopicCreated
+	EmailTopicCreatedEventData                             = oapi.EventEmailTopicCreatedData
+	EmailTopicRestoredEvent                                = oapi.EventEmailTopicRestored
+	EmailTopicRestoredEventData                            = oapi.EventEmailTopicRestoredData
+	EmailTopicUnsubscribedEvent                            = oapi.EventEmailTopicUnsubscribed
+	EmailTopicUnsubscribedEventData                        = oapi.EventEmailTopicUnsubscribedData
+	EmailTopicUpdatedEvent                                 = oapi.EventEmailTopicUpdated
+	EmailTopicUpdatedEventData                             = oapi.EventEmailTopicUpdatedData
 	EmailUnsubscribedEventData                             = oapi.EventEmailUnsubscribedData
 	EmailUnsubscribedEventType                             = oapi.EventEmailUnsubscribedType
 	PreferenceEventBase                                    = oapi.EventPreferenceBase
@@ -1917,6 +1937,46 @@ const (
 	EmailThreadWritableFolderArchive EmailThreadWritableFolder = "archive"
 	EmailThreadWritableFolderInbox   EmailThreadWritableFolder = "inbox"
 	EmailThreadWritableFolderSpam    EmailThreadWritableFolder = "spam"
+)
+
+const (
+	EmailTopicArchivedEventTypeEmailTopicArchived EmailTopicArchivedEventType = "email.topic.archived"
+)
+
+const (
+	EmailTopicCreatedEventTypeEmailTopicCreated EmailTopicCreatedEventType = "email.topic.created"
+)
+
+const (
+	EmailTopicDefaultSubscribed   EmailTopicDefault = "subscribed"
+	EmailTopicDefaultUnsubscribed EmailTopicDefault = "unsubscribed"
+)
+
+const (
+	EmailTopicOneClickAllMarketing EmailTopicOneClick = "all_marketing"
+	EmailTopicOneClickTopic        EmailTopicOneClick = "topic"
+)
+
+const (
+	EmailTopicRestoredEventTypeEmailTopicRestored EmailTopicRestoredEventType = "email.topic.restored"
+)
+
+const (
+	EmailTopicUnsubscribeMethodLink            EmailTopicUnsubscribeMethod = "link"
+	EmailTopicUnsubscribeMethodListUnsubscribe EmailTopicUnsubscribeMethod = "list_unsubscribe"
+)
+
+const (
+	EmailTopicUnsubscribedEventTypeEmailTopicUnsubscribed EmailTopicUnsubscribedEventType = "email.topic_unsubscribed"
+)
+
+const (
+	EmailTopicUpdatedEventTypeEmailTopicUpdated EmailTopicUpdatedEventType = "email.topic.updated"
+)
+
+const (
+	EmailTopicVisibilityPrivate EmailTopicVisibility = "private"
+	EmailTopicVisibilityPublic  EmailTopicVisibility = "public"
 )
 
 const (

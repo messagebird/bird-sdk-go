@@ -41,11 +41,15 @@ type PreferencesCreateParams struct {
 	// BrandID selects the business for an email preference.
 	// Omitted or null selects the original business.
 	BrandID Nullable[string]
+	// TopicID scopes an email preference statement to one email topic.
+	// Omitted or null targets all marketing for the selected Brand.
+	TopicID Nullable[string]
 }
 
 func (p PreferencesCreateParams) toWire() oapi.PreferenceIndividualCreate {
 	return oapi.PreferenceIndividualCreate{
 		BrandId:     p.BrandID,
+		TopicId:     p.TopicID,
 		Channel:     p.Channel,
 		Handle:      p.Handle,
 		Status:      p.Status,

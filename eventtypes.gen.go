@@ -49,6 +49,11 @@ const (
 	EventTypeEmailRejected                   = oapi.EventTypeEmailRejected
 	EventTypeEmailScheduled                  = oapi.EventTypeEmailScheduled
 	EventTypeEmailSuppressionCreated         = oapi.EventTypeEmailSuppressionCreated
+	EventTypeEmailTopicArchived              = oapi.EventTypeEmailTopicArchived
+	EventTypeEmailTopicCreated               = oapi.EventTypeEmailTopicCreated
+	EventTypeEmailTopicRestored              = oapi.EventTypeEmailTopicRestored
+	EventTypeEmailTopicUnsubscribed          = oapi.EventTypeEmailTopicUnsubscribed
+	EventTypeEmailTopicUpdated               = oapi.EventTypeEmailTopicUpdated
 	EventTypeEmailUnsubscribed               = oapi.EventTypeEmailUnsubscribed
 	EventTypePreferenceDeleted               = oapi.EventTypePreferenceDeleted
 	EventTypePreferenceGranted               = oapi.EventTypePreferenceGranted

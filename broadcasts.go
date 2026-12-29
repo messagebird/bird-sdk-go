@@ -67,6 +67,8 @@ type BroadcastsCreateParams struct {
 	ScheduledAt time.Time
 	// Brand selection. Omitted or null uses the workspace default Brand at first scheduling or sending.
 	BrandID Nullable[string]
+	// Topic selection for marketing broadcasts. Omitted or null sends without a topic.
+	TopicID Nullable[string]
 	// Sends seed copies with the broadcast for an automatic seed test. Nil seeds only when the audience contains a contact at the trigger address.
 	AutomaticSeeding *BroadcastsAutomaticSeeding
 }
@@ -90,6 +92,7 @@ func (c BroadcastsAutomaticSeeding) toWire() oapi.EmailBroadcastAutomaticSeeding
 func (p BroadcastsCreateParams) toWire() oapi.EmailBroadcastCreateRequest {
 	body := oapi.EmailBroadcastCreateRequest{
 		BrandId:     p.BrandID,
+		TopicId:     p.TopicID,
 		AudienceId:  optStr(p.AudienceID),
 		Headers:     (*oapi.EmailBroadcastHeaders)(optMap(p.Headers)),
 		Metadata:    optMap(p.Metadata),
@@ -275,6 +278,8 @@ type BroadcastsUpdateParams struct {
 	Category Category
 	// Preview business selection, editable only while draft. Null clears the selection; omitted retains it.
 	BrandID Nullable[string]
+	// Topic selection for marketing broadcasts, editable only while draft. Null clears the selection; omitted retains it.
+	TopicID Nullable[string]
 	// Value replaces the saved automatic seeding choice. Null seeds only when the audience contains a contact at the trigger address; unspecified keeps the saved choice.
 	AutomaticSeeding Nullable[BroadcastsAutomaticSeeding]
 }
@@ -305,6 +310,7 @@ func emptySliceIfNil[T any](s *[]T) *[]T {
 func (p BroadcastsUpdateParams) toWire() oapi.EmailBroadcastUpdateRequest {
 	body := oapi.EmailBroadcastUpdateRequest{
 		BrandId:     p.BrandID,
+		TopicId:     p.TopicID,
 		AudienceId:  optStr(p.AudienceID),
 		Headers:     (*oapi.EmailBroadcastHeaders)(emptyIfNil(p.Headers)),
 		Metadata:    emptyIfNil(p.Metadata),

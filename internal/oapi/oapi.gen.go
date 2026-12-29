@@ -4310,20 +4310,21 @@ func (e EmailEventRejectionReason) Valid() bool {
 
 // Defines values for EmailEventType.
 const (
-	EmailEventTypeEmailAccepted         EmailEventType = "email.accepted"
-	EmailEventTypeEmailBounced          EmailEventType = "email.bounced"
-	EmailEventTypeEmailCanceled         EmailEventType = "email.canceled"
-	EmailEventTypeEmailClicked          EmailEventType = "email.clicked"
-	EmailEventTypeEmailComplained       EmailEventType = "email.complained"
-	EmailEventTypeEmailDeferred         EmailEventType = "email.deferred"
-	EmailEventTypeEmailDelivered        EmailEventType = "email.delivered"
-	EmailEventTypeEmailListUnsubscribed EmailEventType = "email.list_unsubscribed"
-	EmailEventTypeEmailOpened           EmailEventType = "email.opened"
-	EmailEventTypeEmailOutOfBandBounce  EmailEventType = "email.out_of_band_bounce"
-	EmailEventTypeEmailProcessed        EmailEventType = "email.processed"
-	EmailEventTypeEmailRejected         EmailEventType = "email.rejected"
-	EmailEventTypeEmailScheduled        EmailEventType = "email.scheduled"
-	EmailEventTypeEmailUnsubscribed     EmailEventType = "email.unsubscribed"
+	EmailEventTypeEmailAccepted          EmailEventType = "email.accepted"
+	EmailEventTypeEmailBounced           EmailEventType = "email.bounced"
+	EmailEventTypeEmailCanceled          EmailEventType = "email.canceled"
+	EmailEventTypeEmailClicked           EmailEventType = "email.clicked"
+	EmailEventTypeEmailComplained        EmailEventType = "email.complained"
+	EmailEventTypeEmailDeferred          EmailEventType = "email.deferred"
+	EmailEventTypeEmailDelivered         EmailEventType = "email.delivered"
+	EmailEventTypeEmailListUnsubscribed  EmailEventType = "email.list_unsubscribed"
+	EmailEventTypeEmailOpened            EmailEventType = "email.opened"
+	EmailEventTypeEmailOutOfBandBounce   EmailEventType = "email.out_of_band_bounce"
+	EmailEventTypeEmailProcessed         EmailEventType = "email.processed"
+	EmailEventTypeEmailRejected          EmailEventType = "email.rejected"
+	EmailEventTypeEmailScheduled         EmailEventType = "email.scheduled"
+	EmailEventTypeEmailTopicUnsubscribed EmailEventType = "email.topic_unsubscribed"
+	EmailEventTypeEmailUnsubscribed      EmailEventType = "email.unsubscribed"
 )
 
 // Valid indicates whether the value is a known member of the EmailEventType enum.
@@ -4354,6 +4355,8 @@ func (e EmailEventType) Valid() bool {
 	case EmailEventTypeEmailRejected:
 		return true
 	case EmailEventTypeEmailScheduled:
+		return true
+	case EmailEventTypeEmailTopicUnsubscribed:
 		return true
 	case EmailEventTypeEmailUnsubscribed:
 		return true
@@ -5018,19 +5021,19 @@ func (e EmailMessageCategory) Valid() bool {
 
 // Defines values for EmailMessageEngagement.
 const (
-	Clicked      EmailMessageEngagement = "clicked"
-	Opened       EmailMessageEngagement = "opened"
-	Unsubscribed EmailMessageEngagement = "unsubscribed"
+	EmailMessageEngagementClicked      EmailMessageEngagement = "clicked"
+	EmailMessageEngagementOpened       EmailMessageEngagement = "opened"
+	EmailMessageEngagementUnsubscribed EmailMessageEngagement = "unsubscribed"
 )
 
 // Valid indicates whether the value is a known member of the EmailMessageEngagement enum.
 func (e EmailMessageEngagement) Valid() bool {
 	switch e {
-	case Clicked:
+	case EmailMessageEngagementClicked:
 		return true
-	case Opened:
+	case EmailMessageEngagementOpened:
 		return true
-	case Unsubscribed:
+	case EmailMessageEngagementUnsubscribed:
 		return true
 	default:
 		return false
@@ -6012,6 +6015,174 @@ func (e EmailThreadWritableFolder) Valid() bool {
 	case EmailThreadWritableFolderInbox:
 		return true
 	case EmailThreadWritableFolderSpam:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EmailTopicArchivedEventType.
+const (
+	EmailTopicArchived EmailTopicArchivedEventType = "email.topic.archived"
+)
+
+// Valid indicates whether the value is a known member of the EmailTopicArchivedEventType enum.
+func (e EmailTopicArchivedEventType) Valid() bool {
+	switch e {
+	case EmailTopicArchived:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EmailTopicCreatedEventType.
+const (
+	EmailTopicCreated EmailTopicCreatedEventType = "email.topic.created"
+)
+
+// Valid indicates whether the value is a known member of the EmailTopicCreatedEventType enum.
+func (e EmailTopicCreatedEventType) Valid() bool {
+	switch e {
+	case EmailTopicCreated:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EmailTopicDefault.
+const (
+	EmailTopicDefaultSubscribed   EmailTopicDefault = "subscribed"
+	EmailTopicDefaultUnsubscribed EmailTopicDefault = "unsubscribed"
+)
+
+// Valid indicates whether the value is a known member of the EmailTopicDefault enum.
+func (e EmailTopicDefault) Valid() bool {
+	switch e {
+	case EmailTopicDefaultSubscribed:
+		return true
+	case EmailTopicDefaultUnsubscribed:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EmailTopicOneClick.
+const (
+	AllMarketing EmailTopicOneClick = "all_marketing"
+	Topic        EmailTopicOneClick = "topic"
+)
+
+// Valid indicates whether the value is a known member of the EmailTopicOneClick enum.
+func (e EmailTopicOneClick) Valid() bool {
+	switch e {
+	case AllMarketing:
+		return true
+	case Topic:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EmailTopicRecipientIneligibleReason.
+const (
+	TopicNotSubscribed        EmailTopicRecipientIneligibleReason = "topic_not_subscribed"
+	TopicUnsubscribed         EmailTopicRecipientIneligibleReason = "topic_unsubscribed"
+	UnsubscribedFromMarketing EmailTopicRecipientIneligibleReason = "unsubscribed_from_marketing"
+)
+
+// Valid indicates whether the value is a known member of the EmailTopicRecipientIneligibleReason enum.
+func (e EmailTopicRecipientIneligibleReason) Valid() bool {
+	switch e {
+	case TopicNotSubscribed:
+		return true
+	case TopicUnsubscribed:
+		return true
+	case UnsubscribedFromMarketing:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EmailTopicRestoredEventType.
+const (
+	EmailTopicRestored EmailTopicRestoredEventType = "email.topic.restored"
+)
+
+// Valid indicates whether the value is a known member of the EmailTopicRestoredEventType enum.
+func (e EmailTopicRestoredEventType) Valid() bool {
+	switch e {
+	case EmailTopicRestored:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EmailTopicUnsubscribeMethod.
+const (
+	Link            EmailTopicUnsubscribeMethod = "link"
+	ListUnsubscribe EmailTopicUnsubscribeMethod = "list_unsubscribe"
+)
+
+// Valid indicates whether the value is a known member of the EmailTopicUnsubscribeMethod enum.
+func (e EmailTopicUnsubscribeMethod) Valid() bool {
+	switch e {
+	case Link:
+		return true
+	case ListUnsubscribe:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EmailTopicUnsubscribedEventType.
+const (
+	EmailTopicUnsubscribed EmailTopicUnsubscribedEventType = "email.topic_unsubscribed"
+)
+
+// Valid indicates whether the value is a known member of the EmailTopicUnsubscribedEventType enum.
+func (e EmailTopicUnsubscribedEventType) Valid() bool {
+	switch e {
+	case EmailTopicUnsubscribed:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EmailTopicUpdatedEventType.
+const (
+	EmailTopicUpdated EmailTopicUpdatedEventType = "email.topic.updated"
+)
+
+// Valid indicates whether the value is a known member of the EmailTopicUpdatedEventType enum.
+func (e EmailTopicUpdatedEventType) Valid() bool {
+	switch e {
+	case EmailTopicUpdated:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EmailTopicVisibility.
+const (
+	Private EmailTopicVisibility = "private"
+	Public  EmailTopicVisibility = "public"
+)
+
+// Valid indicates whether the value is a known member of the EmailTopicVisibility enum.
+func (e EmailTopicVisibility) Valid() bool {
+	switch e {
+	case Private:
+		return true
+	case Public:
 		return true
 	default:
 		return false
@@ -11180,6 +11351,11 @@ const (
 	EventTypeEmailRejected                   WebhookEventType = "email.rejected"
 	EventTypeEmailScheduled                  WebhookEventType = "email.scheduled"
 	EventTypeEmailSuppressionCreated         WebhookEventType = "email_suppression.created"
+	EventTypeEmailTopicArchived              WebhookEventType = "email.topic.archived"
+	EventTypeEmailTopicCreated               WebhookEventType = "email.topic.created"
+	EventTypeEmailTopicRestored              WebhookEventType = "email.topic.restored"
+	EventTypeEmailTopicUnsubscribed          WebhookEventType = "email.topic_unsubscribed"
+	EventTypeEmailTopicUpdated               WebhookEventType = "email.topic.updated"
 	EventTypeEmailUnsubscribed               WebhookEventType = "email.unsubscribed"
 	EventTypePreferenceDeleted               WebhookEventType = "preference.deleted"
 	EventTypePreferenceGranted               WebhookEventType = "preference.granted"
@@ -11296,6 +11472,16 @@ func (e WebhookEventType) Valid() bool {
 	case EventTypeEmailScheduled:
 		return true
 	case EventTypeEmailSuppressionCreated:
+		return true
+	case EventTypeEmailTopicArchived:
+		return true
+	case EventTypeEmailTopicCreated:
+		return true
+	case EventTypeEmailTopicRestored:
+		return true
+	case EventTypeEmailTopicUnsubscribed:
+		return true
+	case EventTypeEmailTopicUpdated:
 		return true
 	case EventTypeEmailUnsubscribed:
 		return true
@@ -21691,6 +21877,9 @@ type EmailBroadcast struct {
 	// List and single-broadcast reads return the last saved values during refresh delays or failures. A new broadcast starts with saved zero counters, which remain until its first refresh. Counters are absent while historical totals have not been calculated or their retained history is incomplete. A failure to read saved counters fails the request. Creating, updating, sending, resuming, and canceling a broadcast return no counters.
 	SentCount *int64 `json:"sent_count,omitempty"`
 
+	// SkipCounts Aggregate counts of audience contacts skipped when this broadcast was prepared, keyed by skip reason (such as `topic_unsubscribed` and `topic_not_subscribed`). Returns `null` before preparation or when no skips were recorded.
+	SkipCounts *map[string]int64 `json:"skip_counts,omitempty"`
+
 	// StartedAt When the broadcast started sending. Absent until then. Older broadcasts waiting or paused for funds may lack that timestamp; they report their send authorization time, or creation time if that is also missing, so late-resume confirmation uses the same conservative time as the server. Compare with `sent_at`, which is when the broadcast finished sending.
 	StartedAt *time.Time `json:"started_at,omitempty"`
 
@@ -21705,6 +21894,9 @@ type EmailBroadcast struct {
 
 	// TextBytes Size of the plain-text body this broadcast sends, in bytes, or 0 when its content has no plain-text part. Measured, and absent, the same way as `html_bytes`.
 	TextBytes *int64 `json:"text_bytes,omitempty"`
+
+	// TopicId The marketing email topic selected for this broadcast, or `null` when no topic is set.
+	TopicId *EmailTopicID `json:"topic_id,omitempty"`
 
 	// TrackClicks Whether link clicks are tracked for this broadcast.
 	TrackClicks bool `json:"track_clicks"`
@@ -21890,6 +22082,9 @@ type EmailBroadcastCreateRequest struct {
 
 	// Template The template a new broadcast sends, and which of that template's languages goes out.
 	Template *EmailBroadcastTemplateCreate `json:"template,omitempty"`
+
+	// TopicId Selects an active marketing email topic for this broadcast. Only allowed when `category` is `marketing`. Unknown, foreign, or archived topics return `422`. The selected topic stays fixed through delivery and retries.
+	TopicId nullable.Nullable[EmailTopicID] `json:"topic_id,omitempty"`
 
 	// TrackClicks Whether to track link clicks for this broadcast.
 	TrackClicks *bool `json:"track_clicks,omitempty"`
@@ -22679,6 +22874,9 @@ type EmailBroadcastUpdateRequest struct {
 
 	// Template The template the broadcast sends, and the language to send it in, each changeable on its own. Set this to null to take the template and its language off a draft, or leave it out to keep the template, language and fixed version already set.
 	Template nullable.Nullable[EmailBroadcastTemplateUpdate] `json:"template,omitempty"`
+
+	// TopicId Changes the marketing email topic while this broadcast is a draft. Omission keeps the current selection; `null` clears it. Only allowed when `category` is `marketing`. Unknown, foreign, or archived topics, or changing the topic on a scheduled broadcast, return `422`.
+	TopicId nullable.Nullable[EmailTopicID] `json:"topic_id,omitempty"`
 
 	// TrackClicks Whether to track link clicks for this broadcast.
 	TrackClicks *bool `json:"track_clicks,omitempty"`
@@ -25064,6 +25262,9 @@ type EmailEvent struct {
 	// SendingIp The IP address used to send this message. Useful for spotting a deliverability problem that is tied to one specific sending IP rather than affecting all of them. Present on `email.delivered`, `email.bounced`, `email.out_of_band_bounce`, and `email.deferred` events.
 	SendingIp *string `json:"sending_ip,omitempty"`
 
+	// TopicId The email topic recorded on this event (for example on `email.topic_unsubscribed` or a topic-scoped send event), or `null` when not topic-scoped.
+	TopicId *EmailTopicID `json:"topic_id,omitempty"`
+
 	// Type Type of an event in a message's per-recipient delivery timeline.
 	//
 	// - `email.scheduled`: We accepted a send scheduled for a future time. Fires once for each message regardless of its recipient count.
@@ -25077,8 +25278,9 @@ type EmailEvent struct {
 	// - `email.canceled`: A scheduled send was canceled before it fired. Fires once for each message regardless of its recipient count.
 	// - `email.opened`: The recipient opened the message. Can fire more than once per recipient.
 	// - `email.clicked`: The recipient clicked a tracked link in the message. Can fire more than once per recipient.
-	// - `email.unsubscribed`: The recipient opted out through a tracked unsubscribe link in the message.
-	// - `email.list_unsubscribed`: The recipient opted out through the one-click unsubscribe control in their mail client.
+	// - `email.unsubscribed`: The recipient opted out of all marketing emails through a tracked unsubscribe link in the message.
+	// - `email.topic_unsubscribed`: The recipient opted out of a specific email topic through the hosted unsubscribe page or one-click topic unsubscribe.
+	// - `email.list_unsubscribed`: The recipient opted out of all marketing emails through the one-click unsubscribe control in their mail client.
 	// - `email.complained`: The recipient reported the message as spam through their mailbox provider.
 	//
 	// We can add new event types to this list over time, so treat a value you do not recognize as a new type rather than as an error.
@@ -25148,8 +25350,9 @@ type EmailEventList struct {
 // - `email.canceled`: A scheduled send was canceled before it fired. Fires once for each message regardless of its recipient count.
 // - `email.opened`: The recipient opened the message. Can fire more than once per recipient.
 // - `email.clicked`: The recipient clicked a tracked link in the message. Can fire more than once per recipient.
-// - `email.unsubscribed`: The recipient opted out through a tracked unsubscribe link in the message.
-// - `email.list_unsubscribed`: The recipient opted out through the one-click unsubscribe control in their mail client.
+// - `email.unsubscribed`: The recipient opted out of all marketing emails through a tracked unsubscribe link in the message.
+// - `email.topic_unsubscribed`: The recipient opted out of a specific email topic through the hosted unsubscribe page or one-click topic unsubscribe.
+// - `email.list_unsubscribed`: The recipient opted out of all marketing emails through the one-click unsubscribe control in their mail client.
 // - `email.complained`: The recipient reported the message as spam through their mailbox provider.
 //
 // We can add new event types to this list over time, so treat a value you do not recognize as a new type rather than as an error.
@@ -27219,6 +27422,9 @@ type EmailMessage struct {
 	// To Primary recipients. Length is the recipient count. Use the broadcasts endpoint for audience-targeted sends. Each entry's `name` is present when a display name was provided on the send.
 	To []EmailAddress `json:"to"`
 
+	// TopicId The marketing email topic selected when this message was accepted, or `null` when sent without a topic.
+	TopicId *EmailTopicID `json:"topic_id,omitempty"`
+
 	// TotalLatencyMs End-to-end accept → delivered time for the fastest delivered recipient, in milliseconds. Null until the first recipient is delivered.
 	TotalLatencyMs *int `json:"total_latency_ms,omitempty"`
 
@@ -27255,6 +27461,9 @@ type EmailMessageBatchItem struct {
 
 	// TemplateVersionId The exact template version this item rendered from, or null for an inline item. Record it to know which version a message came from: a template's live version changes every time you submit it. Reading that version later does not reproduce the delivered wording when the template links a reusable block, because the block shows its latest published content. The stored message content holds the delivered body while it is available.
 	TemplateVersionId *EmailTemplateVersionID `json:"template_version_id,omitempty"`
+
+	// TopicId The marketing email topic selected for this batch item, or `null` when sent without a topic.
+	TopicId *EmailTopicID `json:"topic_id,omitempty"`
 }
 
 // EmailMessageBatchItemCategory Resolved category for this batch item.
@@ -27373,6 +27582,9 @@ type EmailMessageSendRequest struct {
 
 	// To Primary recipients. Each entry is a plain email string, an RFC 5322 mailbox string (`Jane <jane@acme.com>`), or an object with an optional display name.
 	To []EmailAddressInput `json:"to"`
+
+	// TopicId Selects a marketing email topic for this send. Only allowed on marketing sends without custom `List-Unsubscribe` headers. Must reference an active topic in this workspace and requires an active Brand. The selected topic stays fixed for scheduled sends and retries.
+	TopicId nullable.Nullable[EmailTopicID] `json:"topic_id,omitempty"`
 
 	// TrackClicks Whether to track click events for this message.
 	TrackClicks *bool `json:"track_clicks,omitempty"`
@@ -27681,6 +27893,9 @@ type EmailSmtpConfig struct {
 	// Tags Structured `{name, value}` labels applied to every message submitted over SMTP with this key, the same tags used by the email sending API. Use tags to filter and break down your email statistics.
 	Tags []Tag `json:"tags"`
 
+	// TopicId Default marketing email topic applied to SMTP messages submitted with this key, or `null` when no topic is set.
+	TopicId *string `json:"topic_id,omitempty"`
+
 	// TrackClicks Whether click events are tracked for messages submitted over SMTP with this key.
 	TrackClicks bool `json:"track_clicks"`
 
@@ -27733,6 +27948,9 @@ type EmailSmtpConfigUpdate struct {
 
 	// Tags Structured `{name, value}` labels applied to every message submitted over SMTP with this key. Send an empty array to clear all tags, or omit to leave unchanged.
 	Tags *[]Tag `json:"tags,omitempty"`
+
+	// TopicId Select an active marketing email topic for messages submitted with this key. Allowed only when the key's category is `marketing`. Send `null` to clear the topic, or omit to keep the current selection. Clearing a saved topic remains allowed even if topics are no longer available to the workspace.
+	TopicId nullable.Nullable[string] `json:"topic_id,omitempty"`
 
 	// TrackClicks Whether to track click events for messages submitted over SMTP with this key. Omit to leave unchanged.
 	TrackClicks *bool `json:"track_clicks,omitempty"`
@@ -28650,6 +28868,15 @@ type EmailStatsTagsResponse struct {
 
 	// Total Total number of distinct retained tag pairs (`name` and `value`) with activity in the period before pagination, regardless of `limit`. Subject to monthly tag cardinality limits, so high-cardinality values beyond the cap are not included. Pass `next_cursor` as `starting_after` to request the next page.
 	Total *int `json:"total,omitempty"`
+}
+
+// EmailStatsUnsubscribesResponse Unsubscribe counts broken down by scope (each email topic plus all marketing). Rows overlap because one recipient can opt out of a topic and then all marketing from the same email.
+type EmailStatsUnsubscribesResponse struct {
+	// Data Unsubscribe rows by scope, ordered by `unsubscribes` descending. A row with `topic_id` set to `null` represents all-marketing opt-outs.
+	Data *[]EmailUnsubscribeScopeStatsPoint `json:"data,omitempty"`
+
+	// Period The window this Brand breakdown was actually computed against. Bounds are either inclusive calendar days (YYYY-MM-DD in the requested `timezone`, UTC when omitted) or RFC 3339 UTC instants marking the starts of the first and last included 15-minute quarters (aligned to local quarter-hour boundaries when `timezone` is set).
+	Period EmailStatsBrandPeriod `json:"period"`
 }
 
 // EmailTagStatsPoint Aggregate delivery and engagement stats for a single tag name-and-value pair over the requested period.
@@ -29987,6 +30214,204 @@ type EmailThreadUpdateRequest struct {
 
 // EmailThreadWritableFolder Folder a caller can choose through PATCH. Use DELETE to move a thread to trash and [Restore a thread from trash](/docs/api/reference/restore-email-thread) (POST /v1/email/threads/{thread_id}/restore) to recover it.
 type EmailThreadWritableFolder string
+
+// EmailTopic defines model for EmailTopic.
+type EmailTopic struct {
+	// ArchivedAt When this topic was archived, or `null` while active.
+	ArchivedAt *time.Time `json:"archived_at,omitempty"`
+	CreatedAt  *time.Time `json:"created_at,omitempty"`
+
+	// Default Who receives marketing emails naming this topic when they have not recorded a choice for it:
+	//
+	// - `subscribed`: Everyone receives the topic until they opt out.
+	// - `unsubscribed`: Only people who have explicitly opted in for this topic and Brand receive it.
+	//
+	// Fixed at creation and cannot be changed later.
+	Default EmailTopicDefault `json:"default"`
+
+	// Description Optional short description shown beneath the topic name on the hosted unsubscribe page.
+	Description *string      `json:"description"`
+	Id          EmailTopicID `json:"id"`
+
+	// Name Topic name shown to recipients on the hosted unsubscribe page. Unique case-insensitively among active topics in this workspace.
+	Name string `json:"name"`
+
+	// OneClick What the mailbox one-click Unsubscribe button stops for an email sent under this topic:
+	//
+	// - `topic`: Stops only this topic for the sending Brand.
+	// - `all_marketing`: Stops all marketing email from the sending Brand.
+	//
+	// Required when creating a topic, with no default. Updating this setting applies to emails sent afterward; links already sent keep the scope recorded when they were sent.
+	OneClick EmailTopicOneClick `json:"one_click"`
+
+	// OptInCount Number of current opt-ins to this topic, across all Brands.
+	OptInCount *int64 `json:"opt_in_count,omitempty"`
+
+	// OptOutCount Number of current opt-outs from this topic, across all Brands.
+	OptOutCount *int64     `json:"opt_out_count,omitempty"`
+	UpdatedAt   *time.Time `json:"updated_at,omitempty"`
+
+	// Visibility Which recipient unsubscribe pages list this topic as a switch:
+	//
+	// - `public`: Listed on every recipient page for this workspace.
+	// - `private`: Listed only when the page was opened from an email of this topic.
+	Visibility EmailTopicVisibility `json:"visibility"`
+}
+
+// EmailTopicArchivedEventType Always `email.topic.archived` for this event.
+type EmailTopicArchivedEventType string
+
+// EmailTopicCreate Create a workspace email topic.
+type EmailTopicCreate struct {
+	// Default Who receives marketing emails naming this topic when they have not recorded a choice for it:
+	//
+	// - `subscribed`: Everyone receives the topic until they opt out.
+	// - `unsubscribed`: Only people who have explicitly opted in for this topic and Brand receive it.
+	//
+	// Fixed at creation and cannot be changed later.
+	Default EmailTopicDefault `json:"default"`
+
+	// Description Optional description shown to recipients on the hosted unsubscribe page.
+	Description nullable.Nullable[string] `json:"description,omitempty"`
+
+	// Name Topic name shown to recipients. Trimmed; unique case-insensitively among active topics in this workspace.
+	Name string `json:"name"`
+
+	// OneClick What the mailbox one-click Unsubscribe button stops for an email sent under this topic:
+	//
+	// - `topic`: Stops only this topic for the sending Brand.
+	// - `all_marketing`: Stops all marketing email from the sending Brand.
+	//
+	// Required when creating a topic, with no default. Updating this setting applies to emails sent afterward; links already sent keep the scope recorded when they were sent.
+	OneClick EmailTopicOneClick `json:"one_click"`
+
+	// Visibility Which recipient unsubscribe pages list this topic as a switch:
+	//
+	// - `public`: Listed on every recipient page for this workspace.
+	// - `private`: Listed only when the page was opened from an email of this topic.
+	Visibility *EmailTopicVisibility `json:"visibility,omitempty"`
+}
+
+// EmailTopicCreatedEventType Always `email.topic.created` for this event.
+type EmailTopicCreatedEventType string
+
+// EmailTopicDefault Who receives marketing emails naming this topic when they have not recorded a choice for it:
+//
+// - `subscribed`: Everyone receives the topic until they opt out.
+// - `unsubscribed`: Only people who have explicitly opted in for this topic and Brand receive it.
+//
+// Fixed at creation and cannot be changed later.
+type EmailTopicDefault string
+
+// EmailTopicID defines model for EmailTopicID.
+type EmailTopicID = string
+
+// EmailTopicList defines model for EmailTopicList.
+type EmailTopicList struct {
+	// Data Email topics on this page.
+	Data []EmailTopic `json:"data"`
+
+	// NextCursor Cursor for the next page. Pass back as `starting_after` to advance forward. `null` when no next page exists.
+	NextCursor *string `json:"next_cursor"`
+
+	// PrevCursor Cursor for the previous page. Pass back as `ending_before` to step backward. `null` when no previous page exists.
+	PrevCursor *string `json:"prev_cursor"`
+
+	// RefreshCursor Refresh anchor, the first row of this response. Pass back as `ending_before` to fetch what precedes it in the current sort order. On a newest-first sort those are the items that have appeared since; on any other sort they are the items that sort earlier, so refreshing such a list means re-fetching it instead. Non-`null` whenever `data` is non-empty; `null` only on an empty page. Distinct from `prev_cursor`.
+	RefreshCursor *string `json:"refresh_cursor"`
+}
+
+// EmailTopicOneClick What the mailbox one-click Unsubscribe button stops for an email sent under this topic:
+//
+// - `topic`: Stops only this topic for the sending Brand.
+// - `all_marketing`: Stops all marketing email from the sending Brand.
+//
+// Required when creating a topic, with no default. Updating this setting applies to emails sent afterward; links already sent keep the scope recorded when they were sent.
+type EmailTopicOneClick string
+
+// EmailTopicRecipientCheckRequest Check whether a recipient's preferences allow marketing email for this topic and Brand.
+type EmailTopicRecipientCheckRequest struct {
+	// BrandId Brand whose preferences to evaluate. Omit or pass `null` to use the workspace's default Brand.
+	BrandId nullable.Nullable[BrandID] `json:"brand_id,omitempty"`
+
+	// Email Recipient email address to evaluate.
+	Email openapi_types.Email `json:"email"`
+}
+
+// EmailTopicRecipientCheckResponse Preference eligibility result for one recipient on this email topic and Brand. Delivery suppressions such as hard bounces are evaluated at send time and are not part of this check.
+type EmailTopicRecipientCheckResponse struct {
+	// Eligible Returns `true` when the recipient's stated preferences allow receiving marketing email for this topic from the selected Brand.
+	Eligible *bool `json:"eligible,omitempty"`
+
+	// Reason Why the recipient is not eligible when `eligible` is `false`; `null` or absent when eligible.
+	Reason *EmailTopicRecipientIneligibleReason `json:"reason,omitempty"`
+}
+
+// EmailTopicRecipientIneligibleReason Why the recipient is ineligible to receive marketing mail for this topic from the selected Brand:
+//
+// - `topic_unsubscribed`: The recipient opted out of this topic for this Brand.
+// - `topic_not_subscribed`: This topic defaults to `unsubscribed` and the recipient has not opted in for this Brand.
+// - `unsubscribed_from_marketing`: The recipient opted out of all marketing (or has an active attributed spam complaint) for this Brand.
+type EmailTopicRecipientIneligibleReason string
+
+// EmailTopicRestoredEventType Always `email.topic.restored` for this event.
+type EmailTopicRestoredEventType string
+
+// EmailTopicUnsubscribeMethod How the recipient unsubscribed from the email topic:
+//
+// - `link`: Confirmed through the hosted unsubscribe page or topic preference switches.
+// - `list_unsubscribe`: Triggered via an RFC 8058 mailbox one-click `List-Unsubscribe` action.
+type EmailTopicUnsubscribeMethod string
+
+// EmailTopicUnsubscribedEventType Always `email.topic_unsubscribed` for this event.
+type EmailTopicUnsubscribedEventType string
+
+// EmailTopicUpdate Update an active email topic. Omitted fields stay unchanged. The `default` rule is fixed at creation and cannot be changed.
+type EmailTopicUpdate struct {
+	// Description Updated description shown to recipients. Send `null` or an empty string to clear it.
+	Description nullable.Nullable[string] `json:"description,omitempty"`
+
+	// Name New topic name shown to recipients. Trimmed; unique case-insensitively among active topics in this workspace.
+	Name *string `json:"name,omitempty"`
+
+	// OneClick What the mailbox one-click Unsubscribe button stops for an email sent under this topic:
+	//
+	// - `topic`: Stops only this topic for the sending Brand.
+	// - `all_marketing`: Stops all marketing email from the sending Brand.
+	//
+	// Required when creating a topic, with no default. Updating this setting applies to emails sent afterward; links already sent keep the scope recorded when they were sent.
+	OneClick *EmailTopicOneClick `json:"one_click,omitempty"`
+
+	// Visibility Which recipient unsubscribe pages list this topic as a switch:
+	//
+	// - `public`: Listed on every recipient page for this workspace.
+	// - `private`: Listed only when the page was opened from an email of this topic.
+	Visibility *EmailTopicVisibility `json:"visibility,omitempty"`
+}
+
+// EmailTopicUpdatedEventType Always `email.topic.updated` for this event.
+type EmailTopicUpdatedEventType string
+
+// EmailTopicVisibility Which recipient unsubscribe pages list this topic as a switch:
+//
+// - `public`: Listed on every recipient page for this workspace.
+// - `private`: Listed only when the page was opened from an email of this topic.
+type EmailTopicVisibility string
+
+// EmailUnsubscribeScopeStatsPoint Distinct recipients who unsubscribed from one scope (an email topic, or all marketing when `topic_id` is `null`) in the requested period. Rows overlap when a recipient unsubscribes from multiple scopes and do not sum to the total unsubscribes count.
+type EmailUnsubscribeScopeStatsPoint struct {
+	// TopicArchived Returns `true` when `topic_id` refers to an archived topic; `false` for active topics and all-marketing opt-outs.
+	TopicArchived *bool `json:"topic_archived,omitempty"`
+
+	// TopicId Email topic that the unsubscribe applied to, or `null` for all-marketing opt-outs.
+	TopicId *EmailTopicID `json:"topic_id,omitempty"`
+
+	// TopicName Current name of the topic when `topic_id` is set, or `null` for all-marketing opt-outs.
+	TopicName *string `json:"topic_name,omitempty"`
+
+	// Unsubscribes Distinct recipients who unsubscribed from this scope during the period.
+	Unsubscribes *int64 `json:"unsubscribes,omitempty"`
+}
 
 // Error defines model for Error.
 type Error struct {
@@ -31718,11 +32143,11 @@ type EventEmailBase struct {
 	// BrandId The business whose email preferences and unsubscribe page apply.
 	BrandId *BrandID `json:"brand_id,omitempty"`
 
-	// BroadcastId The broadcast this send went out as part of, echoed on every per-recipient event for the send so you can attribute engagement to the broadcast without an extra lookup. Null when the send was not part of a broadcast. On `email.unsubscribed` and `email.list_unsubscribed`, null can also mean the recipient used an unsubscribe link that names no broadcast, so on those two events null does not rule a broadcast out.
+	// BroadcastId The broadcast this send went out as part of, echoed on every per-recipient event for the send so you can attribute engagement to the broadcast without an extra lookup. Null when the send was not part of a broadcast. On `email.unsubscribed`, `email.list_unsubscribed`, and `email.topic_unsubscribed`, null can also mean the recipient used an unsubscribe link that names no broadcast, so on those events null does not rule a broadcast out.
 	BroadcastId *EmailBroadcastID `json:"broadcast_id"`
 	EmailId     EmailID           `json:"email_id"`
 
-	// Metadata Metadata from the send request when available. Null when no metadata was supplied. On email.unsubscribed and email.list_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Keep a mapping from workspace_id and email_id to your own records for correlation.
+	// Metadata Metadata from the send request when available. Null when no metadata was supplied. On email.unsubscribed, email.list_unsubscribed, and email.topic_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Keep a mapping from workspace_id and email_id to your own records for correlation.
 	Metadata *map[string]interface{} `json:"metadata"`
 
 	// Recipient Recipient address as it appeared on the envelope.
@@ -31732,10 +32157,10 @@ type EventEmailBase struct {
 	// RecipientRole Envelope position of a recipient on an outbound email event.
 	RecipientRole RecipientRole `json:"recipient_role"`
 
-	// Reference The `reference` from the send request, echoed on the message's events. Absent when the send set none, and on `email.unsubscribed` and `email.list_unsubscribed` events Bird records from its own unsubscribe links, which carry no send fields.
+	// Reference The `reference` from the send request, echoed on the message's events. Absent when the send set none, and on `email.unsubscribed`, `email.list_unsubscribed`, and `email.topic_unsubscribed` events Bird records from its own unsubscribe links, which carry no send fields.
 	Reference *MessageReference `json:"reference,omitempty"`
 
-	// Tags Tags from the send request when available. Null when no tags were supplied. On email.unsubscribed and email.list_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Correlate using workspace_id and email_id even when tags are null.
+	// Tags Tags from the send request when available. Null when no tags were supplied. On email.unsubscribed, email.list_unsubscribed, and email.topic_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Correlate using workspace_id and email_id even when tags are null.
 	Tags        *[]Tag      `json:"tags"`
 	WorkspaceId WorkspaceID `json:"workspace_id"`
 }
@@ -31778,11 +32203,11 @@ type EventEmailBouncedData struct {
 	// BrandId The business whose email preferences and unsubscribe page apply.
 	BrandId *BrandID `json:"brand_id,omitempty"`
 
-	// BroadcastId The broadcast this send went out as part of, echoed on every per-recipient event for the send so you can attribute engagement to the broadcast without an extra lookup. Null when the send was not part of a broadcast. On `email.unsubscribed` and `email.list_unsubscribed`, null can also mean the recipient used an unsubscribe link that names no broadcast, so on those two events null does not rule a broadcast out.
+	// BroadcastId The broadcast this send went out as part of, echoed on every per-recipient event for the send so you can attribute engagement to the broadcast without an extra lookup. Null when the send was not part of a broadcast. On `email.unsubscribed`, `email.list_unsubscribed`, and `email.topic_unsubscribed`, null can also mean the recipient used an unsubscribe link that names no broadcast, so on those events null does not rule a broadcast out.
 	BroadcastId *EmailBroadcastID `json:"broadcast_id"`
 	EmailId     EmailID           `json:"email_id"`
 
-	// Metadata Metadata from the send request when available. Null when no metadata was supplied. On email.unsubscribed and email.list_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Keep a mapping from workspace_id and email_id to your own records for correlation.
+	// Metadata Metadata from the send request when available. Null when no metadata was supplied. On email.unsubscribed, email.list_unsubscribed, and email.topic_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Keep a mapping from workspace_id and email_id to your own records for correlation.
 	Metadata *map[string]interface{} `json:"metadata"`
 
 	// Recipient Recipient address as it appeared on the envelope.
@@ -31792,13 +32217,13 @@ type EventEmailBouncedData struct {
 	// RecipientRole Envelope position of a recipient on an outbound email event.
 	RecipientRole RecipientRole `json:"recipient_role"`
 
-	// Reference The `reference` from the send request, echoed on the message's events. Absent when the send set none, and on `email.unsubscribed` and `email.list_unsubscribed` events Bird records from its own unsubscribe links, which carry no send fields.
+	// Reference The `reference` from the send request, echoed on the message's events. Absent when the send set none, and on `email.unsubscribed`, `email.list_unsubscribed`, and `email.topic_unsubscribed` events Bird records from its own unsubscribe links, which carry no send fields.
 	Reference *MessageReference `json:"reference,omitempty"`
 
 	// SendingIp The IP address used to send this message, or null when it is not known.
 	SendingIp *string `json:"sending_ip"`
 
-	// Tags Tags from the send request when available. Null when no tags were supplied. On email.unsubscribed and email.list_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Correlate using workspace_id and email_id even when tags are null.
+	// Tags Tags from the send request when available. Null when no tags were supplied. On email.unsubscribed, email.list_unsubscribed, and email.topic_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Correlate using workspace_id and email_id even when tags are null.
 	Tags        *[]Tag      `json:"tags"`
 	WorkspaceId WorkspaceID `json:"workspace_id"`
 }
@@ -31841,14 +32266,14 @@ type EventEmailClickedData struct {
 	// BrandId The business whose email preferences and unsubscribe page apply.
 	BrandId *BrandID `json:"brand_id,omitempty"`
 
-	// BroadcastId The broadcast this send went out as part of, echoed on every per-recipient event for the send so you can attribute engagement to the broadcast without an extra lookup. Null when the send was not part of a broadcast. On `email.unsubscribed` and `email.list_unsubscribed`, null can also mean the recipient used an unsubscribe link that names no broadcast, so on those two events null does not rule a broadcast out.
+	// BroadcastId The broadcast this send went out as part of, echoed on every per-recipient event for the send so you can attribute engagement to the broadcast without an extra lookup. Null when the send was not part of a broadcast. On `email.unsubscribed`, `email.list_unsubscribed`, and `email.topic_unsubscribed`, null can also mean the recipient used an unsubscribe link that names no broadcast, so on those events null does not rule a broadcast out.
 	BroadcastId *EmailBroadcastID `json:"broadcast_id"`
 	EmailId     EmailID           `json:"email_id"`
 
 	// IpAddress IP address of the client that clicked the link, or null when it is not known.
 	IpAddress *string `json:"ip_address"`
 
-	// Metadata Metadata from the send request when available. Null when no metadata was supplied. On email.unsubscribed and email.list_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Keep a mapping from workspace_id and email_id to your own records for correlation.
+	// Metadata Metadata from the send request when available. Null when no metadata was supplied. On email.unsubscribed, email.list_unsubscribed, and email.topic_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Keep a mapping from workspace_id and email_id to your own records for correlation.
 	Metadata *map[string]interface{} `json:"metadata"`
 
 	// Recipient Recipient address as it appeared on the envelope.
@@ -31858,10 +32283,10 @@ type EventEmailClickedData struct {
 	// RecipientRole Envelope position of a recipient on an outbound email event.
 	RecipientRole RecipientRole `json:"recipient_role"`
 
-	// Reference The `reference` from the send request, echoed on the message's events. Absent when the send set none, and on `email.unsubscribed` and `email.list_unsubscribed` events Bird records from its own unsubscribe links, which carry no send fields.
+	// Reference The `reference` from the send request, echoed on the message's events. Absent when the send set none, and on `email.unsubscribed`, `email.list_unsubscribed`, and `email.topic_unsubscribed` events Bird records from its own unsubscribe links, which carry no send fields.
 	Reference *MessageReference `json:"reference,omitempty"`
 
-	// Tags Tags from the send request when available. Null when no tags were supplied. On email.unsubscribed and email.list_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Correlate using workspace_id and email_id even when tags are null.
+	// Tags Tags from the send request when available. Null when no tags were supplied. On email.unsubscribed, email.list_unsubscribed, and email.topic_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Correlate using workspace_id and email_id even when tags are null.
 	Tags *[]Tag `json:"tags"`
 
 	// Url The URL the recipient clicked.
@@ -31892,14 +32317,14 @@ type EventEmailComplainedData struct {
 	// BrandId The business whose email preferences and unsubscribe page apply.
 	BrandId *BrandID `json:"brand_id,omitempty"`
 
-	// BroadcastId The broadcast this send went out as part of, echoed on every per-recipient event for the send so you can attribute engagement to the broadcast without an extra lookup. Null when the send was not part of a broadcast. On `email.unsubscribed` and `email.list_unsubscribed`, null can also mean the recipient used an unsubscribe link that names no broadcast, so on those two events null does not rule a broadcast out.
+	// BroadcastId The broadcast this send went out as part of, echoed on every per-recipient event for the send so you can attribute engagement to the broadcast without an extra lookup. Null when the send was not part of a broadcast. On `email.unsubscribed`, `email.list_unsubscribed`, and `email.topic_unsubscribed`, null can also mean the recipient used an unsubscribe link that names no broadcast, so on those events null does not rule a broadcast out.
 	BroadcastId *EmailBroadcastID `json:"broadcast_id"`
 	EmailId     EmailID           `json:"email_id"`
 
 	// FeedbackType The kind of feedback the mailbox provider reported (such as `abuse` or `fraud`), or null when the provider did not specify one.
 	FeedbackType *string `json:"feedback_type"`
 
-	// Metadata Metadata from the send request when available. Null when no metadata was supplied. On email.unsubscribed and email.list_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Keep a mapping from workspace_id and email_id to your own records for correlation.
+	// Metadata Metadata from the send request when available. Null when no metadata was supplied. On email.unsubscribed, email.list_unsubscribed, and email.topic_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Keep a mapping from workspace_id and email_id to your own records for correlation.
 	Metadata *map[string]interface{} `json:"metadata"`
 
 	// Recipient Recipient address as it appeared on the envelope.
@@ -31909,10 +32334,10 @@ type EventEmailComplainedData struct {
 	// RecipientRole Envelope position of a recipient on an outbound email event.
 	RecipientRole RecipientRole `json:"recipient_role"`
 
-	// Reference The `reference` from the send request, echoed on the message's events. Absent when the send set none, and on `email.unsubscribed` and `email.list_unsubscribed` events Bird records from its own unsubscribe links, which carry no send fields.
+	// Reference The `reference` from the send request, echoed on the message's events. Absent when the send set none, and on `email.unsubscribed`, `email.list_unsubscribed`, and `email.topic_unsubscribed` events Bird records from its own unsubscribe links, which carry no send fields.
 	Reference *MessageReference `json:"reference,omitempty"`
 
-	// Tags Tags from the send request when available. Null when no tags were supplied. On email.unsubscribed and email.list_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Correlate using workspace_id and email_id even when tags are null.
+	// Tags Tags from the send request when available. Null when no tags were supplied. On email.unsubscribed, email.list_unsubscribed, and email.topic_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Correlate using workspace_id and email_id even when tags are null.
 	Tags        *[]Tag      `json:"tags"`
 	WorkspaceId WorkspaceID `json:"workspace_id"`
 }
@@ -31949,14 +32374,14 @@ type EventEmailDeferredData struct {
 	// BrandId The business whose email preferences and unsubscribe page apply.
 	BrandId *BrandID `json:"brand_id,omitempty"`
 
-	// BroadcastId The broadcast this send went out as part of, echoed on every per-recipient event for the send so you can attribute engagement to the broadcast without an extra lookup. Null when the send was not part of a broadcast. On `email.unsubscribed` and `email.list_unsubscribed`, null can also mean the recipient used an unsubscribe link that names no broadcast, so on those two events null does not rule a broadcast out.
+	// BroadcastId The broadcast this send went out as part of, echoed on every per-recipient event for the send so you can attribute engagement to the broadcast without an extra lookup. Null when the send was not part of a broadcast. On `email.unsubscribed`, `email.list_unsubscribed`, and `email.topic_unsubscribed`, null can also mean the recipient used an unsubscribe link that names no broadcast, so on those events null does not rule a broadcast out.
 	BroadcastId *EmailBroadcastID `json:"broadcast_id"`
 
 	// DeferReason Human-readable reason the receiving mail server gave for the deferral, or null when none was provided.
 	DeferReason *string `json:"defer_reason"`
 	EmailId     EmailID `json:"email_id"`
 
-	// Metadata Metadata from the send request when available. Null when no metadata was supplied. On email.unsubscribed and email.list_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Keep a mapping from workspace_id and email_id to your own records for correlation.
+	// Metadata Metadata from the send request when available. Null when no metadata was supplied. On email.unsubscribed, email.list_unsubscribed, and email.topic_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Keep a mapping from workspace_id and email_id to your own records for correlation.
 	Metadata *map[string]interface{} `json:"metadata"`
 
 	// Recipient Recipient address as it appeared on the envelope.
@@ -31966,13 +32391,13 @@ type EventEmailDeferredData struct {
 	// RecipientRole Envelope position of a recipient on an outbound email event.
 	RecipientRole RecipientRole `json:"recipient_role"`
 
-	// Reference The `reference` from the send request, echoed on the message's events. Absent when the send set none, and on `email.unsubscribed` and `email.list_unsubscribed` events Bird records from its own unsubscribe links, which carry no send fields.
+	// Reference The `reference` from the send request, echoed on the message's events. Absent when the send set none, and on `email.unsubscribed`, `email.list_unsubscribed`, and `email.topic_unsubscribed` events Bird records from its own unsubscribe links, which carry no send fields.
 	Reference *MessageReference `json:"reference,omitempty"`
 
 	// SendingIp The IP address used to send this message, or null when it is not known.
 	SendingIp *string `json:"sending_ip"`
 
-	// Tags Tags from the send request when available. Null when no tags were supplied. On email.unsubscribed and email.list_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Correlate using workspace_id and email_id even when tags are null.
+	// Tags Tags from the send request when available. Null when no tags were supplied. On email.unsubscribed, email.list_unsubscribed, and email.topic_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Correlate using workspace_id and email_id even when tags are null.
 	Tags        *[]Tag      `json:"tags"`
 	WorkspaceId WorkspaceID `json:"workspace_id"`
 }
@@ -32240,7 +32665,7 @@ type EventEmailOpenedData struct {
 	// BrandId The business whose email preferences and unsubscribe page apply.
 	BrandId *BrandID `json:"brand_id,omitempty"`
 
-	// BroadcastId The broadcast this send went out as part of, echoed on every per-recipient event for the send so you can attribute engagement to the broadcast without an extra lookup. Null when the send was not part of a broadcast. On `email.unsubscribed` and `email.list_unsubscribed`, null can also mean the recipient used an unsubscribe link that names no broadcast, so on those two events null does not rule a broadcast out.
+	// BroadcastId The broadcast this send went out as part of, echoed on every per-recipient event for the send so you can attribute engagement to the broadcast without an extra lookup. Null when the send was not part of a broadcast. On `email.unsubscribed`, `email.list_unsubscribed`, and `email.topic_unsubscribed`, null can also mean the recipient used an unsubscribe link that names no broadcast, so on those events null does not rule a broadcast out.
 	BroadcastId *EmailBroadcastID `json:"broadcast_id"`
 	EmailId     EmailID           `json:"email_id"`
 
@@ -32250,7 +32675,7 @@ type EventEmailOpenedData struct {
 	// IsPrefetched True when an inbox privacy feature such as Apple Mail Privacy Protection fetched the tracking pixel automatically, false when the open was not identified as such a fetch, and null when the open was not classified. Gmail usually loads images through its image proxy when the message is opened, and those opens report false. Gmail can also prefetch images before the message is displayed, and those opens report true when identified. Skipping opens where this is true excludes known automated fetches only: a null open passes that filter, and false does not prove a person opened the message. To match Bird's open rate, drop opens where this is true, then count distinct recipients. Bird sends it on every new event; events recorded before the field existed omit it, including when a retry or replay resends them.
 	IsPrefetched *bool `json:"is_prefetched,omitempty"`
 
-	// Metadata Metadata from the send request when available. Null when no metadata was supplied. On email.unsubscribed and email.list_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Keep a mapping from workspace_id and email_id to your own records for correlation.
+	// Metadata Metadata from the send request when available. Null when no metadata was supplied. On email.unsubscribed, email.list_unsubscribed, and email.topic_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Keep a mapping from workspace_id and email_id to your own records for correlation.
 	Metadata *map[string]interface{} `json:"metadata"`
 
 	// Recipient Recipient address as it appeared on the envelope.
@@ -32260,10 +32685,10 @@ type EventEmailOpenedData struct {
 	// RecipientRole Envelope position of a recipient on an outbound email event.
 	RecipientRole RecipientRole `json:"recipient_role"`
 
-	// Reference The `reference` from the send request, echoed on the message's events. Absent when the send set none, and on `email.unsubscribed` and `email.list_unsubscribed` events Bird records from its own unsubscribe links, which carry no send fields.
+	// Reference The `reference` from the send request, echoed on the message's events. Absent when the send set none, and on `email.unsubscribed`, `email.list_unsubscribed`, and `email.topic_unsubscribed` events Bird records from its own unsubscribe links, which carry no send fields.
 	Reference *MessageReference `json:"reference,omitempty"`
 
-	// Tags Tags from the send request when available. Null when no tags were supplied. On email.unsubscribed and email.list_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Correlate using workspace_id and email_id even when tags are null.
+	// Tags Tags from the send request when available. Null when no tags were supplied. On email.unsubscribed, email.list_unsubscribed, and email.topic_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Correlate using workspace_id and email_id even when tags are null.
 	Tags *[]Tag `json:"tags"`
 
 	// UserAgent User-agent string of the client that opened the email, or null when it is not known.
@@ -32309,11 +32734,11 @@ type EventEmailOutOfBandBounceData struct {
 	// BrandId The business whose email preferences and unsubscribe page apply.
 	BrandId *BrandID `json:"brand_id,omitempty"`
 
-	// BroadcastId The broadcast this send went out as part of, echoed on every per-recipient event for the send so you can attribute engagement to the broadcast without an extra lookup. Null when the send was not part of a broadcast. On `email.unsubscribed` and `email.list_unsubscribed`, null can also mean the recipient used an unsubscribe link that names no broadcast, so on those two events null does not rule a broadcast out.
+	// BroadcastId The broadcast this send went out as part of, echoed on every per-recipient event for the send so you can attribute engagement to the broadcast without an extra lookup. Null when the send was not part of a broadcast. On `email.unsubscribed`, `email.list_unsubscribed`, and `email.topic_unsubscribed`, null can also mean the recipient used an unsubscribe link that names no broadcast, so on those events null does not rule a broadcast out.
 	BroadcastId *EmailBroadcastID `json:"broadcast_id"`
 	EmailId     EmailID           `json:"email_id"`
 
-	// Metadata Metadata from the send request when available. Null when no metadata was supplied. On email.unsubscribed and email.list_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Keep a mapping from workspace_id and email_id to your own records for correlation.
+	// Metadata Metadata from the send request when available. Null when no metadata was supplied. On email.unsubscribed, email.list_unsubscribed, and email.topic_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Keep a mapping from workspace_id and email_id to your own records for correlation.
 	Metadata *map[string]interface{} `json:"metadata"`
 
 	// Recipient Recipient address as it appeared on the envelope.
@@ -32323,13 +32748,13 @@ type EventEmailOutOfBandBounceData struct {
 	// RecipientRole Envelope position of a recipient on an outbound email event.
 	RecipientRole RecipientRole `json:"recipient_role"`
 
-	// Reference The `reference` from the send request, echoed on the message's events. Absent when the send set none, and on `email.unsubscribed` and `email.list_unsubscribed` events Bird records from its own unsubscribe links, which carry no send fields.
+	// Reference The `reference` from the send request, echoed on the message's events. Absent when the send set none, and on `email.unsubscribed`, `email.list_unsubscribed`, and `email.topic_unsubscribed` events Bird records from its own unsubscribe links, which carry no send fields.
 	Reference *MessageReference `json:"reference,omitempty"`
 
 	// SendingIp The IP address used to send this message, or null when it is not known.
 	SendingIp *string `json:"sending_ip"`
 
-	// Tags Tags from the send request when available. Null when no tags were supplied. On email.unsubscribed and email.list_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Correlate using workspace_id and email_id even when tags are null.
+	// Tags Tags from the send request when available. Null when no tags were supplied. On email.unsubscribed, email.list_unsubscribed, and email.topic_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Correlate using workspace_id and email_id even when tags are null.
 	Tags        *[]Tag      `json:"tags"`
 	WorkspaceId WorkspaceID `json:"workspace_id"`
 }
@@ -32440,11 +32865,11 @@ type EventEmailRejectedData struct {
 	// BrandId The business whose email preferences and unsubscribe page apply.
 	BrandId *BrandID `json:"brand_id,omitempty"`
 
-	// BroadcastId The broadcast this send went out as part of, echoed on every per-recipient event for the send so you can attribute engagement to the broadcast without an extra lookup. Null when the send was not part of a broadcast. On `email.unsubscribed` and `email.list_unsubscribed`, null can also mean the recipient used an unsubscribe link that names no broadcast, so on those two events null does not rule a broadcast out.
+	// BroadcastId The broadcast this send went out as part of, echoed on every per-recipient event for the send so you can attribute engagement to the broadcast without an extra lookup. Null when the send was not part of a broadcast. On `email.unsubscribed`, `email.list_unsubscribed`, and `email.topic_unsubscribed`, null can also mean the recipient used an unsubscribe link that names no broadcast, so on those events null does not rule a broadcast out.
 	BroadcastId *EmailBroadcastID `json:"broadcast_id"`
 	EmailId     EmailID           `json:"email_id"`
 
-	// Metadata Metadata from the send request when available. Null when no metadata was supplied. On email.unsubscribed and email.list_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Keep a mapping from workspace_id and email_id to your own records for correlation.
+	// Metadata Metadata from the send request when available. Null when no metadata was supplied. On email.unsubscribed, email.list_unsubscribed, and email.topic_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Keep a mapping from workspace_id and email_id to your own records for correlation.
 	Metadata *map[string]interface{} `json:"metadata"`
 
 	// Recipient Recipient address as it appeared on the envelope.
@@ -32454,7 +32879,7 @@ type EventEmailRejectedData struct {
 	// RecipientRole Envelope position of a recipient on an outbound email event.
 	RecipientRole RecipientRole `json:"recipient_role"`
 
-	// Reference The `reference` from the send request, echoed on the message's events. Absent when the send set none, and on `email.unsubscribed` and `email.list_unsubscribed` events Bird records from its own unsubscribe links, which carry no send fields.
+	// Reference The `reference` from the send request, echoed on the message's events. Absent when the send set none, and on `email.unsubscribed`, `email.list_unsubscribed`, and `email.topic_unsubscribed` events Bird records from its own unsubscribe links, which carry no send fields.
 	Reference *MessageReference `json:"reference,omitempty"`
 
 	// RejectionReason Why sending an email was stopped.
@@ -32474,7 +32899,7 @@ type EventEmailRejectedData struct {
 	// - `topic_not_subscribed`: This email's topic defaults to `unsubscribed`. The recipient has not subscribed to it.
 	RejectionReason EmailRejectionReason `json:"rejection_reason"`
 
-	// Tags Tags from the send request when available. Null when no tags were supplied. On email.unsubscribed and email.list_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Correlate using workspace_id and email_id even when tags are null.
+	// Tags Tags from the send request when available. Null when no tags were supplied. On email.unsubscribed, email.list_unsubscribed, and email.topic_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Correlate using workspace_id and email_id even when tags are null.
 	Tags        *[]Tag      `json:"tags"`
 	WorkspaceId WorkspaceID `json:"workspace_id"`
 }
@@ -32539,6 +32964,148 @@ type EventEmailSuppressionCreatedData struct {
 	SuppressionId SuppressionID `json:"suppression_id"`
 	WorkspaceId   WorkspaceID   `json:"workspace_id"`
 }
+
+// EventEmailTopicArchived A workspace email topic was archived.
+type EventEmailTopicArchived struct {
+	// Data Payload of the `email.topic.archived` event.
+	Data EventEmailTopicArchivedData `json:"data"`
+
+	// Timestamp When the topic was archived.
+	Timestamp time.Time `json:"timestamp"`
+
+	// Type Always `email.topic.archived` for this event.
+	Type EmailTopicArchivedEventType `json:"type"`
+}
+
+// EventEmailTopicArchivedData Identity and configuration fields shared by every email topic lifecycle event.
+type EventEmailTopicArchivedData = EventEmailTopicBase
+
+// EventEmailTopicBase Identity and configuration fields shared by every email topic lifecycle event.
+type EventEmailTopicBase struct {
+	// ArchivedAt When this topic was archived, or `null` while active.
+	ArchivedAt *time.Time `json:"archived_at"`
+
+	// Default Who receives marketing emails naming this topic when they have not recorded a choice for it:
+	//
+	// - `subscribed`: Everyone receives the topic until they opt out.
+	// - `unsubscribed`: Only people who have explicitly opted in for this topic and Brand receive it.
+	//
+	// Fixed at creation and cannot be changed later.
+	Default EmailTopicDefault `json:"default"`
+
+	// Description Optional description shown to recipients, or `null` when unset.
+	Description *string `json:"description"`
+
+	// Name Current topic name shown to recipients.
+	Name string `json:"name"`
+
+	// OneClick What the mailbox one-click Unsubscribe button stops for an email sent under this topic:
+	//
+	// - `topic`: Stops only this topic for the sending Brand.
+	// - `all_marketing`: Stops all marketing email from the sending Brand.
+	//
+	// Required when creating a topic, with no default. Updating this setting applies to emails sent afterward; links already sent keep the scope recorded when they were sent.
+	OneClick EmailTopicOneClick `json:"one_click"`
+	TopicId  EmailTopicID       `json:"topic_id"`
+
+	// Visibility Which recipient unsubscribe pages list this topic as a switch:
+	//
+	// - `public`: Listed on every recipient page for this workspace.
+	// - `private`: Listed only when the page was opened from an email of this topic.
+	Visibility  EmailTopicVisibility `json:"visibility"`
+	WorkspaceId WorkspaceID          `json:"workspace_id"`
+}
+
+// EventEmailTopicCreated A workspace email topic was created.
+type EventEmailTopicCreated struct {
+	// Data Payload of the `email.topic.created` event.
+	Data EventEmailTopicCreatedData `json:"data"`
+
+	// Timestamp When the topic was created.
+	Timestamp time.Time `json:"timestamp"`
+
+	// Type Always `email.topic.created` for this event.
+	Type EmailTopicCreatedEventType `json:"type"`
+}
+
+// EventEmailTopicCreatedData Identity and configuration fields shared by every email topic lifecycle event.
+type EventEmailTopicCreatedData = EventEmailTopicBase
+
+// EventEmailTopicRestored An archived workspace email topic was restored to active status.
+type EventEmailTopicRestored struct {
+	// Data Payload of the `email.topic.restored` event.
+	Data EventEmailTopicRestoredData `json:"data"`
+
+	// Timestamp When the topic was restored.
+	Timestamp time.Time `json:"timestamp"`
+
+	// Type Always `email.topic.restored` for this event.
+	Type EmailTopicRestoredEventType `json:"type"`
+}
+
+// EventEmailTopicRestoredData Identity and configuration fields shared by every email topic lifecycle event.
+type EventEmailTopicRestoredData = EventEmailTopicBase
+
+// EventEmailTopicUnsubscribed The recipient opted out of a specific email topic through the hosted unsubscribe page or one-click topic unsubscribe. Does not imply an all-marketing opt-out.
+type EventEmailTopicUnsubscribed struct {
+	// Data Payload of the `email.topic_unsubscribed` event.
+	Data EventEmailTopicUnsubscribedData `json:"data"`
+
+	// Timestamp Time the topic unsubscribe was recorded.
+	Timestamp time.Time `json:"timestamp"`
+
+	// Type Always `email.topic_unsubscribed` for this event.
+	Type EmailTopicUnsubscribedEventType `json:"type"`
+}
+
+// EventEmailTopicUnsubscribedData defines model for EventEmailTopicUnsubscribedData.
+type EventEmailTopicUnsubscribedData struct {
+	// BrandId The business whose email preferences and unsubscribe page apply.
+	BrandId *BrandID `json:"brand_id,omitempty"`
+
+	// BroadcastId The broadcast this send went out as part of, echoed on every per-recipient event for the send so you can attribute engagement to the broadcast without an extra lookup. Null when the send was not part of a broadcast. On `email.unsubscribed`, `email.list_unsubscribed`, and `email.topic_unsubscribed`, null can also mean the recipient used an unsubscribe link that names no broadcast, so on those events null does not rule a broadcast out.
+	BroadcastId *EmailBroadcastID `json:"broadcast_id"`
+	EmailId     EmailID           `json:"email_id"`
+
+	// Metadata Metadata from the send request when available. Null when no metadata was supplied. On email.unsubscribed, email.list_unsubscribed, and email.topic_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Keep a mapping from workspace_id and email_id to your own records for correlation.
+	Metadata *map[string]interface{} `json:"metadata"`
+
+	// Method How the recipient unsubscribed from the email topic:
+	//
+	// - `link`: Confirmed through the hosted unsubscribe page or topic preference switches.
+	// - `list_unsubscribe`: Triggered via an RFC 8058 mailbox one-click `List-Unsubscribe` action.
+	Method EmailTopicUnsubscribeMethod `json:"method"`
+
+	// Recipient Recipient address as it appeared on the envelope.
+	Recipient   openapi_types.Email `json:"recipient"`
+	RecipientId RecipientID         `json:"recipient_id"`
+
+	// RecipientRole Envelope position of a recipient on an outbound email event.
+	RecipientRole RecipientRole `json:"recipient_role"`
+
+	// Reference The `reference` from the send request, echoed on the message's events. Absent when the send set none, and on `email.unsubscribed`, `email.list_unsubscribed`, and `email.topic_unsubscribed` events Bird records from its own unsubscribe links, which carry no send fields.
+	Reference *MessageReference `json:"reference,omitempty"`
+
+	// Tags Tags from the send request when available. Null when no tags were supplied. On email.unsubscribed, email.list_unsubscribed, and email.topic_unsubscribed from Bird unsubscribe links, null for individual sends and when broadcast context is unavailable. Correlate using workspace_id and email_id even when tags are null.
+	Tags        *[]Tag       `json:"tags"`
+	TopicId     EmailTopicID `json:"topic_id"`
+	WorkspaceId WorkspaceID  `json:"workspace_id"`
+}
+
+// EventEmailTopicUpdated A workspace email topic was updated.
+type EventEmailTopicUpdated struct {
+	// Data Payload of the `email.topic.updated` event.
+	Data EventEmailTopicUpdatedData `json:"data"`
+
+	// Timestamp When the topic was updated.
+	Timestamp time.Time `json:"timestamp"`
+
+	// Type Always `email.topic.updated` for this event.
+	Type EmailTopicUpdatedEventType `json:"type"`
+}
+
+// EventEmailTopicUpdatedData Identity and configuration fields shared by every email topic lifecycle event.
+type EventEmailTopicUpdatedData = EventEmailTopicBase
 
 // EventEmailUnsubscribed Recipient unsubscribed by clicking a tracked unsubscribe link in the email. Fires once per recipient.
 type EventEmailUnsubscribed struct {
@@ -35511,6 +36078,9 @@ type PreferenceIndividualCreate struct {
 
 	// Status What the statement says: `granted` records consent to receive messages, `revoked` records an opt-out. There is no third state: a person who never stated anything simply has no preference on record.
 	Status PreferenceStatus `json:"status"`
+
+	// TopicId Limit an email preference statement to one email topic. Supported only on the email channel with `non_transactional` coverage. Opt-outs are accepted on archived topics; grants on archived topics return `422`.
+	TopicId nullable.Nullable[EmailTopicID] `json:"topic_id,omitempty"`
 }
 
 // PreferenceList defines model for PreferenceList.
@@ -35556,6 +36126,9 @@ type PreferenceStatement struct {
 
 	// Status What the statement says: `granted` records consent to receive messages, `revoked` records an opt-out. There is no third state: a person who never stated anything simply has no preference on record.
 	Status PreferenceStatus `json:"status"`
+
+	// TopicId Limit an email preference statement to one email topic. Supported only on the email channel with `non_transactional` coverage. Opt-outs are accepted on archived topics; grants on archived topics return `422`.
+	TopicId nullable.Nullable[EmailTopicID] `json:"topic_id,omitempty"`
 }
 
 // PreferenceStatus What the statement says: `granted` records consent to receive messages, `revoked` records an opt-out. There is no third state: a person who never stated anything simply has no preference on record.
@@ -41618,7 +42191,7 @@ type WhatsAppBusinessAccount struct {
 	// MetaSyncedAt When Bird last read this account's state from WhatsApp. `status`, `account_review_status`, `business_verification_status`, `marketing_messages_onboarding_status`, `portfolio` and `meta_health_status` are all that reading rather than live values; Bird re-reads roughly hourly. Absent for an account Bird has never read back.
 	MetaSyncedAt *time.Time `json:"meta_synced_at,omitempty"`
 
-	// Name The account's name, as WhatsApp reports it.
+	// Name The account's display name as WhatsApp reports it, or a fallback label derived from its active connected phone number when WhatsApp has not reported one.
 	Name *string `json:"name,omitempty"`
 
 	// Next What to do next about this account's ban. Each entry names one action and says why
@@ -49661,6 +50234,9 @@ type ListContactPreferencesParams struct {
 	// BrandId Return only this Brand's email preferences, including older preferences belonging to the original business. Omit to return all matching preferences. Empty, repeated or malformed values return 422. Where the endpoint also accepts a channel filter, it must be email. A Brand not found in this workspace returns 404.
 	BrandId *PreferenceBrandID `form:"brand_id,omitempty" json:"brand_id,omitempty"`
 
+	// TopicId Return only email preferences scoped to this email topic.
+	TopicId *EmailTopicID `form:"topic_id,omitempty" json:"topic_id,omitempty"`
+
 	// Limit Maximum number of items to return per page.
 	Limit *PaginationLimit `form:"limit,omitempty" json:"limit,omitempty"`
 
@@ -50037,6 +50613,9 @@ type ListEmailBroadcastsParams struct {
 
 	// AudienceId Filter by audience. Only broadcasts that use this audience are returned.
 	AudienceId *BroadcastAudienceFilter `form:"audience_id,omitempty" json:"audience_id,omitempty"`
+
+	// TopicId Return only broadcasts configured with this email topic.
+	TopicId *EmailTopicID `form:"topic_id,omitempty" json:"topic_id,omitempty"`
 
 	// Tag Filter by tag. Pass `name` to match any broadcast that has that tag name, or pass `name:value` to match a specific tag pair, for example `campaign:spring_launch`.
 	Tag *BroadcastTagFilter `form:"tag,omitempty" json:"tag,omitempty"`
@@ -55348,6 +55927,9 @@ type ListPreferencesParams struct {
 
 	// BrandId Return only this Brand's email preferences, including older preferences belonging to the original business. Omit to return all matching preferences. Empty, repeated or malformed values return 422. Where the endpoint also accepts a channel filter, it must be email. A Brand not found in this workspace returns 404.
 	BrandId *PreferenceBrandID `form:"brand_id,omitempty" json:"brand_id,omitempty"`
+
+	// TopicId Return only email preferences scoped to this email topic.
+	TopicId *EmailTopicID `form:"topic_id,omitempty" json:"topic_id,omitempty"`
 
 	// Limit Maximum number of items to return per page.
 	Limit *PaginationLimit `form:"limit,omitempty" json:"limit,omitempty"`
@@ -67696,6 +68278,146 @@ func (t *WebhookEvent) MergeEventEmailScheduled(v EventEmailScheduled) error {
 	return err
 }
 
+// AsEventEmailTopicArchived returns the union data inside the WebhookEvent as a EventEmailTopicArchived
+func (t WebhookEvent) AsEventEmailTopicArchived() (EventEmailTopicArchived, error) {
+	var body EventEmailTopicArchived
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEventEmailTopicArchived overwrites any union data inside the WebhookEvent as the provided EventEmailTopicArchived
+func (t *WebhookEvent) FromEventEmailTopicArchived(v EventEmailTopicArchived) error {
+	v.Type = "email.topic.archived"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEventEmailTopicArchived performs a merge with any union data inside the WebhookEvent, using the provided EventEmailTopicArchived
+func (t *WebhookEvent) MergeEventEmailTopicArchived(v EventEmailTopicArchived) error {
+	v.Type = "email.topic.archived"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEventEmailTopicCreated returns the union data inside the WebhookEvent as a EventEmailTopicCreated
+func (t WebhookEvent) AsEventEmailTopicCreated() (EventEmailTopicCreated, error) {
+	var body EventEmailTopicCreated
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEventEmailTopicCreated overwrites any union data inside the WebhookEvent as the provided EventEmailTopicCreated
+func (t *WebhookEvent) FromEventEmailTopicCreated(v EventEmailTopicCreated) error {
+	v.Type = "email.topic.created"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEventEmailTopicCreated performs a merge with any union data inside the WebhookEvent, using the provided EventEmailTopicCreated
+func (t *WebhookEvent) MergeEventEmailTopicCreated(v EventEmailTopicCreated) error {
+	v.Type = "email.topic.created"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEventEmailTopicRestored returns the union data inside the WebhookEvent as a EventEmailTopicRestored
+func (t WebhookEvent) AsEventEmailTopicRestored() (EventEmailTopicRestored, error) {
+	var body EventEmailTopicRestored
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEventEmailTopicRestored overwrites any union data inside the WebhookEvent as the provided EventEmailTopicRestored
+func (t *WebhookEvent) FromEventEmailTopicRestored(v EventEmailTopicRestored) error {
+	v.Type = "email.topic.restored"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEventEmailTopicRestored performs a merge with any union data inside the WebhookEvent, using the provided EventEmailTopicRestored
+func (t *WebhookEvent) MergeEventEmailTopicRestored(v EventEmailTopicRestored) error {
+	v.Type = "email.topic.restored"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEventEmailTopicUpdated returns the union data inside the WebhookEvent as a EventEmailTopicUpdated
+func (t WebhookEvent) AsEventEmailTopicUpdated() (EventEmailTopicUpdated, error) {
+	var body EventEmailTopicUpdated
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEventEmailTopicUpdated overwrites any union data inside the WebhookEvent as the provided EventEmailTopicUpdated
+func (t *WebhookEvent) FromEventEmailTopicUpdated(v EventEmailTopicUpdated) error {
+	v.Type = "email.topic.updated"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEventEmailTopicUpdated performs a merge with any union data inside the WebhookEvent, using the provided EventEmailTopicUpdated
+func (t *WebhookEvent) MergeEventEmailTopicUpdated(v EventEmailTopicUpdated) error {
+	v.Type = "email.topic.updated"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEventEmailTopicUnsubscribed returns the union data inside the WebhookEvent as a EventEmailTopicUnsubscribed
+func (t WebhookEvent) AsEventEmailTopicUnsubscribed() (EventEmailTopicUnsubscribed, error) {
+	var body EventEmailTopicUnsubscribed
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEventEmailTopicUnsubscribed overwrites any union data inside the WebhookEvent as the provided EventEmailTopicUnsubscribed
+func (t *WebhookEvent) FromEventEmailTopicUnsubscribed(v EventEmailTopicUnsubscribed) error {
+	v.Type = "email.topic_unsubscribed"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEventEmailTopicUnsubscribed performs a merge with any union data inside the WebhookEvent, using the provided EventEmailTopicUnsubscribed
+func (t *WebhookEvent) MergeEventEmailTopicUnsubscribed(v EventEmailTopicUnsubscribed) error {
+	v.Type = "email.topic_unsubscribed"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsEventEmailUnsubscribed returns the union data inside the WebhookEvent as a EventEmailUnsubscribed
 func (t WebhookEvent) AsEventEmailUnsubscribed() (EventEmailUnsubscribed, error) {
 	var body EventEmailUnsubscribed
@@ -68922,6 +69644,16 @@ func (t WebhookEvent) ValueByDiscriminator() (interface{}, error) {
 		return t.AsEventEmailRejected()
 	case "email.scheduled":
 		return t.AsEventEmailScheduled()
+	case "email.topic.archived":
+		return t.AsEventEmailTopicArchived()
+	case "email.topic.created":
+		return t.AsEventEmailTopicCreated()
+	case "email.topic.restored":
+		return t.AsEventEmailTopicRestored()
+	case "email.topic.updated":
+		return t.AsEventEmailTopicUpdated()
+	case "email.topic_unsubscribed":
+		return t.AsEventEmailTopicUnsubscribed()
 	case "email.unsubscribed":
 		return t.AsEventEmailUnsubscribed()
 	case "email_mailbox.message_delivered":
@@ -94568,6 +95300,18 @@ func NewListContactPreferencesRequest(server string, contactId ContactID, params
 
 		}
 
+		if params.TopicId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "topic_id", *params.TopicId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Limit != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
@@ -95954,6 +96698,18 @@ func NewListEmailBroadcastsRequest(server string, params *ListEmailBroadcastsPar
 		if params.AudienceId != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "audience_id", *params.AudienceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.TopicId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "topic_id", *params.TopicId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -117002,6 +117758,18 @@ func NewListPreferencesRequest(server string, params *ListPreferencesParams) (*h
 		if params.BrandId != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "brand_id", *params.BrandId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.TopicId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "topic_id", *params.TopicId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {

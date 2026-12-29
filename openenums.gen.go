@@ -518,20 +518,21 @@ const (
 type EmailEventType = oapi.EmailEventType
 
 const (
-	EmailEventTypeEmailAccepted         = oapi.EmailEventTypeEmailAccepted
-	EmailEventTypeEmailBounced          = oapi.EmailEventTypeEmailBounced
-	EmailEventTypeEmailCanceled         = oapi.EmailEventTypeEmailCanceled
-	EmailEventTypeEmailClicked          = oapi.EmailEventTypeEmailClicked
-	EmailEventTypeEmailComplained       = oapi.EmailEventTypeEmailComplained
-	EmailEventTypeEmailDeferred         = oapi.EmailEventTypeEmailDeferred
-	EmailEventTypeEmailDelivered        = oapi.EmailEventTypeEmailDelivered
-	EmailEventTypeEmailListUnsubscribed = oapi.EmailEventTypeEmailListUnsubscribed
-	EmailEventTypeEmailOpened           = oapi.EmailEventTypeEmailOpened
-	EmailEventTypeEmailOutOfBandBounce  = oapi.EmailEventTypeEmailOutOfBandBounce
-	EmailEventTypeEmailProcessed        = oapi.EmailEventTypeEmailProcessed
-	EmailEventTypeEmailRejected         = oapi.EmailEventTypeEmailRejected
-	EmailEventTypeEmailScheduled        = oapi.EmailEventTypeEmailScheduled
-	EmailEventTypeEmailUnsubscribed     = oapi.EmailEventTypeEmailUnsubscribed
+	EmailEventTypeEmailAccepted          = oapi.EmailEventTypeEmailAccepted
+	EmailEventTypeEmailBounced           = oapi.EmailEventTypeEmailBounced
+	EmailEventTypeEmailCanceled          = oapi.EmailEventTypeEmailCanceled
+	EmailEventTypeEmailClicked           = oapi.EmailEventTypeEmailClicked
+	EmailEventTypeEmailComplained        = oapi.EmailEventTypeEmailComplained
+	EmailEventTypeEmailDeferred          = oapi.EmailEventTypeEmailDeferred
+	EmailEventTypeEmailDelivered         = oapi.EmailEventTypeEmailDelivered
+	EmailEventTypeEmailListUnsubscribed  = oapi.EmailEventTypeEmailListUnsubscribed
+	EmailEventTypeEmailOpened            = oapi.EmailEventTypeEmailOpened
+	EmailEventTypeEmailOutOfBandBounce   = oapi.EmailEventTypeEmailOutOfBandBounce
+	EmailEventTypeEmailProcessed         = oapi.EmailEventTypeEmailProcessed
+	EmailEventTypeEmailRejected          = oapi.EmailEventTypeEmailRejected
+	EmailEventTypeEmailScheduled         = oapi.EmailEventTypeEmailScheduled
+	EmailEventTypeEmailTopicUnsubscribed = oapi.EmailEventTypeEmailTopicUnsubscribed
+	EmailEventTypeEmailUnsubscribed      = oapi.EmailEventTypeEmailUnsubscribed
 )
 
 // EmailInboxInsightsDmarcReadinessReason is an open string on the wire: a value added by a newer server

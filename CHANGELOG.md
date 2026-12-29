@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.186.0
+
+- Add optional `topic_id` support to email sends, broadcasts, and preferences, plus email topic webhook event types.
+
 ## 0.185.0
 
 - `voice.calls.create` also accepts WhatsApp addresses: write both `from` and `to` as `wa+<E.164>`, such as `wa+447700900123`, to place a WhatsApp call. Phone calls need no change.

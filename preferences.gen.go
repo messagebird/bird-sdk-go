@@ -18,6 +18,8 @@ type PreferencesListParams struct {
 	Handle string
 	// Return only this Brand's email preferences, including older preferences belonging to the original business. Omit to return all matching preferences. Empty, repeated or malformed values return 422. Where the endpoint also accepts a channel filter, it must be email. A Brand not found in this workspace returns 404.
 	BrandID string
+	// Return only email preferences scoped to this email topic.
+	TopicID string
 	// Maximum number of items to return per page.
 	Limit int
 	// Cursor from the `prev_cursor` or `refresh_cursor` field of a previous list response. Returns items immediately before the cursor position in the current sort order. `prev_cursor` returns the preceding page. `refresh_cursor` anchors at the first row of that response, which on a newest-first sort is how to fetch the items that have appeared since.
@@ -29,6 +31,7 @@ func (p PreferencesListParams) toWire(startingAfter string) *oapi.ListPreference
 		Channel:       optZero(p.Channel),
 		Handle:        optStr(p.Handle),
 		BrandId:       optZero(p.BrandID),
+		TopicId:       optZero(p.TopicID),
 		Limit:         optInt(p.Limit),
 		EndingBefore:  optStr(p.EndingBefore),
 		StartingAfter: optStr(startingAfter),

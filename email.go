@@ -90,6 +90,9 @@ type EmailSendParams struct {
 	// BrandID selects the business whose email preferences and unsubscribe page apply.
 	// Unset or null uses the workspace default Brand.
 	BrandID Nullable[string]
+	// TopicID assigns this marketing send to a workspace email topic.
+	// Omitted or null sends without a topic.
+	TopicID Nullable[string]
 }
 
 func (p EmailSendParams) toWire() oapi.EmailMessageSendRequest {
@@ -99,6 +102,7 @@ func (p EmailSendParams) toWire() oapi.EmailMessageSendRequest {
 	}
 	body := oapi.EmailMessageSendRequest{
 		BrandId: p.BrandID,
+		TopicId: p.TopicID,
 		From:    from,
 		To:      addressInputs(p.To),
 	}
