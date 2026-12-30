@@ -1303,6 +1303,16 @@ const (
 	WhatsAppBusinessVerticalTravel           = oapi.WhatsAppBusinessVerticalTravel
 )
 
+// WhatsAppCallPermissionResponse is an open string on the wire: a value added by a newer server
+// deserializes unchanged, so compare against the WhatsAppCallPermissionResponse* constants with a
+// default branch rather than treating the set as closed.
+type WhatsAppCallPermissionResponse = oapi.WhatsAppCallPermissionResponse
+
+const (
+	WhatsAppCallPermissionResponseAccept = oapi.WhatsAppCallPermissionResponseAccept
+	WhatsAppCallPermissionResponseReject = oapi.WhatsAppCallPermissionResponseReject
+)
+
 // WhatsAppConversationControl is an open string on the wire: a value added by a newer server
 // deserializes unchanged, so compare against the WhatsAppConversationControl* constants with a
 // default branch rather than treating the set as closed.
@@ -1400,8 +1410,9 @@ const (
 type WhatsAppInteractiveReplyType = oapi.WhatsAppInteractiveReplyType
 
 const (
-	WhatsAppInteractiveReplyTypeButton = oapi.WhatsAppInteractiveReplyTypeButton
-	WhatsAppInteractiveReplyTypeList   = oapi.WhatsAppInteractiveReplyTypeList
+	WhatsAppInteractiveReplyTypeButton         = oapi.WhatsAppInteractiveReplyTypeButton
+	WhatsAppInteractiveReplyTypeCallPermission = oapi.WhatsAppInteractiveReplyTypeCallPermission
+	WhatsAppInteractiveReplyTypeList           = oapi.WhatsAppInteractiveReplyTypeList
 )
 
 // WhatsAppInteractiveType is an open string on the wire: a value added by a newer server
@@ -1411,11 +1422,13 @@ type WhatsAppInteractiveType = oapi.WhatsAppInteractiveType
 
 const (
 	WhatsAppInteractiveTypeButton                 = oapi.WhatsAppInteractiveTypeButton
+	WhatsAppInteractiveTypeCallPermissionRequest  = oapi.WhatsAppInteractiveTypeCallPermissionRequest
 	WhatsAppInteractiveTypeCarousel               = oapi.WhatsAppInteractiveTypeCarousel
 	WhatsAppInteractiveTypeCtaUrl                 = oapi.WhatsAppInteractiveTypeCtaUrl
 	WhatsAppInteractiveTypeList                   = oapi.WhatsAppInteractiveTypeList
 	WhatsAppInteractiveTypeLocationRequestMessage = oapi.WhatsAppInteractiveTypeLocationRequestMessage
 	WhatsAppInteractiveTypeRequestContactInfo     = oapi.WhatsAppInteractiveTypeRequestContactInfo
+	WhatsAppInteractiveTypeVoiceCall              = oapi.WhatsAppInteractiveTypeVoiceCall
 )
 
 // WhatsAppKeywordOperation is an open string on the wire: a value added by a newer server

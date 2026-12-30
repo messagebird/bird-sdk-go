@@ -23,6 +23,9 @@ type EmailService struct {
 	// Stats reads aggregated delivery and engagement statistics.
 	Stats *EmailStatsService
 
+	// Topics manages marketing email topics and checks recipient eligibility.
+	Topics *EmailTopicsService
+
 	// Mailboxes manages durable agent mailboxes that receive, store, and send email.
 	Mailboxes *EmailMailboxesService
 

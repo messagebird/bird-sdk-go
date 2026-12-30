@@ -187,7 +187,7 @@ func (s *EsimService) Release(ctx context.Context, esimId string, params EsimRel
 	return err
 }
 
-// Suspend Suspend an eSIM's data service (reversible; validity keeps running). Confirmed by the esim.suspended event. Use resume to restore service.
+// Suspend Suspend an eSIM's data service (reversible; validity keeps running). Completes asynchronously; call `esim.get` to confirm it reaches `suspended`. Use resume to restore service.
 func (s *EsimService) Suspend(ctx context.Context, esimId string, opts ...option.RequestOption) (*Esim, error) {
 	body, err := s.post(ctx, opts, func(ctx context.Context, idempotencyKey string, cfg requestConfig) (*http.Response, error) {
 		op := &oapi.SuspendEsimParams{}
@@ -206,7 +206,7 @@ func (s *EsimService) Suspend(ctx context.Context, esimId string, opts ...option
 	return &out, nil
 }
 
-// Resume Resume a suspended eSIM so it can use data again. Confirmed by the esim.resumed event.
+// Resume Resume a suspended eSIM so it can use data again. Completes asynchronously; call `esim.get` to confirm it settles to `active` (or `ready` if not yet activated), or returns to `suspended` if rejected.
 func (s *EsimService) Resume(ctx context.Context, esimId string, opts ...option.RequestOption) (*Esim, error) {
 	body, err := s.post(ctx, opts, func(ctx context.Context, idempotencyKey string, cfg requestConfig) (*http.Response, error) {
 		op := &oapi.ResumeEsimParams{}

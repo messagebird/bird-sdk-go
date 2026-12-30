@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.187.0
+
+- Add email topic methods (list, get, create, update, archive, unarchive, and recipient eligibility check) and unsubscribe breakdown by scope under email stats across the Go, TypeScript, Python, and PHP SDKs.
+- Add an optional `email` filter to listing verifications.
+- Add optional `leg_id` to `voice_call.initiated`, `voice_call.answered`, and `voice_call.ended` webhook payloads.
+- Add optional `organization_unlimited` and `unlimited` booleans to workspace quota responses so callers can detect unlimited caps without hitting JavaScript's safe-integer limit.
+- Add support for fetching an individual email Inbox Insights seed test by sending domain and test ID.
+- WhatsApp interactive messages now accept the `call_permission_request` and `voice_call` types, to ask a contact for permission to call them or to send a button that calls your number. WhatsApp templates accept a `voice_call` button with `ttl_minutes` and a `call_permission_request` component, and the contact's answer reads back on `interactive_reply.call_permission`.
+- Add `whatsapp.numbers.calling.get` and `update`: read whether people can call a WhatsApp number, turn calling on or off, and change its call button, call hours, callback prompt and permission mode. WhatsApp numbers now report `calling_enabled`, and a number's events can carry `whatsapp_number.calling_updated`.
+
 ## 0.186.0
 
 - Add optional `topic_id` support to email sends, broadcasts, and preferences, plus email topic webhook event types.

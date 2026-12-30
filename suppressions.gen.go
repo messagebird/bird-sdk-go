@@ -18,7 +18,7 @@ type SuppressionsListParams struct {
 	Email string
 	// Return only suppressions with this reason: - `hard_bounce`: Delivery permanently failed. - `complaint`: The recipient reported a message as spam. - `unsubscribe`: The recipient opted out. Deprecated: unsubscribes are now recorded as messaging preferences rather than suppressions, so no new records carry this reason. The filter returns legacy records until they are moved to messaging preferences. - `manual`: Added through the API or dashboard.
 	Reason SuppressionReasonFilter
-	// Return only suppressions with this scope. Every suppression is workspace-wide, so `workspace` returns all of them without narrowing the results. The other five values, `category`, `audience`, `topic`, `contact` and `domain`, always come back with an empty page.
+	// Deprecated: omit `scope_type`. Every suppression is workspace-wide, so `workspace` returns all suppressions without narrowing the results. The other five values (`category`, `audience`, `topic`, `contact`, and `domain`) always return an empty page.
 	ScopeType SuppressionScopeTypeFilter
 	// Maximum number of items to return per page.
 	Limit int

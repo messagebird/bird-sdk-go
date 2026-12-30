@@ -13,7 +13,7 @@ import (
 type RealtimeChannelListParams struct {
 	// Only channels whose name starts with this prefix (for example, `presence-`).
 	Prefix string
-	// Per-channel attributes to include. Repeatable. Requesting `member_count` without a presence-channel `prefix`, or `connection_count` when the app's connection-counting flag is off, returns a validation error (400).
+	// Per-channel attributes to include. Repeatable. Requesting `member_count` without a presence-channel `prefix`, or `connection_count` when the app's connection-counting flag is off, returns a validation error (422).
 	Include []RealtimeChannelInclude
 }
 
@@ -26,7 +26,7 @@ func (p RealtimeChannelListParams) toWire() *oapi.ListRealtimeAppChannelsParams 
 
 // RealtimeChannelGetParams filters the get read.
 type RealtimeChannelGetParams struct {
-	// Attributes to include. Repeatable. Requesting `member_count` for a non-presence channel, or `connection_count` when the app's connection-counting flag is off, returns a validation error (400).
+	// Attributes to include. Repeatable. Requesting `member_count` for a non-presence channel, or `connection_count` when the app's connection-counting flag is off, returns a validation error (422).
 	Include []RealtimeChannelInclude
 }
 

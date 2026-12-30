@@ -37,7 +37,7 @@ import (
 )
 
 const (
-	version = "0.186.0"
+	version = "0.187.0"
 	// userAgent is human-readable only; the API attributes the SDK from the
 	// Bird-* headers set in callEditors, not the UA.
 	userAgent = "bird-sdk-go/" + version
@@ -179,6 +179,7 @@ func NewClient(opts ...option.RequestOption) (*Client, error) {
 	c := &Client{cfg: cfg, oapi: oc, oapiNoRedirect: noRedirectOC}
 	c.Email = &EmailService{resource: resource{client: c}}
 	c.Email.Stats = &EmailStatsService{resource{client: c}}
+	c.Email.Topics = &EmailTopicsService{resource{client: c}}
 	c.Email.Competitive = &EmailCompetitiveService{resource: resource{client: c}}
 	c.Email.Competitive.Brands = &EmailCompetitiveBrandsService{resource: resource{client: c}}
 	c.Email.Competitive.Declaration = &EmailCompetitiveDeclarationService{resource: resource{client: c}}
@@ -263,6 +264,7 @@ func NewClient(opts ...option.RequestOption) (*Client, error) {
 	c.Whatsapp.Groups.Pins = &WhatsappGroupsPinsService{resource{client: c}}
 	c.Whatsapp.Numbers = &WhatsappNumbersService{resource: resource{client: c}}
 	c.Whatsapp.Numbers.Profile = &WhatsappNumbersProfileService{resource{client: c}}
+	c.Whatsapp.Numbers.Calling = &WhatsappNumbersCallingService{resource{client: c}}
 	c.Whatsapp.BusinessAccounts = &WhatsappBusinessAccountsService{resource{client: c}}
 	c.Whatsapp.KeywordRules = &WhatsappKeywordRulesService{resource{client: c}}
 	c.Whatsapp.Suppressions = &WhatsappSuppressionsService{resource{client: c}}

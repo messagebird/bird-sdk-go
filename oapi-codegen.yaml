@@ -41,6 +41,14 @@ output-options:
     - getEmailStatsByBounceCode
     - getEmailStatsByComplaintType
     - getEmailStatsByBroadcast
+    - getEmailStatsUnsubscribes
+    - listEmailTopics
+    - getEmailTopic
+    - createEmailTopic
+    - updateEmailTopic
+    - archiveEmailTopic
+    - restoreEmailTopic
+    - validateEmailTopicRecipient
     - searchEmailCompetitiveBrands
     - getEmailCompetitiveWatchlist
     - createEmailCompetitiveWatchlistBrand
@@ -84,6 +92,7 @@ output-options:
     - getEmailInboxInsightsSeedTestCoverage
     - createEmailInboxInsightsSeedTest
     - getEmailInboxInsightsSeedTests
+    - getEmailInboxInsightsSeedTest
     - getAutomaticSeedingSettings
     - updateAutomaticSeedingSettings
     - rotateAutomaticSeedingAddress
@@ -245,6 +254,8 @@ output-options:
     - updateWhatsAppNumber
     - deleteWhatsAppNumber
     - getWhatsAppNumberProfile
+    - getWhatsAppNumberCalling
+    - updateWhatsAppNumberCalling
     - getWhatsAppBusinessAccount
     - listWhatsAppKeywordRules
     - getWhatsAppKeywordRule

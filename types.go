@@ -31,6 +31,12 @@ func Email(v string) *openapi_types.Email {
 	return &e
 }
 
+// Date is a calendar date with no time of day, as a `format: date` field carries
+// it. Build one from a time.Time:
+//
+//	bird.WhatsAppNumberCallHoliday{Date: bird.Date{Time: day}, Start: "00:00", End: "23:59"}
+type Date = openapi_types.Date
+
 // Nullable is a nullable/clearable request-param field. It carries one of three
 // states: a value, an explicit JSON null (clears the field), or unspecified (the
 // zero value). Optional fields omit an unspecified value; required fields reject
@@ -249,6 +255,11 @@ type (
 	EmailStatsByBounceCodeResponse            = oapi.EmailStatsByBounceCodeResponse
 	EmailStatsByComplaintTypeResponse         = oapi.EmailStatsByComplaintTypeResponse
 	EmailStatsByBroadcastResponse             = oapi.EmailStatsByBroadcastResponse
+	EmailStatsUnsubscribesResponse            = oapi.EmailStatsUnsubscribesResponse
+	EmailTopic                                = oapi.EmailTopic
+	EmailTopicList                            = oapi.EmailTopicList
+	EmailTopicRecipientCheckResponse          = oapi.EmailTopicRecipientCheckResponse
+	EmailTopicSortField                       = oapi.EmailTopicSortField
 	EmailStatsQueryResponse                   = oapi.EmailStatsQueryResponse
 	EmailStatsQueryGroup                      = oapi.EmailStatsQueryGroup
 	EmailStatsQueryDimensions                 = oapi.EmailStatsQueryDimensions
@@ -657,13 +668,15 @@ type (
 
 // The senders a send can name: a WhatsAppNumber is one connected number and the
 // state WhatsApp reports for it, WhatsAppNumberProfile is what people see about
-// the business in WhatsApp, and a WhatsAppNumberEvent is one step in how the
-// number reached its current state.
+// the business in WhatsApp, WhatsAppNumberCalling is whether and when people can
+// call the number, and a WhatsAppNumberEvent is one step in how the number
+// reached its current state.
 type (
 	WhatsAppNumber          = oapi.WhatsAppNumber
 	WhatsAppNumberID        = oapi.WhatsAppNumberID
 	WhatsAppNumberList      = oapi.WhatsAppNumberList
 	WhatsAppNumberProfile   = oapi.WhatsAppNumberProfile
+	WhatsAppNumberCalling   = oapi.WhatsAppNumberCalling
 	WhatsAppNumberEvent     = oapi.WhatsAppNumberEvent
 	WhatsAppNumberEventList = oapi.WhatsAppNumberEventList
 )
@@ -864,6 +877,7 @@ type (
 	WhatsAppInteractiveButtonSend           = oapi.WhatsAppInteractiveButtonSend
 	WhatsAppInteractiveQuickReplyButtonSend = oapi.WhatsAppInteractiveQuickReplyButtonSend
 	WhatsAppInteractiveCtaUrlSend           = oapi.WhatsAppInteractiveCtaUrlSend
+	WhatsAppInteractiveVoiceCallSend        = oapi.WhatsAppInteractiveVoiceCallSend
 	WhatsAppInteractiveListSend             = oapi.WhatsAppInteractiveListSend
 	WhatsAppInteractiveListSectionSend      = oapi.WhatsAppInteractiveListSectionSend
 	WhatsAppInteractiveListRowSend          = oapi.WhatsAppInteractiveListRowSend
@@ -901,6 +915,8 @@ const (
 	WhatsAppInteractiveTypeWriteCarousel               = oapi.WhatsAppInteractiveTypeWriteCarousel
 	WhatsAppInteractiveTypeWriteLocationRequestMessage = oapi.WhatsAppInteractiveTypeWriteLocationRequestMessage
 	WhatsAppInteractiveTypeWriteRequestContactInfo     = oapi.WhatsAppInteractiveTypeWriteRequestContactInfo
+	WhatsAppInteractiveTypeWriteCallPermissionRequest  = oapi.WhatsAppInteractiveTypeWriteCallPermissionRequest
+	WhatsAppInteractiveTypeWriteVoiceCall              = oapi.WhatsAppInteractiveTypeWriteVoiceCall
 )
 
 const (
@@ -1268,6 +1284,7 @@ type (
 	EmailInboxInsightsIndustryBenchmark       = oapi.EmailInboxInsightsIndustryBenchmark
 	EmailInboxInsightsPlacement               = oapi.EmailInboxInsightsPlacement
 	EmailInboxInsightsSpamTraps               = oapi.EmailInboxInsightsSpamTraps
+	EmailInboxInsightsSeedTest                = oapi.EmailInboxInsightsSeedTest
 	EmailInboxInsightsSeedTestConfiguration   = oapi.EmailInboxInsightsSeedTestConfiguration
 	EmailInboxInsightsSeedTestCoverage        = oapi.EmailInboxInsightsSeedTestCoverage
 	EmailInboxInsightsSeedProviderCoverage    = oapi.EmailInboxInsightsSeedProviderCoverage

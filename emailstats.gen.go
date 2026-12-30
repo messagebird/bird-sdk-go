@@ -677,6 +677,30 @@ func (p EmailStatsByBroadcastParams) toWire(startingAfter string) *oapi.GetEmail
 	}
 }
 
+// EmailStatsUnsubscribesParams filters the unsubscribes read.
+type EmailStatsUnsubscribesParams struct {
+	// Inclusive start of the window: a calendar day (`YYYY-MM-DD`) or an RFC 3339 instant (rounded down to a local quarter-hour). Use the same form for `from` and `to`, and use `Z` UTC instants when `timezone` is supplied. Defaults to 30 calendar days before `to` when both are omitted (or the broadcast's start time, falling back to sent time or creation time before sending, when `broadcast_id` is supplied). Must fall within retained reporting history (last 180 days, on or after `2026-09-23T00:00:00Z`).
+	From string
+	// Inclusive end of the window: a calendar day (`YYYY-MM-DD`, including the whole local day) or an RFC 3339 instant (rounded down to a local quarter-hour and including that quarter-hour). Must use the same form as `from` and not lie in the future for instant windows. Defaults to today in `timezone` when omitted.
+	To string
+	// IANA timezone identifier used to group statistics, for example `Asia/Kathmandu`. The default is UTC. Day and hour boundaries, including the default window when `from` and `to` are omitted, follow this timezone. When this parameter is set, pass `from` and `to` as calendar days or `Z` instants instead of timestamps with explicit UTC offsets.
+	Timezone string
+	// Limit the unsubscribe scope breakdown to events attributed to this broadcast.
+	BroadcastID string
+	// Limit the unsubscribe scope breakdown to events attributed to this Brand.
+	BrandID string
+}
+
+func (p EmailStatsUnsubscribesParams) toWire() *oapi.GetEmailStatsUnsubscribesParams {
+	return &oapi.GetEmailStatsUnsubscribesParams{
+		From:        optStr(p.From),
+		To:          optStr(p.To),
+		Timezone:    optStr(p.Timezone),
+		BroadcastId: optZero(p.BroadcastID),
+		BrandId:     optZero(p.BrandID),
+	}
+}
+
 func (s *EmailStatsService) QueryPage(ctx context.Context, params EmailStatsQueryParams, startingAfter string, opts ...option.RequestOption) (*EmailStatsQueryResponse, error) {
 	if startingAfter != "" {
 		params.StartingAfter = &startingAfter
@@ -1330,4 +1354,19 @@ func (s *EmailStatsService) ByBroadcastAll(ctx context.Context, params EmailStat
 		}
 		return *page.Data, page.NextCursor, nil
 	})
+}
+
+// Unsubscribes Return distinct recipients who unsubscribed in the requested period, broken down by email topic plus all-marketing (`topic_id: null`). Rows overlap when one recipient opts out of multiple scopes (do not sum rows to match headline unsubscribes). Covers up to 180 days on or after `2026-09-23T00:00:00Z` (earlier dates return 422 `E04072`).
+func (s *EmailStatsService) Unsubscribes(ctx context.Context, params EmailStatsUnsubscribesParams, opts ...option.RequestOption) (*EmailStatsUnsubscribesResponse, error) {
+	body, err := s.get(ctx, opts, func(ctx context.Context, cfg requestConfig) (*http.Response, error) {
+		return s.client.oapi.GetEmailStatsUnsubscribes(ctx, params.toWire(), cfg...)
+	})
+	if err != nil {
+		return nil, err
+	}
+	var out EmailStatsUnsubscribesResponse
+	if err := decodeBody(body, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
 }

@@ -41,6 +41,14 @@ func TestSurfaceConformance(t *testing.T) {
 	_ = c.Email.Stats.ByBounceCode
 	_ = c.Email.Stats.ByComplaintType
 	_ = c.Email.Stats.ByBroadcast
+	_ = c.Email.Stats.Unsubscribes
+	_ = c.Email.Topics.List
+	_ = c.Email.Topics.Get
+	_ = c.Email.Topics.Create
+	_ = c.Email.Topics.Update
+	_ = c.Email.Topics.Archive
+	_ = c.Email.Topics.Unarchive
+	_ = c.Email.Topics.ValidateRecipient
 	_ = c.Email.Competitive.Brands.Search
 	_ = c.Email.Competitive.Watchlist.Get
 	_ = c.Email.Competitive.Watchlist.Brands.Create
@@ -84,6 +92,7 @@ func TestSurfaceConformance(t *testing.T) {
 	_ = c.Email.InboxInsights.SeedTests.Preview
 	_ = c.Email.InboxInsights.SeedTests.Create
 	_ = c.Email.InboxInsights.SeedTests.List
+	_ = c.Email.InboxInsights.SeedTests.Get
 	_ = c.Email.Seeding.Settings.Get
 	_ = c.Email.Seeding.Settings.Update
 	_ = c.Email.Seeding.Address.Rotate
@@ -245,6 +254,8 @@ func TestSurfaceConformance(t *testing.T) {
 	_ = c.Whatsapp.Numbers.Update
 	_ = c.Whatsapp.Numbers.Delete
 	_ = c.Whatsapp.Numbers.Profile.Get
+	_ = c.Whatsapp.Numbers.Calling.Get
+	_ = c.Whatsapp.Numbers.Calling.Update
 	_ = c.Whatsapp.BusinessAccounts.Get
 	_ = c.Whatsapp.KeywordRules.List
 	_ = c.Whatsapp.KeywordRules.Get

@@ -81,8 +81,8 @@ type WhatsappSendParams struct {
 	Location *WhatsAppLocationSend
 
 	// Interactive is body text plus something for the recipient to tap: reply
-	// buttons, a list menu, a link button, media cards, or a single button asking
-	// for their location or contact details.
+	// buttons, a list menu, a link button, media cards, a call button, or a
+	// request for their location, contact details or permission to call.
 	Interactive *WhatsAppInteractiveSend
 
 	// ContactCards sends up to five contact cards. A card's Name needs

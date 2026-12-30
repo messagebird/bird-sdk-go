@@ -24,7 +24,7 @@ func (s *AmbTemplatesVersionsLanguagesService) List(ctx context.Context, templat
 	return &out, nil
 }
 
-// Get Read one language's full text, revision, content hash, and update time from a draft, published version, or built-in template's synthetic version.
+// Get Read one language's full content, revision, content hash, and update time from a draft, published version, or built-in template's synthetic version.
 func (s *AmbTemplatesVersionsLanguagesService) Get(ctx context.Context, templateRef string, versionId string, language string, opts ...option.RequestOption) (*AMBTemplateLanguage, error) {
 	body, err := s.get(ctx, opts, func(ctx context.Context, cfg requestConfig) (*http.Response, error) {
 		return s.client.oapi.GetAMBTemplateVersionLanguage(ctx, templateRef, oapi.AMBTemplateVersionID(versionId), oapi.LanguageTag(language), &oapi.GetAMBTemplateVersionLanguageParams{}, cfg...)

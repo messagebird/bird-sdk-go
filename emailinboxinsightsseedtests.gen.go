@@ -73,6 +73,18 @@ func (p EmailInboxInsightsSeedTestsListParams) toWire() *oapi.GetEmailInboxInsig
 	}
 }
 
+// EmailInboxInsightsSeedTestsGetParams filters the get read.
+type EmailInboxInsightsSeedTestsGetParams struct {
+	// The sending domain the test was run for: one of the workspace's verified sending domains, exactly as it appears there. A domain that is not verified in this workspace, or a test run for a different domain, answers not-found.
+	SendingDomain string
+}
+
+func (p EmailInboxInsightsSeedTestsGetParams) toWire() *oapi.GetEmailInboxInsightsSeedTestParams {
+	return &oapi.GetEmailInboxInsightsSeedTestParams{
+		SendingDomain: p.SendingDomain,
+	}
+}
+
 // Preview Count seed addresses per mailbox provider for a pool, engagement profile and regions before `email.inbox_insights.seed_tests.create` or `email.seeding.settings.update`. Spends no allowance. Regions include provider groups: Gmail is in Primary Webmail, not a country region.
 func (s *EmailInboxInsightsSeedTestsService) Preview(ctx context.Context, params EmailInboxInsightsSeedTestsPreviewParams, opts ...option.RequestOption) (*EmailInboxInsightsSeedTestCoverage, error) {
 	body, err := s.get(ctx, opts, func(ctx context.Context, cfg requestConfig) (*http.Response, error) {
@@ -116,6 +128,21 @@ func (s *EmailInboxInsightsSeedTestsService) List(ctx context.Context, params Em
 		return nil, err
 	}
 	var out EmailInboxInsightsSeedTests
+	if err := decodeBody(body, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// Get Quote non-null authentication rates only when auth.status is ok. Read inbox_rate_percent independently. Historical tests from before registration can include multiple sends from a recurring campaign. Null rates are unknown. The seed_count is not a per-check count. Do not infer failures from pass rates or equate seed results with domain reports. Read one seed test's full results for an owned sending domain: each mailbox provider's inbox and spam seeds, authentication results and the engagement split. Take test_id from tests.items[].test_id in the seed-test history, from a row with a tested_at date: a test still waiting for its send has no results and answers not-found until it is measured. A test run for another sending domain also answers not-found. Compare only a dated result with a non-null inbox_rate_percent. Each observed seed counts equally for one send. Check the UTC day of tested_at and seed_count. When providers.status is ok, count arrivals in each row as inbox_seeds plus spam_seeds before comparing coverage with placement. Gmail category shares cover messages with category data across inbox and spam. Do not infer how many inbox messages had that category. Report each engagement gap with both seed counts. A difference in inbox rates between simulated groups does not establish the cause.
+func (s *EmailInboxInsightsSeedTestsService) Get(ctx context.Context, testId string, params EmailInboxInsightsSeedTestsGetParams, opts ...option.RequestOption) (*EmailInboxInsightsSeedTest, error) {
+	body, err := s.get(ctx, opts, func(ctx context.Context, cfg requestConfig) (*http.Response, error) {
+		return s.client.oapi.GetEmailInboxInsightsSeedTest(ctx, testId, params.toWire(), cfg...)
+	})
+	if err != nil {
+		return nil, err
+	}
+	var out EmailInboxInsightsSeedTest
 	if err := decodeBody(body, &out); err != nil {
 		return nil, err
 	}

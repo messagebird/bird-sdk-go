@@ -347,13 +347,12 @@ type (
 	EmailThreadParticipantName                             = oapi.EmailThreadParticipantName
 	EmailTopicArchivedEventType                            = oapi.EmailTopicArchivedEventType
 	EmailTopicCreatedEventType                             = oapi.EmailTopicCreatedEventType
-	EmailTopicDefault                                      = oapi.EmailTopicDefault
-	EmailTopicOneClick                                     = oapi.EmailTopicOneClick
+	EmailTopicRecipientIneligibleReason                    = oapi.EmailTopicRecipientIneligibleReason
 	EmailTopicRestoredEventType                            = oapi.EmailTopicRestoredEventType
 	EmailTopicUnsubscribeMethod                            = oapi.EmailTopicUnsubscribeMethod
 	EmailTopicUnsubscribedEventType                        = oapi.EmailTopicUnsubscribedEventType
 	EmailTopicUpdatedEventType                             = oapi.EmailTopicUpdatedEventType
-	EmailTopicVisibility                                   = oapi.EmailTopicVisibility
+	EmailUnsubscribeScopeStatsPoint                        = oapi.EmailUnsubscribeScopeStatsPoint
 	ErrorBody                                              = oapi.ErrorBody
 	ErrorBodyType                                          = oapi.ErrorBodyType
 	EsimAvailableAction                                    = oapi.EsimAvailableAction
@@ -737,6 +736,7 @@ type (
 	WhatsAppBusinessAccountBan                             = oapi.WhatsAppBusinessAccountBan
 	WhatsAppBusinessAccountBanState                        = oapi.WhatsAppBusinessAccountBanState
 	WhatsAppBusinessPortfolio                              = oapi.WhatsAppBusinessPortfolio
+	WhatsAppCallPermissionReply                            = oapi.WhatsAppCallPermissionReply
 	WhatsAppCallingPermissionRecipient                     = oapi.WhatsAppCallingPermissionRecipient
 	WhatsAppContactAddress                                 = oapi.WhatsAppContactAddress
 	WhatsAppContactCard                                    = oapi.WhatsAppContactCard
@@ -791,6 +791,9 @@ type (
 	WhatsAppInteractiveSend3                               = oapi.WhatsAppInteractiveSend3
 	WhatsAppInteractiveSend4                               = oapi.WhatsAppInteractiveSend4
 	WhatsAppInteractiveSend5                               = oapi.WhatsAppInteractiveSend5
+	WhatsAppInteractiveSend6                               = oapi.WhatsAppInteractiveSend6
+	WhatsAppInteractiveSend7                               = oapi.WhatsAppInteractiveSend7
+	WhatsAppInteractiveVoiceCall                           = oapi.WhatsAppInteractiveVoiceCall
 	WhatsAppLatencyQuantiles                               = oapi.WhatsAppLatencyQuantiles
 	WhatsAppLatencyStats                                   = oapi.WhatsAppLatencyStats
 	WhatsAppLocation                                       = oapi.WhatsAppLocation
@@ -802,6 +805,12 @@ type (
 	WhatsAppMetaHealthError                                = oapi.WhatsAppMetaHealthError
 	WhatsAppMetaHealthStatus                               = oapi.WhatsAppMetaHealthStatus
 	WhatsAppMetaHealthVerdict                              = oapi.WhatsAppMetaHealthVerdict
+	WhatsAppNumberCallDirection                            = oapi.WhatsAppNumberCallDirection
+	WhatsAppNumberCallHoliday                              = oapi.WhatsAppNumberCallHoliday
+	WhatsAppNumberCallHoursDay                             = oapi.WhatsAppNumberCallHoursDay
+	WhatsAppNumberCallHoursRange                           = oapi.WhatsAppNumberCallHoursRange
+	WhatsAppNumberCallHoursWeekly                          = oapi.WhatsAppNumberCallHoursWeekly
+	WhatsAppNumberCallingRestriction                       = oapi.WhatsAppNumberCallingRestriction
 	WhatsAppNumberError                                    = oapi.WhatsAppNumberError
 	WhatsAppPhoneNumberStatsPoint                          = oapi.WhatsAppPhoneNumberStatsPoint
 	WhatsAppReactedEventType                               = oapi.WhatsAppReactedEventType
@@ -1958,7 +1967,18 @@ const (
 )
 
 const (
+	EmailTopicRecipientIneligibleReasonTopicNotSubscribed        EmailTopicRecipientIneligibleReason = "topic_not_subscribed"
+	EmailTopicRecipientIneligibleReasonTopicUnsubscribed         EmailTopicRecipientIneligibleReason = "topic_unsubscribed"
+	EmailTopicRecipientIneligibleReasonUnsubscribedFromMarketing EmailTopicRecipientIneligibleReason = "unsubscribed_from_marketing"
+)
+
+const (
 	EmailTopicRestoredEventTypeEmailTopicRestored EmailTopicRestoredEventType = "email.topic.restored"
+)
+
+const (
+	EmailTopicSortFieldArchivedAt EmailTopicSortField = "archived_at"
+	EmailTopicSortFieldCreatedAt  EmailTopicSortField = "created_at"
 )
 
 const (
@@ -3119,6 +3139,16 @@ const (
 )
 
 const (
+	WhatsAppNumberCallDirectionInbound  WhatsAppNumberCallDirection = "inbound"
+	WhatsAppNumberCallDirectionOutbound WhatsAppNumberCallDirection = "outbound"
+)
+
+const (
+	WhatsAppNumberCallingPermissionModeAllowApprovedPermissionOnly  WhatsAppNumberCallingPermissionMode = "allow_approved_permission_only"
+	WhatsAppNumberCallingPermissionModeAllowUnlessPermissionRevoked WhatsAppNumberCallingPermissionMode = "allow_unless_permission_revoked"
+)
+
+const (
 	WhatsAppNumberEventSortFieldCreatedAt WhatsAppNumberEventSortField = "created_at"
 )
 
@@ -3170,6 +3200,7 @@ const (
 	WhatsAppTemplateButtonTypeWriteQuickReply         WhatsAppTemplateButtonTypeWrite = "quick_reply"
 	WhatsAppTemplateButtonTypeWriteRequestContactInfo WhatsAppTemplateButtonTypeWrite = "request_contact_info"
 	WhatsAppTemplateButtonTypeWriteUrl                WhatsAppTemplateButtonTypeWrite = "url"
+	WhatsAppTemplateButtonTypeWriteVoiceCall          WhatsAppTemplateButtonTypeWrite = "voice_call"
 )
 
 const (

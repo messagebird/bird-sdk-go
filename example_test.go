@@ -1521,6 +1521,143 @@ func ExampleEmailStatsService_ByBroadcast() {
 	fmt.Println(stats.Data)
 }
 
+// Unsubscribes breaks down distinct unsubscribed recipients by email topic and all-marketing.
+func ExampleEmailStatsService_Unsubscribes() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	stats, err := client.Email.Stats.Unsubscribes(context.Background(), bird.EmailStatsUnsubscribesParams{
+		From: "2026-12-01",
+		To:   "2026-12-28",
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	if stats.Data != nil {
+		for _, row := range *stats.Data {
+			scope := "all_marketing"
+			if row.TopicName != nil {
+				scope = *row.TopicName
+			}
+			if row.Unsubscribes != nil {
+				fmt.Println(scope, *row.Unsubscribes)
+			}
+		}
+	}
+}
+
+// List iterates active marketing email topics in the workspace.
+func ExampleEmailTopicsService_List() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	for topic, err := range client.Email.Topics.List(context.Background(), bird.EmailTopicsListParams{}) {
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Println(topic.Id, topic.Name, topic.Default)
+	}
+}
+
+// Get fetches a single marketing email topic by ID.
+func ExampleEmailTopicsService_Get() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	topic, err := client.Email.Topics.Get(context.Background(), "etp_01krdgeqcxet5s7t44vh8rt9mg")
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(topic.Name, topic.Default)
+	if topic.OptOutCount != nil && topic.OptInCount != nil {
+		fmt.Println(*topic.OptOutCount, *topic.OptInCount)
+	}
+}
+
+// Create registers a new active marketing email topic.
+func ExampleEmailTopicsService_Create() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	topic, err := client.Email.Topics.Create(context.Background(), bird.EmailTopicsCreateParams{
+		Name:        "Product newsletter",
+		Description: bird.Value("Monthly product releases and roadmap updates."),
+		Default:     bird.EmailTopicDefaultSubscribed,
+		OneClick:    bird.EmailTopicOneClickTopic,
+		Visibility:  bird.Ptr(bird.EmailTopicVisibilityPublic),
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(topic.Id, topic.Name)
+}
+
+// Update changes an active marketing email topic's metadata or one-click scope.
+func ExampleEmailTopicsService_Update() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	topic, err := client.Email.Topics.Update(context.Background(), "etp_01krdgeqcxet5s7t44vh8rt9mg", bird.EmailTopicsUpdateParams{
+		Description: bird.Value("Monthly release notes and roadmap updates."),
+		OneClick:    bird.Ptr(bird.EmailTopicOneClickTopic),
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(topic.Id, topic.Name)
+}
+
+// Archive archives an active marketing email topic while preserving recipient preferences.
+func ExampleEmailTopicsService_Archive() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	topic, err := client.Email.Topics.Archive(context.Background(), "etp_01krdgeqcxet5s7t44vh8rt9mg")
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(topic.Id, topic.ArchivedAt)
+}
+
+// Unarchive restores an archived marketing email topic to active status.
+func ExampleEmailTopicsService_Unarchive() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	topic, err := client.Email.Topics.Unarchive(context.Background(), "etp_01krdgeqcxet5s7t44vh8rt9mg")
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(topic.Id, topic.ArchivedAt)
+}
+
+// ValidateRecipient checks whether a recipient's preferences allow email for a topic.
+func ExampleEmailTopicsService_ValidateRecipient() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	check, err := client.Email.Topics.ValidateRecipient(context.Background(), "etp_01krdgeqcxet5s7t44vh8rt9mg", bird.EmailTopicsValidateRecipientParams{
+		Email: "alex@example.com",
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	if check.Eligible != nil {
+		fmt.Println(*check.Eligible)
+	}
+	if check.Reason != nil {
+		fmt.Println(*check.Reason)
+	}
+}
+
 // Register a sending domain. It returns in "pending" with the DNS records to
 // publish; call Verify once they are in place.
 func ExampleDomainsService_Create() {
@@ -3904,6 +4041,38 @@ func ExampleWhatsappNumbersProfileService_Get() {
 	if profile.Description != nil {
 		fmt.Println(*profile.Description)
 	}
+}
+
+// Check whether people can call a WhatsApp number.
+func ExampleWhatsappNumbersCallingService_Get() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	calling, err := client.Whatsapp.Numbers.Calling.Get(context.Background(), "wan_01krdgeqcxet5s7t44vh8rt9mg")
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(calling.Enabled, calling.PermissionMode)
+}
+
+// Turn calling on for a WhatsApp number and show its call button in two countries.
+func ExampleWhatsappNumbersCallingService_Update() {
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	calling, err := client.Whatsapp.Numbers.Calling.Update(context.Background(), "wan_01krdgeqcxet5s7t44vh8rt9mg", bird.WhatsappNumbersCallingUpdateParams{
+		Enabled: bird.Bool(true),
+		CallButton: &bird.WhatsAppNumberCallButton{
+			Enabled:   true,
+			Countries: bird.Value([]bird.CountryCode{"NL", "BE"}),
+		},
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(calling.Enabled)
 }
 
 // Follow how a WhatsApp number reached its current state.
@@ -6638,6 +6807,21 @@ func ExampleEmailInboxInsightsSeedTestsService_List() {
 		log.Fatal(err)
 	}
 	fmt.Println(report)
+}
+
+func ExampleEmailInboxInsightsSeedTestsService_Get() {
+	// Requires inbox_insights:read permission in the target workspace.
+	client, err := bird.NewClient(option.WithAPIKey(os.Getenv("BIRD_API_KEY")))
+	if err != nil {
+		log.Fatal(err)
+	}
+	test, err := client.Email.InboxInsights.SeedTests.Get(context.Background(), "91901", bird.EmailInboxInsightsSeedTestsGetParams{
+		SendingDomain: "mail.example.com",
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(test)
 }
 
 func ExampleEmailInboxInsightsSeedTestsService_Create() {

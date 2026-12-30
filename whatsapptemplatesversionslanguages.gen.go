@@ -24,11 +24,12 @@ const (
 type WhatsAppTemplateComponentTypeWrite = oapi.WhatsAppTemplateComponentTypeWrite
 
 const (
-	WhatsAppTemplateComponentTypeWriteHeader   WhatsAppTemplateComponentTypeWrite = "header"
-	WhatsAppTemplateComponentTypeWriteBody     WhatsAppTemplateComponentTypeWrite = "body"
-	WhatsAppTemplateComponentTypeWriteFooter   WhatsAppTemplateComponentTypeWrite = "footer"
-	WhatsAppTemplateComponentTypeWriteButtons  WhatsAppTemplateComponentTypeWrite = "buttons"
-	WhatsAppTemplateComponentTypeWriteCarousel WhatsAppTemplateComponentTypeWrite = "carousel"
+	WhatsAppTemplateComponentTypeWriteHeader                WhatsAppTemplateComponentTypeWrite = "header"
+	WhatsAppTemplateComponentTypeWriteBody                  WhatsAppTemplateComponentTypeWrite = "body"
+	WhatsAppTemplateComponentTypeWriteFooter                WhatsAppTemplateComponentTypeWrite = "footer"
+	WhatsAppTemplateComponentTypeWriteButtons               WhatsAppTemplateComponentTypeWrite = "buttons"
+	WhatsAppTemplateComponentTypeWriteCarousel              WhatsAppTemplateComponentTypeWrite = "carousel"
+	WhatsAppTemplateComponentTypeWriteCallPermissionRequest WhatsAppTemplateComponentTypeWrite = "call_permission_request"
 )
 
 type WhatsAppTemplateHeaderFormatWrite = oapi.WhatsAppTemplateHeaderFormatWrite

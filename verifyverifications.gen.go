@@ -25,6 +25,8 @@ type VerifyVerificationsListParams struct {
 	Status VerificationStatusFilter
 	// Return only verifications for this exact recipient phone number in E.164 format. Include the leading plus sign and country code.
 	PhoneNumber string
+	// Return only verifications for this exact recipient email address. Matching is case-insensitive.
+	Email string
 	// Return only verifications whose last-used channel matches this value, as shown in `last_channel`. Earlier attempts and channels that have not been used do not match.
 	Channel VerificationChannel
 	// Limits the response to resources created at or after this timestamp. Combine it with `created_before` to select a time window. Use an RFC 3339 timestamp with a timezone offset.
@@ -39,6 +41,7 @@ func (p VerifyVerificationsListParams) toWire(startingAfter string) *oapi.ListVe
 		EndingBefore:  optStr(p.EndingBefore),
 		Status:        optZero(p.Status),
 		PhoneNumber:   optStr(p.PhoneNumber),
+		Email:         optEmail(p.Email),
 		Channel:       optZero(p.Channel),
 		CreatedAfter:  optTime(p.CreatedAfter),
 		CreatedBefore: optTime(p.CreatedBefore),
@@ -112,7 +115,7 @@ func (s *VerifyVerificationsService) ListPage(ctx context.Context, params Verify
 	return &out, nil
 }
 
-// List List this workspace's verifications, newest first. Filter by phone number, status, last-used channel or creation time. Flash results include the caller prefix and suffix length when available. Verification codes are not returned.
+// List List this workspace's verifications, newest first. Filter by phone number, email, status, last-used channel or creation time. Flash results include the caller prefix and suffix length when available. Verification codes are not returned.
 // Range over it; the second value is non-nil only on the iteration where a
 // fetch failed.
 func (s *VerifyVerificationsService) List(ctx context.Context, params VerifyVerificationsListParams, opts ...option.RequestOption) iter.Seq2[*Verification, error] {
@@ -182,7 +185,7 @@ func (s *VerifyVerificationsService) Check(ctx context.Context, params VerifyVer
 	return &out, nil
 }
 
-// NextChannel Advance an in-progress verification to its next channel and send a fresh passcode. Identify it with the same `to` recipient used to create it; no verification ID is required. This bypasses the resend cooldown, and earlier passcodes remain valid. `last_channel` identifies the most recent completed send. `422 NoNextChannel` means the plan is exhausted; create the verification again to resend on the current channel.
+// NextChannel Advance an in-progress verification to its next channel and send a fresh passcode. Identify it with the same `to` recipient used to create it; no verification ID is required. This bypasses the resend cooldown, and earlier passcodes remain valid. `last_channel` identifies the most recent completed send. `422 NoNextChannel` (`E13020`) means the plan is exhausted; create the verification again to resend on the current channel.
 func (s *VerifyVerificationsService) NextChannel(ctx context.Context, params VerifyVerificationsNextChannelParams, opts ...option.RequestOption) (*Verification, error) {
 	body, err := s.post(ctx, opts, func(ctx context.Context, idempotencyKey string, cfg requestConfig) (*http.Response, error) {
 		op := &oapi.CreateVerificationNextChannelParams{}

@@ -16,7 +16,7 @@ type WhatsappCallingPermissionsListParams struct {
 	From string
 	// Return only permissions granted by this contact, given as a phone number in E.164 format or a business-scoped user ID (BSUID).
 	To string
-	// Return only the permission whose most recent accepted call permission request is this message. An earlier request that a later one replaced no longer matches.
+	// Return only the permission whose most recent accepted call permission request is this message. An earlier request that a later one replaced no longer matches, and neither does a permission recorded without its request ID. If the page is empty, check `from` and `to` together before you conclude that the contact has not agreed.
 	RequestMessageID string
 	// Maximum number of items to return per page.
 	Limit int
@@ -51,7 +51,7 @@ func (s *WhatsappCallingPermissionsService) ListPage(ctx context.Context, params
 	return &out, nil
 }
 
-// List List the contacts who currently let one of your WhatsApp numbers call them, newest first, as a cursor page. Filter by your number with `from` and by the contact's phone number or BSUID with `to`, or find the permission a request produced with `request_message_id`. A rejected, withdrawn or expired permission is not listed.
+// List List the contacts who currently let one of your WhatsApp numbers call them, newest first, as a cursor page. Filter by your number with `from` and by the contact's phone number or BSUID with `to`, or find the permission a request produced with `request_message_id`. An empty page for `request_message_id` does not mean consent is absent, because an acceptance can be recorded without its request ID: check `from` and `to` together before you conclude that. A rejected, withdrawn or expired permission is not listed.
 // Range over it; the second value is non-nil only on the iteration where a
 // fetch failed.
 func (s *WhatsappCallingPermissionsService) List(ctx context.Context, params WhatsappCallingPermissionsListParams, opts ...option.RequestOption) iter.Seq2[*WhatsAppCallingPermission, error] {

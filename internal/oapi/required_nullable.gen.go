@@ -44,3 +44,10 @@ func (v VoiceVerifiedNumberUpdate) MarshalJSON() ([]byte, error) {
 	type plain VoiceVerifiedNumberUpdate
 	return json.Marshal(plain(v))
 }
+func (v WhatsAppNumberCallButton) MarshalJSON() ([]byte, error) {
+	if !v.Countries.IsSpecified() {
+		return nil, &requesterror.RequestValidationError{Field: "WhatsAppNumberCallButton.countries"}
+	}
+	type plain WhatsAppNumberCallButton
+	return json.Marshal(plain(v))
+}
