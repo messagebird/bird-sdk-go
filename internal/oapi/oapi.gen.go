@@ -2945,45 +2945,6 @@ func (e DomainStatus) Valid() bool {
 	}
 }
 
-// Defines values for DomainVendor.
-const (
-	DomainVendorAzure        DomainVendor = "azure"
-	DomainVendorCloudflare   DomainVendor = "cloudflare"
-	DomainVendorDigitalocean DomainVendor = "digitalocean"
-	DomainVendorGodaddy      DomainVendor = "godaddy"
-	DomainVendorGoogle       DomainVendor = "google"
-	DomainVendorNamecheap    DomainVendor = "namecheap"
-	DomainVendorOther        DomainVendor = "other"
-	DomainVendorRoute53      DomainVendor = "route53"
-	DomainVendorSquarespace  DomainVendor = "squarespace"
-)
-
-// Valid indicates whether the value is a known member of the DomainVendor enum.
-func (e DomainVendor) Valid() bool {
-	switch e {
-	case DomainVendorAzure:
-		return true
-	case DomainVendorCloudflare:
-		return true
-	case DomainVendorDigitalocean:
-		return true
-	case DomainVendorGodaddy:
-		return true
-	case DomainVendorGoogle:
-		return true
-	case DomainVendorNamecheap:
-		return true
-	case DomainVendorOther:
-		return true
-	case DomainVendorRoute53:
-		return true
-	case DomainVendorSquarespace:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for DomainCapabilityStatus.
 const (
 	DomainCapabilityStatusFailed           DomainCapabilityStatus = "failed"
@@ -3089,6 +3050,45 @@ func (e DomainReceivingState) Valid() bool {
 	case DomainReceivingStateDisabling:
 		return true
 	case DomainReceivingStateEnabled:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DomainVendor.
+const (
+	DomainVendorAzure        DomainVendor = "azure"
+	DomainVendorCloudflare   DomainVendor = "cloudflare"
+	DomainVendorDigitalocean DomainVendor = "digitalocean"
+	DomainVendorGodaddy      DomainVendor = "godaddy"
+	DomainVendorGoogle       DomainVendor = "google"
+	DomainVendorNamecheap    DomainVendor = "namecheap"
+	DomainVendorOther        DomainVendor = "other"
+	DomainVendorRoute53      DomainVendor = "route53"
+	DomainVendorSquarespace  DomainVendor = "squarespace"
+)
+
+// Valid indicates whether the value is a known member of the DomainVendor enum.
+func (e DomainVendor) Valid() bool {
+	switch e {
+	case DomainVendorAzure:
+		return true
+	case DomainVendorCloudflare:
+		return true
+	case DomainVendorDigitalocean:
+		return true
+	case DomainVendorGodaddy:
+		return true
+	case DomainVendorGoogle:
+		return true
+	case DomainVendorNamecheap:
+		return true
+	case DomainVendorOther:
+		return true
+	case DomainVendorRoute53:
+		return true
+	case DomainVendorSquarespace:
 		return true
 	default:
 		return false
@@ -3206,6 +3206,24 @@ func (e EmailBroadcastCategory) Valid() bool {
 	}
 }
 
+// Defines values for EmailBroadcastCreateRequestCategory.
+const (
+	EmailBroadcastCreateRequestCategoryMarketing     EmailBroadcastCreateRequestCategory = "marketing"
+	EmailBroadcastCreateRequestCategoryTransactional EmailBroadcastCreateRequestCategory = "transactional"
+)
+
+// Valid indicates whether the value is a known member of the EmailBroadcastCreateRequestCategory enum.
+func (e EmailBroadcastCreateRequestCategory) Valid() bool {
+	switch e {
+	case EmailBroadcastCreateRequestCategoryMarketing:
+		return true
+	case EmailBroadcastCreateRequestCategoryTransactional:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EmailBroadcastFailureReason.
 const (
 	EmailBroadcastFailureReasonAudienceUnavailable EmailBroadcastFailureReason = "audience_unavailable"
@@ -3236,24 +3254,6 @@ func (e EmailBroadcastFailureReason) Valid() bool {
 	case EmailBroadcastFailureReasonQuotaExceeded:
 		return true
 	case EmailBroadcastFailureReasonWorkspaceSuspended:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for EmailBroadcastCreateRequestCategory.
-const (
-	EmailBroadcastCreateRequestCategoryMarketing     EmailBroadcastCreateRequestCategory = "marketing"
-	EmailBroadcastCreateRequestCategoryTransactional EmailBroadcastCreateRequestCategory = "transactional"
-)
-
-// Valid indicates whether the value is a known member of the EmailBroadcastCreateRequestCategory enum.
-func (e EmailBroadcastCreateRequestCategory) Valid() bool {
-	switch e {
-	case EmailBroadcastCreateRequestCategoryMarketing:
-		return true
-	case EmailBroadcastCreateRequestCategoryTransactional:
 		return true
 	default:
 		return false
@@ -5276,18 +5276,15 @@ func (e EmailSendAllowanceWindow) Valid() bool {
 	}
 }
 
-// Defines values for EmailSmtpConfigCategory.
+// Defines values for EmailSmtpConfigSortField.
 const (
-	EmailSmtpConfigCategoryMarketing     EmailSmtpConfigCategory = "marketing"
-	EmailSmtpConfigCategoryTransactional EmailSmtpConfigCategory = "transactional"
+	EmailSmtpConfigSortFieldCreatedAt EmailSmtpConfigSortField = "created_at"
 )
 
-// Valid indicates whether the value is a known member of the EmailSmtpConfigCategory enum.
-func (e EmailSmtpConfigCategory) Valid() bool {
+// Valid indicates whether the value is a known member of the EmailSmtpConfigSortField enum.
+func (e EmailSmtpConfigSortField) Valid() bool {
 	switch e {
-	case EmailSmtpConfigCategoryMarketing:
-		return true
-	case EmailSmtpConfigCategoryTransactional:
+	case EmailSmtpConfigSortFieldCreatedAt:
 		return true
 	default:
 		return false
@@ -10033,67 +10030,67 @@ func (e SuppressionScopeTypeFilter) Valid() bool {
 
 // Defines values for TCRCampaignUseCase.
 const (
-	AccountNotification       TCRCampaignUseCase = "account_notification"
-	AgentsFranchises          TCRCampaignUseCase = "agents_franchises"
-	Charity                   TCRCampaignUseCase = "charity"
-	CustomerCare              TCRCampaignUseCase = "customer_care"
-	DeliveryNotification      TCRCampaignUseCase = "delivery_notification"
-	FraudAlert                TCRCampaignUseCase = "fraud_alert"
-	HigherEducation           TCRCampaignUseCase = "higher_education"
-	K12Education              TCRCampaignUseCase = "k12_education"
-	LowVolume                 TCRCampaignUseCase = "low_volume"
-	M2m                       TCRCampaignUseCase = "m2m"
-	Marketing                 TCRCampaignUseCase = "marketing"
-	Mixed                     TCRCampaignUseCase = "mixed"
-	Political                 TCRCampaignUseCase = "political"
-	PollingVoting             TCRCampaignUseCase = "polling_voting"
-	Proxy                     TCRCampaignUseCase = "proxy"
-	PublicServiceAnnouncement TCRCampaignUseCase = "public_service_announcement"
-	SecurityAlert             TCRCampaignUseCase = "security_alert"
-	Sweepstake                TCRCampaignUseCase = "sweepstake"
-	TwoFactorAuthentication   TCRCampaignUseCase = "two_factor_authentication"
+	TCRCampaignUseCaseAccountNotification       TCRCampaignUseCase = "account_notification"
+	TCRCampaignUseCaseAgentsFranchises          TCRCampaignUseCase = "agents_franchises"
+	TCRCampaignUseCaseCharity                   TCRCampaignUseCase = "charity"
+	TCRCampaignUseCaseCustomerCare              TCRCampaignUseCase = "customer_care"
+	TCRCampaignUseCaseDeliveryNotification      TCRCampaignUseCase = "delivery_notification"
+	TCRCampaignUseCaseFraudAlert                TCRCampaignUseCase = "fraud_alert"
+	TCRCampaignUseCaseHigherEducation           TCRCampaignUseCase = "higher_education"
+	TCRCampaignUseCaseK12Education              TCRCampaignUseCase = "k12_education"
+	TCRCampaignUseCaseLowVolume                 TCRCampaignUseCase = "low_volume"
+	TCRCampaignUseCaseM2m                       TCRCampaignUseCase = "m2m"
+	TCRCampaignUseCaseMarketing                 TCRCampaignUseCase = "marketing"
+	TCRCampaignUseCaseMixed                     TCRCampaignUseCase = "mixed"
+	TCRCampaignUseCasePolitical                 TCRCampaignUseCase = "political"
+	TCRCampaignUseCasePollingVoting             TCRCampaignUseCase = "polling_voting"
+	TCRCampaignUseCaseProxy                     TCRCampaignUseCase = "proxy"
+	TCRCampaignUseCasePublicServiceAnnouncement TCRCampaignUseCase = "public_service_announcement"
+	TCRCampaignUseCaseSecurityAlert             TCRCampaignUseCase = "security_alert"
+	TCRCampaignUseCaseSweepstake                TCRCampaignUseCase = "sweepstake"
+	TCRCampaignUseCaseTwoFactorAuthentication   TCRCampaignUseCase = "two_factor_authentication"
 )
 
 // Valid indicates whether the value is a known member of the TCRCampaignUseCase enum.
 func (e TCRCampaignUseCase) Valid() bool {
 	switch e {
-	case AccountNotification:
+	case TCRCampaignUseCaseAccountNotification:
 		return true
-	case AgentsFranchises:
+	case TCRCampaignUseCaseAgentsFranchises:
 		return true
-	case Charity:
+	case TCRCampaignUseCaseCharity:
 		return true
-	case CustomerCare:
+	case TCRCampaignUseCaseCustomerCare:
 		return true
-	case DeliveryNotification:
+	case TCRCampaignUseCaseDeliveryNotification:
 		return true
-	case FraudAlert:
+	case TCRCampaignUseCaseFraudAlert:
 		return true
-	case HigherEducation:
+	case TCRCampaignUseCaseHigherEducation:
 		return true
-	case K12Education:
+	case TCRCampaignUseCaseK12Education:
 		return true
-	case LowVolume:
+	case TCRCampaignUseCaseLowVolume:
 		return true
-	case M2m:
+	case TCRCampaignUseCaseM2m:
 		return true
-	case Marketing:
+	case TCRCampaignUseCaseMarketing:
 		return true
-	case Mixed:
+	case TCRCampaignUseCaseMixed:
 		return true
-	case Political:
+	case TCRCampaignUseCasePolitical:
 		return true
-	case PollingVoting:
+	case TCRCampaignUseCasePollingVoting:
 		return true
-	case Proxy:
+	case TCRCampaignUseCaseProxy:
 		return true
-	case PublicServiceAnnouncement:
+	case TCRCampaignUseCasePublicServiceAnnouncement:
 		return true
-	case SecurityAlert:
+	case TCRCampaignUseCaseSecurityAlert:
 		return true
-	case Sweepstake:
+	case TCRCampaignUseCaseSweepstake:
 		return true
-	case TwoFactorAuthentication:
+	case TCRCampaignUseCaseTwoFactorAuthentication:
 		return true
 	default:
 		return false
@@ -13981,16 +13978,16 @@ func (e GetEmailCompetitiveNotableCampaignsParamsRange) Valid() bool {
 
 // Defines values for ListDomainsParamsSort.
 const (
-	ListDomainsParamsSortCreatedAt ListDomainsParamsSort = "created_at"
-	ListDomainsParamsSortName      ListDomainsParamsSort = "name"
+	CreatedAt ListDomainsParamsSort = "created_at"
+	Name      ListDomainsParamsSort = "name"
 )
 
 // Valid indicates whether the value is a known member of the ListDomainsParamsSort enum.
 func (e ListDomainsParamsSort) Valid() bool {
 	switch e {
-	case ListDomainsParamsSortCreatedAt:
+	case CreatedAt:
 		return true
-	case ListDomainsParamsSortName:
+	case Name:
 		return true
 	default:
 		return false
@@ -21143,9 +21140,6 @@ type Domain struct {
 //     used for sending. Contact support if you believe this is an error.
 type DomainStatus string
 
-// DomainVendor The DNS provider hosting this domain's nameservers, so you know which provider's dashboard to manage the required DNS records in. Returns `other` when the provider has not been detected or is not recognized.
-type DomainVendor string
-
 // DomainCapabilities defines model for DomainCapabilities.
 type DomainCapabilities struct {
 	Dmarc      DomainCapability  `json:"dmarc"`
@@ -21396,6 +21390,9 @@ type DomainUpdate struct {
 	// Tracking Set or change the tracking name part, or remove tracking by passing `null`. Removal requires `click_tracking` and `open_tracking` to be disabled first, and returns `409` otherwise. After removal, links in previously sent email keep resolving while the tracking records are reported as `deprecated`.
 	Tracking nullable.Nullable[DomainTrackingConfig] `json:"tracking,omitempty"`
 }
+
+// DomainVendor The DNS provider hosting this domain's nameservers, so you know which provider's dashboard to manage the required DNS records in. Returns `other` when the provider has not been detected or is not recognized.
+type DomainVendor string
 
 // EmailAddress An email address with an optional display name.
 type EmailAddress struct {
@@ -21869,7 +21866,7 @@ type EmailBroadcast struct {
 	// CanceledAt When the broadcast was canceled, and absent if it never was. This is when cancellation was requested, so it is set as soon as the status is `canceling` and does not move while the remaining sends stop and the status becomes `canceled`.
 	CanceledAt *time.Time `json:"canceled_at,omitempty"`
 
-	// Category What kind of email this is, which decides how suppressions apply to it. A `marketing` broadcast is held back from every suppressed address. A `transactional` one still goes to addresses suppressed for a complaint or an unsubscribe, because those suppressions are about marketing mail.
+	// Category Email category determines which suppressions apply. A `marketing` broadcast is held back from suppressed addresses. A `transactional` broadcast still delivers to addresses suppressed for a complaint or an unsubscribe, because those suppressions apply to marketing mail.
 	Category EmailBroadcastCategory `json:"category"`
 
 	// ClickCount How many times a link in the message was clicked, added up across every recipient. One recipient clicking twice counts twice. Absent when `sent_count` is.
@@ -21896,11 +21893,11 @@ type EmailBroadcast struct {
 	// FailureParameters Why a broadcast stopped because its template inputs could not be prepared or rendered. It names fields and contacts and never includes input or contact values.
 	FailureParameters *EmailBroadcastFailureParameters `json:"failure_parameters,omitempty"`
 
-	// FailureReason Why the broadcast failed. Set when `status` is `failed`, and `null` the rest of the time. A failed broadcast cannot be sent again; once the cause is fixed, create a new broadcast.
+	// FailureReason Why the broadcast failed. Set when `status` is `failed`, and `null` otherwise. A failed broadcast cannot be sent again. Once the cause is fixed, create a new broadcast.
 	//
-	// - `empty_audience`: There was nobody to send to. Either the audience has no members, or every address in it is suppressed.
+	// - `empty_audience`: There was nobody to send to. Either the audience has no members, or all addresses in it are suppressed.
 	// - `audience_unavailable`: The audience no longer exists, so there was nothing to resolve.
-	// - `content_invalid`: The broadcast could not be set up to send. `failure_detail` explains what went wrong. It is one of these:
+	// - `content_invalid`: The broadcast could not be set up to send. `failure_detail` explains what went wrong. Common causes include the following:
 	//   - The broadcast has no template, or the template it uses no longer exists. Choose an existing template for the new broadcast.
 	//   - The template has no published version, or its published version has no subject and no body. Publish the template, or add content and publish it.
 	//   - The template uses a loop or reads a value that a broadcast cannot provide. Remove it, or use a contact property instead, then publish the template again.
@@ -22006,30 +22003,6 @@ type EmailBroadcast struct {
 	UniqueOpensNonPrefetched *int64 `json:"unique_opens_non_prefetched,omitempty"`
 }
 
-// EmailBroadcastCategory What kind of email this is, which decides how suppressions apply to it. A `marketing` broadcast is held back from every suppressed address. A `transactional` one still goes to addresses suppressed for a complaint or an unsubscribe, because those suppressions are about marketing mail.
-type EmailBroadcastCategory string
-
-// EmailBroadcastFailureReason Why the broadcast failed. Set when `status` is `failed`, and `null` the rest of the time. A failed broadcast cannot be sent again; once the cause is fixed, create a new broadcast.
-//
-// - `empty_audience`: There was nobody to send to. Either the audience has no members, or every address in it is suppressed.
-// - `audience_unavailable`: The audience no longer exists, so there was nothing to resolve.
-// - `content_invalid`: The broadcast could not be set up to send. `failure_detail` explains what went wrong. It is one of these:
-//   - The broadcast has no template, or the template it uses no longer exists. Choose an existing template for the new broadcast.
-//   - The template has no published version, or its published version has no subject and no body. Publish the template, or add content and publish it.
-//   - The template uses a loop or reads a value that a broadcast cannot provide. Remove it, or use a contact property instead, then publish the template again.
-//   - The template requires a language, but the broadcast has not selected one. Set `template.language` on the new broadcast to one of the template's languages.
-//   - The selected language is not available on the published template version. Choose one of that version's languages, or publish a version that includes the selected language.
-//   - The sending domain is no longer verified. Verify the domain again.
-//   - The configured IP pool has no usable IP address.
-//   - We could not hand the prepared message to the delivery system. This is a problem on our side.
-//
-// - `insufficient_funds`: There was not enough in the workspace balance to pay for the send.
-// - `quota_exceeded`: The send would have gone past your organization's daily or monthly email allowance, whichever runs out first. This can happen when the broadcast is being prepared, or partway through sending if the remaining recipients no longer fit. `failure_detail` gives you the count and the limit.
-// - `internal_error`: Something went wrong on our side. If the recipient data could not be read, some recipients may already have received the email. Contact Bird support before sending again to avoid duplicates. For other errors, open a support ticket if the problem persists.
-// - `workspace_suspended`: The workspace is suspended, so the broadcast stopped sending. Recipients not yet sent to are not sent to, even after reactivation. Contact Bird support to reactivate the workspace.
-// - `pause_expired`: The broadcast stayed paused for 35 days and was not resumed. Recipients not yet sent to were not sent to.
-type EmailBroadcastFailureReason string
-
 // EmailBroadcastAutomaticSeeding How a broadcast takes part in automatic seeding. The seed pool, engagement profile and regions come from the workspace's automatic seeding settings.
 type EmailBroadcastAutomaticSeeding struct {
 	// Enabled Whether the broadcast sends seed copies. False sends none, even when the audience contains a contact at the trigger address.
@@ -22047,6 +22020,9 @@ type EmailBroadcastAutomaticSeedingInput struct {
 	// ExampleContactId A contact whose values fill the personal fields in the seed copies, such as a first name. It must belong to this workspace but need not be in the audience; choosing it does not change who receives the broadcast. Its details reach external seed mailboxes, so use a test contact. While seeding is enabled, sending refuses a chosen contact that has since been deleted, so choose another or leave it out. Leave it out to fill personal fields with their fallback values.
 	ExampleContactId *ContactID `json:"example_contact_id,omitempty"`
 }
+
+// EmailBroadcastCategory Email category determines which suppressions apply. A `marketing` broadcast is held back from suppressed addresses. A `transactional` broadcast still delivers to addresses suppressed for a complaint or an unsubscribe, because those suppressions apply to marketing mail.
+type EmailBroadcastCategory string
 
 // EmailBroadcastClickedLink One destination URL a broadcast's recipients clicked, with its exact click and recipient totals. Grouped over every click event the broadcast has, not a sample.
 type EmailBroadcastClickedLink struct {
@@ -22245,6 +22221,27 @@ type EmailBroadcastFailureParameters struct {
 	// Problems Up to 20 of the problems found. A recipient problem names its contact in `contact_id`.
 	Problems *[]EmailBroadcastParameterProblem `json:"problems,omitempty"`
 }
+
+// EmailBroadcastFailureReason Why the broadcast failed. Set when `status` is `failed`, and `null` otherwise. A failed broadcast cannot be sent again. Once the cause is fixed, create a new broadcast.
+//
+// - `empty_audience`: There was nobody to send to. Either the audience has no members, or all addresses in it are suppressed.
+// - `audience_unavailable`: The audience no longer exists, so there was nothing to resolve.
+// - `content_invalid`: The broadcast could not be set up to send. `failure_detail` explains what went wrong. Common causes include the following:
+//   - The broadcast has no template, or the template it uses no longer exists. Choose an existing template for the new broadcast.
+//   - The template has no published version, or its published version has no subject and no body. Publish the template, or add content and publish it.
+//   - The template uses a loop or reads a value that a broadcast cannot provide. Remove it, or use a contact property instead, then publish the template again.
+//   - The template requires a language, but the broadcast has not selected one. Set `template.language` on the new broadcast to one of the template's languages.
+//   - The selected language is not available on the published template version. Choose one of that version's languages, or publish a version that includes the selected language.
+//   - The sending domain is no longer verified. Verify the domain again.
+//   - The configured IP pool has no usable IP address.
+//   - We could not hand the prepared message to the delivery system. This is a problem on our side.
+//
+// - `insufficient_funds`: There was not enough in the workspace balance to pay for the send.
+// - `quota_exceeded`: The send would have gone past your organization's daily or monthly email allowance, whichever runs out first. This can happen when the broadcast is being prepared, or partway through sending if the remaining recipients no longer fit. `failure_detail` gives you the count and the limit.
+// - `internal_error`: Something went wrong on our side. If the recipient data could not be read, some recipients may already have received the email. Contact Bird support before sending again to avoid duplicates. For other errors, open a support ticket if the problem persists.
+// - `workspace_suspended`: The workspace is suspended, so the broadcast stopped sending. Recipients not yet sent to are not sent to, even after reactivation. Contact Bird support to reactivate the workspace.
+// - `pause_expired`: The broadcast stayed paused for 35 days and was not resumed. Recipients not yet sent to were not sent to.
+type EmailBroadcastFailureReason string
 
 // EmailBroadcastFundingHold Why sending stopped for funds or a sending limit, and what happens next. Present only while `status` is `waiting_for_funds` or `paused`.
 //
@@ -27333,6 +27330,9 @@ type EmailMailboxComposeRequest struct {
 
 	// To Primary recipients. Each entry is a plain email string, an RFC 5322 mailbox string (`Jane <jane@acme.com>`), or an object with an optional display name.
 	To []EmailAddressInput `json:"to"`
+
+	// TopicId Selects a marketing email topic for this send. Only allowed when `category` is `marketing`. Must reference an active topic in this workspace and requires an active Brand. The selected topic stays fixed for scheduled sends and retries.
+	TopicId nullable.Nullable[EmailTopicID] `json:"topic_id,omitempty"`
 }
 
 // EmailMailboxProviderDeliveryStats Delivery counts and rates for messages attributed to a single recipient mailbox provider. Per-provider results do not include `accepted` or `processed` counts, because we only learn the recipient's mailbox provider once the receiving mail server reports delivery, a bounce, a deferral, or a late bounce. Earlier lifecycle states (accepted, processed) cannot be attributed to a specific provider.
@@ -28016,13 +28016,12 @@ type EmailSmtpConfig struct {
 	// BrandId Brand selected for SMTP messages submitted with this key. `null` means messages use the workspace default Brand.
 	BrandId *string `json:"brand_id,omitempty"`
 
-	// Category Content classification applied to messages submitted over SMTP with
-	// this key. Controls suppression policy:
+	// Category Content classification, which controls suppression policy:
 	//
 	// - `marketing`: Blocks on all suppression reasons.
-	// - `transactional`: Allows delivery through complaint and unsubscribe suppressions.
-	Category  EmailSmtpConfigCategory `json:"category"`
-	CreatedAt *time.Time              `json:"created_at,omitempty"`
+	// - `transactional`: Allows delivery through complaint and unsubscribe suppressions, for receipts, password resets, and similar operational mail.
+	Category  EmailMessageCategory `json:"category"`
+	CreatedAt *time.Time           `json:"created_at,omitempty"`
 
 	// IpPoolId ID of the IP pool that SMTP sends with this key use, or `ipp_shared` for the shared pool. `null` when this key uses your organization's default pool.
 	IpPoolId *string `json:"ip_pool_id,omitempty"`
@@ -28041,13 +28040,6 @@ type EmailSmtpConfig struct {
 	UpdatedAt  *time.Time `json:"updated_at,omitempty"`
 }
 
-// EmailSmtpConfigCategory Content classification applied to messages submitted over SMTP with
-// this key. Controls suppression policy:
-//
-// - `marketing`: Blocks on all suppression reasons.
-// - `transactional`: Allows delivery through complaint and unsubscribe suppressions.
-type EmailSmtpConfigCategory string
-
 // EmailSmtpConfigList defines model for EmailSmtpConfigList.
 type EmailSmtpConfigList struct {
 	// Data Page of stored SMTP configs, newest first by default.
@@ -28065,6 +28057,9 @@ type EmailSmtpConfigList struct {
 	// Total Total number of items matching the request's filters across all pages. Present only when `include_total=true` was passed, and omitted otherwise.
 	Total *int64 `json:"total,omitempty"`
 }
+
+// EmailSmtpConfigSortField Field used to order SMTP configs.
+type EmailSmtpConfigSortField string
 
 // EmailSmtpConfigUpdate Desired changes to the SMTP config for the key. A field you omit is left unchanged. If no config exists yet for this key, omitted fields take their documented defaults instead.
 type EmailSmtpConfigUpdate struct {
@@ -30002,8 +29997,8 @@ type EmailThread struct {
 	Highlights *EmailThreadHighlights `json:"highlights,omitempty"`
 	Id         ThreadID               `json:"id"`
 
-	// Labels Custom labels applied to this conversation. Folder and read state are separate fields.
-	Labels []string `json:"labels"`
+	// Labels Workspace labels on this conversation. Labels do not change read state or inbox status.
+	Labels ConversationLabels `json:"labels"`
 
 	// LastDirection Direction of the most recent message: `inbound` for a received message, `outbound` for a sent one.
 	LastDirection EmailThreadLastDirection `json:"last_direction"`
@@ -30302,6 +30297,9 @@ type EmailThreadMessageReplyRequest struct {
 
 	// Text Plain-text body of the reply. At least one of html or text must be provided.
 	Text *string `json:"text,omitempty"`
+
+	// TopicId Selects a marketing email topic for this send. Only allowed when `category` is `marketing`. Must reference an active topic in this workspace and requires an active Brand. The selected topic stays fixed for scheduled sends and retries.
+	TopicId nullable.Nullable[EmailTopicID] `json:"topic_id,omitempty"`
 }
 
 // EmailThreadMessageSource Link to the message's entry in the received-message or sent-message log, which has delivery analytics such as per-recipient events. Log entries expire 30 days after the message occurred.
@@ -46144,7 +46142,7 @@ type WhatsAppTemplateLanguage struct {
 	// Status Language review and health status:
 	//
 	// - `approved`: Passed review and can be sent.
-	// - `pending`: Awaiting Meta's verdict, with no estimate. This includes a submission Meta has not yet confirmed receiving. Bird cannot speed it up.
+	// - `pending`: Waiting for Meta's decision. A full day in review is normal. Bird updates the status automatically.
 	// - `rejected`: Failed review.
 	// - `paused` or `disabled`: Sending is suspended.
 	// - `in_appeal`: A decision is being appealed.
@@ -46166,7 +46164,7 @@ type WhatsAppTemplateLanguage struct {
 	// UpdatedBy The workspace member who last wrote this language. Always null for a built-in template's language: nobody in the workspace authored it.
 	UpdatedBy *UserID `json:"updated_by,omitempty"`
 
-	// WhatsappManagerUrl Opens this language in Meta's WhatsApp Manager, for people with access to the business portfolio. Null until WhatsApp holds the language, which can take a minute after submitting, and null again once WhatsApp has deleted it. Always null for a built-in template's language.
+	// WhatsappManagerUrl Opens this language in WhatsApp Manager if you have access to the business portfolio. The link can stay the same across edits. It is null when no link is available, including for deleted languages and built-in templates.
 	WhatsappManagerUrl *string `json:"whatsapp_manager_url,omitempty"`
 }
 
@@ -46216,12 +46214,15 @@ type WhatsAppTemplateLanguageState struct {
 
 	// SubmittedAt When this language's content was last submitted to Meta. Null on a draft, which has not been submitted, and null for a built-in template's language, shipped already approved rather than submitted on your behalf.
 	SubmittedAt *time.Time `json:"submitted_at,omitempty"`
+
+	// WhatsappManagerUrl Opens this language in WhatsApp Manager if you have access to the business portfolio. The link can stay the same across edits. It is null when no link is available, including for deleted languages and built-in templates.
+	WhatsappManagerUrl *string `json:"whatsapp_manager_url,omitempty"`
 }
 
 // WhatsAppTemplateLanguageStatus Language review and health status:
 //
 // - `approved`: Passed review and can be sent.
-// - `pending`: Awaiting Meta's verdict, with no estimate. This includes a submission Meta has not yet confirmed receiving. Bird cannot speed it up.
+// - `pending`: Waiting for Meta's decision. A full day in review is normal. Bird updates the status automatically.
 // - `rejected`: Failed review.
 // - `paused` or `disabled`: Sending is suspended.
 // - `in_appeal`: A decision is being appealed.
@@ -46257,7 +46258,7 @@ type WhatsAppTemplateLanguageSummary struct {
 	// Status Language review and health status:
 	//
 	// - `approved`: Passed review and can be sent.
-	// - `pending`: Awaiting Meta's verdict, with no estimate. This includes a submission Meta has not yet confirmed receiving. Bird cannot speed it up.
+	// - `pending`: Waiting for Meta's decision. A full day in review is normal. Bird updates the status automatically.
 	// - `rejected`: Failed review.
 	// - `paused` or `disabled`: Sending is suspended.
 	// - `in_appeal`: A decision is being appealed.
@@ -46688,6 +46689,20 @@ type Workspace struct {
 	// SuspendedAt When Bird suspended the workspace. `null` while the workspace is active. A suspended workspace cannot send messages, place calls other than emergency calls, or buy numbers or eSIMs. Its members can still sign in, read it and change its configuration.
 	SuspendedAt *time.Time `json:"suspended_at,omitempty"`
 	UpdatedAt   *time.Time `json:"updated_at,omitempty"`
+}
+
+// WorkspaceBase defines model for WorkspaceBase.
+type WorkspaceBase struct {
+	Id WorkspaceID `json:"id"`
+
+	// LogoUrl HTTPS URL to the current workspace logo. `null` when unset.
+	LogoUrl            *string                     `json:"logo_url,omitempty"`
+	Name               string                      `json:"name"`
+	NotificationEmails WorkspaceNotificationEmails `json:"notification_emails"`
+	OrganizationId     OrganizationID              `json:"organization_id"`
+
+	// SuspendedAt When Bird suspended the workspace. `null` while the workspace is active. A suspended workspace cannot send messages, place calls other than emergency calls, or buy numbers or eSIMs. Its members can still sign in, read it and change its configuration.
+	SuspendedAt *time.Time `json:"suspended_at,omitempty"`
 }
 
 // WorkspaceCreate defines model for WorkspaceCreate.
@@ -143625,6 +143640,7 @@ type CreateAMBInvitationResponse struct {
 	JSON202      *AMBInvitation
 	JSON400      *BadRequest
 	JSON401      *Unauthorized
+	JSON402      *PaymentRequired
 	JSON403      *Forbidden
 	JSON404      *NotFound
 	JSON409      *Conflict
@@ -143740,6 +143756,7 @@ type CreateAMBMessageResponse struct {
 	JSON202      *AMBMessage
 	JSON400      *BadRequest
 	JSON401      *Unauthorized
+	JSON402      *PaymentRequired
 	JSON403      *Forbidden
 	JSON404      *NotFound
 	JSON409      *Conflict
@@ -157393,6 +157410,7 @@ type CreateSMSMessageBatchResponse struct {
 	JSON402      *PaymentRequired
 	JSON403      *Forbidden
 	JSON404      *NotFound
+	JSON409      *Conflict
 	JSON422      *Unprocessable
 	JSON429      *RateLimited
 	JSON500      *InternalError
@@ -157659,6 +157677,7 @@ type CreateSMSMessageResponse struct {
 	JSON402      *PaymentRequired
 	JSON403      *Forbidden
 	JSON404      *NotFound
+	JSON409      *Conflict
 	JSON422      *Unprocessable
 	JSON429      *RateLimited
 	JSON500      *InternalError
@@ -173768,6 +173787,13 @@ func ParseCreateAMBInvitationResponse(rsp *http.Response) (*CreateAMBInvitationR
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest PaymentRequired
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest Forbidden
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -174020,6 +174046,13 @@ func ParseCreateAMBMessageResponse(rsp *http.Response) (*CreateAMBMessageRespons
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest PaymentRequired
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest Forbidden
@@ -204272,6 +204305,13 @@ func ParseCreateSMSMessageBatchResponse(rsp *http.Response) (*CreateSMSMessageBa
 		}
 		response.JSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Unprocessable
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -204845,6 +204885,13 @@ func ParseCreateSMSMessageResponse(rsp *http.Response) (*CreateSMSMessageRespons
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Unprocessable

@@ -58,6 +58,8 @@ type EmailThreadsMessagesReplyParams struct {
 	Metadata map[string]any
 	// Content classification, which controls suppression policy: - `marketing`: Blocks on all suppression reasons. - `transactional`: Allows delivery through complaint and unsubscribe suppressions, for receipts, password resets, and similar operational mail.
 	Category *EmailMessageCategory
+	// Selects a marketing email topic for this send. Only allowed when `category` is `marketing`. Must reference an active topic in this workspace and requires an active Brand. The selected topic stays fixed for scheduled sends and retries.
+	TopicID Nullable[string]
 	// File attachments to include with the reply. The send is rejected when the estimated generated message size exceeds 20 MB (bodies plus all attachments after base64 encoding). Keep total raw attachment content at or below 15 MB for reliable headroom. Attachment metadata stays on the message's `attachment_manifest`, and the bytes are downloadable for the mailbox's retention tier.
 	Attachments []EmailAttachment
 	// When scheduled_at is set, cancel if an inbound message arrives in the conversation before dispatch is claimed. Defaults to false: the frozen parent, recipients and content are sent unchanged even if new mail arrives.
@@ -95,6 +97,7 @@ func (p EmailThreadsMessagesReplyParams) toWire() oapi.EmailThreadMessageReplyRe
 	if p.Category != nil {
 		body.Category = p.Category
 	}
+	body.TopicId = p.TopicID
 	if p.Attachments != nil {
 		v := p.Attachments
 		body.Attachments = &v

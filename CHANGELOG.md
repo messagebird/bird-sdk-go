@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.188.0
+
+- Add optional `topic_id` to mailbox compose and thread message reply requests.
+- Add `whatsapp_manager_url` to each language on WhatsApp templates and their version summaries. Use the link to open the language in WhatsApp Manager if you have access to the business portfolio.
+- Replacing a WhatsApp draft language that contains a Flow button now returns E15126 to protect the button configuration. Edit that language in the Bird Dashboard.
+
 ## 0.187.0
 
 - Add email topic methods (list, get, create, update, archive, unarchive, and recipient eligibility check) and unsubscribe breakdown by scope under email stats across the Go, TypeScript, Python, and PHP SDKs.

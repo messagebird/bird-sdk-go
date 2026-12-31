@@ -26,6 +26,9 @@ type EmailMailboxesMessagesCreateParams struct {
 	BCC           []string
 	ReplyTo       []string
 	Category      string // marketing | transactional
+	// TopicID assigns this marketing send to a workspace email topic.
+	// Omitted or null sends without a topic.
+	TopicID       Nullable[string]
 	Tags          []EmailTag
 	Metadata      map[string]any
 }
@@ -35,6 +38,7 @@ func (p EmailMailboxesMessagesCreateParams) toWire() oapi.EmailMailboxComposeReq
 		ScheduledAt: optTime(p.ScheduledAt),
 		Subject:     p.Subject,
 		To:          addressInputs(p.To),
+		TopicId:     p.TopicID,
 	}
 	if p.CancelOnReply {
 		body.CancelOnReply = &p.CancelOnReply
